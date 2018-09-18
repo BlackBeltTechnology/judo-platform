@@ -7,11 +7,29 @@
     <repository>mvn:hu.blackbelt.judo.framework/features/${judo-framework-version}/xml/features</repository>
     
     <feature name="judo-platform-minimal" version="${project.version}" description="JUDO platform, minimal" install="false">
-        <feature>judo-framework-minimal</feature>
+        <feature dependency="true">judo-framework-minimal</feature>
     </feature>
-    
+
+    <feature name="judo-platform-meta" version="${project.version}" description="JUDO platform, meta types" install="false">
+        <feature dependency="true">judo-framework-minimal</feature>
+        <bundle>mvn:hu.blackbelt.judo.meta/judo-meta-asm/${judo-meta-asm-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.meta/judo-meta-psm/${judo-meta-psm-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.meta/judo-meta-rdbms/${judo-meta-rdbms-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.meta/judo-meta-odata/${judo-meta-odata-version}</bundle>
+    </feature>
+
+    <feature name="judo-platform-tatami" version="${judo-tatami-version}" description="JUDO platform, tatami" install="false">
+        <feature>judo-platform-meta</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami/judo-tatami-psm2asm/${judo-tatami-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami/judo-tatami-asm2rdbms/${judo-tatami-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.tatami/judo-tatami-asm2odata/${judo-tatami-version}</bundle>
+    </feature>
+
+
     <feature name="judo-platform-full" version="${project.version}" description="JUDO platform, full" install="false">
-        <feature>judo-framework-full</feature>
+        <feature dependency="true">judo-framework-full</feature>
+        <feature>judo-platform-meta</feature>
+        <feature>judo-platform-tatami</feature>
     </feature>
     
 </features>
