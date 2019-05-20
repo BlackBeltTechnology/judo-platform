@@ -19,7 +19,7 @@
                 <targetPath>${project.build.directory}/feature</targetPath>
             </resource>
         </resources>
-            
+        
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -47,19 +47,18 @@
                             <artifactItems>
                                 <!-- Offline file overrides -->
                                 <artifactItem>
-                                    <groupId>hu.blackbelt.judo.karaf</groupId>
-                                    <artifactId>judo-karaf-runtime-offline-file-override</artifactId>
-                                    <version>${judo-karaf-runtime-version}</version>
+                                    <groupId>hu.blackbelt.judo.framework</groupId>
+                                    <artifactId>offline-file-override</artifactId>
+                                    <version>${judo-framework-version}</version>
                                     <outputDirectory>target/assembly</outputDirectory>
                                 </artifactItem>
-
+                                
                                 <!-- Branding -->
                                 <artifactItem>
-                                    <groupId>hu.blackbelt.judo.karaf</groupId>
-                                    <artifactId>judo-karaf-runtime-console-branding</artifactId>
-                                    <version>${judo-karaf-runtime-version}</version>
-                                    <outputDirectory>target/assembly/lib</outputDirectory>
-                                    <destFileName>karaf-branding.jar</destFileName>
+                                    <groupId>hu.blackbelt.judo.framework</groupId>
+                                    <artifactId>console-branding</artifactId>
+                                    <version>${judo-framework-version}</version>
+                                    <outputDirectory>target/assembly</outputDirectory>
                                 </artifactItem>
                             </artifactItems>
                         </configuration>
@@ -76,9 +75,6 @@
                         <feature>wrapper</feature>
                         <feature>aries-blueprint</feature>
                         <feature>shell-compat</feature>
-                        <feature>judo-runtime</feature>
-                        <feature>judo-framework-full</feature>
-                        <feature>judo-platform-full</feature>
                     </installedFeatures>
                     <startupFeatures>
                         <feature>eventadmin</feature>
@@ -125,14 +121,6 @@
         </dependency>
         <dependency>
             <groupId>org.apache.karaf.features</groupId>
-            <artifactId>spring</artifactId>
-            <classifier>features</classifier>
-            <type>xml</type>
-            <scope>runtime</scope>
-            <version>${karaf-version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.karaf.features</groupId>
             <artifactId>enterprise</artifactId>
             <classifier>features</classifier>
             <type>xml</type>
@@ -140,28 +128,140 @@
             <version>${karaf-version}</version>
         </dependency>
         <dependency>
-            <groupId>hu.blackbelt.judo.karaf</groupId>
-            <artifactId>judo-karaf-runtime-features</artifactId>
-            <version>${judo-karaf-runtime-version}</version>
-            <type>xml</type>
+            <groupId>org.apache.karaf.features</groupId>
+            <artifactId>spring</artifactId>
             <classifier>features</classifier>
+            <type>xml</type>
             <scope>runtime</scope>
+            <version>${karaf-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.cxf.karaf</groupId>
+            <artifactId>apache-cxf</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${cxf-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.jclouds.karaf</groupId>
+            <artifactId>jclouds-karaf</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${jclouds-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>javax-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${javax-karaf-features-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>apache-commons-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${apache-commons-karaf-features-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>apache-httpclient-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${apache-httpclient-karaf-features-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>google-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${google-karaf-features-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>antlr-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${antlr-karaf-features-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>javassist-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${javassist-karaf-features-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>sling-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${sling-karaf-features-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>subethamail-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${subethamail-karaf-features-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>jdbc-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${jdbc-karaf-features-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.osgi.utils</groupId>
+            <artifactId>features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${osgi-utils-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>jooq-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${jooq-karaf-features-version}</version>
         </dependency>
         <dependency>
             <groupId>hu.blackbelt.judo.framework</groupId>
             <artifactId>features</artifactId>
-            <version>${judo-framework-version}</version>
-            <type>xml</type>
             <classifier>features</classifier>
+            <type>xml</type>
             <scope>runtime</scope>
+            <version>${judo-framework-version}</version>
         </dependency>
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>hu.blackbelt.judo.tatami</groupId>
             <artifactId>features</artifactId>
-            <version>${project.version}</version>
-            <type>xml</type>
             <classifier>features</classifier>
+            <type>xml</type>
             <scope>runtime</scope>
+            <version>${judo-tatami-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.services</groupId>
+            <artifactId>features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${judo-services-version}</version>
         </dependency>
     </dependencies>
 </project>
