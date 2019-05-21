@@ -72,10 +72,50 @@
 
                 <configuration>
                     <installedFeatures>
-                        <feature>wrapper</feature>
-                        <feature>aries-blueprint</feature>
-                        <feature>shell-compat</feature>
-                    </installedFeatures>
+x                        <feature>judo-platform</feature>
+
+                        <!--
+                        <feature>judo-framework-webconsole-branding</feature>
+                        
+                        <feature>sling-healthcheck-service</feature>
+                        <feature>judo-framework-api</feature>
+                        <feature>judo-framework-context</feature>
+                        <feature>judo-framework-transaction-context</feature>
+                        <feature>judo-framework-security-context</feature>
+                        
+                        <feature>judo-framework-i18n</feature>
+                        <feature>judo-framework-smtp</feature>
+                        <feature>judo-framework-rdbms</feature>
+                        <feature>judo-framework-rdbms-hsqldb</feature>
+                        <feature>judo-framework-core</feature>
+                        <feature>judo-framework-mqtt</feature>
+                        <feature>judo-framework-full</feature>
+                        <feature>judo-framework-compiler</feature>
+
+                        <feature>judo-tatami-meta-asm</feature>
+                        <feature>judo-tatami-meta-psm</feature>
+                        <feature>judo-tatami-meta-jql</feature>
+                        <feature>judo-tatami-meta-jql-extract</feature>
+                        <feature>judo-tatami-meta-expression</feature>
+                        <feature>judo-tatami-meta-measure</feature>
+                        <feature>judo-tatami-meta-openapi</feature>
+                        <feature>judo-tatami-meta-rdbms</feature>
+                        <feature>judo-tatami-meta-liquibase</feature>
+                        <feature>judo-tatami-core</feature>
+                        <feature>judo-tatami-psm2asm</feature>
+                        <feature>judo-tatami-psm2jql</feature>
+                        <feature>judo-tatami-psm2measure</feature>
+                        <feature>judo-tatami-asm2jaxrsapi</feature>
+                        <feature>judo-tatami-asm2openapi</feature>
+                        <feature>judo-tatami-asm2rdbms</feature>
+                        <feature>judo-tatami-jql2expression</feature>
+                        <feature>judo-tatami-rdbms2liquibase</feature>
+
+                        <feature>judo-services-core</feature>
+                        <feature>judo-services-dao-core</feature>
+                        <feature>judo-services-dao-rdbms</feature>
+                        <feature>judo-services-query</feature> -->
+x                    </installedFeatures>
                     <startupFeatures>
                         <feature>eventadmin</feature>
                     </startupFeatures>
@@ -97,7 +137,15 @@
                         <feature>package</feature>
                         <feature>service</feature>
                         <feature>system</feature>
-                    </bootFeatures>
+
+                        <feature>wrapper</feature>
+                        <feature>aries-blueprint</feature>
+                        <feature>shell-compat</feature>
+                        <feature>cxf-commands</feature>
+                        <feature>antlr3</feature>
+                        <feature>antlr4</feature>
+                        <feature>bouncycastle</feature>
+s                    </bootFeatures>
                     <libraries>
                     </libraries>
                     <javase>1.8</javase>
@@ -105,6 +153,7 @@
             </plugin>
         </plugins>
     </build>
+    
     <dependencies>
         <dependency>
             <groupId>org.apache.karaf.features</groupId>
@@ -117,6 +166,7 @@
             <artifactId>standard</artifactId>
             <classifier>features</classifier>
             <type>xml</type>
+            <scope>runtime</scope>
             <version>${karaf-version}</version>
         </dependency>
         <dependency>
@@ -153,6 +203,14 @@
         </dependency>
         <dependency>
             <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>bouncycastle-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${bouncycastle-karaf-features-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
             <artifactId>javax-features</artifactId>
             <classifier>features</classifier>
             <type>xml</type>
@@ -174,6 +232,14 @@
             <type>xml</type>
             <scope>runtime</scope>
             <version>${apache-httpclient-karaf-features-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>apache-poi-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${apache-poi-karaf-features-version}</version>
         </dependency>
         <dependency>
             <groupId>hu.blackbelt.karaf.features</groupId>
@@ -224,12 +290,52 @@
             <version>${jdbc-karaf-features-version}</version>
         </dependency>
         <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>eclipse-emf-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${eclipse-emf-karaf-features-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>eclipse-epsilon-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${eclipse-epsilon-karaf-features-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>eclipse-xtext-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${eclipse-xtext-karaf-features-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>tinybundles-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${tinybundles-karaf-features-version}</version>
+        </dependency>
+        <dependency>
             <groupId>hu.blackbelt.osgi.utils</groupId>
             <artifactId>features</artifactId>
             <classifier>features</classifier>
             <type>xml</type>
             <scope>runtime</scope>
             <version>${osgi-utils-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.epsilon</groupId>
+            <artifactId>features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${epsilon-runtime-version}</version>
         </dependency>
         <dependency>
             <groupId>hu.blackbelt.karaf.features</groupId>
@@ -263,5 +369,14 @@
             <scope>runtime</scope>
             <version>${judo-services-version}</version>
         </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.platform</groupId>
+            <artifactId>features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${project.version}</version>
+        </dependency>
+
     </dependencies>
 </project>

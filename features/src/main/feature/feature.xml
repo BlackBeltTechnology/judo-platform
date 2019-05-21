@@ -4,11 +4,14 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://karaf.apache.org/xmlns/features/v1.5.0 http://karaf.apache.org/xmlns/features/v1.5.0">
     
+    <!--
     <repository>mvn:org.apache.cxf.karaf/apache-cxf/${cxf-version}/xml/features</repository>
     <repository>mvn:org.apache.jclouds.karaf/jclouds-karaf/${jclouds-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/bouncycastle-features/${bouncycastle-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/javax-features/${javax-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/apache-commons-features/${apache-commons-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/apache-httpclient-features/${apache-httpclient-karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/apache-poi-features/${apache-poi-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/google-features/${google-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/antlr-features/${antlr-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/javassist-features/${javassist-karaf-features-version}/xml/features</repository>
@@ -16,12 +19,66 @@
     <repository>mvn:hu.blackbelt.karaf.features/subethamail-features/${subethamail-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/jdbc-features/${jdbc-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/jooq-features/${jooq-karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/eclipse-emf-features/${eclipse-emf-karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/eclipse-epsilon-features/${eclipse-epsilon-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.osgi.utils/features/${osgi-utils-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.epsilon/features/${epsilon-runtime-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.judo.framework/features/${judo-framework-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.judo.services/features/${judo-services-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.judo.tatami/features/${judo-tatami-version}/xml/features</repository>
+     -->
+
+    <feature name="judo-platform-cxf-jaxrs" version="${project.version}" description="JUDO Platform, CXF JAXRS">
+        <feature>cxf-jackson</feature>
+        <feature>cxf-jaxrs</feature>
+        <feature>cxf-commands</feature>
+        <bundle>mvn:hu.blackbelt.cxf/cxf-jaxrs-application-manager/0.4.0</bundle>
+    </feature>
 
     <feature name="judo-platform" version="${project.version}" description="JUDO Platform">
+        <feature>judo-platform-cxf-jaxrs</feature>
+        <feature>judo-framework-webconsole-branding</feature>
+        
+        <!--
+        <feature>sling-healthcheck-service</feature>
+         -->
+        <feature>judo-framework-api</feature>
+        <feature>judo-framework-context</feature>
+        <feature>judo-framework-transaction-context</feature>
+        <feature>judo-framework-security-context</feature>
+        
+        <feature>judo-framework-i18n</feature>
+        <feature>judo-framework-smtp</feature>
+        <feature>judo-framework-rdbms</feature>
+        <feature>judo-framework-rdbms-hsqldb</feature>
+        <feature>judo-framework-core</feature>
+        <feature>judo-framework-mqtt</feature>
+        <feature>judo-framework-compiler</feature>
+        
+        <feature>judo-tatami-meta-asm</feature>
+        <feature>judo-tatami-meta-psm</feature>
+        <feature>judo-tatami-meta-jql</feature>
+        <feature>judo-tatami-meta-jql-extract</feature>
+        <feature>judo-tatami-meta-expression</feature>
+        <feature>judo-tatami-meta-measure</feature>
+        <feature>judo-tatami-meta-openapi</feature>
+        <feature>judo-tatami-meta-rdbms</feature>
+        <feature>judo-tatami-meta-liquibase</feature>
+        <feature>judo-tatami-core</feature>
+        <feature>judo-tatami-psm2asm</feature>
+        <feature>judo-tatami-psm2jql</feature>
+        <feature>judo-tatami-psm2measure</feature>
+        <feature>judo-tatami-asm2jaxrsapi</feature>
+        <feature>judo-tatami-asm2openapi</feature>
+        <feature>judo-tatami-asm2rdbms</feature>
+        <feature>judo-tatami-jql2expression</feature>
+        <feature>judo-tatami-rdbms2liquibase</feature>
+
+        <feature>judo-services-core</feature>
+        <feature>judo-services-dao-core</feature>
+        <feature>judo-services-dao-rdbms</feature>
+        <feature>judo-services-query</feature>
+        <bundle>mvn:hu.blackbelt.cxf/cxf-jaxrs-application-manager/0.4.0</bundle>
     </feature>
 
 </features>
