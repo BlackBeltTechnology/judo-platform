@@ -3,8 +3,7 @@
     xmlns="http://karaf.apache.org/xmlns/features/v1.5.0"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://karaf.apache.org/xmlns/features/v1.5.0 http://karaf.apache.org/xmlns/features/v1.5.0">
-    
-    <!--
+
     <repository>mvn:org.apache.cxf.karaf/apache-cxf/${cxf-version}/xml/features</repository>
     <repository>mvn:org.apache.jclouds.karaf/jclouds-karaf/${jclouds-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/bouncycastle-features/${bouncycastle-karaf-features-version}/xml/features</repository>
@@ -21,22 +20,50 @@
     <repository>mvn:hu.blackbelt.karaf.features/jooq-features/${jooq-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/eclipse-emf-features/${eclipse-emf-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/eclipse-epsilon-features/${eclipse-epsilon-karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/eclipse-xtext-features/${eclipse-xtext-karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/tinybundles-features/${tinybundles-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.osgi.utils/features/${osgi-utils-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.epsilon/features/${epsilon-runtime-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.judo.framework/features/${judo-framework-version}/xml/features</repository>
-    <repository>mvn:hu.blackbelt.judo.services/features/${judo-services-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.judo.tatami/features/${judo-tatami-version}/xml/features</repository>
-     -->
-
-    <feature name="judo-platform-cxf-jaxrs" version="${project.version}" description="JUDO Platform, CXF JAXRS">
+    <repository>mvn:hu.blackbelt.judo.services/features/${judo-services-version}/xml/features</repository>
+    
+    <feature name="judo-platform-cxf-jaxrs" version="${project.version}" description="JUDO Platform, CXF JAXRS" install="true">
+        <feature dependency="true" prerequisite="true">wrap</feature>
         <feature>cxf-jackson</feature>
         <feature>cxf-jaxrs</feature>
         <feature>cxf-commands</feature>
         <bundle>mvn:hu.blackbelt.cxf/cxf-jaxrs-application-manager/0.4.0</bundle>
+
+        <config name="hu.blackbelt.jaxrs.providers.JacksonProvider">
+            JacksonProvider.SerializationFeature.INDENT_OUTPUT=true
+        </config>
     </feature>
 
-    <feature name="judo-platform" version="${project.version}" description="JUDO Platform">
+    <feature name="judo-platform-inmemory" version="${project.version}" description="JUDO Platform Inmemory persistence" install="true">
+
+<!--
+        <feature dependency="true">pax-transx-tm-api</feature>
+        <feature dependency="true">pax-transx-tm-narayana</feature>
+        <feature dependency="true">pax-transx-tm</feature>
+        <feature dependency="true">pax-transx-connector</feature>
+        <feature dependency="true">pax-transx-jdbc</feature>
+-->
+        <feature dependency="true">pax-jdbc-spec</feature>
+        <feature dependency="true">pax-jdbc</feature>
+        <feature dependency="true">pax-jdbc-config</feature>
+<!--
+        <feature dependency="true">pax-jdbc-pool-transx</feature>
+-->
+        <config name="hu.blackbelt.judo.services.persistence.LiquibaseModelToHsqlDatabaseServiceTracker">
+            placeholder = true
+        </config>
+    </feature>
+
+    <feature name="judo-platform" version="${project.version}" description="JUDO Platform" install="true">
+        <feature dependency="true" prerequisite="true">wrap</feature>
         <feature>judo-platform-cxf-jaxrs</feature>
+        <feature>judo-platform-inmemory</feature>
         <feature>judo-framework-webconsole-branding</feature>
         
         <!--
@@ -54,7 +81,8 @@
         <feature>judo-framework-core</feature>
         <feature>judo-framework-mqtt</feature>
         <feature>judo-framework-compiler</feature>
-        
+
+        <feature>judo-tatami-meta-esm</feature>
         <feature>judo-tatami-meta-asm</feature>
         <feature>judo-tatami-meta-psm</feature>
         <feature>judo-tatami-meta-jql</feature>
@@ -65,6 +93,7 @@
         <feature>judo-tatami-meta-rdbms</feature>
         <feature>judo-tatami-meta-liquibase</feature>
         <feature>judo-tatami-core</feature>
+        <feature>judo-tatami-esm2psm</feature>
         <feature>judo-tatami-psm2asm</feature>
         <feature>judo-tatami-psm2jql</feature>
         <feature>judo-tatami-psm2measure</feature>
@@ -78,7 +107,7 @@
         <feature>judo-services-dao-core</feature>
         <feature>judo-services-dao-rdbms</feature>
         <feature>judo-services-query</feature>
-        <bundle>mvn:hu.blackbelt.cxf/cxf-jaxrs-application-manager/0.4.0</bundle>
+        <feature>judo-services-persistence</feature>
     </feature>
 
 </features>
