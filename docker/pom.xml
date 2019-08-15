@@ -63,7 +63,7 @@
                                 <artifactItem>
                                     <groupId>hu.blackbelt.judo.platform</groupId>
                                     <artifactId>offline</artifactId>
-                                    <type>tar.gz</type>
+                                    <type>zip</type>
                                     <version>${project.version}</version>
                                     <outputDirectory>target/assembly</outputDirectory>
                                 </artifactItem>
@@ -110,11 +110,13 @@
                                 <image>judo-platform</image>
                             </to>
                             <container>
+                                <!--
                                 <args>
                                     <arg>/offline-${project.version}/bin/karaf</arg>
                                     <arg>run</arg>
                                 </args>
-                                <entrypoint>
+                                -->
+                                 <entrypoint>
                                     <arg>/offline-${project.version}/bin/karaf</arg>
                                     <arg>run</arg>
                                 </entrypoint>
@@ -126,6 +128,7 @@
                                     <port>5000</port>
                                 </ports>
                                 <format>Docker</format>
+                                <useCurrentTimestamp>true</useCurrentTimestamp>
                             </container>
                             <extraDirectories>
                                 <paths>
