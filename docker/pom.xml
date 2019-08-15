@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+    <parent>
+        <groupId>hu.blackbelt.judo.platform</groupId>
+        <artifactId>parent</artifactId>
+        <version>2.0.0-SNAPSHOT</version>
+        <relativePath>../parent</relativePath>
+    </parent>
+    -->
+    <groupId>hu.blackbelt.judo.platform</groupId>
+    <artifactId>docker</artifactId>
+    <packaging>jar</packaging>
+    <name>JUDO platform docker</name>
+    <version>2.0.0-SNAPSHOT</version>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>${project.basedir}/src/main/feature</directory>
+                <filtering>true</filtering>
+                <targetPath>${project.build.directory}/feature</targetPath>
+            </resource>
+        </resources>
+        
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.0.2</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>resources</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>unpack-offline-overrides</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>unpack</goal>
+                        </goals>
+                        <configuration>
+                            <artifactItems>
+                                <!-- Offline file overrides -->
+                                <!--
+                                <artifactItem>
+                                    <groupId>hu.blackbelt.judo.framework</groupId>
+                                    <artifactId>offline-file-override</artifactId>
+                                    <version>${judo-framework-version}</version>
+                                    <outputDirectory>target/assembly</outputDirectory>
+                                </artifactItem>
+                                -->
+                                <!-- Branding -->
+                                <artifactItem>
+                                    <groupId>hu.blackbelt.judo.platform</groupId>
+                                    <artifactId>offline</artifactId>
+                                    <type>tar.gz</type>
+                                    <version>${project.version}</version>
+                                    <outputDirectory>target/assembly</outputDirectory>
+                                </artifactItem>
+                            </artifactItems>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- azul/zulu-openjdk-alpine:8 -->
+            <plugin>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>1.4</version>
+                <executions>
+                    <execution>
+                        <phase>process-resources</phase>
+                        <configuration>
+                            <tasks>
+                                <echo file="${project.basedir}/target/classes/version.txt">${project.version}</echo>
+                            </tasks>
+                        </configuration>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            
+            <plugin>
+                <groupId>com.google.cloud.tools</groupId>
+                <artifactId>jib-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>build-platform-docker</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>buildTar</goal>
+                        </goals>
+
+                        <configuration>
+                            <from>
+                                <image>azul/zulu-openjdk-alpine:8</image>
+                            </from>
+                            <to>
+                                <image>judo-platform</image>
+                            </to>
+                            <container>
+                                <args>
+                                    <arg>/offline-${project.version}/bin/karaf</arg>
+                                    <arg>run</arg>
+                                </args>
+                                <entrypoint>
+                                    <arg>/offline-${project.version}/bin/karaf</arg>
+                                    <arg>run</arg>
+                                </entrypoint>
+                                <ports>
+                                    <port>8181</port>
+                                    <port>8081</port>
+                                    <port>1099</port>
+                                    <port>44444</port>
+                                    <port>5000</port>
+                                </ports>
+                                <format>Docker</format>
+                            </container>
+                            <extraDirectories>
+                                <paths>
+                                    <path>${project.basedir}/target/assembly</path>
+                                </paths>
+                                <permissions>
+                                    <permission>
+                                        <file>/offline-${project.version}/bin/karaf</file>
+                                        <mode>755</mode> <!-- Read/write/execute for owner, read/execute for group/other -->
+                                    </permission>
+                                    <permission>
+                                        <file>/offline-${project.version}/bin/setenv</file>
+                                        <mode>755</mode> <!-- Read/write/execute for owner, read/execute for group/other -->
+                                    </permission>
+                                </permissions>
+                            </extraDirectories>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+    <!--
+    <dependencies>
+        <dependency>
+            <groupId>hu.blackbelt.judo.platform</groupId>
+            <artifactId>offline</artifactId>
+            <type>tar.gz</type>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
+     -->
+</project>
