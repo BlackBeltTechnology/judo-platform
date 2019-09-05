@@ -1,7 +1,7 @@
 box: maven:3.5.4-jdk-8
 no-response-timeout: 15
 command-timeout: 60
-
+ignore-file: .gitignore
 build:
   steps:	
     - blackbelttechnology/import-gpg-keys@1.0.4:
@@ -29,7 +29,7 @@ build:
       goals: clean deploy
       profiles: ${BUILD_PROFILES}
       settings: .maven.xml
-      maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true
+      maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -Djib.baseImageCache=${WERCKER_CACHE_DIR}/jib
       cache_repo: true
 
     - wercker/maven:
@@ -137,7 +137,7 @@ release:
     - wercker/maven:
       goals: deploy
       settings: .maven.xml
-      maven_opts: -DdeployOnly -Dgithub_release=true -Dgithub.prerelease=true -Dgithub.commitish=${WERCKER_GIT_COMMIT}
+      maven_opts: -DdeployOnly -Dgithub_release=true -Dgithub.prerelease=false -Dgithub.commitish=${WERCKER_GIT_COMMIT} -Djib.baseImageCache=${WERCKER_CACHE_DIR}/jib
       profiles: ${DEPLOY_PROFILES}
       cache_repo: true
 

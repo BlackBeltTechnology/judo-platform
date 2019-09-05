@@ -2,19 +2,15 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!--
     <parent>
         <groupId>hu.blackbelt.judo.platform</groupId>
-        <artifactId>parent</artifactId>
+        <artifactId>judo-platform-parent</artifactId>
         <version>2.0.0-SNAPSHOT</version>
-        <relativePath>../parent</relativePath>
+        <relativePath>..</relativePath>
     </parent>
-    -->
-    <groupId>hu.blackbelt.judo.platform</groupId>
-    <artifactId>docker</artifactId>
+    <artifactId>judo-platform-docker</artifactId>
     <packaging>jar</packaging>
     <name>JUDO platform docker</name>
-    <version>2.0.0-SNAPSHOT</version>
 
     <build>
         <resources>
@@ -38,6 +34,8 @@
                     </execution>
                 </executions>
             </plugin>
+
+            <!-- Unpack offline zip for JIB -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
@@ -62,7 +60,7 @@
                                 <!-- Branding -->
                                 <artifactItem>
                                     <groupId>hu.blackbelt.judo.platform</groupId>
-                                    <artifactId>offline</artifactId>
+                                    <artifactId>judo-platform-karaf-offline</artifactId>
                                     <type>zip</type>
                                     <version>${project.version}</version>
                                     <outputDirectory>target/assembly</outputDirectory>
@@ -72,7 +70,8 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- azul/zulu-openjdk-alpine:8 -->
+
+            <!-- Create dummy file because JIB needed -->
             <plugin>
                 <artifactId>maven-antrun-plugin</artifactId>
                 <version>1.4</version>
@@ -90,10 +89,12 @@
                     </execution>
                 </executions>
             </plugin>
-            
+
+            <!-- Creating image -->
             <plugin>
                 <groupId>com.google.cloud.tools</groupId>
                 <artifactId>jib-maven-plugin</artifactId>
+                <version>1.5.1</version>
                 <executions>
                     <execution>
                         <id>build-platform-docker</id>
@@ -110,14 +111,8 @@
                                 <image>judo-platform</image>
                             </to>
                             <container>
-                                <!--
-                                <args>
-                                    <arg>/offline-${project.version}/bin/karaf</arg>
-                                    <arg>run</arg>
-                                </args>
-                                -->
-                                 <entrypoint>
-                                    <arg>/offline-${project.version}/bin/karaf</arg>
+                                <entrypoint>
+                                    <arg>/judo-platform-karaf-offline-${project.version}/bin/karaf</arg>
                                     <arg>run</arg>
                                 </entrypoint>
                                 <ports>
@@ -136,11 +131,11 @@
                                 </paths>
                                 <permissions>
                                     <permission>
-                                        <file>/offline-${project.version}/bin/karaf</file>
+                                        <file>/judo-platform-karaf-offline-${project.version}/bin/karaf</file>
                                         <mode>755</mode> <!-- Read/write/execute for owner, read/execute for group/other -->
                                     </permission>
                                     <permission>
-                                        <file>/offline-${project.version}/bin/setenv</file>
+                                        <file>/judo-platform-karaf-offline-${project.version}/bin/setenv</file>
                                         <mode>755</mode> <!-- Read/write/execute for owner, read/execute for group/other -->
                                     </permission>
                                 </permissions>
@@ -149,16 +144,50 @@
                     </execution>
                 </executions>
             </plugin>
+
+            <!-- Rename jib-image.tar to artifact id -->
+            <plugin>
+                <groupId>com.coderplus.maven.plugins</groupId>
+                <artifactId>copy-rename-maven-plugin</artifactId>
+                <version>1.0</version>
+                <executions>
+                    <execution>
+                        <id>rename-jib-image</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>rename</goal>
+                        </goals>
+                        <configuration>
+                            <sourceFile>${basedir}/target/jib-image.tar</sourceFile>
+                            <destinationFile>${basedir}/target/${project.artifactId}-${project.version}_docker_image.tar</destinationFile>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Attach the artifact -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.0.0</version>
+                <executions>
+                    <execution>
+                        <id>attach-artifacts</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>attach-artifact</goal>
+                        </goals>
+                        <configuration>
+                            <artifacts>
+                                <artifact>
+                                    <file>${basedir}/target/${project.artifactId}-${project.version}_docker_image.tar</file>
+                                    <type>tar</type>
+                                </artifact>
+                            </artifacts>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
-    <!--
-    <dependencies>
-        <dependency>
-            <groupId>hu.blackbelt.judo.platform</groupId>
-            <artifactId>offline</artifactId>
-            <type>tar.gz</type>
-            <version>${project.version}</version>
-        </dependency>
-    </dependencies>
-     -->
 </project>
