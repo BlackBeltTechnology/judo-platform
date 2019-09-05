@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>hu.blackbelt.judo.platform</groupId>
         <artifactId>judo-platform-parent</artifactId>
         <version>2.0.0-SNAPSHOT</version>
         <relativePath>..</relativePath>
     </parent>
-    <artifactId>judo-platform-offline</artifactId>
-    <packaging>karaf-assembly</packaging>
-    <name>JUDO platform offline karaf</name>
+    <artifactId>judo-platform-karaf-features</artifactId>
+    <packaging>feature</packaging>
+    <name>JUDO platform karaf features</name>
 
     <build>
         <resources>
@@ -19,7 +20,7 @@
                 <targetPath>${project.build.directory}/feature</targetPath>
             </resource>
         </resources>
-        
+            
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -34,91 +35,96 @@
                 </executions>
             </plugin>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-dependency-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>unpack-offline-overrides</id>
-                        <phase>prepare-package</phase>
-                        <goals>
-                            <goal>unpack</goal>
-                        </goals>
-                        <configuration>
-                            <artifactItems>
-                                <!-- Offline file overrides -->
-                                <!--
-                                <artifactItem>
-                                    <groupId>hu.blackbelt.judo.framework</groupId>
-                                    <artifactId>offline-file-override</artifactId>
-                                    <version>${judo-framework-version}</version>
-                                    <outputDirectory>target/assembly</outputDirectory>
-                                </artifactItem>
-                                -->
-                                <!-- Branding -->
-                                <artifactItem>
-                                    <groupId>hu.blackbelt.judo.framework</groupId>
-                                    <artifactId>console-branding</artifactId>
-                                    <version>${judo-framework-version}</version>
-                                    <outputDirectory>target/assembly</outputDirectory>
-                                </artifactItem>
-                            </artifactItems>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
                 <groupId>org.apache.karaf.tooling</groupId>
                 <artifactId>karaf-maven-plugin</artifactId>
                 <extensions>true</extensions>
-
                 <configuration>
-                    <installedFeatures>
-                    </installedFeatures>
-                    <startupFeatures>
-                        <feature>eventadmin</feature>
-                        <feature>scr</feature>
-                        <feature>judo-platform</feature>
-                    </startupFeatures>
-                    <bootFeatures>
-                        <feature>wrap</feature>
-                        <feature>shell</feature>
-                        <feature>feature</feature>
-                        <feature>jaas</feature>
-                        <feature>ssh</feature>
-                        <feature>management</feature>
-                        <feature>bundle</feature>
-                        <feature>config</feature>
-                        <feature>deployer</feature>
-                        <feature>diagnostic</feature>
-                        <feature>feature</feature>
-                        <feature>instance</feature>
-                        <feature>kar</feature>
-                        <feature>log</feature>
-                        <feature>package</feature>
-                        <feature>service</feature>
-                        <feature>system</feature>
-                        <feature>wrapper</feature>
-                        <feature>aries-blueprint</feature>
-                        <feature>shell-compat</feature>
-                        <feature>cxf-commands</feature>
-                        <feature>antlr3</feature>
-                        <feature>antlr4</feature>
-                        <feature>bouncycastle</feature>
-                        <feature>jooq</feature>
-                    </bootFeatures>
-                    <libraries>
-                    </libraries>
-                    <javase>1.8</javase>
+                    <enableGeneration>true</enableGeneration>
+                    <aggregateFeatures>true</aggregateFeatures>
                 </configuration>
             </plugin>
         </plugins>
     </build>
+    <profiles>
+        <profile>
+            <id>verify-feature</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.karaf.tooling</groupId>
+                        <artifactId>karaf-maven-plugin</artifactId>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <enableGeneration>true</enableGeneration>
+                            <aggregateFeatures>true</aggregateFeatures>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>feature-verify</id>
+                                <phase>process-resources</phase>
+                                <goals>
+                                    <goal>verify</goal>
+                                </goals>
+                                <configuration>
+                                    <descriptors>
+                                        <descriptor>mvn:org.apache.karaf.features/framework/${karaf-version}/xml/features</descriptor>
+                                        <descriptor>mvn:org.apache.karaf.features/standard/${karaf-version}/xml/features</descriptor>
+                                        <descriptor>mvn:org.apache.karaf.features/enterprise/${karaf-version}/xml/features</descriptor>
+                                        <descriptor>mvn:org.apache.karaf.features/spring/${karaf-version}/xml/features</descriptor>
+                                        <descriptor>mvn:org.apache.cxf.karaf/apache-cxf/${cxf-version}/xml/features</descriptor>
+                                        
+                                        <descriptor>mvn:org.apache.jclouds.karaf/jclouds-karaf/${jclouds-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/bouncycastle-features/${bouncycastle-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/javax-features/${javax-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/apache-commons-features/${apache-commons-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/apache-httpclient-features/${apache-httpclient-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/apache-poi-features/${apache-poi-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/google-features/${google-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/antlr-features/${antlr-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/javassist-features/${javassist-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/sling-features/${sling-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/subethamail-features/${subethamail-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/jdbc-features/${jdbc-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/jooq-features/${jooq-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/eclipse-emf-features/${eclipse-emf-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/eclipse-epsilon-features/${eclipse-epsilon-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/eclipse-xtext-features/${eclipse-xtext-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/tinybundles-features/${tinybundles-karaf-features-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.osgi.utils/features/${osgi-utils-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.epsilon/features/${epsilon-runtime-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.judo.framework/features/${judo-framework-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.judo.tatami/judo-tatami-karaf-features/${judo-tatami-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.judo.services/judo-services-karaf-features/${judo-services-version}/xml/features</descriptor>
+                                        <descriptor>file:${project.build.directory}/feature/feature.xml</descriptor>
+                                    </descriptors>
+                                    <distribution>org.apache.karaf.features:framework</distribution>
+                                    <javase>1.8</javase>
+                                    <framework>
+                                        <feature>framework</feature>
+                                        <feature>shell-compat</feature>
+                                    </framework>
+                                    <features>
+                                        <feature>judo-platform</feature>
+                                    </features>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
     
     <dependencies>
         <dependency>
             <groupId>org.apache.karaf.features</groupId>
             <artifactId>framework</artifactId>
             <type>kar</type>
+            <scope>runtime</scope>
             <version>${karaf-version}</version>
         </dependency>
         <dependency>
@@ -126,6 +132,7 @@
             <artifactId>standard</artifactId>
             <classifier>features</classifier>
             <type>xml</type>
+            <scope>runtime</scope>
             <version>${karaf-version}</version>
         </dependency>
         <dependency>
@@ -314,7 +321,7 @@
         </dependency>
         <dependency>
             <groupId>hu.blackbelt.judo.tatami</groupId>
-            <artifactId>features</artifactId>
+            <artifactId>judo-tatami-karaf-features</artifactId>
             <classifier>features</classifier>
             <type>xml</type>
             <scope>runtime</scope>
@@ -322,20 +329,11 @@
         </dependency>
         <dependency>
             <groupId>hu.blackbelt.judo.services</groupId>
-            <artifactId>features</artifactId>
+            <artifactId>judo-services-karaf-features</artifactId>
             <classifier>features</classifier>
             <type>xml</type>
             <scope>runtime</scope>
             <version>${judo-services-version}</version>
         </dependency>
-        <dependency>
-            <groupId>hu.blackbelt.judo.platform</groupId>
-            <artifactId>features</artifactId>
-            <classifier>features</classifier>
-            <type>xml</type>
-            <scope>runtime</scope>
-            <version>${project.version}</version>
-        </dependency>
-
     </dependencies>
 </project>
