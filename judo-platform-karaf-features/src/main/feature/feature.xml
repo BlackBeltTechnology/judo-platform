@@ -40,7 +40,12 @@
             JacksonProvider.SerializationFeature.INDENT_OUTPUT=false
             #objectMapper.target=(&amp;(source=judo-services-jackson-objectmapper)(type=extended))
         </config>
-        
+    </feature>
+
+    <feature name="judo-platform-pipeline-modeltracked">
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.asm.runtime.AsmModel</capability>
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel</capability>
+
         <config name="hu.blackbelt.judo.tatami.asm2jaxrsapi.osgi.Asm2JAXRSAPITransformationAsmModelTracker">
             placeholder=true
         </config>
@@ -53,7 +58,7 @@
             placeholder=true
         </config>
 
-        <config name="hu.blackbelt.judo.tatami.asm2sdk.osgi.AsmModelServiceTracker">
+        <config name="hu.blackbelt.judo.tatami.asm2sdk.osgi.Asm2SDKAsmModelTracker">
             placeholder=true
         </config>
 
@@ -77,10 +82,26 @@
             placeholder=true
         </config>
 
-        <config name="hu.blackbelt.judo.tatami.script2operation.osgi.ScriptModelServiceTracker">
+        <config name="hu.blackbelt.judo.tatami.script2operation.osgi.Script2OperationScriptModelTracker">
+            placeholder=true
+        </config>
+    </feature>
+
+    <feature name="judo-platform-pipeline-psmworkflow">
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.asm.runtime.AsmModel</capability>
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel</capability>
+
+        <config name="hu.blackbelt.judo.tatami.workflow.osgi.PsmWorkflowDefaultPsmModelTracker">
             placeholder=true
         </config>
 
+        <feature>judo-tatami-rdbms2liquibase</feature>
+    </feature>
+
+    <feature name="judo-platform-uuid-provider">
+        <config name="hu.blackbelt.judo.services.dao.rdbms.UUIDIdentifierProviderhu.blackbelt.judo.services.dao.rdbms.UUIDIdentifierProvider">
+            placeholder=true
+        </config>
     </feature>
 
     <feature name="judo-platform-inmemory" version="${project.version}" description="JUDO Platform Inmemory persistence" install="true">
@@ -106,8 +127,9 @@
     <feature name="judo-platform" version="${project.version}" description="JUDO Platform" install="true">
         <feature dependency="true" prerequisite="true">wrap</feature>
 
-        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.asm.runtime.AsmModel</capability>
-        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel</capability>
+
+        <feature>judo-platform-pipeline-psmworkflow</feature>
+        <feature>judo-platform-uuid-provider</feature>
 
         <feature>judo-platform-cxf-jaxrs</feature>
         <feature>judo-platform-inmemory</feature>
