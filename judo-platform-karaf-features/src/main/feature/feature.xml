@@ -29,7 +29,7 @@
     <repository>mvn:hu.blackbelt.judo.services/judo-services-karaf-features/${judo-services-version}/xml/features</repository>
 
 
-    <feature name="judo-platform-cxf-jaxrs" version="${project.version}" description="JUDO Platform, CXF JAXRS" install="true">
+    <feature name="judo-platform-cxf-jaxrs" version="${project.version}" description="JUDO Platform - CXF JAXRS" install="true">
         <feature dependency="true" prerequisite="true">wrap</feature>
         <feature>cxf-jackson</feature>
         <feature>cxf-jaxrs</feature>
@@ -38,11 +38,11 @@
 
         <config name="hu.blackbelt.jaxrs.providers.JacksonProvider">
             JacksonProvider.SerializationFeature.INDENT_OUTPUT=false
-            #objectMapper.target=(&amp;(source=judo-services-jackson-objectmapper)(type=extended))
+            objectMapper.target=(&amp;(source=judo-services-jackson-objectmapper)(type=extended))
         </config>
     </feature>
 
-    <feature name="judo-platform-pipeline-modeltracked">
+    <feature name="judo-platform-configuration-pipeline-model-tracked" version="${project.version}" description="JUDO Platform - OSGi serive tracker based model pipeline activator " install="false">
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.asm.runtime.AsmModel</capability>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel</capability>
 
@@ -87,7 +87,7 @@
         </config>
     </feature>
 
-    <feature name="judo-platform-pipeline-psmworkflow">
+    <feature name="judo-platform-configuration-pipeline-psm-workflow" version="${project.version}" description="JUDO Platform - PSM Workflow based pipeline activator configuration" install="false">
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.asm.runtime.AsmModel</capability>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel</capability>
 
@@ -95,46 +95,22 @@
             placeholder=true
         </config>
 
-        <feature>judo-tatami-rdbms2liquibase</feature>
     </feature>
 
-    <feature name="judo-platform-uuid-provider">
-        <config name="hu.blackbelt.judo.services.dao.rdbms.UUIDIdentifierProviderhu.blackbelt.judo.services.dao.rdbms.UUIDIdentifierProvider">
+    <feature name="judo-platform-configuration-uuid-provider" version="${project.version}" description="JUDO Platform - UUID ID Provider activator configuration" install="false">
+        <config name="hu.blackbelt.judo.services.dao.rdbms.UUIDIdentifierProvider">
             placeholder=true
         </config>
     </feature>
 
-    <feature name="judo-platform-inmemory" version="${project.version}" description="JUDO Platform Inmemory persistence" install="true">
-
-<!--
-        <feature dependency="true">pax-transx-tm-api</feature>
-        <feature dependency="true">pax-transx-tm-narayana</feature>
-        <feature dependency="true">pax-transx-tm</feature>
-        <feature dependency="true">pax-transx-connector</feature>
-        <feature dependency="true">pax-transx-jdbc</feature>
--->
-        <feature>pax-jdbc-spec</feature>
-        <feature>pax-jdbc</feature>
-        <feature>pax-jdbc-config</feature>
-<!--
-        <feature dependency="true">pax-jdbc-pool-transx</feature>
--->
-        <config name="hu.blackbelt.judo.services.persistence.LiquibaseModelToHsqlDatabaseServiceTracker">
-            placeholder = true
+    <feature name="judo-platform-configuration-datasource-based-dao" version="${project.version}" description="JUDO Platform - Model DataSource based DAO">
+        <config name="hu.blackbelt.judo.services.persistence.ModelDataSourceToRdbmsDAOTracker">
+            placeholder=true
         </config>
+
     </feature>
 
-    <feature name="judo-platform" version="${project.version}" description="JUDO Platform" install="true">
-        <feature dependency="true" prerequisite="true">wrap</feature>
-
-
-        <feature>judo-platform-pipeline-psmworkflow</feature>
-        <feature>judo-platform-uuid-provider</feature>
-
-        <feature>judo-platform-cxf-jaxrs</feature>
-        <feature>judo-platform-inmemory</feature>
-        <feature>judo-framework-webconsole-branding</feature>
-        
+    <feature name="judo-platform-core" version="${project.version}" description="JUDO Platform - Framework" install="true">
         <!--
         <feature>sling-healthcheck-service</feature>
          -->
@@ -142,7 +118,7 @@
         <feature>judo-framework-context</feature>
         <feature>judo-framework-transaction-context</feature>
         <feature>judo-framework-security-context</feature>
-        
+
         <feature>judo-framework-i18n</feature>
         <feature>judo-framework-smtp</feature>
         <feature>judo-framework-rdbms</feature>
@@ -150,6 +126,8 @@
         <feature>judo-framework-core</feature>
         <feature>judo-framework-mqtt</feature>
         <feature>judo-framework-compiler</feature>
+
+        <feature>judo-framework-webconsole-branding</feature>
 
         <feature>judo-tatami-meta-esm</feature>
         <feature>judo-tatami-meta-asm</feature>
@@ -181,6 +159,39 @@
         <feature>judo-services-swagger-ui</feature>
         <feature>judo-services-simple-function-dispatcher</feature>
         <feature>judo-services-jackson-objectmapper</feature>
+
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.services.core.DataTypeManager</capability>
+    </feature>
+
+
+    <feature name="judo-platform-persistence-inmemory" version="${project.version}" description="JUDO Platform In-memory persistence" install="false">
+
+        <!--
+                <feature dependency="true">pax-transx-tm-api</feature>
+                <feature dependency="true">pax-transx-tm-narayana</feature>
+                <feature dependency="true">pax-transx-tm</feature>
+                <feature dependency="true">pax-transx-connector</feature>
+                <feature dependency="true">pax-transx-jdbc</feature>
+        -->
+        <feature>pax-jdbc-spec</feature>
+        <feature>pax-jdbc</feature>
+        <feature>pax-jdbc-config</feature>
+        <!--
+                <feature dependency="true">pax-jdbc-pool-transx</feature>
+        -->
+        <config name="hu.blackbelt.judo.services.persistence.LiquibaseModelToEmbeddedHsqlDatabaseServiceTracker">
+            placeholder = true
+        </config>
+    </feature>
+
+    <feature name="judo-platform-prototype" version="${project.version}" description="JUDO Platform" install="false">
+        <feature dependency="true" prerequisite="true">wrap</feature>
+
+        <feature>judo-platform-core</feature>
+        <feature>judo-platform-persistence-inmemory</feature>
+        <feature>judo-platform-configuration-pipeline-psm-workflow</feature>
+        <feature>judo-platform-configuration-uuid-provider</feature>
+        <feature>judo-platform-cxf-jaxrs</feature>
     </feature>
 
 </features>
