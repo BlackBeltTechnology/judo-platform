@@ -88,17 +88,24 @@
     </feature>
 
     <feature name="judo-platform-configuration-pipeline-psm-workflow" version="${project.version}" description="JUDO Platform - PSM Workflow based pipeline activator configuration" install="false">
+        <feature>judo-tatami-workflow</feature>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.asm.runtime.AsmModel</capability>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel</capability>
 
         <config name="hu.blackbelt.judo.tatami.workflow.osgi.PsmWorkflowDefaultPsmModelTracker">
-            placeholder=true
+            ignoreAsm2Sdk = true
         </config>
 
     </feature>
 
     <feature name="judo-platform-configuration-uuid-provider" version="${project.version}" description="JUDO Platform - UUID ID Provider activator configuration" install="false">
-        <config name="hu.blackbelt.judo.services.dao.rdbms.UUIDIdentifierProvider">
+        <config name="hu.blackbelt.judo.services.core.UUIDIdentifierProvider">
+            placeholder=true
+        </config>
+    </feature>
+
+    <feature name="judo-platform-configuration-default-coercer" version="${project.version}" description="JUDO Platform - Default coercer activator configuration" install="false">
+        <config name="hu.blackbelt.mapper.impl.DefaultCoercerFactory">
             placeholder=true
         </config>
     </feature>
@@ -182,6 +189,15 @@
         <config name="hu.blackbelt.judo.services.persistence.LiquibaseModelToEmbeddedHsqlDatabaseServiceTracker">
             placeholder = true
         </config>
+
+        <config name="hu.blackbelt.judo.services.persistence.ModelDataSourceToRdbmsDAOTracker">
+            placeholder = true
+        </config>
+
+        <config name="hu.blackbelt.judo.tatami.workflow.osgi.PsmWorkflowDefaultPsmModelTracker" append="true">
+            sqlDialect = hsqldb
+        </config>
+
     </feature>
 
     <feature name="judo-platform-prototype" version="${project.version}" description="JUDO Platform" install="false">
@@ -191,6 +207,7 @@
         <feature>judo-platform-persistence-inmemory</feature>
         <feature>judo-platform-configuration-pipeline-psm-workflow</feature>
         <feature>judo-platform-configuration-uuid-provider</feature>
+        <feature>judo-platform-configuration-default-coercer</feature>
         <feature>judo-platform-cxf-jaxrs</feature>
     </feature>
 
