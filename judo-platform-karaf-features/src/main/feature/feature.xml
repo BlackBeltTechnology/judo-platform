@@ -88,10 +88,10 @@
     </feature>
 
     <feature name="judo-platform-configuration-pipeline-psm-workflow" version="${project.version}" description="JUDO Platform - PSM Workflow based pipeline activator configuration" install="false">
-        <feature>judo-tatami-workflow</feature>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.asm.runtime.AsmModel</capability>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel</capability>
 
+        <feature>judo-tatami-workflow</feature>
         <config name="hu.blackbelt.judo.tatami.esm2psm.osgi.Esm2PsmTransformationEsmModelTracker">
             placeholder=true
         </config>
@@ -175,8 +175,14 @@
     </feature>
 
 
-    <feature name="judo-platform-persistence-inmemory" version="${project.version}" description="JUDO Platform In-memory persistence" install="false">
+    <feature name="judo-platform-configuration-pipeline-psm-workflow-inmemory" version="${project.version}" description="JUDO Platform - PSM Workflow based pipeline activator HSQLDB configuration" install="false">
+        <feature>judo-platform-configuration-pipeline-psm-workflow</feature>
+        <config name="hu.blackbelt.judo.tatami.workflow.osgi.PsmWorkflowDefaultPsmModelTracker" append="true">
+            sqlDialect = hsqldb
+        </config>
+    </feature>
 
+    <feature name="judo-platform-persistence-inmemory" version="${project.version}" description="JUDO Platform In-memory persistence" install="false">
         <!--
                 <feature dependency="true">pax-transx-tm-api</feature>
                 <feature dependency="true">pax-transx-tm-narayana</feature>
@@ -198,17 +204,12 @@
             placeholder = true
         </config>
 
-        <config name="hu.blackbelt.judo.tatami.workflow.osgi.PsmWorkflowDefaultPsmModelTracker" append="true">
-            sqlDialect = hsqldb
-        </config>
-
     </feature>
 
     <feature name="judo-platform-prototype" version="${project.version}" description="JUDO Platform" install="false">
         <feature dependency="true" prerequisite="true">wrap</feature>
-
         <feature>judo-platform-core</feature>
-        <feature>judo-platform-configuration-pipeline-psm-workflow</feature>
+        <feature>judo-platform-configuration-pipeline-psm-workflow-inmemory</feature>
         <feature>judo-platform-persistence-inmemory</feature>
         <feature>judo-platform-configuration-uuid-provider</feature>
         <feature>judo-platform-configuration-default-coercer</feature>
