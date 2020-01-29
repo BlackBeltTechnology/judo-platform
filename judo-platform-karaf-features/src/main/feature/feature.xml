@@ -40,6 +40,10 @@
             JacksonProvider.SerializationFeature.INDENT_OUTPUT=false
             objectMapper.target=(&amp;(source=judo-services-jackson-objectmapper)(type=extended))
         </config>
+
+        <config name="hu.blackbelt.judo.services.jaxrs.osgi.RestServiceActivator">
+            placeholder = true
+        </config>
     </feature>
 
     <feature name="judo-platform-configuration-pipeline-model-tracked" version="${project.version}" description="JUDO Platform - OSGi serive tracker based model pipeline activator " install="false">
@@ -113,7 +117,20 @@
         <config name="hu.blackbelt.judo.services.persistence.ModelDataSourceToRdbmsDAOTracker">
             placeholder=true
         </config>
+    </feature>
 
+    <feature name="judo-platform-configuration-cxf-context" version="${project.version}" description="JUDO Platform - CXF Root context">
+        <config name="org.apache.cxf.osgi">
+            org.apache.cxf.servlet.context = /api
+            org.apache.cxf.servlet.service-list-path = /services
+            org.apache.cxf.servlet.hide-service-list-page = false
+        </config>
+    </feature>
+
+    <feature name="judo-platform-configuration-swagger-ui-openapi-tracker" version="${project.version}" description="JUDO Platform - OpenAPI model based Swagger UI servlet">
+        <config name="hu.blackbelt.judo.services.swagger.ui.SwaggerServletActivatorOpenAPIModelServiceTracker">
+            apiRoot=/api
+        </config>
     </feature>
 
     <feature name="judo-platform-core" version="${project.version}" description="JUDO Platform - Framework" install="true">
@@ -207,11 +224,9 @@
         <feature>judo-platform-persistence-inmemory</feature>
         <feature>judo-platform-configuration-uuid-provider</feature>
         <feature>judo-platform-configuration-default-coercer</feature>
+        <feature>judo-platform-configuration-cxf-context</feature>
+        <feature>judo-platform-configuration-swagger-ui-openapi-tracker</feature>
         <feature>judo-platform-cxf-jaxrs</feature>
-
-        <config name="hu.blackbelt.judo.services.jaxrs.osgi.RestServiceActivator">
-            placeholder = true
-        </config>
     </feature>
 
 </features>
