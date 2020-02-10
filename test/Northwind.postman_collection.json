@@ -848,6 +848,50 @@
 			"response": []
 		},
 		{
+			"name": "Get product of item #1 from order #1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "d9f80120-84df-460e-8f23-6af34cf56479",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "__identifier",
+						"value": "{{order1Item1}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/northwind/services/OrderItem/_getProduct",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"northwind",
+						"services",
+						"OrderItem",
+						"_getProduct"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Update order #1",
 			"event": [
 				{
@@ -875,7 +919,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n        \"__identifier\": \"{{order1}}\",\n        \"orderDate\": \"2020-02-03T12:48:39.359Z\",\n        \"customsDescription\": \"Photo & assoc.\",\n        \"exciseTax\": 0.0,\n        \"items\": [\n            {\n                \"__identifier\": \"{{order1Item1}}\",\n                \"unitPrice\": 213.99,\n                \"quantity\": 1,\n                \"discount\": 0.05,\n                \"product\": {\n                    \"__identifier\": \"{{NikonD3300}}\"\n                }\n            },\n            {\n                \"__identifier\": \"{{order1Item2}}\",\n                \"unitPrice\": 20.22,\n                \"quantity\": 1,\n                \"discount\": 0.0,\n                \"product\": {\n                    \"__identifier\": \"{{SanDiskPro64}}\"\n                }\n            }\n        ],\n  \"shipper\": {\n    \"__identifier\": \"{{DHL}}\"\n  }\n    }",
+					"raw": "{\n        \"__identifier\": \"{{order1}}\",\n        \"orderDate\": \"2020-02-03T12:48:39.359Z\",\n        \"customsDescription\": \"Photo & assoc.\",\n        \"exciseTax\": 0.0,\n        \"items\": [\n            {\n                \"__identifier\": \"{{order1Item1}}\",\n                \"unitPrice\": 213.99,\n                \"quantity\": 1,\n                \"discount\": 0.05,\n                \"product\": {\n                    \"__identifier\": \"{{NikonD3300}}\"\n                }\n            },\n            {\n                \"__identifier\": \"{{order1Item2}}\",\n                \"unitPrice\": 20.22,\n                \"quantity\": 1,\n                \"discount\": 0.0,\n                \"product\": {\n                    \"__identifier\": \"{{SanDiskPro32}}\"\n                }\n            }\n        ],\n  \"shipper\": {\n    \"__identifier\": \"{{DHL}}\"\n  }\n    }",
 					"options": {
 						"raw": {
 							"language": "json"
