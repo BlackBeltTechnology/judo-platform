@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "a6507ce1-14d3-4872-853c-ce23783e2289",
+		"_postman_id": "f3655a31-d2b1-47cd-b86d-f67101d2b0bb",
 		"name": "Northwind",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -1157,6 +1157,64 @@
 						"allInternationalOrders",
 						"shipper",
 						"set"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Change shipment of order #1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "bc156778-0a4e-423a-9590-0c152a4dd29e",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__identifier",
+						"value": "{{order1}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"shipperName\": \"XY\",\n  \"orderDate\": \"2020-02-21T11:12:13.456+01:00\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/services/OrderInfo/changeShipment",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"services",
+						"OrderInfo",
+						"changeShipment"
 					]
 				}
 			},
