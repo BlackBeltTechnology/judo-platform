@@ -1,9 +1,9 @@
-#POSTMAN INTEGRATION TEST
+<h1>POSTMAN INTEGRATION TEST</h1>
 
-##1 - Prepare
+<h2>1 - Prepare</h2>
 Add <i>northwind-esm.model</i> and <i>Northwind.postman_collection.json</i> to the root directory
 
-##2 - Run tests
+<h2>2 - Run tests</h2>
 To run tests, execute the following command:
 <pre>
     <code>./northwind-esm-test.sh</code>
@@ -14,23 +14,23 @@ Note that the time of deploying a model is not always the same. If you run into 
     <code>./northwind-esm-test.sh [SEC]</code>
 </pre>
 
-##3 - Customizing
-###3.1 File names
-####3.1.1. Postman collection
+<h2>3 - Customizing</h2>
+<h3>3.1 File names</h3>
+<h4>3.1.1. Postman collection</h4>
 <p></p>
 ./itest.js:
 <pre>
     <code>line 7: collection: require('./Northwind.postman_collection.json')</code>
 </pre>
 
-####3.1.2. Model file
+<h4>3.1.2. Model file</h4>
 <p></p>
 ./northwind-esm-test.sh:
 <pre>
     <code>line 10: MODEL_FILE=./northwind-esm.model</code>
 </pre>
 
-###3.2 Default wait time
+<h3>3.2 Default wait time<h3/>
 <p></p>
 ./northwind-esm-test.sh:
 <pre>
