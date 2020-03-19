@@ -30,7 +30,7 @@ Note that the time of deploying a model is not always the same. If you run into 
     <code>line 10: MODEL_FILE=./northwind-esm.model</code>
 </pre>
 
-<h3>3.2 Default wait time<h3/>
+<h3>3.2 Default wait time</h3>
 <p></p>
 ./northwind-esm-test.sh:
 <pre>
