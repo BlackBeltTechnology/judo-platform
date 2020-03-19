@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "f3655a31-d2b1-47cd-b86d-f67101d2b0bb",
+		"_postman_id": "11a27e1e-e9b7-42bb-8573-dface870fcdd",
 		"name": "Northwind",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -13,12 +13,39 @@
 					"script": {
 						"id": "da073c56-7a03-4241-98f5-1c3e6351a63b",
 						"exec": [
-							"var jsonData = JSON.parse(responseBody);",
-							"postman.setEnvironmentVariable(\"cameraId\", jsonData.__identifier);",
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"catName\")+\" ID\";",
+							"var object = pm.environment.get(\"catName\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
 							"",
 							"pm.test(\"Status code is 200\", function () {",
-							"    pm.response.to.have.status(200);",
-							"});"
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"categoryName\");",
+							"});",
+							"",
+							"pm.test(\"Test Category Name\", function () {",
+							"    pm.expect(jsonData.categoryName).to.eql(pm.environment.get(\"catName\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"catName\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "ca56ea23-f9c6-4970-9051-36b0999f2e58",
+						"exec": [
+							"pm.environment.clear();",
+							"pm.environment.set(\"catName\", \"Camera\");"
 						],
 						"type": "text/javascript"
 					}
@@ -36,7 +63,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\"categoryName\": \"Camera\"\n}",
+					"raw": "{\n\t\"categoryName\": \"{{catName}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -69,12 +96,38 @@
 					"script": {
 						"id": "36ace36e-77c8-4dad-a8db-68e72e5a6f66",
 						"exec": [
-							"var jsonData = JSON.parse(responseBody);",
-							"postman.setEnvironmentVariable(\"memoryCardId\", jsonData.__identifier);",
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"catName\")+\" ID\";",
+							"var object = pm.environment.get(\"catName\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
 							"",
 							"pm.test(\"Status code is 200\", function () {",
-							"    pm.response.to.have.status(200);",
-							"});"
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"categoryName\");",
+							"});",
+							"",
+							"pm.test(\"Test Category Name\", function () {",
+							"    pm.expect(jsonData.categoryName).to.eql(pm.environment.get(\"catName\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"catName\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "b2e72378-7cf2-40c9-a5bf-a3194160d7c9",
+						"exec": [
+							"pm.environment.set(\"catName\", \"Memory card\");"
 						],
 						"type": "text/javascript"
 					}
@@ -92,7 +145,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\"categoryName\": \"Memory card\"\n}",
+					"raw": "{\n\t\"categoryName\": \"{{catName}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -123,11 +176,41 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "72e2eabe-605e-4ece-877f-ac527372fdd4",
+						"id": "63a21ac0-038c-4ebf-af4c-e486100ecf9a",
 						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
 							"pm.test(\"Status code is 200\", function () {",
-							"    pm.response.to.have.status(200);",
-							"});"
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys #1\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"categoryName\");",
+							"});",
+							"",
+							"pm.test(\"Test keys #2\", function () {",
+							"    pm.expect(jsonData[1]).to.include.all.keys(\"__identifier\", \"categoryName\");",
+							"});",
+							"",
+							"pm.test(\"Test category #1\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"Camera Object\")));",
+							"});",
+							"",
+							"pm.test(\"Test category #2\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"Memory card Object\"))); ",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "6da5f0cc-4cb1-4077-96ae-a3f7e4e8166b",
+						"exec": [
+							""
 						],
 						"type": "text/javascript"
 					}
@@ -162,12 +245,41 @@
 					"script": {
 						"id": "6b55922d-141b-49b2-818e-f580fe3cb996",
 						"exec": [
-							"var jsonData = JSON.parse(responseBody);",
-							"postman.setEnvironmentVariable(\"NikonD3300\", jsonData.__identifier);",
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.environment.set(\"NikonD3300 ID\", jsonData.__identifier);",
+							"pm.environment.set(\"NikonD3300 Object\", jsonData);",
 							"",
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
-							"});"
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"productName\", \"unitPrice\");",
+							"});",
+							"",
+							"pm.test(\"Test Product Name\", function () {",
+							"    pm.expect(jsonData.productName).to.eql(pm.environment.get(\"cameraProdName\"));",
+							"});",
+							"",
+							"pm.test(\"Test Unit Price\", function () {",
+							"    pm.expect(jsonData.unitPrice).to.eql(pm.environment.get(\"cameraProdPrice\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"cameraProdName\");",
+							"pm.environment.unset(\"cameraProdPrice\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "c87fb371-8a7b-49bd-98b0-d6eb315106e9",
+						"exec": [
+							"pm.environment.set(\"cameraProdName\",\"Nikon D3300 Digital SLR Camera Body Only - Black\");",
+							"pm.environment.set(\"cameraProdPrice\",213.99);"
 						],
 						"type": "text/javascript"
 					}
@@ -184,13 +296,13 @@
 					},
 					{
 						"key": "__identifier",
-						"value": "{{cameraId}}",
+						"value": "{{Camera ID}}",
 						"type": "text"
 					}
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\"productName\": \"Nikon D3300 Digital SLR Camera Body Only - Black\",\n\t\"unitPrice\": \"213.99\"\n}",
+					"raw": "{\n\t\"productName\": \"{{cameraProdName}}\",\n\t\"unitPrice\": \"{{cameraProdPrice}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -224,12 +336,41 @@
 					"script": {
 						"id": "1bcaf888-2cbb-4c94-81c6-3b52cbc20225",
 						"exec": [
-							"var jsonData = JSON.parse(responseBody);",
-							"postman.setEnvironmentVariable(\"NikonD5300\", jsonData.__identifier);",
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.environment.set(\"NikonD5300 ID\", jsonData.__identifier);",
+							"pm.environment.set(\"NikonD5300 Object\", jsonData);",
 							"",
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
-							"});"
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"productName\", \"unitPrice\");",
+							"});",
+							"",
+							"pm.test(\"Test Product Name\", function () {",
+							"    pm.expect(jsonData.productName).to.eql(pm.environment.get(\"cameraProdName\"));",
+							"});",
+							"",
+							"pm.test(\"Test Unit Price\", function () {",
+							"    pm.expect(jsonData.unitPrice).to.eql(pm.environment.get(\"cameraProdPrice\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"cameraProdName\");",
+							"pm.environment.unset(\"cameraProdPrice\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "15f642b1-6860-437a-8399-317fb47628c2",
+						"exec": [
+							"pm.environment.set(\"cameraProdName\",\"Nikon D5300 Digital SLR Camera Body Only - Black\");",
+							"pm.environment.set(\"cameraProdPrice\",621.95);"
 						],
 						"type": "text/javascript"
 					}
@@ -246,13 +387,13 @@
 					},
 					{
 						"key": "__identifier",
-						"value": "{{cameraId}}",
+						"value": "{{Camera ID}}",
 						"type": "text"
 					}
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\"productName\": \"Nikon D5300 Digital SLR Camera Body Only - Black\",\n\t\"unitPrice\": \"621.95\"\n}",
+					"raw": "{\n\t\"productName\": \"{{cameraProdName}}\",\n\t\"unitPrice\": \"{{cameraProdPrice}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -286,12 +427,43 @@
 					"script": {
 						"id": "f13f6e6e-0ea4-4a74-affb-4c121ad15d50",
 						"exec": [
-							"var jsonData = JSON.parse(responseBody);",
-							"postman.setEnvironmentVariable(\"SanDiskPro64\", jsonData.__identifier);",
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.environment.set(\"SanDiskPro64 ID\", jsonData.__identifier);",
+							"pm.environment.set(\"SanDiskPro64 Object\", jsonData);",
 							"",
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
-							"});"
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"productName\", \"unitPrice\");",
+							"});",
+							"",
+							"pm.test(\"Test Product Name\", function () {",
+							"    pm.expect(jsonData.productName).to.eql(pm.environment.get(\"memCardProdName\"));",
+							"});",
+							"",
+							"pm.test(\"Test Unit Price\", function () {",
+							"    pm.expect(jsonData.unitPrice).to.eql(pm.environment.get(\"memCardProdPrice\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"memCardProdName\");",
+							"pm.environment.unset(\"memCardProdPrice\");",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "3cb5b63a-631a-4c32-b25a-a1828158b4c9",
+						"exec": [
+							"pm.environment.set(\"memCardProdName\",\"SanDisk PRO 64GB\");",
+							"pm.environment.set(\"memCardProdPrice\",20.22);",
+							""
 						],
 						"type": "text/javascript"
 					}
@@ -308,13 +480,13 @@
 					},
 					{
 						"key": "__identifier",
-						"value": "{{memoryCardId}}",
+						"value": "{{Memory card ID}}",
 						"type": "text"
 					}
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\"productName\": \"SanDisk PRO 64GB\",\n\t\"unitPrice\": \"20.22\"\n}",
+					"raw": "{\n\t\"productName\": \"{{memCardProdName}}\",\n\t\"unitPrice\": \"{{memCardProdPrice}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -348,12 +520,42 @@
 					"script": {
 						"id": "ee3ac64c-17d1-4f26-9391-da30c0323377",
 						"exec": [
-							"var jsonData = JSON.parse(responseBody);",
-							"postman.setEnvironmentVariable(\"SanDiskPro32\", jsonData.__identifier);",
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.environment.set(\"SanDiskPro32 ID\", jsonData.__identifier);",
+							"pm.environment.set(\"SanDiskPro32 Object\", jsonData);",
 							"",
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
-							"});"
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"productName\", \"unitPrice\");",
+							"});",
+							"",
+							"pm.test(\"Test Product Name\", function () {",
+							"    pm.expect(jsonData.productName).to.eql(pm.environment.get(\"memCardProdName\"));",
+							"});",
+							"",
+							"pm.test(\"Test Unit Price\", function () {",
+							"    pm.expect(jsonData.unitPrice).to.eql(pm.environment.get(\"memCardProdPrice\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"memCardProdName\");",
+							"pm.environment.unset(\"memCardProdPrice\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "9ea002f2-21e6-4954-8a41-8037f5e2c5da",
+						"exec": [
+							"pm.environment.set(\"memCardProdName\",\"SanDisk PRO 32GB\");",
+							"pm.environment.set(\"memCardProdPrice\",12.99);",
+							""
 						],
 						"type": "text/javascript"
 					}
@@ -370,13 +572,13 @@
 					},
 					{
 						"key": "__identifier",
-						"value": "{{memoryCardId}}",
+						"value": "{{Memory card ID}}",
 						"type": "text"
 					}
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\"productName\": \"SanDisk PRO 32GB\",\n\t\"unitPrice\": \"12.99\"\n}",
+					"raw": "{\n\t\"productName\": \"{{memCardProdName}}\",\n\t\"unitPrice\": \"{{memCardProdPrice}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -410,12 +612,41 @@
 					"script": {
 						"id": "b02df9a3-9a96-4a0f-aee4-284bbffe0a1f",
 						"exec": [
-							"var jsonData = JSON.parse(responseBody);",
-							"postman.setEnvironmentVariable(\"SanDiskPro128\", jsonData.__identifier);",
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.environment.set(\"SanDiskPro128 ID\", jsonData.__identifier);",
+							"pm.environment.set(\"SanDiskPro128 Object\", jsonData);",
 							"",
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
-							"});"
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"productName\", \"unitPrice\");",
+							"});",
+							"",
+							"pm.test(\"Test Product Name\", function () {",
+							"    pm.expect(jsonData.productName).to.eql(pm.environment.get(\"memCardProdName\"));",
+							"});",
+							"",
+							"pm.test(\"Test Unit Price\", function () {",
+							"    pm.expect(jsonData.unitPrice).to.eql(pm.environment.get(\"memCardProdPrice\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"memCardProdName\");",
+							"pm.environment.unset(\"memCardProdPrice\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "820c3d0b-b8ac-4e58-8e31-4ef15bfe5fd9",
+						"exec": [
+							"pm.environment.set(\"memCardProdName\",\"SanDisk PRO 128GB\");",
+							"pm.environment.set(\"memCardProdPrice\",39.89);"
 						],
 						"type": "text/javascript"
 					}
@@ -432,13 +663,13 @@
 					},
 					{
 						"key": "__identifier",
-						"value": "{{memoryCardId}}",
+						"value": "{{Memory card ID}}",
 						"type": "text"
 					}
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\"productName\": \"SanDisk PRO 128GB\",\n\t\"unitPrice\": \"39.89\"\n}",
+					"raw": "{\n\t\"productName\": \"{{memCardProdName}}\",\n\t\"unitPrice\": \"{{memCardProdPrice}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -472,9 +703,37 @@
 					"script": {
 						"id": "c4b54647-2c4c-45c9-9ff8-585d3c8e106b",
 						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
 							"pm.test(\"Status code is 200\", function () {",
-							"    pm.response.to.have.status(200);",
-							"});"
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test length of response\", function () {",
+							"    pm.expect(jsonData.length).to.eql(2);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    for (var i = 0; i < jsonData.length; ++i) {",
+							"        pm.expect(jsonData[i]).to.include.all.keys(\"__identifier\", \"productName\", \"unitPrice\");",
+							"    }",
+							"});",
+							"",
+							"pm.test(\"Test items #1\", function () {",
+							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"NikonD3300 Object\"))); ",
+							"});",
+							"",
+							"/*pm.test(\"Test items #1\", function () {",
+							"    console.log(jsonData);",
+							"    console.log(pm.environment.get(\"NikonD3300 Object\"));",
+							"    pm.expect(jsonData).to.include(pm.environment.get(\"NikonD3300 Object\"));",
+							"});*/",
+							"",
+							"pm.test(\"Test items #2\", function () {",
+							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"NikonD5300 Object\"))); ",
+							"});",
+							""
 						],
 						"type": "text/javascript"
 					}
@@ -485,7 +744,7 @@
 				"header": [
 					{
 						"key": "__identifier",
-						"value": "{{cameraId}}",
+						"value": "{{Camera ID}}",
 						"type": "text"
 					}
 				],
@@ -516,8 +775,33 @@
 					"script": {
 						"id": "7a1e2034-d6f3-473e-a87e-db8f8dc6ddc8",
 						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
 							"pm.test(\"Status code is 200\", function () {",
-							"    pm.response.to.have.status(200);",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test length of response\", function () {",
+							"    pm.expect(jsonData.length).to.eql(3);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    for (var i = 0; i < jsonData.length; ++i) {",
+							"        pm.expect(jsonData[i]).to.include.all.keys(\"__identifier\", \"productName\", \"unitPrice\");",
+							"    }",
+							"});",
+							"",
+							"pm.test(\"Test items #1\", function () {",
+							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"SanDiskPro128 Object\"))); ",
+							"});",
+							"",
+							"pm.test(\"Test items #2\", function () {",
+							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"SanDiskPro32 Object\"))); ",
+							"});",
+							"",
+							"pm.test(\"Test items #3\", function () {",
+							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"SanDiskPro64 Object\"))); ",
 							"});"
 						],
 						"type": "text/javascript"
@@ -529,7 +813,7 @@
 				"header": [
 					{
 						"key": "__identifier",
-						"value": "{{memoryCardId}}",
+						"value": "{{Memory card ID}}",
 						"type": "text"
 					}
 				],
@@ -560,8 +844,37 @@
 					"script": {
 						"id": "fd919e4d-0a27-49da-bc54-0899a3b13d75",
 						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
 							"pm.test(\"Status code is 200\", function () {",
-							"    pm.response.to.have.status(200);",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    for (var i=0; i < jsonData.length; ++i) {",
+							"        pm.expect(jsonData[i]).to.include.all.keys(\"__identifier\", \"productName\", \"unitPrice\");",
+							"    }",
+							"});",
+							"",
+							"pm.test(\"Test items #1\", function () {",
+							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"NikonD3300 Object\"))); ",
+							"});",
+							"",
+							"pm.test(\"Test items #2\", function () {",
+							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"NikonD5300 Object\"))); ",
+							"});",
+							"",
+							"pm.test(\"Test items #3\", function () {",
+							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"SanDiskPro128 Object\"))); ",
+							"});",
+							"",
+							"pm.test(\"Test items #4\", function () {",
+							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"SanDiskPro32 Object\"))); ",
+							"});",
+							"",
+							"pm.test(\"Test items #5\", function () {",
+							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"SanDiskPro64 Object\"))); ",
 							"});"
 						],
 						"type": "text/javascript"
@@ -597,12 +910,38 @@
 					"script": {
 						"id": "e0504d34-bd3d-4d87-b851-3d1873a14584",
 						"exec": [
-							"var jsonData = JSON.parse(responseBody);",
-							"postman.setEnvironmentVariable(\"DHL\", jsonData.__identifier);",
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"companyName\")+\" ID\";",
+							"var object = pm.environment.get(\"companyName\")+\" Object\"; ",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
 							"",
 							"pm.test(\"Status code is 200\", function () {",
-							"    pm.response.to.have.status(200);",
-							"});"
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"companyName\");",
+							"});",
+							"",
+							"pm.test(\"Test Category Name\", function () {",
+							"    pm.expect(jsonData.companyName).to.eql(pm.environment.get(\"companyName\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"companyName\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "1d2e7989-2e57-4f96-8d61-51d678267545",
+						"exec": [
+							"pm.environment.set(\"companyName\", \"DHL\");"
 						],
 						"type": "text/javascript"
 					}
@@ -620,7 +959,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\"companyName\": \"DHL\"\n}",
+					"raw": "{\n\t\"companyName\": \"{{companyName}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -653,12 +992,38 @@
 					"script": {
 						"id": "44c48394-97a4-4b07-8ab1-b9229b3e1ef1",
 						"exec": [
-							"var jsonData = JSON.parse(responseBody);",
-							"postman.setEnvironmentVariable(\"FedEX\", jsonData.__identifier);",
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"companyName\")+\" ID\";",
+							"var object = pm.environment.get(\"companyName\")+\" Object\"; ",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
 							"",
 							"pm.test(\"Status code is 200\", function () {",
-							"    pm.response.to.have.status(200);",
-							"});"
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"companyName\");",
+							"});",
+							"",
+							"pm.test(\"Test Category Name\", function () {",
+							"    pm.expect(jsonData.companyName).to.eql(pm.environment.get(\"companyName\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"companyName\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "3b4b0479-bb17-476f-816b-adf0e7a276f3",
+						"exec": [
+							"pm.environment.set(\"companyName\", \"FedEX\");"
 						],
 						"type": "text/javascript"
 					}
@@ -676,7 +1041,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\"companyName\": \"FedEX\"\n}",
+					"raw": "{\n\t\"companyName\": \"{{companyName}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -709,9 +1074,27 @@
 					"script": {
 						"id": "6bde0c29-fe61-44bc-b5a1-0ad9802e6cca",
 						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
 							"pm.test(\"Status code is 200\", function () {",
-							"    pm.response.to.have.status(200);",
-							"});"
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    for (var i = 0; i < jsonData; ++i) {",
+							"        pm.expect(jsonData[i]).to.include.all.keys(\"__identifier\", \"companyName\");",
+							"    }",
+							"});",
+							"",
+							"pm.test(\"Test shipper #1\", function () {",
+							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"DHL Object\"))); ",
+							"});",
+							"",
+							"pm.test(\"Test shipper #2\", function () {",
+							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"FedEX Object\"))); ",
+							"});",
+							""
 						],
 						"type": "text/javascript"
 					}
@@ -744,20 +1127,147 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c1bb0839-1d8d-44d2-bb4e-64de56e69c63",
+						"id": "601af3dd-c91d-405f-bf18-f17c957e11e9",
 						"exec": [
-							"var jsonData = JSON.parse(responseBody);",
-							"postman.setEnvironmentVariable(\"order1\", jsonData.__identifier);",
-							"if (jsonData.items[0].productName.startsWith(\"Nikon\")) {",
-							"    postman.setEnvironmentVariable(\"order1Item1\", jsonData.items[0].__identifier);",
-							"    postman.setEnvironmentVariable(\"order1Item2\", jsonData.items[1].__identifier);",
-							"} else {",
-							"    postman.setEnvironmentVariable(\"order1Item2\", jsonData.items[0].__identifier);",
-							"    postman.setEnvironmentVariable(\"order1Item1\", jsonData.items[1].__identifier);",
-							"}",
+							"var jsonData = pm.response.json();",
 							"",
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys of Order\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"shipperName\", \"totalPrice\", \"orderDate\", \"customsDescription\", \"exciseTax\", \"items\");",
+							"});",
+							"",
+							"pm.environment.set(\"Order1 ID\", jsonData.__identifier);",
+							"pm.environment.set(\"Order1 Object\", jsonData);",
+							"",
+							"pm.test(\"Test Shipper Name\", function () {",
+							"    pm.expect(jsonData.shipperName).to.eql(pm.environment.get(\"shipper_name_for_test\"));",
+							"});",
+							"",
+							"pm.test(\"Test Order Date\", function () {",
+							"    pm.expect(jsonData.orderDate).to.eql(pm.environment.get(\"order1_date\"));",
+							"});",
+							"",
+							"pm.test(\"Test Custom Description\", function () {",
+							"    pm.expect(jsonData.customsDescription).to.eql(pm.environment.get(\"order1_description\"));",
+							"});",
+							"",
+							"pm.test(\"Test Excise Tax\", function () {",
+							"    pm.expect(jsonData.exciseTax).to.eql(pm.environment.get(\"order1_tax\"));",
+							"});",
+							"",
+							"pm.test(\"Test length of Items\", function () {",
+							"    pm.expect(jsonData.items.length).to.eql(2);",
+							"});",
+							"",
+							"pm.test(\"Test keys of Items\", function () {",
+							"    pm.expect(jsonData.items[0]).to.include.all.keys(\"__identifier\", \"productName\", \"categoryName\", \"unitPrice\", \"quantity\", \"discount\", \"price\")",
+							"    && pm.expect(jsonData.items[1]).to.include.all.keys(\"__identifier\", \"productName\", \"categoryName\", \"unitPrice\", \"quantity\", \"discount\", \"price\");",
+							"});",
+							"",
+							"pm.test(\"Test item #1\", function () {",
+							"    var found = false;",
+							"    for (var i = 0; i < jsonData.items.length && !found; ++i ) {",
+							"        if (jsonData.items[i].productName == (pm.environment.get(\"item_1_for_test\").productName)) {",
+							"            pm.environment.set(\"Order1 Detail1 ID\", jsonData.items[i].__identifier);",
+							"            pm.environment.set(\"Order1 Detail1 Object\", jsonData.items[i]);",
+							"            found = true;",
+							"        }",
+							"    }",
+							"    return found;",
+							"});",
+							"",
+							"pm.test(\"Test item #2\", function () {",
+							"    var found = false;",
+							"    for (var i = 0; i < jsonData.items.length && !found; ++i ) {",
+							"        if (jsonData.items[i].productName == (pm.environment.get(\"item_2_for_test\").productName)) {",
+							"            pm.environment.set(\"Order1 Detail2 ID\", jsonData.items[i].__identifier);",
+							"            pm.environment.set(\"Order1 Detail2 Object\", jsonData.items[i]);",
+							"            found = true;",
+							"        }",
+							"    }",
+							"    return found;",
+							"});",
+							"",
+							"pm.environment.unset(\"shipper_name_for_test\");",
+							"pm.environment.unset(\"item_1_for_test\");",
+							"pm.environment.unset(\"item_2_for_test\");",
+							"pm.environment.unset(\"order1_tax\");",
+							"pm.environment.unset(\"order1_description\");",
+							"pm.environment.unset(\"order1_date\");",
+							"pm.environment.unset(\"order1_shipper\");",
+							"pm.environment.unset(\"orderItem1_price\");",
+							"pm.environment.unset(\"orderItem1_product\");",
+							"pm.environment.unset(\"orderItem1_quantity\");",
+							"pm.environment.unset(\"orderItem1_discount\");",
+							"pm.environment.unset(\"orderItem2_price\");",
+							"pm.environment.unset(\"orderItem2_product\");",
+							"pm.environment.unset(\"orderItem2_quantity\");",
+							"pm.environment.unset(\"orderItem2_discount\");",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "f5f09c9b-9d7a-44d8-9538-63e44dff4a95",
+						"exec": [
+							"pm.environment.set(\"order1_tax\",0);",
+							"pm.environment.set(\"order1_description\",\"Photo & assoc.\");",
+							"pm.environment.set(\"order1_date\", \"2020-02-03T12:48:39.359Z\");",
+							"pm.environment.set(\"order1_shipper\", pm.environment.get(\"DHL ID\"));",
+							"",
+							"pm.environment.set(\"orderItem1_price\",203.29);",
+							"pm.environment.set(\"orderItem1_product\",pm.environment.get(\"NikonD3300 ID\"));",
+							"pm.environment.set(\"orderItem1_quantity\",1);",
+							"pm.environment.set(\"orderItem1_discount\", 0.05);",
+							"",
+							"pm.environment.set(\"orderItem2_price\",20.22);",
+							"pm.environment.set(\"orderItem2_product\",pm.environment.get(\"SanDiskPro64 ID\"));",
+							"pm.environment.set(\"orderItem2_quantity\",1);",
+							"pm.environment.set(\"orderItem2_discount\", 0);",
+							"",
+							"pm.sendRequest('http://localhost:8181/api/northwind/InternalAP/allShippers/get', function (err, res) {",
+							"    if (err) {",
+							"        console.log(err);",
+							"    } else {",
+							"        var list = res.json();",
+							"        for (var i = 0; i < list.length; ++i ) {",
+							"            if (list[i].__identifier == pm.environment.get(\"order1_shipper\") ) {",
+							"                pm.environment.set(\"shipper_name_for_test\", list[i].companyName);",
+							"            }",
+							"        }",
+							"    }",
+							"});",
+							"",
+							"pm.sendRequest('http://localhost:8181/api/northwind/ExternalAP/allProducts/get', function (err, res) {",
+							"    if (err) {",
+							"        console.log(err);",
+							"    } else {",
+							"        var list = res.json();",
+							"        for (var i = 0; i < list.length; ++i ) {",
+							"            if (list[i].__identifier == pm.environment.get(\"orderItem1_product\") ) {",
+							"                pm.environment.set(\"item_1_for_test\", list[i]);",
+							"            }",
+							"        }",
+							"    }",
+							"});",
+							"",
+							"pm.sendRequest('http://localhost:8181/api/northwind/ExternalAP/allProducts/get', function (err, res) {",
+							"    if (err) {",
+							"        console.log(err);",
+							"    } else {",
+							"        var list = res.json();",
+							"        for (var i = 0; i < list.length; ++i ) {",
+							"            if (list[i].__identifier == pm.environment.get(\"orderItem2_product\") ) {",
+							"                pm.environment.set(\"item_2_for_test\", list[i]);",
+							"            }",
+							"        }",
+							"    }",
 							"});"
 						],
 						"type": "text/javascript"
@@ -776,7 +1286,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"exciseTax\": 0,\n  \"customsDescription\": \"Photo & assoc.\",\n  \"items\": [\n    {\n      \"unitPrice\": 203.29,\n      \"product\": {\n        \"__identifier\": \"{{NikonD3300}}\"\n      },\n      \"quantity\": 1,\n      \"discount\": 0.05\n    },\n    {\n      \"unitPrice\": 20.22,\n      \"product\": {\n        \"__identifier\": \"{{SanDiskPro64}}\"\n      },\n      \"quantity\": 1,\n      \"discount\": 0\n    }\n  ],\n  \"orderDate\": \"2020-02-03T12:48:39.359Z\",\n  \"shipper\": {\n    \"__identifier\": \"{{DHL}}\"\n  }\n}",
+					"raw": "{ \"exciseTax\": \"{{order1_tax}}\",\n  \"customsDescription\": \"{{order1_description}}\",\n  \"items\": [\n    {\n      \"unitPrice\": \"{{orderItem1_price}}\",\n      \"product\": {\n        \"__identifier\": \"{{orderItem1_product}}\"\n      },\n      \"quantity\": \"{{orderItem1_quantity}}\",\n      \"discount\": \"{{orderItem1_discount}}\"\n    },\n    {\n      \"unitPrice\": \"{{orderItem2_price}}\",\n      \"product\": {\n        \"__identifier\": \"{{orderItem2_product}}\"\n      },\n      \"quantity\": \"{{orderItem2_quantity}}\",\n      \"discount\": \"{{orderItem2_discount}}\"\n    }\n  ],\n  \"orderDate\": \"{{order1_date}}\",\n  \"shipper\": {\n    \"__identifier\": \"{{order1_shipper}}\"\n  }\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -809,9 +1319,91 @@
 					"script": {
 						"id": "6297cef6-7fb7-4bf8-8809-63f54f4e7eee",
 						"exec": [
+							"var jsonData = pm.response.json();",
+							"",
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test size of response\", function() {",
+							"   pm.expect(jsonData.length).to.equal(1); ",
+							"});",
+							"",
+							"pm.test(\"Test keys of Order\", function () {",
+							"    for (var i=0; i < jsonData.length; ++i) {",
+							"        pm.expect(jsonData[i]).to.include.all.keys(\"__identifier\", \"shipperName\", \"totalPrice\", \"orderDate\", \"customsDescription\", \"exciseTax\", \"items\");",
+							"    }",
+							"});",
+							"",
+							"pm.test(\"Test Order id\", function() {",
+							"    pm.expect(jsonData[0].__identifier).to.equal(pm.environment.get(\"Order1 Object\").__identifier);",
+							"});",
+							"",
+							"pm.test(\"Test Order shipper \", function() {",
+							"    pm.expect(jsonData[0].shipperName).to.equal(pm.environment.get(\"Order1 Object\").shipperName);",
+							"});",
+							"",
+							"pm.test(\"Test Order date\", function() {",
+							"    pm.expect(jsonData[0].orderDate).to.equal(pm.environment.get(\"Order1 Object\").orderDate);",
+							"});",
+							"",
+							"pm.test(\"Test Order description\", function() {",
+							"    pm.expect(jsonData[0].customsDescription).to.equal(pm.environment.get(\"Order1 Object\").customsDescription);",
+							"});",
+							"",
+							"pm.test(\"Test Order tax\", function() {",
+							"    pm.expect(jsonData[0].exciseTax).to.equal(pm.environment.get(\"Order1 Object\").exciseTax);",
+							"});",
+							"",
+							"pm.test(\"Test Order items length\", function() {",
+							"    pm.expect(jsonData[0].items.length).to.equal(pm.environment.get(\"Order1 Object\").items.length);",
+							"});",
+							"",
+							"pm.test(\"Order #1 items keys\", function() {",
+							"    var items = jsonData[0].items;",
+							"",
+							"    for (var i = 0; i < items.length; ++i) {",
+							"        pm.expect(items[i]).to.include.all.keys(\"__identifier\", \"productName\", \"categoryName\", \"unitPrice\", \"quantity\", \"discount\", \"price\");",
+							"    }",
+							"});",
+							"",
+							"pm.test(\"Order #1 includes item #1\", function() {",
+							"    ",
+							"    var items = jsonData[0].items;",
+							"    var found = false;",
+							"    ",
+							"    for (var i = 0; i < items.length && !found; ++i) {",
+							"        found = items[i].__identifier == pm.environment.get(\"Order1 Detail1 ID\");",
+							"    }",
+							"    ",
+							"    return found;",
+							"});",
+							"",
+							"pm.test(\"Order #1 includes item #2\", function() {",
+							"    ",
+							"    var items = jsonData[0].items;",
+							"    var found = false;",
+							"    ",
+							"    for (var i = 0; i < items.length && !found; ++i) {",
+							"        found = items[i].__identifier == pm.environment.get(\"Order1 Detail2 ID\");",
+							"    }",
+							"    ",
+							"    return found;",
+							"});",
+							"",
+							"pm.test(\"Test price\", function() {",
+							"    return pm.expect(jsonData[0].totalPrice).to.equal(pm.environment.get(\"Order1 Object\").totalPrice);",
 							"});"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "f7812972-9f36-45f3-8d81-ebb9eb015d85",
+						"exec": [
+							""
 						],
 						"type": "text/javascript"
 					}
@@ -842,13 +1434,34 @@
 			"name": "Get product of item #1 from order #1",
 			"event": [
 				{
+					"listen": "prerequest",
+					"script": {
+						"id": "5daedec6-5fce-42f4-83dc-ff9982c2742d",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
 					"listen": "test",
 					"script": {
-						"id": "d9f80120-84df-460e-8f23-6af34cf56479",
+						"id": "e2fc9067-c4f1-49e6-8003-0421bafc423f",
 						"exec": [
+							"var jsonData = pm.response.json();",
+							"",
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
-							"});"
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"productName\", \"unitPrice\");",
+							"});",
+							"",
+							"pm.test(\"Test product\", function () {",
+							"    pm.expect(jsonData.productName).to.equal(pm.environment.get(\"Order1 Detail1 Object\").productName);",
+							"});",
+							""
 						],
 						"type": "text/javascript"
 					}
@@ -859,7 +1472,7 @@
 				"header": [
 					{
 						"key": "__identifier",
-						"value": "{{order1Item1}}",
+						"value": "{{Order1 Detail1 ID}}",
 						"type": "text"
 					}
 				],
@@ -892,7 +1505,95 @@
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
-							"});"
+							"});",
+							"",
+							"var order = pm.response.json();",
+							"",
+							"pm.environment.set(\"Order1 Object\", order);",
+							"",
+							"for (var i = 0; i < order.items.length; ++i) {",
+							"    if (order.items[i].__identifier == pm.environment.get(\"Order1 Detail1 ID\")) {",
+							"        pm.environment.set(\"Order1 Detail1 Object\", order.items[i]);",
+							"    } else if (order.items[i].__identifier == pm.environment.get(\"Order1 Detail2 ID\")) {",
+							"        pm.environment.set(\"Order1 Detail2 Object\", order.items[i]);",
+							"    }",
+							"}",
+							"",
+							"pm.test(\"Test updated price\", function () {",
+							"    pm.expect(pm.environment.get(\"Order1 Detail1 Object\").unitPrice).to.equal(pm.environment.get(\"new_data1\"));",
+							"});",
+							"",
+							"/*pm.sendRequest('http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/get', function (err, res) {",
+							"    if (err) {",
+							"        console.log(err);",
+							"    } else {",
+							"        var list = res.json();",
+							"        for (var i = 0; i < list.length; ++i ) {",
+							"            if (list[i].__identifier == pm.environment.get(\"Order1 ID\")) {",
+							"                pm.environment.set(\"order_for_test\", list[i]);",
+							"            }",
+							"        }",
+							"    }",
+							"});",
+							"",
+							"pm.test(\"Test updated product\", function () {",
+							"    var o = pm.environment.get(\"order_for_test\");",
+							"    var changed = false;",
+							"    for (var i = 0; i < o.items.length; ++i) {",
+							"        if (o.items[i].__identifier == pm.environment.get(\"Order1 Detail1 ID\")) {",
+							"           changed = pm.expect(o.items[i].unitPrice).to.equal(pm.environment.get(\"new_data\"));",
+							"        }",
+							"    }",
+							"",
+							"    return changed;",
+							"});",
+							"",
+							"pm.environment.unset(\"order_for_test\");",
+							"pm.environment.unset(\"new_data\");*/",
+							"",
+							"pm.environment.unset(\"order1_tax\");",
+							"pm.environment.unset(\"order1_description\");",
+							"pm.environment.unset(\"order1_date\");",
+							"",
+							"pm.environment.unset(\"orderItem1_quantity\");",
+							"pm.environment.unset(\"orderItem1_discount\");",
+							"",
+							"pm.environment.unset(\"orderItem2_price\");",
+							"pm.environment.unset(\"orderItem2_quantity\");",
+							"pm.environment.unset(\"orderItem2_discount\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "266bc6c8-d025-4fa4-9c6f-c8dfa52c1ba0",
+						"exec": [
+							"var orderDate = pm.environment.get(\"Order1 Object\").orderDate;",
+							"pm.environment.set(\"order1_date\", orderDate);",
+							"",
+							"var orderDesc = pm.environment.get(\"Order1 Object\").customsDescription;",
+							"pm.environment.set(\"order1_description\", orderDesc);",
+							" ",
+							"var orderTax = pm.environment.get(\"Order1 Object\").exciseTax;",
+							"pm.environment.set(\"order1_tax\",orderTax);",
+							"",
+							"pm.environment.set(\"new_data1\",213.99);",
+							"",
+							"var detail1_q = pm.environment.get(\"Order1 Detail1 Object\").quantity;",
+							"pm.environment.set(\"orderItem1_quantity\",detail1_q);",
+							"",
+							"var detail1_d = pm.environment.get(\"Order1 Detail1 Object\").discount;",
+							"pm.environment.set(\"orderItem1_discount\", detail1_d);",
+							"",
+							"var detail2_p = pm.environment.get(\"Order1 Detail2 Object\").unitPrice;",
+							"pm.environment.set(\"orderItem2_price\",detail2_p);",
+							"var detail2_q = pm.environment.get(\"Order1 Detail2 Object\").quantity;",
+							"pm.environment.set(\"orderItem2_quantity\",detail2_q);",
+							"var detail2_d = pm.environment.get(\"Order1 Detail2 Object\").discount;",
+							"pm.environment.set(\"orderItem2_discount\", detail2_d);",
+							""
 						],
 						"type": "text/javascript"
 					}
@@ -910,7 +1611,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n        \"__identifier\": \"{{order1}}\",\n        \"orderDate\": \"2020-02-03T12:48:39.359Z\",\n        \"customsDescription\": \"Photo & assoc.\",\n        \"exciseTax\": 0.0,\n        \"items\": [\n            {\n                \"__identifier\": \"{{order1Item1}}\",\n                \"unitPrice\": 213.99,\n                \"quantity\": 1,\n                \"discount\": 0.05\n            },\n            {\n                \"__identifier\": \"{{order1Item2}}\",\n                \"unitPrice\": 20.22,\n                \"quantity\": 1,\n                \"discount\": 0.0\n            }\n        ]\n    }",
+					"raw": "{\n    \"__identifier\": \"{{Order1 ID}}\",\n    \"orderDate\": \"{{order1_date}}\",\n    \"customsDescription\": \"{{order1_description}}\",\n    \"exciseTax\": \"{{order1_tax}}\",\n    \"items\": [\n        {\n            \"__identifier\": \"{{Order1 Detail1 ID}}\",\n            \"unitPrice\": \"{{new_data1}}\",\n            \"quantity\": \"{{orderItem1_quantity}}\",\n            \"discount\": \"{{orderItem1_discount}}\"\n        },\n        {\n            \"__identifier\": \"{{Order1 Detail2 ID}}\",\n            \"unitPrice\": \"{{orderItem2_price}}\",\n            \"quantity\": \"{{orderItem2_quantity}}\",\n            \"discount\": \"{{orderItem2_discount}}\"\n        }\n    ]\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -945,7 +1646,33 @@
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
-							"});"
+							"});",
+							"",
+							"var item = pm.response.json();",
+							"",
+							"pm.environment.set(\"Order1 Detail2 Object\", item);",
+							"",
+							"pm.test(\"Test updated price\", function () {",
+							"    pm.expect(pm.environment.get(\"Order1 Detail2 Object\").unitPrice).to.equal(pm.environment.get(\"new_data2\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"orderItem2_quantity\");",
+							"pm.environment.unset(\"orderItem2_discount\");",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "67409c5f-b151-4ca6-99b1-e544b51dd91a",
+						"exec": [
+							"pm.environment.set(\"new_data2\",13.99);",
+							"var detail2_q = pm.environment.get(\"Order1 Detail2 Object\").quantity;",
+							"pm.environment.set(\"orderItem2_quantity\",detail2_q);",
+							"var detail2_d = pm.environment.get(\"Order1 Detail2 Object\").discount;",
+							"pm.environment.set(\"orderItem2_discount\", detail2_d);"
 						],
 						"type": "text/javascript"
 					}
@@ -956,7 +1683,7 @@
 				"header": [
 					{
 						"key": "__identifier",
-						"value": "{{order1}}",
+						"value": "{{Order1 ID}}",
 						"type": "text"
 					},
 					{
@@ -968,7 +1695,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__identifier\": \"{{order1Item2}}\",\n    \"unitPrice\": 12.99,\n    \"quantity\": 1,\n    \"discount\": 0.0\n}",
+					"raw": "{\n    \"__identifier\": \"{{Order1 Detail2 ID}}\",\n    \"unitPrice\": \"{{new_data2}}\",\n    \"quantity\": \"{{orderItem2_quantity}}\",\n    \"discount\": \"{{orderItem2_discount}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -995,6 +1722,84 @@
 			"response": []
 		},
 		{
+			"name": "Test update requests",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6297cef6-7fb7-4bf8-8809-63f54f4e7eee",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var orders = pm.response.json();",
+							"",
+							"for (var i = 0; i < orders.length; ++i ) {",
+							"    if (orders[i].__identifier == pm.environment.get(\"Order1 ID\")) {",
+							"        pm.environment.set(\"Order1 Test\", orders[i]);",
+							"    }",
+							"}",
+							"",
+							"var order = pm.environment.get(\"Order1 Test\");",
+							"",
+							"pm.test(\"Test updated item 1\", function () {",
+							"    for (var i = 0; i < order.items.length; ++i) {",
+							"        if (order.items[i].__identifier == pm.environment.get(\"Order1 Detail1 ID\")) {",
+							"           pm.expect(order.items[i].unitPrice).to.equal(pm.environment.get(\"new_data1\"));",
+							"        }",
+							"    }",
+							"});",
+							"",
+							"pm.test(\"Test updated item 2\", function () {",
+							"    for (var i = 0; i < order.items.length; ++i) {",
+							"        if (order.items[i].__identifier == pm.environment.get(\"Order1 Detail2 ID\")) {",
+							"           pm.expect(order.items[i].unitPrice).to.equal(pm.environment.get(\"new_data2\"));",
+							"        }",
+							"    }",
+							"});",
+							"",
+							"pm.environment.unset(\"Order1 Test\");",
+							"pm.environment.unset(\"new_data1\");",
+							"pm.environment.unset(\"new_data2\");",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "f7812972-9f36-45f3-8d81-ebb9eb015d85",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"InternalAP",
+						"allInternationalOrders",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Set product of order #1 (item #2)",
 			"event": [
 				{
@@ -1004,7 +1809,42 @@
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
-							"});"
+							"});",
+							"",
+							"/*var h = \"__identifier:\" + pm.environment.get(\"Order1 Detail2 ID\");",
+							"",
+							"const getRequest = {",
+							"  url: 'http://localhost:8181/api/northwind/services/OrderItem/product/get',",
+							"  method: 'GET',",
+							"  header: h,",
+							"  body: {",
+							"  }",
+							"};",
+							"",
+							"pm.sendRequest(getRequest, function (err, res) {",
+							"          if (err) {",
+							"            console.log(err);",
+							"        } else {",
+							"            pm.environment.set(\"product_for_test\", res.json());",
+							"        }",
+							"});",
+							"",
+							"pm.test(\"Test updated product\", function () {",
+							"    pm.expect(pm.environment.get(\"product_for_test\").__identifier).to.equal(pm.environment.get(\"new_product\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"product_for_test\");*/",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "71392baf-0256-498d-b1e3-e3892fa2c6bc",
+						"exec": [
+							"pm.environment.set(\"new_product\",pm.environment.get(\"SanDiskPro32 ID\"));"
 						],
 						"type": "text/javascript"
 					}
@@ -1021,13 +1861,13 @@
 					},
 					{
 						"key": "__identifier",
-						"value": "{{order1}}",
+						"value": "{{Order1 ID}}",
 						"type": "text"
 					}
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__identifier\": \"{{order1Item2}}\",\n    \"product\": {\n    \t\"__identifier\": \"{{SanDiskPro32}}\"\n    }\n}",
+					"raw": "{\n    \"__identifier\": \"{{Order1 Detail2 ID}}\",\n    \"product\": {\n    \t\"__identifier\": \"{{new_product}}\"\n    }\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -1049,6 +1889,86 @@
 						"items",
 						"product",
 						"set"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test set product request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6297cef6-7fb7-4bf8-8809-63f54f4e7eee",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var product = pm.response.json();",
+							"",
+							"pm.test(\"Test set product\", function () {",
+							"    pm.expect(product.__identifier).to.equal(pm.environment.get(\"new_product\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"new_product\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "f7812972-9f36-45f3-8d81-ebb9eb015d85",
+						"exec": [
+							"pm.sendRequest('http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/get', function (err, res) {",
+							"    if (err) {",
+							"        console.log(err);",
+							"    } else {",
+							"        var list = res.json();",
+							"        var found = false;",
+							"        for (var i = 0; i < list.length && !found; ++i ) {",
+							"            if (list[i].__identifier == pm.environment.get(\"Order1 ID\")) {",
+							"                for (var j = 0; j < list[i].items.length && !found; ++j ) {",
+							"                    if (list[i].items[j].__identifier == pm.environment.get(\"Order1 Detail2 ID\")) {",
+							"                        pm.environment.set(\"Order1 Detail2 Object\", list[i].items[j]);",
+							"                        found = true;",
+							"                    }",
+							"                }",
+							"            }",
+							"        }",
+							"    }",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "__identifier",
+						"value": "{{Order1 Detail2 ID}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/services/OrderItem/product/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"services",
+						"OrderItem",
+						"product",
+						"get"
 					]
 				}
 			},
@@ -1082,7 +2002,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__identifier\": \"{{order1}}\"\n}",
+					"raw": "{\n    \"__identifier\": \"{{Order1 ID}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -1109,16 +2029,90 @@
 			"response": []
 		},
 		{
+			"name": "Test unset shipper",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6297cef6-7fb7-4bf8-8809-63f54f4e7eee",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var orders = pm.response.json();",
+							"",
+							"for (var i = 0; i < orders.length; ++i ) {",
+							"    if (orders[i].__identifier == pm.environment.get(\"order1\")) {",
+							"        pm.environment.set(\"Order1 Object\", orders[i]);",
+							"    }",
+							"}",
+							"",
+							"var order = pm.environment.get(\"Order1 Object\");",
+							"",
+							"pm.test(\"Test shipper key\", function () {",
+							"    pm.expect(order).to.not.have.keys(\"shipperName\");",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "f7812972-9f36-45f3-8d81-ebb9eb015d85",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"InternalAP",
+						"allInternationalOrders",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Set shipper of order #1",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
-						"id": "6ff9b3db-37b0-466a-aa02-a59159a3b437",
+						"id": "2a14e530-f472-44b8-9f5f-a8ea9e265cdc",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
-							"});"
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "9225f7aa-680d-4942-a0e4-791b6cbfa977",
+						"exec": [
+							"pm.environment.set(\"new_shipper\",pm.environment.get(\"FedEX ID\"));",
+							"pm.environment.set(\"new_shipper_object\",pm.environment.get(\"FedEX Object\"));"
 						],
 						"type": "text/javascript"
 					}
@@ -1136,7 +2130,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__identifier\": \"{{order1}}\",\n    \"shipper\": {\n    \"__identifier\": \"{{FedEX}}\"\n  }\n}",
+					"raw": "{\n    \"__identifier\": \"{{Order1 ID}}\",\n    \"shipper\": {\n    \"__identifier\": \"{{new_shipper}}\"\n  }\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -1163,6 +2157,75 @@
 			"response": []
 		},
 		{
+			"name": "Test set shipper",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6297cef6-7fb7-4bf8-8809-63f54f4e7eee",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var orders = pm.response.json();",
+							"",
+							"for (var i = 0; i < orders.length; ++i ) {",
+							"    if (orders[i].__identifier == pm.environment.get(\"Order1 ID\")) {",
+							"        pm.environment.set(\"Order1 Object\", orders[i]);",
+							"    }",
+							"}",
+							"",
+							"pm.test(\"Test shipper key\", function () {",
+							"    var order = pm.environment.get(\"Order1 Object\");",
+							"    pm.expect(order).to.include.keys(\"shipperName\");",
+							"});",
+							"",
+							"pm.test(\"Test shipper name\", function () {",
+							"    var order = pm.environment.get(\"Order1 Object\");",
+							"    pm.expect(order.shipperName).to.equal(pm.environment.get(\"new_shipper_object\").companyName);",
+							"});",
+							"",
+							"pm.environment.unset(\"new_shipper\");",
+							"pm.environment.unset(\"new_shipper_object\");",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "f7812972-9f36-45f3-8d81-ebb9eb015d85",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"InternalAP",
+						"allInternationalOrders",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Change shipment of order #1",
 			"event": [
 				{
@@ -1183,7 +2246,7 @@
 				"header": [
 					{
 						"key": "__identifier",
-						"value": "{{order1}}",
+						"value": "{{Order1 ID}}",
 						"type": "text"
 					},
 					{
@@ -1230,7 +2293,9 @@
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
-							"});"
+							"});",
+							"",
+							""
 						],
 						"type": "text/javascript"
 					}
@@ -1248,7 +2313,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__identifier\": \"{{order1}}\",\n    \"items\": [\n        {\n            \"__identifier\": \"{{order1Item2}}\"\n        }\n    ]\n}",
+					"raw": "{\n    \"__identifier\": \"{{Order1 ID}}\",\n    \"items\": [\n        {\n            \"__identifier\": \"{{Order1 Detail2 ID}}\"\n        }\n    ]\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -1275,6 +2340,76 @@
 			"response": []
 		},
 		{
+			"name": "Test remove item request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6297cef6-7fb7-4bf8-8809-63f54f4e7eee",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var orders = pm.response.json();",
+							"",
+							"for (var i = 0; i < orders.length; ++i ) {",
+							"    if (orders[i].__identifier == pm.environment.get(\"Order1 ID\")) {",
+							"        pm.environment.set(\"Order1 Object\", orders[i]);",
+							"    }",
+							"}",
+							"",
+							"var order = pm.environment.get(\"Order1 Object\");",
+							"",
+							"pm.test(\"Test number of items\", function () {",
+							"    pm.expect(order.items.length).to.eql(1);",
+							"});",
+							"",
+							"/*pm.test(\"Test items\", function () {",
+							"    pm.expect(order.items).to.include(pm.environment.get(\"Order1 Detail1 Object\"));",
+							"});*/",
+							"",
+							"pm.test(\"Test items\", function () {",
+							"    pm.expect(order.items[0].__identifier).to.equal(pm.environment.get(\"Order1 Detail1 ID\"));",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "f7812972-9f36-45f3-8d81-ebb9eb015d85",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"InternalAP",
+						"allInternationalOrders",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Ship order #1",
 			"event": [
 				{
@@ -1295,7 +2430,7 @@
 				"header": [
 					{
 						"key": "__identifier",
-						"value": "{{order1}}",
+						"value": "{{Order1 ID}}",
 						"type": "text"
 					}
 				],
@@ -1419,7 +2554,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\"__identifier\": \"{{order1}}\"\n}",
+					"raw": "{\n\t\"__identifier\": \"{{Order1 ID}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -1439,6 +2574,66 @@
 						"InternalAP",
 						"allInternationalOrders",
 						"delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test delete order request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6297cef6-7fb7-4bf8-8809-63f54f4e7eee",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var orders = pm.response.json();",
+							"",
+							"pm.test(\"Test deletion\", function () {",
+							"    pm.expect(orders).to.be.empty;",
+							"});",
+							"",
+							"pm.environment.unset(\"Order1 ID\");",
+							"pm.environment.unset(\"Order1 Object\");",
+							"pm.environment.unset(\"Order1 Detail1 ID\");",
+							"pm.environment.unset(\"Order1 Detail1 Object\");",
+							"pm.environment.unset(\"Order1 Detail2 ID\");",
+							"pm.environment.unset(\"Order1 Detail2 Object\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "f7812972-9f36-45f3-8d81-ebb9eb015d85",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"InternalAP",
+						"allInternationalOrders",
+						"get"
 					]
 				}
 			},
