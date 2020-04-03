@@ -1,5 +1,6 @@
 #!/bin/bash
 
+VERSION_NUMBER=2.0.1-SNAPSHOT
 CURR_DIR=$(pwd)
 
 KARAF_DIR=${CURR_DIR}/.karaf
@@ -20,7 +21,7 @@ mkdir ${RUN_DIR}
 export KARAF_BASE=${KARAF_DIR}
 
 # navigate to running directory, extract karaf then start it
-(export EXTRA_JAVA_OPTS="-Xmx512m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"; cd ${RUN_DIR} && tar xvvzf ${CURR_DIR}/../judo-platform-karaf-offline/target/judo-platform-karaf-offline-2.0.0-SNAPSHOT.tar.gz && ./judo-platform-karaf-offline-2.0.0-SNAPSHOT/bin/start clean)
+(export EXTRA_JAVA_OPTS="-Xmx512m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"; cd ${RUN_DIR} && tar xvvzf ${CURR_DIR}/../judo-platform-karaf-offline/target/judo-platform-karaf-offline-${VERSION_NUMBER}.tar.gz && ./judo-platform-karaf-offline-${VERSION_NUMBER}/bin/start clean)
 
 # wait until model is deployed
 # if model is too "big" this time should be increased
@@ -39,4 +40,4 @@ echo "Start running tests ..."
 mvn clean install
 
 # navitage to running directory then stop karaf
-(cd ${RUN_DIR} && ./judo-platform-karaf-offline-2.0.0-SNAPSHOT/bin/stop)
+(cd ${RUN_DIR} && ./judo-platform-karaf-offline-${VERSION_NUMBER}/bin/stop)
