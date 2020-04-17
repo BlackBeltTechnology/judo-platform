@@ -8,7 +8,7 @@ rm -rf ${KARAF_DIR}
 mkdir -p ${KARAF_DIR}/etc
 mkdir ${KARAF_DIR}/deploy
 
-MODEL_FILE=./northwind-esm.model
+MODEL_FILE=./entity_attributes.model
 cp ${MODEL_FILE} ${KARAF_DIR}/deploy
 
 cp -R ${CURR_DIR}/../judo-platform-karaf-offline/target/assembly/etc/ ${CURR_DIR}/.karaf/
