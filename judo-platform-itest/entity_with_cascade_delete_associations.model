@@ -196,6 +196,10 @@
     <exposedGraphs name="EntityA" lower="0" upper="-1" target="//@elements.2" getterExpression="entity_with_reverse_cascade_delete_associations::EntityA" deleteable="true" createable="true" updateable="true"/>
     <exposedGraphs name="EntityB" lower="0" upper="-1" target="//@elements.4" getterExpression="entity_with_reverse_cascade_delete_associations::EntityB" deleteable="true" createable="true" updateable="true"/>
     <exposedGraphs name="EntityC" lower="0" upper="-1" target="//@elements.5" getterExpression="entity_with_reverse_cascade_delete_associations::EntityC" deleteable="true" createable="true" updateable="true"/>
+    <exposedGraphs name="Container" lower="0" upper="-1" target="//@elements.6" getterExpression="entity_with_reverse_cascade_delete_associations::Container" deleteable="true" createable="true" updateable="true"/>
+    <exposedGraphs name="FirstContainment" lower="0" upper="-1" target="//@elements.7" getterExpression="entity_with_reverse_cascade_delete_associations::FirstContainment" deleteable="true" createable="true" updateable="true"/>
+    <exposedGraphs name="SecondContainment" lower="0" upper="-1" target="//@elements.8" getterExpression="entity_with_reverse_cascade_delete_associations::SecondContainment" deleteable="true" createable="true" updateable="true"/>
+    <exposedGraphs name="EntityNotContained" lower="0" upper="-1" target="//@elements.9" getterExpression="entity_with_reverse_cascade_delete_associations::EntityNotContained" deleteable="true" createable="true" updateable="true"/>
   </elements>
   <elements xsi:type="structure:EntityType" name="EntityB">
     <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="1" name="entityC" target="//@elements.5" reverseCascadeDelete="true" defaultExpression="" rangeExpression="" createable="false" updateable="false" deleteable="false" aggregation="false" containment="false" binding="//@elements.4/@relations.0" relationMemberType="RELATION" getterExpression=""/>
@@ -205,5 +209,20 @@
   <elements xsi:type="structure:EntityType" name="EntityC">
     <attributes xsi:type="structure:DataMember" name="name" dataType="_4a-RUoB1EeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.5/@attributes.0" dataMemberType="ATTRIBUTE" getterExpression="" identifier="false"/>
     <mapping target="//@elements.5"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" name="Container">
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="1" name="firstContainment" target="//@elements.7" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" aggregation="true" containment="true" binding="//@elements.6/@relations.0" relationMemberType="RELATION" getterExpression=""/>
+    <mapping target="//@elements.6"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" name="FirstContainment">
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="1" name="secondContainment" target="//@elements.8" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" aggregation="true" containment="true" binding="//@elements.7/@relations.0" relationMemberType="RELATION" getterExpression=""/>
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="1" name="entityNotContained" target="//@elements.9" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="false" updateable="false" deleteable="false" aggregation="false" containment="false" binding="//@elements.7/@relations.1" relationMemberType="RELATION" getterExpression=""/>
+    <mapping target="//@elements.7"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" name="SecondContainment">
+    <mapping target="//@elements.8"/>
+  </elements>
+  <elements xsi:type="structure:EntityType" name="EntityNotContained">
+    <mapping target="//@elements.9"/>
   </elements>
 </namespace:Model>

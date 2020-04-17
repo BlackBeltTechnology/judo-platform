@@ -19,14 +19,22 @@
 									"var response = pm.response;",
 									"var jsonData = response.json();",
 									"",
-									"var id = pm.environment.get(\"entityWithAttributes1\")+\" ID\";",
-									"var object = pm.environment.get(\"entityWithAttributes1\")+\" Object\";",
+									"var id = pm.environment.get(\"entityName\")+\" ID\";",
+									"var object = pm.environment.get(\"entityName\")+\" Object\";",
 									"",
 									"pm.environment.set(id, jsonData.__identifier);",
 									"pm.environment.set(object, jsonData);",
 									"",
 									"pm.test(\"Status code is 200\", function () {",
 									"    response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Test keys\", function () {",
+									"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+									"});",
+									"",
+									"pm.test(\"Test Category Name\", function () {",
+									"    pm.expect(jsonData.categoryName).to.eql(pm.environment.get(\"entityWithAttributes1\"));",
 									"});"
 								],
 								"type": "text/javascript"
@@ -38,7 +46,19 @@
 								"id": "55d2a2a7-3834-4c4e-a43f-d2ba040383e7",
 								"exec": [
 									"pm.environment.clear();",
-									"pm.environment.set(\"entityName\", \"EntityWithAttributes1\");"
+									"pm.environment.set(\"entityName\", \"entityWithAttributes1\");",
+									"pm.environment.set(\"integerAttribute\", 3);",
+									"pm.environment.set(\"urlAttribute\", \"https://www.google.com/\");",
+									"pm.environment.set(\"floatAttribute\", 1.5);",
+									"pm.environment.set(\"textAttribute\", \"text\");",
+									"pm.environment.set(\"timestampAttribute\", \"2020-04-16T15:37:54.286Z\");",
+									"pm.environment.set(\"longAttribute\", 123456789012);",
+									"pm.environment.set(\"doubleAttribute\", 2.2);",
+									"pm.environment.set(\"stringAttribute\", \"string\");",
+									"pm.environment.set(\"dateAttribute\", \"2020-04-16\");",
+									"pm.environment.set(\"boolAttribute\", true);",
+									"pm.environment.set(\"emailAttribute\", \"judong@blackbelt.hu\");",
+									"pm.environment.set(\"phoneAttribute\", \"phone\");"
 								],
 								"type": "text/javascript"
 							}
@@ -46,10 +66,16 @@
 					],
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"integerAttribute\": 3,\n  \"urlAttribute\": \"https://www.google.com/\",\n  \"floatAttribute\": 1.5,\n  \"textAttribute\": \"text\",\n  \"timestampAttribute\": \"2020-04-16T15:37:54.286Z\",\n  \"longAttribute\": 123456789012,\n  \"doubleAttribute\": 2.2,\n  \"stringAttribute\": \"string\",\n  \"dateAttribute\": \"2020-04-16\",\n  \"boolAttribute\": true,\n  \"emailAttribute\": \"judong@blackbelt.hu\",\n  \"phoneAttribute\": \"phone\"\n} ",
+							"raw": "{\n  \"entityName\": \"{{entityName}}\",\n  \"integerAttribute\": \"{{integerAttribute}}\",\n  \"urlAttribute\": \"{{urlAttribute}}\",\n  \"floatAttribute\": \"{{floatAttribute}}\",\n  \"textAttribute\": \"{{textAttribute}}\",\n  \"timestampAttribute\": \"{{timestampAttribute}}\",\n  \"longAttribute\": \"{{longAttribute}}\",\n  \"doubleAttribute\": \"{{doubleAttribute}}\",\n  \"stringAttribute\": \"{{stringAttribute}}\",\n  \"dateAttribute\": \"{{dateAttribute}}\",\n  \"boolAttribute\": \"{{boolAttribute}}\",\n  \"emailAttribute\": \"{{emailAttribute}}\",\n  \"phoneAttribute\": \"{{phoneAttribute}}\"\n} ",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -76,12 +102,66 @@
 				},
 				{
 					"name": "(create EntityWithAttributes2) localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithAttributes/create Copy",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "77b02d5f-6aba-4481-868e-cb9e70448834",
+								"exec": [
+									"pm.environment.clear();",
+									"pm.environment.set(\"entityName\", \"entityWithAttributes2\");",
+									"pm.environment.set(\"integerAttribute\", 7);",
+									"pm.environment.set(\"urlAttribute\", \"https://www.index.hu/\");",
+									"pm.environment.set(\"floatAttribute\", 2.5);",
+									"pm.environment.set(\"textAttribute\", \"text\");",
+									"pm.environment.set(\"timestampAttribute\", \"2020-04-16T15:37:54.286Z\");",
+									"pm.environment.set(\"longAttribute\", 567890121234);",
+									"pm.environment.set(\"doubleAttribute\", 3.7);",
+									"pm.environment.set(\"stringAttribute\", \"string2\");",
+									"pm.environment.set(\"dateAttribute\", \"2020-04-16\");",
+									"pm.environment.set(\"boolAttribute\", false);",
+									"pm.environment.set(\"emailAttribute\", \"judong@blackbelt.hu\");",
+									"pm.environment.set(\"phoneAttribute\", \"phone\");"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "04d0e204-3cc3-421f-b092-ce023b7f1484",
+								"exec": [
+									"var response = pm.response;",
+									"var jsonData = response.json();",
+									"",
+									"var id = pm.environment.get(\"entityName\")+\" ID\";",
+									"var object = pm.environment.get(\"entityName\")+\" Object\";",
+									"",
+									"pm.environment.set(id, jsonData.__identifier);",
+									"pm.environment.set(object, jsonData);",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Test keys\", function () {",
+									"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+									"});",
+									"",
+									"pm.test(\"Test Category Name\", function () {",
+									"    pm.expect(jsonData.categoryName).to.eql(pm.environment.get(\"entityWithAttributes1\"));",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"integerAttribute\": 3,\n  \"urlAttribute\": \"https://www.google.com/\",\n  \"floatAttribute\": 3.7,\n  \"textAttribute\": \"text\",\n  \"timestampAttribute\": \"2020-04-16T15:37:54.286Z\",\n  \"longAttribute\": 567890121234,\n  \"doubleAttribute\": 1.5,\n  \"stringAttribute\": \"string\",\n  \"dateAttribute\": \"2020-04-16\",\n  \"boolAttribute\": false,\n  \"emailAttribute\": \"judong@blackbelt.hu\",\n  \"phoneAttribute\": \"phone\"\n} ",
+							"raw": "{\n  \"entityName\": \"{{entityName}}\",\n  \"integerAttribute\": \"{{integerAttribute}}\",\n  \"urlAttribute\": \"{{urlAttribute}}\",\n  \"floatAttribute\": \"{{floatAttribute}}\",\n  \"textAttribute\": \"{{textAttribute}}\",\n  \"timestampAttribute\": \"{{timestampAttribute}}\",\n  \"longAttribute\": \"{{longAttribute}}\",\n  \"doubleAttribute\": \"{{doubleAttribute}}\",\n  \"stringAttribute\": \"{{stringAttribute}}\",\n  \"dateAttribute\": \"{{dateAttribute}}\",\n  \"boolAttribute\": \"{{boolAttribute}}\",\n  \"emailAttribute\": \"{{emailAttribute}}\",\n  \"phoneAttribute\": \"{{phoneAttribute}}\"\n} ",
 							"options": {
 								"raw": {
 									"language": "json"
