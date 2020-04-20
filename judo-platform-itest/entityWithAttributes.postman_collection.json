@@ -830,6 +830,160 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "Update EntityWithAttributes: entityWithAttributes1.",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "d1208974-c38e-4ee5-81af-ea5ea8165c9f",
+								"exec": [
+									"pm.environment.set(\"entityWithAttributes1ID\" , pm.environment.get(\"entityWithAttributes1 ID\"));",
+									"pm.environment.set(\"entityName\", pm.environment.get(\"entityWithAttributes1 Object\").entityName);",
+									"pm.environment.set(\"updatedIntegerAttribute\", 10);",
+									"pm.environment.set(\"updatedUrlAttribute\", \"https://www.hvg.hu/\");",
+									"pm.environment.set(\"updatedFloatAttribute\", 5.5);",
+									"pm.environment.set(\"updatedTextAttribute\", \"updatedText\");",
+									"pm.environment.set(\"updatedTimestampAttribute\", \"2020-04-20T15:01:54.286Z\");",
+									"pm.environment.set(\"updatedLongAttribute\", 567890121235);",
+									"pm.environment.set(\"updatedDoubleAttribute\", 6.7);",
+									"pm.environment.set(\"updatedStringAttribute\", \"updatedString\");",
+									"pm.environment.set(\"updatedDateAttribute\", \"2020-04-20\");",
+									"pm.environment.set(\"updatedBoolAttribute\", true);",
+									"pm.environment.set(\"updatedEmailAttribute\", \"updated@blackbelt.hu\");",
+									"pm.environment.set(\"updatedPhoneAttribute\", \"updated\");"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "cb56737b-494a-4922-a331-4ab874ee3868",
+								"exec": [
+									"var response = pm.response;",
+									"var jsonData = response.json();",
+									"",
+									"var id = pm.environment.get(\"entityName\")+\" ID\";",
+									"var object = pm.environment.get(\"entityName\")+\" Object\";",
+									"",
+									"pm.environment.set(id, jsonData.__identifier);",
+									"pm.environment.set(object, jsonData);",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Test keys\", function () {",
+									"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+									"});",
+									"",
+									"pm.test(\"Test Entity Name\", function () {",
+									"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
+									"});",
+									"",
+									"pm.test(\"Test updatedBoolAttribute\", function() {",
+									"   pm.expect(jsonData.boolAttribute).to.eql(pm.environment.get(\"updatedBoolAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test updatedDateAttribute\", function() {",
+									"   pm.expect(jsonData.dateAttribute).to.eql(pm.environment.get(\"updatedDateAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test updatedDoubleAttribute\", function() {",
+									"   pm.expect(jsonData.doubleAttribute).to.eql(pm.environment.get(\"updatedDoubleAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test updatedEmailAttribute\", function() {",
+									"   pm.expect(jsonData.emailAttribute).to.eql(pm.environment.get(\"updatedEmailAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test updatedFloatAttribute\", function() {",
+									"   pm.expect(jsonData.floatAttribute).to.eql(pm.environment.get(\"updatedFloatAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test updatedIntegerAttribute\", function() {",
+									"   pm.expect(jsonData.integerAttribute).to.eql(pm.environment.get(\"updatedIntegerAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test updatedLongAttribute\", function() {",
+									"   pm.expect(jsonData.longAttribute).to.eql(pm.environment.get(\"updatedLongAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test updatedPhoneAttribute\", function() {",
+									"   pm.expect(jsonData.phoneAttribute).to.eql(pm.environment.get(\"updatedPhoneAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test updatedStringAttribute\", function() {",
+									"   pm.expect(jsonData.stringAttribute).to.eql(pm.environment.get(\"updatedStringAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test updatedTextAttribute\", function() {",
+									"   pm.expect(jsonData.textAttribute).to.eql(pm.environment.get(\"updatedTextAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test updatedTimestampAttribute\", function() {",
+									"   pm.expect(jsonData.timestampAttribute).to.eql(pm.environment.get(\"updatedTimestampAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test updatedUrlAttribute\", function() {",
+									"   pm.expect(jsonData.urlAttribute).to.eql(pm.environment.get(\"updatedUrlAttribute\"));",
+									"});",
+									"",
+									"pm.environment.unset(\"entityName\");",
+									"pm.environment.unset(\"updatedBoolAttribute\");",
+									"pm.environment.unset(\"updatedDateAttribute\");",
+									"pm.environment.unset(\"updatedDoubleAttribute\");",
+									"pm.environment.unset(\"updatedEmailAttribute\");",
+									"pm.environment.unset(\"updatedFloatAttribute\");",
+									"pm.environment.unset(\"updatedIntegerAttribute\");",
+									"pm.environment.unset(\"updatedLongAttribute\");",
+									"pm.environment.unset(\"updatedPhoneAttribute\");",
+									"pm.environment.unset(\"updatedStringAttribute\");",
+									"pm.environment.unset(\"updatedTextAttribute\");",
+									"pm.environment.unset(\"updatedTimestampAttribute\");",
+									"pm.environment.unset(\"updatedUrlAttribute\");"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"__identifier\": \"{{entityWithAttributes1ID}}\",\n  \"entityName\": \"{{entityName}}\",\n  \"integerAttribute\": \"{{updatedIntegerAttribute}}\",\n  \"urlAttribute\": \"{{updatedUrlAttribute}}\",\n  \"floatAttribute\": \"{{updatedFloatAttribute}}\",\n  \"textAttribute\": \"{{updatedTextAttribute}}\",\n  \"timestampAttribute\": \"{{updatedTimestampAttribute}}\",\n  \"longAttribute\": \"{{updatedLongAttribute}}\",\n  \"doubleAttribute\": \"{{updatedDoubleAttribute}}\",\n  \"stringAttribute\": \"{{updatedStringAttribute}}\",\n  \"dateAttribute\": \"{{updatedDateAttribute}}\",\n  \"boolAttribute\": \"{{updatedBoolAttribute}}\",\n  \"emailAttribute\": \"{{updatedEmailAttribute}}\",\n  \"phoneAttribute\": \"{{updatedPhoneAttribute}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithAttributes/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"itest_entity_attributes",
+								"demo_ap",
+								"EntityWithAttributes",
+								"update"
+							]
+						}
+					},
+					"response": []
 				}
 			],
 			"protocolProfileBehavior": {}
