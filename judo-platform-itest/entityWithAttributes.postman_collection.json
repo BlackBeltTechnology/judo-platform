@@ -413,8 +413,7 @@
 									"});",
 									"",
 									"pm.test(\"Test boolDerivedAttribute\", function() {",
-									"    var boolAttr= pm.environment.get(\"entityWithAttributes1 Object\").boolAttribute;",
-									"    pm.expect(jsonData.boolDerivedAttribute).to.eql(boolAttr !== false);",
+									"    pm.expect(jsonData.boolDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").boolAttribute !== false);",
 									"})",
 									"",
 									"pm.test(\"Test doubleDerivedAttribute\", function() {",
@@ -505,6 +504,10 @@
 									"pm.test(\"Test keys\", function () {",
 									"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
 									"});",
+									"",
+									"pm.test(\"Test entityWithDerivedAttributes\", function () {",
+									"    pm.expect(jsonData[0]).to.include(pm.environment.get(\"entityWithDerivedAttributes Object\"));",
+									"});",
 									""
 								],
 								"type": "text/javascript"
@@ -526,6 +529,302 @@
 								"itest_entity_attributes",
 								"demo_ap",
 								"EntityWithDerivedAttributes",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create EntityWithIndirectDerivedAttributes",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "c3f3b0bf-5c8c-454e-a1f8-ef9726458e9c",
+								"exec": [
+									"pm.environment.set(\"entityWithDerivedAttributesID\" , pm.environment.get(\"entityWithDerivedAttributes ID\"));",
+									"pm.environment.set(\"entityName\" , \"entityWithIndirectDerivedAttributes\");"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "f9943586-69f5-42a2-b72b-535fc135e6a1",
+								"exec": [
+									"var response = pm.response;",
+									"var jsonData = response.json();",
+									"",
+									"var id = pm.environment.get(\"entityName\")+\" ID\";",
+									"var object = pm.environment.get(\"entityName\")+\" Object\";",
+									"",
+									"pm.environment.set(id, jsonData.__identifier);",
+									"pm.environment.set(object, jsonData);",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Test keys\", function () {",
+									"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+									"});",
+									"",
+									"pm.test(\"Test Entity Name\", function () {",
+									"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
+									"});",
+									"",
+									"pm.test(\"Test boolIndirectDerivedAttribute\", function() {",
+									"    pm.expect(jsonData.boolIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").boolDerivedAttribute !== false);",
+									"})",
+									"",
+									"pm.test(\"Test doubleIndirectDerivedAttribute\", function() {",
+									"    //todo: ask if valid assertion (3.4 vs 3.40...04 when checking equality)",
+									"    pm.expect(jsonData.doubleIndirectDerivedAttribute).to.be.closeTo(pm.environment.get(\"entityWithDerivedAttributes Object\").doubleDerivedAttribute, 0.0001);",
+									"})",
+									"",
+									"pm.test(\"Test floatIndirectDerivedAttribute\", function() {",
+									"    pm.expect(jsonData.floatIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").floatDerivedAttribute);",
+									"});",
+									"",
+									"pm.test(\"Test integerIndirectDerivedAttribute\", function() {",
+									"    pm.expect(jsonData.integerIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").integerDerivedAttribute);",
+									"});",
+									"",
+									"pm.test(\"Test longIndirectDerivedAttribute\", function() {",
+									"    pm.expect(jsonData.longIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").longDerivedAttribute);",
+									"});",
+									"",
+									"pm.test(\"Test stringIndirectDerivedAttribute\", function() {",
+									"    pm.expect(jsonData.stringIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").stringDerivedAttribute);",
+									"});",
+									"",
+									"pm.test(\"Test textIndirectDerivedAttribute\", function() {",
+									"    pm.expect(jsonData.textIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").textDerivedAttribute);",
+									"});",
+									"",
+									"pm.test(\"Test urlIndirectDerivedAttribute\", function() {",
+									"    pm.expect(jsonData.urlIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").urlDerivedAttribute);",
+									"});",
+									"",
+									"pm.environment.unset(\"entityName\");"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"entityWithDerivedAttributes\": {\n    \"__identifier\": \"{{entityWithDerivedAttributesID}}\"\n  },\n  \n  \"entityName\": \"{{entityName}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithIndirectDerivedAttributes/create",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"itest_entity_attributes",
+								"demo_ap",
+								"EntityWithIndirectDerivedAttributes",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get list of EntityWithIndirectDerivedAttributes",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "1f6f4e1b-6183-494b-934d-63dcaa61fb91",
+								"exec": [
+									"var response = pm.response;",
+									"var jsonData = response.json();",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Test keys\", function () {",
+									"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+									"});",
+									"",
+									"pm.test(\"Test entityWithIndirectDerivedAttributes\", function () {",
+									"    pm.expect(jsonData[0]).to.include(pm.environment.get(\"entityWithIndirectDerivedAttributes Object\"));",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithIndirectDerivedAttributes/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"itest_entity_attributes",
+								"demo_ap",
+								"EntityWithIndirectDerivedAttributes",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create EntityWithCollectionDerivedAttributes Copy",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "c3f3b0bf-5c8c-454e-a1f8-ef9726458e9c",
+								"exec": [
+									"pm.environment.set(\"entityWithAttributes1ID\" , pm.environment.get(\"entityWithAttributes1 ID\"));",
+									"pm.environment.set(\"entityWithAttributes2ID\" , pm.environment.get(\"entityWithAttributes2 ID\"));",
+									"pm.environment.set(\"entityName\" , \"entityWithCollectionDerivedAttributes\");"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "f9943586-69f5-42a2-b72b-535fc135e6a1",
+								"exec": [
+									"var response = pm.response;",
+									"var jsonData = response.json();",
+									"",
+									"var id = pm.environment.get(\"entityName\")+\" ID\";",
+									"var object = pm.environment.get(\"entityName\")+\" Object\";",
+									"",
+									"pm.environment.set(id, jsonData.__identifier);",
+									"pm.environment.set(object, jsonData);",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Test keys\", function () {",
+									"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+									"});",
+									"",
+									"pm.test(\"Test Entity Name\", function () {",
+									"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
+									"});",
+									"",
+									"pm.test(\"Test sumOfIntegers\", function() {",
+									"    pm.expect(jsonData.sumOfIntegers).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").integerAttribute + pm.environment.get(\"entityWithAttributes2 Object\").integerAttribute);",
+									"})",
+									"",
+									"pm.environment.unset(\"entityName\");"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"entitiesWithAttributes\": [\n  {\n    \"__identifier\": \"{{entityWithAttributes1ID}}\"\n  },\n  {\n    \"__identifier\": \"{{entityWithAttributes2ID}}\"\n  }\n  ],\n  \n  \"entityName\": \"{{entityName}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithCollectionDerivedAttributes/create",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"itest_entity_attributes",
+								"demo_ap",
+								"EntityWithCollectionDerivedAttributes",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get list of EntityWithCollectionDerivedAttributes",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "1f6f4e1b-6183-494b-934d-63dcaa61fb91",
+								"exec": [
+									"var response = pm.response;",
+									"var jsonData = response.json();",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Test keys\", function () {",
+									"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+									"});",
+									"",
+									"pm.test(\"Test entityWithCollectionDerivedAttributes\", function () {",
+									"    pm.expect(jsonData[0]).to.include(pm.environment.get(\"entityWithCollectionDerivedAttributes Object\"));",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithCollectionDerivedAttributes/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"itest_entity_attributes",
+								"demo_ap",
+								"EntityWithCollectionDerivedAttributes",
 								"get"
 							]
 						}
