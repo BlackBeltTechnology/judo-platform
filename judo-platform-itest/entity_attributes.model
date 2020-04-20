@@ -186,6 +186,10 @@
       <terms xmi:id="_YqlArH_sEeqcnKybvBCPtQ" exponent="1" unit="_YqlAhH_sEeqcnKybvBCPtQ"/>
       <terms xmi:id="_YqlArX_sEeqcnKybvBCPtQ" exponent="-1" unit="_YqlAPn_sEeqcnKybvBCPtQ"/>
     </elements>
+    <elements xsi:type="structure:EntityType" name="Entity" abstract="true">
+      <attributes xsi:type="structure:DataMember" name="entityName" dataType="_YqlAEn_sEeqcnKybvBCPtQ" required="true" defaultExpression="" binding="//@elements.1/@elements.28/@attributes.0" dataMemberType="ATTRIBUTE" getterExpression="" identifier="true"/>
+      <mapping target="//@elements.1/@elements.28"/>
+    </elements>
   </elements>
   <elements xsi:type="structure:EntityType" name="EntityWithAttributes">
     <attributes xsi:type="structure:DataMember" name="boolAttribute" dataType="_YqlAF3_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.2/@attributes.0" dataMemberType="ATTRIBUTE" getterExpression="" identifier="false"/>
@@ -200,7 +204,7 @@
     <attributes xsi:type="structure:DataMember" name="textAttribute" dataType="_YqlAG3_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.2/@attributes.9" dataMemberType="ATTRIBUTE" getterExpression="" identifier="false"/>
     <attributes xsi:type="structure:DataMember" name="timestampAttribute" dataType="_YqlAGX_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.2/@attributes.10" dataMemberType="ATTRIBUTE" getterExpression="" identifier="false"/>
     <attributes xsi:type="structure:DataMember" name="urlAttribute" dataType="_YqlAHH_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.2/@attributes.11" dataMemberType="ATTRIBUTE" getterExpression="" identifier="false"/>
-    <attributes xsi:type="structure:DataMember" name="entityName" dataType="_YqlAEn_sEeqcnKybvBCPtQ" required="true" defaultExpression="" binding="//@elements.2/@attributes.12" dataMemberType="ATTRIBUTE" getterExpression="" identifier="true"/>
+    <generalizations target="//@elements.1/@elements.28"/>
     <mapping target="//@elements.2"/>
   </elements>
   <elements xsi:type="accesspoint:AccessPoint" name="demo_ap" demo="true">
@@ -211,18 +215,19 @@
   </elements>
   <elements xsi:type="structure:EntityType" name="EntityWithDerivedAttributes">
     <relations xsi:type="structure:OneWayRelationMember" lower="1" upper="1" name="entityWithAttributes" target="//@elements.2" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="false" updateable="false" deleteable="false" aggregation="false" containment="false" binding="//@elements.4/@relations.0" relationMemberType="RELATION" getterExpression=""/>
-    <attributes xsi:type="structure:DataMember" name="boolDerivedAttribute" dataType="_YqlAF3_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.0" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.boolAttribute" identifier="false"/>
+    <attributes xsi:type="structure:DataMember" name="boolDerivedAttribute" dataType="_YqlAF3_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.0" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.boolAttribute xor false" identifier="false"/>
     <attributes xsi:type="structure:DataMember" name="dateDerivedAttribute" dataType="_YqlAGH_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.1" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.dateAttribute" identifier="false"/>
-    <attributes xsi:type="structure:DataMember" name="doubleDerivedAttribute" dataType="_YqlAFX_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.2" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.doubleAttribute" identifier="false"/>
+    <attributes xsi:type="structure:DataMember" name="doubleDerivedAttribute" dataType="_YqlAFX_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.2" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.doubleAttribute + 1.2" identifier="false"/>
     <attributes xsi:type="structure:DataMember" name="emailDerivedAttribute" dataType="_YqlAHX_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.3" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.emailAttribute" identifier="false"/>
-    <attributes xsi:type="structure:DataMember" name="floatDerivedAttribute" dataType="_YqlAFn_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.4" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.floatAttribute" identifier="false"/>
-    <attributes xsi:type="structure:DataMember" name="integerDerivedAttribute" dataType="_YqlAFH_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.5" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.integerAttribute" identifier="false"/>
-    <attributes xsi:type="structure:DataMember" name="longDerivedAttribute" dataType="_YqlAE3_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.6" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.longAttribute" identifier="false"/>
+    <attributes xsi:type="structure:DataMember" name="floatDerivedAttribute" dataType="_YqlAFn_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.4" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.floatAttribute + 2.1" identifier="false"/>
+    <attributes xsi:type="structure:DataMember" name="integerDerivedAttribute" dataType="_YqlAFH_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.5" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.integerAttribute + 7" identifier="false"/>
+    <attributes xsi:type="structure:DataMember" name="longDerivedAttribute" dataType="_YqlAE3_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.6" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.longAttribute + 3486794321" identifier="false"/>
     <attributes xsi:type="structure:DataMember" name="phoneDerivedAttribute" dataType="_YqlAGn_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.7" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.phoneAttribute" identifier="false"/>
-    <attributes xsi:type="structure:DataMember" name="stringDerivedAttribute" dataType="_YqlAEn_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.8" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.stringAttribute" identifier="false"/>
-    <attributes xsi:type="structure:DataMember" name="textDerivedAttribute" dataType="_YqlAG3_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.9" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.textAttribute" identifier="false"/>
+    <attributes xsi:type="structure:DataMember" name="stringDerivedAttribute" dataType="_YqlAEn_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.8" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.stringAttribute + &quot; concatenated&quot;" identifier="false"/>
+    <attributes xsi:type="structure:DataMember" name="textDerivedAttribute" dataType="_YqlAG3_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.9" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.textAttribute + &quot; concatenated&quot;" identifier="false"/>
     <attributes xsi:type="structure:DataMember" name="timestampDerivedAttribute" dataType="_YqlAGX_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.10" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.timestampAttribute" identifier="false"/>
-    <attributes xsi:type="structure:DataMember" name="urlDerivedAttribute" dataType="_YqlAHH_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.11" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.urlAttribute" identifier="false"/>
+    <attributes xsi:type="structure:DataMember" name="urlDerivedAttribute" dataType="_YqlAHH_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.4/@attributes.11" dataMemberType="PROPERTY" getterExpression="self.entityWithAttributes.urlAttribute + &quot;index.html&quot;" identifier="false"/>
+    <generalizations target="//@elements.1/@elements.28"/>
     <mapping target="//@elements.4"/>
   </elements>
   <elements xsi:type="structure:EntityType" name="EntityWithIndirectDerivedAttributes">
@@ -239,11 +244,13 @@
     <attributes xsi:type="structure:DataMember" name="textIndirectDerivedAttribute" dataType="_YqlAG3_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.5/@attributes.9" dataMemberType="PROPERTY" getterExpression="self.entityWithDerivedAttributes.textDerivedAttribute" identifier="false"/>
     <attributes xsi:type="structure:DataMember" name="timestampIndirectDerivedAttribute" dataType="_YqlAGX_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.5/@attributes.10" dataMemberType="PROPERTY" getterExpression="self.entityWithDerivedAttributes.timestampDerivedAttribute" identifier="false"/>
     <attributes xsi:type="structure:DataMember" name="urlIndirectDerivedAttribute" dataType="_YqlAHH_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.5/@attributes.11" dataMemberType="PROPERTY" getterExpression="self.entityWithDerivedAttributes.urlDerivedAttribute" identifier="false"/>
+    <generalizations target="//@elements.1/@elements.28"/>
     <mapping target="//@elements.5"/>
   </elements>
   <elements xsi:type="structure:EntityType" name="EntityWithCollectionDerivedAttributes">
     <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="entitiesWithAttributes" target="//@elements.2" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="false" updateable="false" deleteable="false" aggregation="false" containment="false" binding="//@elements.6/@relations.0" relationMemberType="RELATION" getterExpression=""/>
     <attributes xsi:type="structure:DataMember" name="sumOfIntegers" dataType="_YqlAFH_sEeqcnKybvBCPtQ" defaultExpression="" binding="//@elements.6/@attributes.0" dataMemberType="PROPERTY" getterExpression="self.entitiesWithAttributes!sum(entity | entity.integerAttribute)&#xA;" identifier="false"/>
+    <generalizations target="//@elements.1/@elements.28"/>
     <mapping target="//@elements.6"/>
   </elements>
 </namespace:Model>
