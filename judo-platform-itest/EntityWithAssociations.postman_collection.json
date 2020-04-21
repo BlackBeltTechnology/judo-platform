@@ -116,7 +116,7 @@
 							"});",
 							"",
 							"pm.test(\"Test requiredEndTargetEntity exists\", function () {",
-							"    pm.expect(jsonData[0]).to.include(pm.environment.get(pm.environment.get(\"requiredEndTargetEntityName\") + \" Object\"));",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"requiredEndTargetEntity Object\")));",
 							"});",
 							""
 						],
@@ -254,7 +254,7 @@
 							"});",
 							"",
 							"pm.test(\"Test requiredEndTargetEntity exists\", function () {",
-							"    pm.expect(jsonData[0]).to.include(pm.environment.get(pm.environment.get(\"requiredTargetEntityName\") + \" Object\"));",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"requiredTargetEntity Object\")));",
 							"});",
 							""
 						],
@@ -392,7 +392,7 @@
 							"});",
 							"",
 							"pm.test(\"Test containerEntity exists\", function () {",
-							"    pm.expect(jsonData[0]).to.include(pm.environment.get(pm.environment.get(\"containerEntityName\") + \" Object\"));",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"containerEntity Object\")));",
 							"});",
 							""
 						],
@@ -610,7 +610,7 @@
 							"});",
 							"",
 							"pm.test(\"Test optionalTargetEntity1 exists\", function () {",
-							"    pm.expect(jsonData[0]).to.include(pm.environment.get(pm.environment.get(\"optionalTargetEntityName1\") + \" Object\"));",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"optionalTargetEntity1 Object\")));",
 							"});",
 							"",
 							"pm.test(\"Test optionalTargetEntity2 keys\", function () {",
@@ -618,7 +618,7 @@
 							"});",
 							"",
 							"pm.test(\"Test optionalTargetEntity2 exists\", function () {",
-							"    pm.expect(jsonData[1]).to.include(pm.environment.get(pm.environment.get(\"optionalTargetEntityName2\") + \" Object\"));",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"optionalTargetEntity2 Object\")));",
 							"});"
 						],
 						"type": "text/javascript"
@@ -1145,6 +1145,301 @@
 							"value": "",
 							"disabled": true
 						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create ManyTargetEntity: manyTargetEntity1",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "d07cde5a-8efc-4109-a596-9dcdeca2e0fb",
+						"exec": [
+							"pm.environment.set(\"manyTargetEntityName1\", \"manyTargetEntity1\")"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "61c29ae6-c07f-4143-b1d2-5653d45b5063",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"manyTargetEntityName1\")+\" ID\";",
+							"var object = pm.environment.get(\"manyTargetEntityName1\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetEntityName1 Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"manyTargetEntityName1\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"entityName\": \"{{manyTargetEntityName1}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/ManyTargetEntity/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"demo_ap",
+						"ManyTargetEntity",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create ManyTargetEntity: manyTargetEntity2",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "d07cde5a-8efc-4109-a596-9dcdeca2e0fb",
+						"exec": [
+							"pm.environment.set(\"manyTargetEntityName2\", \"manyTargetEntity2\")"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "61c29ae6-c07f-4143-b1d2-5653d45b5063",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"manyTargetEntityName2\")+\" ID\";",
+							"var object = pm.environment.get(\"manyTargetEntityName2\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetEntityName2 Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"manyTargetEntityName2\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"entityName\": \"{{manyTargetEntityName2}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/ManyTargetEntity/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"demo_ap",
+						"ManyTargetEntity",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create ManyTargetEntity: manyTargetEntity3",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "d07cde5a-8efc-4109-a596-9dcdeca2e0fb",
+						"exec": [
+							"pm.environment.set(\"manyTargetEntityName3\", \"manyTargetEntity3\")"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "61c29ae6-c07f-4143-b1d2-5653d45b5063",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"manyTargetEntityName3\")+\" ID\";",
+							"var object = pm.environment.get(\"manyTargetEntityName3\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetEntityName3 Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"manyTargetEntityName3\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"entityName\": \"{{manyTargetEntityName3}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/ManyTargetEntity/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"demo_ap",
+						"ManyTargetEntity",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of ManyTargetEntity",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "5bb8e779-b7d1-4c0c-af42-591714cf8345",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "c0f6f030-1919-4605-a074-88ef227a2a31",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetEntity1 keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetEntity1 exists\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"manyTargetEntity1 Object\")));",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetEntity2 keys\", function () {",
+							"    pm.expect(jsonData[1]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetEntity2 exists\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"manyTargetEntity2 Object\")));",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetEntity3 keys\", function () {",
+							"    pm.expect(jsonData[2]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetEntity3 exists\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"manyTargetEntity3 Object\")));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/ManyTargetEntity/get",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"demo_ap",
+						"ManyTargetEntity",
+						"get"
 					]
 				}
 			},

@@ -1,1224 +1,1218 @@
 {
 	"info": {
 		"_postman_id": "577d7cf0-1f07-469f-b02e-d22a7ee8380d",
-		"name": "PostmanIntegrationTests",
+		"name": "EntityWithAttributes",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
 		{
-			"name": "entityWithAttributes",
-			"item": [
+			"name": "Create EntityWithAttributes: entityWithAttributes1",
+			"event": [
 				{
-					"name": "Create EntityWithAttributes: entityWithAttributes1",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "d1770335-ea36-43b0-bc14-4aca1cb5b5db",
-								"exec": [
-									"var response = pm.response;",
-									"var jsonData = response.json();",
-									"",
-									"var id = pm.environment.get(\"entityName\")+\" ID\";",
-									"var object = pm.environment.get(\"entityName\")+\" Object\";",
-									"",
-									"pm.environment.set(id, jsonData.__identifier);",
-									"pm.environment.set(object, jsonData);",
-									"",
-									"pm.test(\"Status code is 200\", function () {",
-									"    response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Test keys\", function () {",
-									"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
-									"});",
-									"",
-									"pm.test(\"Test Entity Name\", function () {",
-									"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
-									"});",
-									"",
-									"pm.test(\"Test boolAttribute\", function() {",
-									"   pm.expect(jsonData.boolAttribute).to.eql(pm.environment.get(\"boolAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test dateAttribute\", function() {",
-									"   pm.expect(jsonData.dateAttribute).to.eql(pm.environment.get(\"dateAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test doubleAttribute\", function() {",
-									"   pm.expect(jsonData.doubleAttribute).to.eql(pm.environment.get(\"doubleAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test emailAttribute\", function() {",
-									"   pm.expect(jsonData.emailAttribute).to.eql(pm.environment.get(\"emailAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test floatAttribute\", function() {",
-									"   pm.expect(jsonData.floatAttribute).to.eql(pm.environment.get(\"floatAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test integerAttribute\", function() {",
-									"   pm.expect(jsonData.integerAttribute).to.eql(pm.environment.get(\"integerAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test longAttribute\", function() {",
-									"   pm.expect(jsonData.longAttribute).to.eql(pm.environment.get(\"longAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test phoneAttribute\", function() {",
-									"   pm.expect(jsonData.phoneAttribute).to.eql(pm.environment.get(\"phoneAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test stringAttribute\", function() {",
-									"   pm.expect(jsonData.stringAttribute).to.eql(pm.environment.get(\"stringAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test textAttribute\", function() {",
-									"   pm.expect(jsonData.textAttribute).to.eql(pm.environment.get(\"textAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test timestampAttribute\", function() {",
-									"   pm.expect(jsonData.timestampAttribute).to.eql(pm.environment.get(\"timestampAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test urlAttribute\", function() {",
-									"   pm.expect(jsonData.urlAttribute).to.eql(pm.environment.get(\"urlAttribute\"));",
-									"});",
-									"",
-									"pm.environment.unset(\"entityName\");",
-									"pm.environment.unset(\"boolAttribute\");",
-									"pm.environment.unset(\"dateAttribute\");",
-									"pm.environment.unset(\"doubleAttribute\");",
-									"pm.environment.unset(\"emailAttribute\");",
-									"pm.environment.unset(\"floatAttribute\");",
-									"pm.environment.unset(\"integerAttribute\");",
-									"pm.environment.unset(\"longAttribute\");",
-									"pm.environment.unset(\"phoneAttribute\");",
-									"pm.environment.unset(\"stringAttribute\");",
-									"pm.environment.unset(\"textAttribute\");",
-									"pm.environment.unset(\"timestampAttribute\");",
-									"pm.environment.unset(\"urlAttribute\");"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "55d2a2a7-3834-4c4e-a43f-d2ba040383e7",
-								"exec": [
-									"pm.environment.clear();",
-									"pm.environment.set(\"entityName\", \"entityWithAttributes1\");",
-									"pm.environment.set(\"integerAttribute\", 3);",
-									"pm.environment.set(\"urlAttribute\", \"https://www.google.com/\");",
-									"pm.environment.set(\"floatAttribute\", 1.5);",
-									"pm.environment.set(\"textAttribute\", \"text\");",
-									"pm.environment.set(\"timestampAttribute\", \"2020-04-16T15:37:54.286Z\");",
-									"pm.environment.set(\"longAttribute\", 123456789012);",
-									"pm.environment.set(\"doubleAttribute\", 2.2);",
-									"pm.environment.set(\"stringAttribute\", \"string\");",
-									"pm.environment.set(\"dateAttribute\", \"2020-04-16\");",
-									"pm.environment.set(\"boolAttribute\", true);",
-									"pm.environment.set(\"emailAttribute\", \"judong@blackbelt.hu\");",
-									"pm.environment.set(\"phoneAttribute\", \"phone\");"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
+					"listen": "test",
+					"script": {
+						"id": "d1770335-ea36-43b0-bc14-4aca1cb5b5db",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"entityName\")+\" ID\";",
+							"var object = pm.environment.get(\"entityName\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
+							"});",
+							"",
+							"pm.test(\"Test boolAttribute\", function() {",
+							"   pm.expect(jsonData.boolAttribute).to.eql(pm.environment.get(\"boolAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test dateAttribute\", function() {",
+							"   pm.expect(jsonData.dateAttribute).to.eql(pm.environment.get(\"dateAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test doubleAttribute\", function() {",
+							"   pm.expect(jsonData.doubleAttribute).to.eql(pm.environment.get(\"doubleAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test emailAttribute\", function() {",
+							"   pm.expect(jsonData.emailAttribute).to.eql(pm.environment.get(\"emailAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test floatAttribute\", function() {",
+							"   pm.expect(jsonData.floatAttribute).to.eql(pm.environment.get(\"floatAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test integerAttribute\", function() {",
+							"   pm.expect(jsonData.integerAttribute).to.eql(pm.environment.get(\"integerAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test longAttribute\", function() {",
+							"   pm.expect(jsonData.longAttribute).to.eql(pm.environment.get(\"longAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test phoneAttribute\", function() {",
+							"   pm.expect(jsonData.phoneAttribute).to.eql(pm.environment.get(\"phoneAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test stringAttribute\", function() {",
+							"   pm.expect(jsonData.stringAttribute).to.eql(pm.environment.get(\"stringAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test textAttribute\", function() {",
+							"   pm.expect(jsonData.textAttribute).to.eql(pm.environment.get(\"textAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test timestampAttribute\", function() {",
+							"   pm.expect(jsonData.timestampAttribute).to.eql(pm.environment.get(\"timestampAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test urlAttribute\", function() {",
+							"   pm.expect(jsonData.urlAttribute).to.eql(pm.environment.get(\"urlAttribute\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"entityName\");",
+							"pm.environment.unset(\"boolAttribute\");",
+							"pm.environment.unset(\"dateAttribute\");",
+							"pm.environment.unset(\"doubleAttribute\");",
+							"pm.environment.unset(\"emailAttribute\");",
+							"pm.environment.unset(\"floatAttribute\");",
+							"pm.environment.unset(\"integerAttribute\");",
+							"pm.environment.unset(\"longAttribute\");",
+							"pm.environment.unset(\"phoneAttribute\");",
+							"pm.environment.unset(\"stringAttribute\");",
+							"pm.environment.unset(\"textAttribute\");",
+							"pm.environment.unset(\"timestampAttribute\");",
+							"pm.environment.unset(\"urlAttribute\");"
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"entityName\": \"{{entityName}}\",\n  \"integerAttribute\": \"{{integerAttribute}}\",\n  \"urlAttribute\": \"{{urlAttribute}}\",\n  \"floatAttribute\": \"{{floatAttribute}}\",\n  \"textAttribute\": \"{{textAttribute}}\",\n  \"timestampAttribute\": \"{{timestampAttribute}}\",\n  \"longAttribute\": \"{{longAttribute}}\",\n  \"doubleAttribute\": \"{{doubleAttribute}}\",\n  \"stringAttribute\": \"{{stringAttribute}}\",\n  \"dateAttribute\": \"{{dateAttribute}}\",\n  \"boolAttribute\": \"{{boolAttribute}}\",\n  \"emailAttribute\": \"{{emailAttribute}}\",\n  \"phoneAttribute\": \"{{phoneAttribute}}\"\n} ",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithAttributes/create",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"itest_entity_attributes",
-								"demo_ap",
-								"EntityWithAttributes",
-								"create"
-							]
-						},
-						"description": "create entity with simple attribute members of all types"
-					},
-					"response": []
+						"type": "text/javascript"
+					}
 				},
 				{
-					"name": "Create EntityWithAttributes: entityWithAttributes2",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "77b02d5f-6aba-4481-868e-cb9e70448834",
-								"exec": [
-									"pm.environment.set(\"entityName\", \"entityWithAttributes2\");",
-									"pm.environment.set(\"integerAttribute\", 7);",
-									"pm.environment.set(\"urlAttribute\", \"https://www.index.hu/\");",
-									"pm.environment.set(\"floatAttribute\", 2.5);",
-									"pm.environment.set(\"textAttribute\", \"text\");",
-									"pm.environment.set(\"timestampAttribute\", \"2020-04-16T15:37:54.286Z\");",
-									"pm.environment.set(\"longAttribute\", 567890121234);",
-									"pm.environment.set(\"doubleAttribute\", 3.7);",
-									"pm.environment.set(\"stringAttribute\", \"string2\");",
-									"pm.environment.set(\"dateAttribute\", \"2020-04-16\");",
-									"pm.environment.set(\"boolAttribute\", false);",
-									"pm.environment.set(\"emailAttribute\", \"judong@blackbelt.hu\");",
-									"pm.environment.set(\"phoneAttribute\", \"phone\");"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"id": "04d0e204-3cc3-421f-b092-ce023b7f1484",
-								"exec": [
-									"var response = pm.response;",
-									"var jsonData = response.json();",
-									"",
-									"var id = pm.environment.get(\"entityName\")+\" ID\";",
-									"var object = pm.environment.get(\"entityName\")+\" Object\";",
-									"",
-									"pm.environment.set(id, jsonData.__identifier);",
-									"pm.environment.set(object, jsonData);",
-									"",
-									"pm.test(\"Status code is 200\", function () {",
-									"    response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Test keys\", function () {",
-									"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
-									"});",
-									"",
-									"pm.test(\"Test Entity Name\", function () {",
-									"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
-									"});",
-									"",
-									"pm.test(\"Test boolAttribute\", function() {",
-									"   pm.expect(jsonData.boolAttribute).to.eql(pm.environment.get(\"boolAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test dateAttribute\", function() {",
-									"   pm.expect(jsonData.dateAttribute).to.eql(pm.environment.get(\"dateAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test doubleAttribute\", function() {",
-									"   pm.expect(jsonData.doubleAttribute).to.eql(pm.environment.get(\"doubleAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test emailAttribute\", function() {",
-									"   pm.expect(jsonData.emailAttribute).to.eql(pm.environment.get(\"emailAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test floatAttribute\", function() {",
-									"   pm.expect(jsonData.floatAttribute).to.eql(pm.environment.get(\"floatAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test integerAttribute\", function() {",
-									"   pm.expect(jsonData.integerAttribute).to.eql(pm.environment.get(\"integerAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test longAttribute\", function() {",
-									"   pm.expect(jsonData.longAttribute).to.eql(pm.environment.get(\"longAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test phoneAttribute\", function() {",
-									"   pm.expect(jsonData.phoneAttribute).to.eql(pm.environment.get(\"phoneAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test stringAttribute\", function() {",
-									"   pm.expect(jsonData.stringAttribute).to.eql(pm.environment.get(\"stringAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test textAttribute\", function() {",
-									"   pm.expect(jsonData.textAttribute).to.eql(pm.environment.get(\"textAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test timestampAttribute\", function() {",
-									"   pm.expect(jsonData.timestampAttribute).to.eql(pm.environment.get(\"timestampAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test urlAttribute\", function() {",
-									"   pm.expect(jsonData.urlAttribute).to.eql(pm.environment.get(\"urlAttribute\"));",
-									"});",
-									"",
-									"pm.environment.unset(\"entityName\");",
-									"pm.environment.unset(\"boolAttribute\");",
-									"pm.environment.unset(\"dateAttribute\");",
-									"pm.environment.unset(\"doubleAttribute\");",
-									"pm.environment.unset(\"emailAttribute\");",
-									"pm.environment.unset(\"floatAttribute\");",
-									"pm.environment.unset(\"integerAttribute\");",
-									"pm.environment.unset(\"longAttribute\");",
-									"pm.environment.unset(\"phoneAttribute\");",
-									"pm.environment.unset(\"stringAttribute\");",
-									"pm.environment.unset(\"textAttribute\");",
-									"pm.environment.unset(\"timestampAttribute\");",
-									"pm.environment.unset(\"urlAttribute\");"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
+					"listen": "prerequest",
+					"script": {
+						"id": "55d2a2a7-3834-4c4e-a43f-d2ba040383e7",
+						"exec": [
+							"pm.environment.clear();",
+							"pm.environment.set(\"entityName\", \"entityWithAttributes1\");",
+							"pm.environment.set(\"integerAttribute\", 3);",
+							"pm.environment.set(\"urlAttribute\", \"https://www.google.com/\");",
+							"pm.environment.set(\"floatAttribute\", 1.5);",
+							"pm.environment.set(\"textAttribute\", \"text\");",
+							"pm.environment.set(\"timestampAttribute\", \"2020-04-16T15:37:54.286Z\");",
+							"pm.environment.set(\"longAttribute\", 123456789012);",
+							"pm.environment.set(\"doubleAttribute\", 2.2);",
+							"pm.environment.set(\"stringAttribute\", \"string\");",
+							"pm.environment.set(\"dateAttribute\", \"2020-04-16\");",
+							"pm.environment.set(\"boolAttribute\", true);",
+							"pm.environment.set(\"emailAttribute\", \"judong@blackbelt.hu\");",
+							"pm.environment.set(\"phoneAttribute\", \"phone\");"
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"entityName\": \"{{entityName}}\",\n  \"integerAttribute\": \"{{integerAttribute}}\",\n  \"urlAttribute\": \"{{urlAttribute}}\",\n  \"floatAttribute\": \"{{floatAttribute}}\",\n  \"textAttribute\": \"{{textAttribute}}\",\n  \"timestampAttribute\": \"{{timestampAttribute}}\",\n  \"longAttribute\": \"{{longAttribute}}\",\n  \"doubleAttribute\": \"{{doubleAttribute}}\",\n  \"stringAttribute\": \"{{stringAttribute}}\",\n  \"dateAttribute\": \"{{dateAttribute}}\",\n  \"boolAttribute\": \"{{boolAttribute}}\",\n  \"emailAttribute\": \"{{emailAttribute}}\",\n  \"phoneAttribute\": \"{{phoneAttribute}}\"\n} ",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithAttributes/create",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"itest_entity_attributes",
-								"demo_ap",
-								"EntityWithAttributes",
-								"create"
-							]
-						},
-						"description": "create entity with simple attribute members of all types"
-					},
-					"response": []
-				},
-				{
-					"name": "Get list of EntityWithAttributes",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "7af32e70-789a-44c3-bd26-3f8f3917f51d",
-								"exec": [
-									"var response = pm.response;",
-									"var jsonData = response.json();",
-									"",
-									"pm.test(\"Status code is 200\", function () {",
-									"    response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Test keys #1\", function () {",
-									"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
-									"});",
-									"",
-									"pm.test(\"Test keys #2\", function () {",
-									"    pm.expect(jsonData[1]).to.include.all.keys(\"__identifier\", \"entityName\");",
-									"});",
-									"",
-									"pm.test(\"Test entityWithAttributes #1\", function () {",
-									"    pm.expect(jsonData[1]).to.include(pm.environment.get(\"entityWithAttributes1 Object\"));",
-									"});",
-									"",
-									"pm.test(\"Test entityWithAttributes #2\", function () {",
-									"    pm.expect(jsonData[0]).to.include(pm.environment.get(\"entityWithAttributes2 Object\"));",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "39cf1845-544b-4c49-ad08-7fd65ef4a989",
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithAttributes/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"itest_entity_attributes",
-								"demo_ap",
-								"EntityWithAttributes",
-								"get"
-							]
-						},
-						"description": "create entity with simple attribute members of all types"
-					},
-					"response": []
-				},
-				{
-					"name": "Create EntityWithDerivedAttributes",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "c3f3b0bf-5c8c-454e-a1f8-ef9726458e9c",
-								"exec": [
-									"pm.environment.set(\"entityWithAttributes1ID\" , pm.environment.get(\"entityWithAttributes1 ID\"));",
-									"pm.environment.set(\"entityName\" , \"entityWithDerivedAttributes\");"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"id": "f9943586-69f5-42a2-b72b-535fc135e6a1",
-								"exec": [
-									"var response = pm.response;",
-									"var jsonData = response.json();",
-									"",
-									"var id = pm.environment.get(\"entityName\")+\" ID\";",
-									"var object = pm.environment.get(\"entityName\")+\" Object\";",
-									"",
-									"pm.environment.set(id, jsonData.__identifier);",
-									"pm.environment.set(object, jsonData);",
-									"",
-									"pm.test(\"Status code is 200\", function () {",
-									"    response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Test keys\", function () {",
-									"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
-									"});",
-									"",
-									"pm.test(\"Test Entity Name\", function () {",
-									"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
-									"});",
-									"",
-									"pm.test(\"Test boolDerivedAttribute\", function() {",
-									"    pm.expect(jsonData.boolDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").boolAttribute !== false);",
-									"})",
-									"",
-									"pm.test(\"Test doubleDerivedAttribute\", function() {",
-									"    //todo: ask if valid assertion (3.4 vs 3.40...04 when checking equality)",
-									"    pm.expect(jsonData.doubleDerivedAttribute).to.be.closeTo(pm.environment.get(\"entityWithAttributes1 Object\").doubleAttribute + 1.2, 0.0001);",
-									"})",
-									"",
-									"pm.test(\"Test floatDerivedAttribute\", function() {",
-									"    pm.expect(jsonData.floatDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").floatAttribute + 2.1);",
-									"});",
-									"",
-									"pm.test(\"Test integerDerivedAttribute\", function() {",
-									"    pm.expect(jsonData.integerDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").integerAttribute + 7);",
-									"});",
-									"",
-									"pm.test(\"Test longDerivedAttribute\", function() {",
-									"    pm.expect(jsonData.longDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").longAttribute + 3486794321);",
-									"});",
-									"",
-									"pm.test(\"Test stringDerivedAttribute\", function() {",
-									"    pm.expect(jsonData.stringDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").stringAttribute + \" concatenated\");",
-									"});",
-									"",
-									"pm.test(\"Test textDerivedAttribute\", function() {",
-									"    pm.expect(jsonData.textDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").textAttribute + \" concatenated\");",
-									"});",
-									"",
-									"pm.test(\"Test urlDerivedAttribute\", function() {",
-									"    pm.expect(jsonData.urlDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").urlAttribute + \"index.html\");",
-									"});",
-									"",
-									"pm.environment.unset(\"entityName\");"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"entityWithAttributes\": {\n    \"__identifier\": \"{{entityWithAttributes1ID}}\"\n  },\n  \n  \"entityName\": \"{{entityName}}\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithDerivedAttributes/create",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"itest_entity_attributes",
-								"demo_ap",
-								"EntityWithDerivedAttributes",
-								"create"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get list of EntityWithDerivedAttributes",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "1f6f4e1b-6183-494b-934d-63dcaa61fb91",
-								"exec": [
-									"var response = pm.response;",
-									"var jsonData = response.json();",
-									"",
-									"pm.test(\"Status code is 200\", function () {",
-									"    response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Test keys\", function () {",
-									"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
-									"});",
-									"",
-									"pm.test(\"Test entityWithDerivedAttributes\", function () {",
-									"    pm.expect(jsonData[0]).to.include(pm.environment.get(\"entityWithDerivedAttributes Object\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithDerivedAttributes/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"itest_entity_attributes",
-								"demo_ap",
-								"EntityWithDerivedAttributes",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Create EntityWithIndirectDerivedAttributes",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "c3f3b0bf-5c8c-454e-a1f8-ef9726458e9c",
-								"exec": [
-									"pm.environment.set(\"entityWithDerivedAttributesID\" , pm.environment.get(\"entityWithDerivedAttributes ID\"));",
-									"pm.environment.set(\"entityName\" , \"entityWithIndirectDerivedAttributes\");"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"id": "f9943586-69f5-42a2-b72b-535fc135e6a1",
-								"exec": [
-									"var response = pm.response;",
-									"var jsonData = response.json();",
-									"",
-									"var id = pm.environment.get(\"entityName\")+\" ID\";",
-									"var object = pm.environment.get(\"entityName\")+\" Object\";",
-									"",
-									"pm.environment.set(id, jsonData.__identifier);",
-									"pm.environment.set(object, jsonData);",
-									"",
-									"pm.test(\"Status code is 200\", function () {",
-									"    response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Test keys\", function () {",
-									"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
-									"});",
-									"",
-									"pm.test(\"Test Entity Name\", function () {",
-									"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
-									"});",
-									"",
-									"pm.test(\"Test boolIndirectDerivedAttribute\", function() {",
-									"    pm.expect(jsonData.boolIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").boolDerivedAttribute !== false);",
-									"})",
-									"",
-									"pm.test(\"Test doubleIndirectDerivedAttribute\", function() {",
-									"    //todo: ask if valid assertion (3.4 vs 3.40...04 when checking equality)",
-									"    pm.expect(jsonData.doubleIndirectDerivedAttribute).to.be.closeTo(pm.environment.get(\"entityWithDerivedAttributes Object\").doubleDerivedAttribute, 0.0001);",
-									"})",
-									"",
-									"pm.test(\"Test floatIndirectDerivedAttribute\", function() {",
-									"    pm.expect(jsonData.floatIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").floatDerivedAttribute);",
-									"});",
-									"",
-									"pm.test(\"Test integerIndirectDerivedAttribute\", function() {",
-									"    pm.expect(jsonData.integerIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").integerDerivedAttribute);",
-									"});",
-									"",
-									"pm.test(\"Test longIndirectDerivedAttribute\", function() {",
-									"    pm.expect(jsonData.longIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").longDerivedAttribute);",
-									"});",
-									"",
-									"pm.test(\"Test stringIndirectDerivedAttribute\", function() {",
-									"    pm.expect(jsonData.stringIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").stringDerivedAttribute);",
-									"});",
-									"",
-									"pm.test(\"Test textIndirectDerivedAttribute\", function() {",
-									"    pm.expect(jsonData.textIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").textDerivedAttribute);",
-									"});",
-									"",
-									"pm.test(\"Test urlIndirectDerivedAttribute\", function() {",
-									"    pm.expect(jsonData.urlIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").urlDerivedAttribute);",
-									"});",
-									"",
-									"pm.environment.unset(\"entityName\");"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"type": "text",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"entityWithDerivedAttributes\": {\n    \"__identifier\": \"{{entityWithDerivedAttributesID}}\"\n  },\n  \n  \"entityName\": \"{{entityName}}\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithIndirectDerivedAttributes/create",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"itest_entity_attributes",
-								"demo_ap",
-								"EntityWithIndirectDerivedAttributes",
-								"create"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get list of EntityWithIndirectDerivedAttributes",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "1f6f4e1b-6183-494b-934d-63dcaa61fb91",
-								"exec": [
-									"var response = pm.response;",
-									"var jsonData = response.json();",
-									"",
-									"pm.test(\"Status code is 200\", function () {",
-									"    response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Test keys\", function () {",
-									"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
-									"});",
-									"",
-									"pm.test(\"Test entityWithIndirectDerivedAttributes\", function () {",
-									"    pm.expect(jsonData[0]).to.include(pm.environment.get(\"entityWithIndirectDerivedAttributes Object\"));",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithIndirectDerivedAttributes/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"itest_entity_attributes",
-								"demo_ap",
-								"EntityWithIndirectDerivedAttributes",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Create EntityWithCollectionDerivedAttributes",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "c3f3b0bf-5c8c-454e-a1f8-ef9726458e9c",
-								"exec": [
-									"pm.environment.set(\"entityWithAttributes1ID\" , pm.environment.get(\"entityWithAttributes1 ID\"));",
-									"pm.environment.set(\"entityWithAttributes2ID\" , pm.environment.get(\"entityWithAttributes2 ID\"));",
-									"pm.environment.set(\"entityName\" , \"entityWithCollectionDerivedAttributes\");"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"id": "f9943586-69f5-42a2-b72b-535fc135e6a1",
-								"exec": [
-									"var response = pm.response;",
-									"var jsonData = response.json();",
-									"",
-									"var id = pm.environment.get(\"entityName\")+\" ID\";",
-									"var object = pm.environment.get(\"entityName\")+\" Object\";",
-									"",
-									"pm.environment.set(id, jsonData.__identifier);",
-									"pm.environment.set(object, jsonData);",
-									"",
-									"pm.test(\"Status code is 200\", function () {",
-									"    response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Test keys\", function () {",
-									"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
-									"});",
-									"",
-									"pm.test(\"Test Entity Name\", function () {",
-									"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
-									"});",
-									"",
-									"pm.test(\"Test sumOfIntegers\", function() {",
-									"    pm.expect(jsonData.sumOfIntegers).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").integerAttribute + pm.environment.get(\"entityWithAttributes2 Object\").integerAttribute);",
-									"})",
-									"",
-									"pm.environment.unset(\"entityName\");"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"type": "text",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"entitiesWithAttributes\": [\n  {\n    \"__identifier\": \"{{entityWithAttributes1ID}}\"\n  },\n  {\n    \"__identifier\": \"{{entityWithAttributes2ID}}\"\n  }\n  ],\n  \n  \"entityName\": \"{{entityName}}\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithCollectionDerivedAttributes/create",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"itest_entity_attributes",
-								"demo_ap",
-								"EntityWithCollectionDerivedAttributes",
-								"create"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get list of EntityWithCollectionDerivedAttributes",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "1f6f4e1b-6183-494b-934d-63dcaa61fb91",
-								"exec": [
-									"var response = pm.response;",
-									"var jsonData = response.json();",
-									"",
-									"pm.test(\"Status code is 200\", function () {",
-									"    response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Test keys\", function () {",
-									"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
-									"});",
-									"",
-									"pm.test(\"Test entityWithCollectionDerivedAttributes\", function () {",
-									"    pm.expect(jsonData[0]).to.include(pm.environment.get(\"entityWithCollectionDerivedAttributes Object\"));",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithCollectionDerivedAttributes/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"itest_entity_attributes",
-								"demo_ap",
-								"EntityWithCollectionDerivedAttributes",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Update entityWithAttributes1.",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "d1208974-c38e-4ee5-81af-ea5ea8165c9f",
-								"exec": [
-									"pm.environment.set(\"entityWithAttributes1ID\" , pm.environment.get(\"entityWithAttributes1 ID\"));",
-									"pm.environment.set(\"entityName\", pm.environment.get(\"entityWithAttributes1 Object\").entityName);",
-									"pm.environment.set(\"updatedIntegerAttribute\", 10);",
-									"pm.environment.set(\"updatedUrlAttribute\", \"https://www.hvg.hu/\");",
-									"pm.environment.set(\"updatedFloatAttribute\", 5.5);",
-									"pm.environment.set(\"updatedTextAttribute\", \"updatedText\");",
-									"pm.environment.set(\"updatedTimestampAttribute\", \"2020-04-20T15:01:54.286Z\");",
-									"pm.environment.set(\"updatedLongAttribute\", 567890121235);",
-									"pm.environment.set(\"updatedDoubleAttribute\", 6.7);",
-									"pm.environment.set(\"updatedStringAttribute\", \"updatedString\");",
-									"pm.environment.set(\"updatedDateAttribute\", \"2020-04-20\");",
-									"pm.environment.set(\"updatedBoolAttribute\", true);",
-									"pm.environment.set(\"updatedEmailAttribute\", \"updated@blackbelt.hu\");",
-									"pm.environment.set(\"updatedPhoneAttribute\", \"updated\");"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"id": "cb56737b-494a-4922-a331-4ab874ee3868",
-								"exec": [
-									"var response = pm.response;",
-									"var jsonData = response.json();",
-									"",
-									"var id = pm.environment.get(\"entityName\")+\" ID\";",
-									"var object = pm.environment.get(\"entityName\")+\" Object\";",
-									"",
-									"pm.environment.set(id, jsonData.__identifier);",
-									"pm.environment.set(object, jsonData);",
-									"",
-									"pm.test(\"Status code is 200\", function () {",
-									"    response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Test keys\", function () {",
-									"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
-									"});",
-									"",
-									"pm.test(\"Test Entity Name\", function () {",
-									"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
-									"});",
-									"",
-									"pm.test(\"Test updatedBoolAttribute\", function() {",
-									"   pm.expect(jsonData.boolAttribute).to.eql(pm.environment.get(\"updatedBoolAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test updatedDateAttribute\", function() {",
-									"   pm.expect(jsonData.dateAttribute).to.eql(pm.environment.get(\"updatedDateAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test updatedDoubleAttribute\", function() {",
-									"   pm.expect(jsonData.doubleAttribute).to.eql(pm.environment.get(\"updatedDoubleAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test updatedEmailAttribute\", function() {",
-									"   pm.expect(jsonData.emailAttribute).to.eql(pm.environment.get(\"updatedEmailAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test updatedFloatAttribute\", function() {",
-									"   pm.expect(jsonData.floatAttribute).to.eql(pm.environment.get(\"updatedFloatAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test updatedIntegerAttribute\", function() {",
-									"   pm.expect(jsonData.integerAttribute).to.eql(pm.environment.get(\"updatedIntegerAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test updatedLongAttribute\", function() {",
-									"   pm.expect(jsonData.longAttribute).to.eql(pm.environment.get(\"updatedLongAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test updatedPhoneAttribute\", function() {",
-									"   pm.expect(jsonData.phoneAttribute).to.eql(pm.environment.get(\"updatedPhoneAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test updatedStringAttribute\", function() {",
-									"   pm.expect(jsonData.stringAttribute).to.eql(pm.environment.get(\"updatedStringAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test updatedTextAttribute\", function() {",
-									"   pm.expect(jsonData.textAttribute).to.eql(pm.environment.get(\"updatedTextAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test updatedTimestampAttribute\", function() {",
-									"   pm.expect(jsonData.timestampAttribute).to.eql(pm.environment.get(\"updatedTimestampAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Test updatedUrlAttribute\", function() {",
-									"   pm.expect(jsonData.urlAttribute).to.eql(pm.environment.get(\"updatedUrlAttribute\"));",
-									"});",
-									"",
-									"pm.environment.unset(\"entityName\");",
-									"pm.environment.unset(\"updatedBoolAttribute\");",
-									"pm.environment.unset(\"updatedDateAttribute\");",
-									"pm.environment.unset(\"updatedDoubleAttribute\");",
-									"pm.environment.unset(\"updatedEmailAttribute\");",
-									"pm.environment.unset(\"updatedFloatAttribute\");",
-									"pm.environment.unset(\"updatedIntegerAttribute\");",
-									"pm.environment.unset(\"updatedLongAttribute\");",
-									"pm.environment.unset(\"updatedPhoneAttribute\");",
-									"pm.environment.unset(\"updatedStringAttribute\");",
-									"pm.environment.unset(\"updatedTextAttribute\");",
-									"pm.environment.unset(\"updatedTimestampAttribute\");",
-									"pm.environment.unset(\"updatedUrlAttribute\");"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"__identifier\": \"{{entityWithAttributes1ID}}\",\n  \"entityName\": \"{{entityName}}\",\n  \"integerAttribute\": \"{{updatedIntegerAttribute}}\",\n  \"urlAttribute\": \"{{updatedUrlAttribute}}\",\n  \"floatAttribute\": \"{{updatedFloatAttribute}}\",\n  \"textAttribute\": \"{{updatedTextAttribute}}\",\n  \"timestampAttribute\": \"{{updatedTimestampAttribute}}\",\n  \"longAttribute\": \"{{updatedLongAttribute}}\",\n  \"doubleAttribute\": \"{{updatedDoubleAttribute}}\",\n  \"stringAttribute\": \"{{updatedStringAttribute}}\",\n  \"dateAttribute\": \"{{updatedDateAttribute}}\",\n  \"boolAttribute\": \"{{updatedBoolAttribute}}\",\n  \"emailAttribute\": \"{{updatedEmailAttribute}}\",\n  \"phoneAttribute\": \"{{updatedPhoneAttribute}}\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithAttributes/update",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"itest_entity_attributes",
-								"demo_ap",
-								"EntityWithAttributes",
-								"update"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get list of EntityWithCollectionDerivedAttributes after entityWithAttributes1 update",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "1f6f4e1b-6183-494b-934d-63dcaa61fb91",
-								"exec": [
-									"var response = pm.response;",
-									"var jsonData = response.json();",
-									"",
-									"pm.test(\"Status code is 200\", function () {",
-									"    response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Test keys\", function () {",
-									"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
-									"});",
-									"",
-									"pm.test(\"Test entityWithCollectionDerivedAttributes\", function () {",
-									"    pm.expect(jsonData[0].sumOfIntegers).to.eql(17);",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithCollectionDerivedAttributes/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"itest_entity_attributes",
-								"demo_ap",
-								"EntityWithCollectionDerivedAttributes",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Delete entityWithAttributes2",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "7f5589fe-ca7d-4b94-854b-6d476f4fbc39",
-								"exec": [
-									"pm.environment.set(\"entityWithAttributes2ID\", pm.environment.get(\"entityWithAttributes2 ID\"));"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"id": "c434aede-644d-4365-baa6-0dc6e9c5b722",
-								"exec": [
-									"var response = pm.response;",
-									"",
-									"pm.test(\"Status code is 200\", function () {",
-									"    response.to.have.status(200);",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n\t\"__identifier\": \"{{entityWithAttributes2ID}}\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithAttributes/delete",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"itest_entity_attributes",
-								"demo_ap",
-								"EntityWithAttributes",
-								"delete"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get list of EntityWithAttributes after entityWithAttributes2 delete",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "7af32e70-789a-44c3-bd26-3f8f3917f51d",
-								"exec": [
-									"var response = pm.response;",
-									"var jsonData = response.json();",
-									"",
-									"pm.test(\"Status code is 200\", function () {",
-									"    response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Test keys #1\", function () {",
-									"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
-									"});",
-									"",
-									"pm.test(\"Test entityWithAttributes #1\", function () {",
-									"    pm.expect(jsonData[0]).to.include(pm.environment.get(\"entityWithAttributes1 Object\"));",
-									"});",
-									"",
-									"pm.test(\"Test json array length after deletion\", function() {",
-									"    pm.expect(jsonData.length).to.eql(1);",
-									"})"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "39cf1845-544b-4c49-ad08-7fd65ef4a989",
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithAttributes/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"itest_entity_attributes",
-								"demo_ap",
-								"EntityWithAttributes",
-								"get"
-							]
-						},
-						"description": "create entity with simple attribute members of all types"
-					},
-					"response": []
-				},
-				{
-					"name": "Get list of EntityWithCollectionDerivedAttributes after entityWithAttributes2 delete Copy",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "1f6f4e1b-6183-494b-934d-63dcaa61fb91",
-								"exec": [
-									"var response = pm.response;",
-									"var jsonData = response.json();",
-									"",
-									"pm.test(\"Status code is 200\", function () {",
-									"    response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Test keys\", function () {",
-									"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
-									"});",
-									"",
-									"pm.test(\"Test entityWithCollectionDerivedAttributes\", function () {",
-									"    pm.expect(jsonData[0].sumOfIntegers).to.eql(10);",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithCollectionDerivedAttributes/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"itest_entity_attributes",
-								"demo_ap",
-								"EntityWithCollectionDerivedAttributes",
-								"get"
-							]
-						}
-					},
-					"response": []
+						"type": "text/javascript"
+					}
 				}
 			],
-			"protocolProfileBehavior": {}
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"entityName\": \"{{entityName}}\",\n  \"integerAttribute\": \"{{integerAttribute}}\",\n  \"urlAttribute\": \"{{urlAttribute}}\",\n  \"floatAttribute\": \"{{floatAttribute}}\",\n  \"textAttribute\": \"{{textAttribute}}\",\n  \"timestampAttribute\": \"{{timestampAttribute}}\",\n  \"longAttribute\": \"{{longAttribute}}\",\n  \"doubleAttribute\": \"{{doubleAttribute}}\",\n  \"stringAttribute\": \"{{stringAttribute}}\",\n  \"dateAttribute\": \"{{dateAttribute}}\",\n  \"boolAttribute\": \"{{boolAttribute}}\",\n  \"emailAttribute\": \"{{emailAttribute}}\",\n  \"phoneAttribute\": \"{{phoneAttribute}}\"\n} ",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithAttributes/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"itest_entity_attributes",
+						"demo_ap",
+						"EntityWithAttributes",
+						"create"
+					]
+				},
+				"description": "create entity with simple attribute members of all types"
+			},
+			"response": []
+		},
+		{
+			"name": "Create EntityWithAttributes: entityWithAttributes2",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "77b02d5f-6aba-4481-868e-cb9e70448834",
+						"exec": [
+							"pm.environment.set(\"entityName\", \"entityWithAttributes2\");",
+							"pm.environment.set(\"integerAttribute\", 7);",
+							"pm.environment.set(\"urlAttribute\", \"https://www.index.hu/\");",
+							"pm.environment.set(\"floatAttribute\", 2.5);",
+							"pm.environment.set(\"textAttribute\", \"text\");",
+							"pm.environment.set(\"timestampAttribute\", \"2020-04-16T15:37:54.286Z\");",
+							"pm.environment.set(\"longAttribute\", 567890121234);",
+							"pm.environment.set(\"doubleAttribute\", 3.7);",
+							"pm.environment.set(\"stringAttribute\", \"string2\");",
+							"pm.environment.set(\"dateAttribute\", \"2020-04-16\");",
+							"pm.environment.set(\"boolAttribute\", false);",
+							"pm.environment.set(\"emailAttribute\", \"judong@blackbelt.hu\");",
+							"pm.environment.set(\"phoneAttribute\", \"phone\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "04d0e204-3cc3-421f-b092-ce023b7f1484",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"entityName\")+\" ID\";",
+							"var object = pm.environment.get(\"entityName\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
+							"});",
+							"",
+							"pm.test(\"Test boolAttribute\", function() {",
+							"   pm.expect(jsonData.boolAttribute).to.eql(pm.environment.get(\"boolAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test dateAttribute\", function() {",
+							"   pm.expect(jsonData.dateAttribute).to.eql(pm.environment.get(\"dateAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test doubleAttribute\", function() {",
+							"   pm.expect(jsonData.doubleAttribute).to.eql(pm.environment.get(\"doubleAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test emailAttribute\", function() {",
+							"   pm.expect(jsonData.emailAttribute).to.eql(pm.environment.get(\"emailAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test floatAttribute\", function() {",
+							"   pm.expect(jsonData.floatAttribute).to.eql(pm.environment.get(\"floatAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test integerAttribute\", function() {",
+							"   pm.expect(jsonData.integerAttribute).to.eql(pm.environment.get(\"integerAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test longAttribute\", function() {",
+							"   pm.expect(jsonData.longAttribute).to.eql(pm.environment.get(\"longAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test phoneAttribute\", function() {",
+							"   pm.expect(jsonData.phoneAttribute).to.eql(pm.environment.get(\"phoneAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test stringAttribute\", function() {",
+							"   pm.expect(jsonData.stringAttribute).to.eql(pm.environment.get(\"stringAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test textAttribute\", function() {",
+							"   pm.expect(jsonData.textAttribute).to.eql(pm.environment.get(\"textAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test timestampAttribute\", function() {",
+							"   pm.expect(jsonData.timestampAttribute).to.eql(pm.environment.get(\"timestampAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test urlAttribute\", function() {",
+							"   pm.expect(jsonData.urlAttribute).to.eql(pm.environment.get(\"urlAttribute\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"entityName\");",
+							"pm.environment.unset(\"boolAttribute\");",
+							"pm.environment.unset(\"dateAttribute\");",
+							"pm.environment.unset(\"doubleAttribute\");",
+							"pm.environment.unset(\"emailAttribute\");",
+							"pm.environment.unset(\"floatAttribute\");",
+							"pm.environment.unset(\"integerAttribute\");",
+							"pm.environment.unset(\"longAttribute\");",
+							"pm.environment.unset(\"phoneAttribute\");",
+							"pm.environment.unset(\"stringAttribute\");",
+							"pm.environment.unset(\"textAttribute\");",
+							"pm.environment.unset(\"timestampAttribute\");",
+							"pm.environment.unset(\"urlAttribute\");"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"entityName\": \"{{entityName}}\",\n  \"integerAttribute\": \"{{integerAttribute}}\",\n  \"urlAttribute\": \"{{urlAttribute}}\",\n  \"floatAttribute\": \"{{floatAttribute}}\",\n  \"textAttribute\": \"{{textAttribute}}\",\n  \"timestampAttribute\": \"{{timestampAttribute}}\",\n  \"longAttribute\": \"{{longAttribute}}\",\n  \"doubleAttribute\": \"{{doubleAttribute}}\",\n  \"stringAttribute\": \"{{stringAttribute}}\",\n  \"dateAttribute\": \"{{dateAttribute}}\",\n  \"boolAttribute\": \"{{boolAttribute}}\",\n  \"emailAttribute\": \"{{emailAttribute}}\",\n  \"phoneAttribute\": \"{{phoneAttribute}}\"\n} ",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithAttributes/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"itest_entity_attributes",
+						"demo_ap",
+						"EntityWithAttributes",
+						"create"
+					]
+				},
+				"description": "create entity with simple attribute members of all types"
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of EntityWithAttributes",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "7af32e70-789a-44c3-bd26-3f8f3917f51d",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys #1\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test keys #2\", function () {",
+							"    pm.expect(jsonData[1]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityWithAttributes #1\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"entityWithAttributes1 Object\")));",
+							"});",
+							"",
+							"pm.test(\"Test entityWithAttributes #2\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"entityWithAttributes2 Object\")));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "39cf1845-544b-4c49-ad08-7fd65ef4a989",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithAttributes/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"itest_entity_attributes",
+						"demo_ap",
+						"EntityWithAttributes",
+						"get"
+					]
+				},
+				"description": "create entity with simple attribute members of all types"
+			},
+			"response": []
+		},
+		{
+			"name": "Create EntityWithDerivedAttributes",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "c3f3b0bf-5c8c-454e-a1f8-ef9726458e9c",
+						"exec": [
+							"pm.environment.set(\"entityWithAttributes1ID\" , pm.environment.get(\"entityWithAttributes1 ID\"));",
+							"pm.environment.set(\"entityName\" , \"entityWithDerivedAttributes\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "f9943586-69f5-42a2-b72b-535fc135e6a1",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"entityName\")+\" ID\";",
+							"var object = pm.environment.get(\"entityName\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
+							"});",
+							"",
+							"pm.test(\"Test boolDerivedAttribute\", function() {",
+							"    pm.expect(jsonData.boolDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").boolAttribute !== false);",
+							"})",
+							"",
+							"pm.test(\"Test doubleDerivedAttribute\", function() {",
+							"    //todo: ask if valid assertion (3.4 vs 3.40...04 when checking equality)",
+							"    pm.expect(jsonData.doubleDerivedAttribute).to.be.closeTo(pm.environment.get(\"entityWithAttributes1 Object\").doubleAttribute + 1.2, 0.0001);",
+							"})",
+							"",
+							"pm.test(\"Test floatDerivedAttribute\", function() {",
+							"    pm.expect(jsonData.floatDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").floatAttribute + 2.1);",
+							"});",
+							"",
+							"pm.test(\"Test integerDerivedAttribute\", function() {",
+							"    pm.expect(jsonData.integerDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").integerAttribute + 7);",
+							"});",
+							"",
+							"pm.test(\"Test longDerivedAttribute\", function() {",
+							"    pm.expect(jsonData.longDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").longAttribute + 3486794321);",
+							"});",
+							"",
+							"pm.test(\"Test stringDerivedAttribute\", function() {",
+							"    pm.expect(jsonData.stringDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").stringAttribute + \" concatenated\");",
+							"});",
+							"",
+							"pm.test(\"Test textDerivedAttribute\", function() {",
+							"    pm.expect(jsonData.textDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").textAttribute + \" concatenated\");",
+							"});",
+							"",
+							"pm.test(\"Test urlDerivedAttribute\", function() {",
+							"    pm.expect(jsonData.urlDerivedAttribute).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").urlAttribute + \"index.html\");",
+							"});",
+							"",
+							"pm.environment.unset(\"entityName\");"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"entityWithAttributes\": {\n    \"__identifier\": \"{{entityWithAttributes1ID}}\"\n  },\n  \n  \"entityName\": \"{{entityName}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithDerivedAttributes/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"itest_entity_attributes",
+						"demo_ap",
+						"EntityWithDerivedAttributes",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of EntityWithDerivedAttributes",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "1f6f4e1b-6183-494b-934d-63dcaa61fb91",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityWithDerivedAttributes\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"entityWithDerivedAttributes Object\")));",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithDerivedAttributes/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"itest_entity_attributes",
+						"demo_ap",
+						"EntityWithDerivedAttributes",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create EntityWithIndirectDerivedAttributes",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "c3f3b0bf-5c8c-454e-a1f8-ef9726458e9c",
+						"exec": [
+							"pm.environment.set(\"entityWithDerivedAttributesID\" , pm.environment.get(\"entityWithDerivedAttributes ID\"));",
+							"pm.environment.set(\"entityName\" , \"entityWithIndirectDerivedAttributes\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "f9943586-69f5-42a2-b72b-535fc135e6a1",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"entityName\")+\" ID\";",
+							"var object = pm.environment.get(\"entityName\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
+							"});",
+							"",
+							"pm.test(\"Test boolIndirectDerivedAttribute\", function() {",
+							"    pm.expect(jsonData.boolIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").boolDerivedAttribute !== false);",
+							"})",
+							"",
+							"pm.test(\"Test doubleIndirectDerivedAttribute\", function() {",
+							"    //todo: ask if valid assertion (3.4 vs 3.40...04 when checking equality)",
+							"    pm.expect(jsonData.doubleIndirectDerivedAttribute).to.be.closeTo(pm.environment.get(\"entityWithDerivedAttributes Object\").doubleDerivedAttribute, 0.0001);",
+							"})",
+							"",
+							"pm.test(\"Test floatIndirectDerivedAttribute\", function() {",
+							"    pm.expect(jsonData.floatIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").floatDerivedAttribute);",
+							"});",
+							"",
+							"pm.test(\"Test integerIndirectDerivedAttribute\", function() {",
+							"    pm.expect(jsonData.integerIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").integerDerivedAttribute);",
+							"});",
+							"",
+							"pm.test(\"Test longIndirectDerivedAttribute\", function() {",
+							"    pm.expect(jsonData.longIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").longDerivedAttribute);",
+							"});",
+							"",
+							"pm.test(\"Test stringIndirectDerivedAttribute\", function() {",
+							"    pm.expect(jsonData.stringIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").stringDerivedAttribute);",
+							"});",
+							"",
+							"pm.test(\"Test textIndirectDerivedAttribute\", function() {",
+							"    pm.expect(jsonData.textIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").textDerivedAttribute);",
+							"});",
+							"",
+							"pm.test(\"Test urlIndirectDerivedAttribute\", function() {",
+							"    pm.expect(jsonData.urlIndirectDerivedAttribute).to.eql(pm.environment.get(\"entityWithDerivedAttributes Object\").urlDerivedAttribute);",
+							"});",
+							"",
+							"pm.environment.unset(\"entityName\");"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"entityWithDerivedAttributes\": {\n    \"__identifier\": \"{{entityWithDerivedAttributesID}}\"\n  },\n  \n  \"entityName\": \"{{entityName}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithIndirectDerivedAttributes/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"itest_entity_attributes",
+						"demo_ap",
+						"EntityWithIndirectDerivedAttributes",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of EntityWithIndirectDerivedAttributes",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "1f6f4e1b-6183-494b-934d-63dcaa61fb91",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityWithIndirectDerivedAttributes\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"entityWithIndirectDerivedAttributes Object\")));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithIndirectDerivedAttributes/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"itest_entity_attributes",
+						"demo_ap",
+						"EntityWithIndirectDerivedAttributes",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create EntityWithCollectionDerivedAttributes",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "c3f3b0bf-5c8c-454e-a1f8-ef9726458e9c",
+						"exec": [
+							"pm.environment.set(\"entityWithAttributes1ID\" , pm.environment.get(\"entityWithAttributes1 ID\"));",
+							"pm.environment.set(\"entityWithAttributes2ID\" , pm.environment.get(\"entityWithAttributes2 ID\"));",
+							"pm.environment.set(\"entityName\" , \"entityWithCollectionDerivedAttributes\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "f9943586-69f5-42a2-b72b-535fc135e6a1",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"entityName\")+\" ID\";",
+							"var object = pm.environment.get(\"entityName\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
+							"});",
+							"",
+							"pm.test(\"Test sumOfIntegers\", function() {",
+							"    pm.expect(jsonData.sumOfIntegers).to.eql(pm.environment.get(\"entityWithAttributes1 Object\").integerAttribute + pm.environment.get(\"entityWithAttributes2 Object\").integerAttribute);",
+							"})",
+							"",
+							"pm.environment.unset(\"entityName\");"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"entitiesWithAttributes\": [\n  {\n    \"__identifier\": \"{{entityWithAttributes1ID}}\"\n  },\n  {\n    \"__identifier\": \"{{entityWithAttributes2ID}}\"\n  }\n  ],\n  \n  \"entityName\": \"{{entityName}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithCollectionDerivedAttributes/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"itest_entity_attributes",
+						"demo_ap",
+						"EntityWithCollectionDerivedAttributes",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of EntityWithCollectionDerivedAttributes",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "1f6f4e1b-6183-494b-934d-63dcaa61fb91",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityWithCollectionDerivedAttributes\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"entityWithCollectionDerivedAttributes Object\")));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithCollectionDerivedAttributes/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"itest_entity_attributes",
+						"demo_ap",
+						"EntityWithCollectionDerivedAttributes",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update entityWithAttributes1.",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "d1208974-c38e-4ee5-81af-ea5ea8165c9f",
+						"exec": [
+							"pm.environment.set(\"entityWithAttributes1ID\" , pm.environment.get(\"entityWithAttributes1 ID\"));",
+							"pm.environment.set(\"entityName\", pm.environment.get(\"entityWithAttributes1 Object\").entityName);",
+							"pm.environment.set(\"updatedIntegerAttribute\", 10);",
+							"pm.environment.set(\"updatedUrlAttribute\", \"https://www.hvg.hu/\");",
+							"pm.environment.set(\"updatedFloatAttribute\", 5.5);",
+							"pm.environment.set(\"updatedTextAttribute\", \"updatedText\");",
+							"pm.environment.set(\"updatedTimestampAttribute\", \"2020-04-20T15:01:54.286Z\");",
+							"pm.environment.set(\"updatedLongAttribute\", 567890121235);",
+							"pm.environment.set(\"updatedDoubleAttribute\", 6.7);",
+							"pm.environment.set(\"updatedStringAttribute\", \"updatedString\");",
+							"pm.environment.set(\"updatedDateAttribute\", \"2020-04-20\");",
+							"pm.environment.set(\"updatedBoolAttribute\", true);",
+							"pm.environment.set(\"updatedEmailAttribute\", \"updated@blackbelt.hu\");",
+							"pm.environment.set(\"updatedPhoneAttribute\", \"updated\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "cb56737b-494a-4922-a331-4ab874ee3868",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"entityName\")+\" ID\";",
+							"var object = pm.environment.get(\"entityName\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityName\"));",
+							"});",
+							"",
+							"pm.test(\"Test updatedBoolAttribute\", function() {",
+							"   pm.expect(jsonData.boolAttribute).to.eql(pm.environment.get(\"updatedBoolAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test updatedDateAttribute\", function() {",
+							"   pm.expect(jsonData.dateAttribute).to.eql(pm.environment.get(\"updatedDateAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test updatedDoubleAttribute\", function() {",
+							"   pm.expect(jsonData.doubleAttribute).to.eql(pm.environment.get(\"updatedDoubleAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test updatedEmailAttribute\", function() {",
+							"   pm.expect(jsonData.emailAttribute).to.eql(pm.environment.get(\"updatedEmailAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test updatedFloatAttribute\", function() {",
+							"   pm.expect(jsonData.floatAttribute).to.eql(pm.environment.get(\"updatedFloatAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test updatedIntegerAttribute\", function() {",
+							"   pm.expect(jsonData.integerAttribute).to.eql(pm.environment.get(\"updatedIntegerAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test updatedLongAttribute\", function() {",
+							"   pm.expect(jsonData.longAttribute).to.eql(pm.environment.get(\"updatedLongAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test updatedPhoneAttribute\", function() {",
+							"   pm.expect(jsonData.phoneAttribute).to.eql(pm.environment.get(\"updatedPhoneAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test updatedStringAttribute\", function() {",
+							"   pm.expect(jsonData.stringAttribute).to.eql(pm.environment.get(\"updatedStringAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test updatedTextAttribute\", function() {",
+							"   pm.expect(jsonData.textAttribute).to.eql(pm.environment.get(\"updatedTextAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test updatedTimestampAttribute\", function() {",
+							"   pm.expect(jsonData.timestampAttribute).to.eql(pm.environment.get(\"updatedTimestampAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test updatedUrlAttribute\", function() {",
+							"   pm.expect(jsonData.urlAttribute).to.eql(pm.environment.get(\"updatedUrlAttribute\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"entityName\");",
+							"pm.environment.unset(\"updatedBoolAttribute\");",
+							"pm.environment.unset(\"updatedDateAttribute\");",
+							"pm.environment.unset(\"updatedDoubleAttribute\");",
+							"pm.environment.unset(\"updatedEmailAttribute\");",
+							"pm.environment.unset(\"updatedFloatAttribute\");",
+							"pm.environment.unset(\"updatedIntegerAttribute\");",
+							"pm.environment.unset(\"updatedLongAttribute\");",
+							"pm.environment.unset(\"updatedPhoneAttribute\");",
+							"pm.environment.unset(\"updatedStringAttribute\");",
+							"pm.environment.unset(\"updatedTextAttribute\");",
+							"pm.environment.unset(\"updatedTimestampAttribute\");",
+							"pm.environment.unset(\"updatedUrlAttribute\");"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"__identifier\": \"{{entityWithAttributes1ID}}\",\n  \"entityName\": \"{{entityName}}\",\n  \"integerAttribute\": \"{{updatedIntegerAttribute}}\",\n  \"urlAttribute\": \"{{updatedUrlAttribute}}\",\n  \"floatAttribute\": \"{{updatedFloatAttribute}}\",\n  \"textAttribute\": \"{{updatedTextAttribute}}\",\n  \"timestampAttribute\": \"{{updatedTimestampAttribute}}\",\n  \"longAttribute\": \"{{updatedLongAttribute}}\",\n  \"doubleAttribute\": \"{{updatedDoubleAttribute}}\",\n  \"stringAttribute\": \"{{updatedStringAttribute}}\",\n  \"dateAttribute\": \"{{updatedDateAttribute}}\",\n  \"boolAttribute\": \"{{updatedBoolAttribute}}\",\n  \"emailAttribute\": \"{{updatedEmailAttribute}}\",\n  \"phoneAttribute\": \"{{updatedPhoneAttribute}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithAttributes/update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"itest_entity_attributes",
+						"demo_ap",
+						"EntityWithAttributes",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of EntityWithCollectionDerivedAttributes after entityWithAttributes1 update",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "1f6f4e1b-6183-494b-934d-63dcaa61fb91",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityWithCollectionDerivedAttributes\", function () {",
+							"    pm.expect(jsonData[0].sumOfIntegers).to.eql(17);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithCollectionDerivedAttributes/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"itest_entity_attributes",
+						"demo_ap",
+						"EntityWithCollectionDerivedAttributes",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete entityWithAttributes2",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "7f5589fe-ca7d-4b94-854b-6d476f4fbc39",
+						"exec": [
+							"pm.environment.set(\"entityWithAttributes2ID\", pm.environment.get(\"entityWithAttributes2 ID\"));"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "c434aede-644d-4365-baa6-0dc6e9c5b722",
+						"exec": [
+							"var response = pm.response;",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"__identifier\": \"{{entityWithAttributes2ID}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithAttributes/delete",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"itest_entity_attributes",
+						"demo_ap",
+						"EntityWithAttributes",
+						"delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of EntityWithAttributes after entityWithAttributes2 delete",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "7af32e70-789a-44c3-bd26-3f8f3917f51d",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys #1\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityWithAttributes #1\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"entityWithAttributes1 Object\")));",
+							"});",
+							"",
+							"pm.test(\"Test json array length after deletion\", function() {",
+							"    pm.expect(jsonData.length).to.eql(1);",
+							"})"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "39cf1845-544b-4c49-ad08-7fd65ef4a989",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithAttributes/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"itest_entity_attributes",
+						"demo_ap",
+						"EntityWithAttributes",
+						"get"
+					]
+				},
+				"description": "create entity with simple attribute members of all types"
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of EntityWithCollectionDerivedAttributes after entityWithAttributes2 delete Copy",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "1f6f4e1b-6183-494b-934d-63dcaa61fb91",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityWithCollectionDerivedAttributes\", function () {",
+							"    pm.expect(jsonData[0].sumOfIntegers).to.eql(10);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/itest_entity_attributes/demo_ap/EntityWithCollectionDerivedAttributes/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"itest_entity_attributes",
+						"demo_ap",
+						"EntityWithCollectionDerivedAttributes",
+						"get"
+					]
+				}
+			},
+			"response": []
 		}
 	],
 	"protocolProfileBehavior": {}
