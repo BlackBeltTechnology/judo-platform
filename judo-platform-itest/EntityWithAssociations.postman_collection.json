@@ -1,0 +1,311 @@
+{
+	"info": {
+		"_postman_id": "3a8e9ba2-41ed-4703-aeb9-f4805cd124da",
+		"name": "EntityWithAssociations",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create RequiredEndTargetEntity: requiredEndTargetEntity",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "111bb81d-64dc-468b-956d-494b30bf12d4",
+						"exec": [
+							"pm.environment.clear();",
+							"pm.environment.set(\"requiredEndTargetEntityName\", \"requiredEndTargetEntity\")"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "cc156f5b-12d0-4e4f-84a0-2a05b4ea70ed",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"requiredEndTargetEntityName\")+\" ID\";",
+							"var object = pm.environment.get(\"requiredEndTargetEntityName\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"requiredEndTargetEntityName\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"entityName\": \"{{requiredEndTargetEntityName}}\"\n}"
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_with_associations/demo_ap/RequiredEndTargetEntity/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_with_associations",
+						"demo_ap",
+						"RequiredEndTargetEntity",
+						"create"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": null,
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of RequiredEndTargetEntity",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "5bb8e779-b7d1-4c0c-af42-591714cf8345",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "c0f6f030-1919-4605-a074-88ef227a2a31",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys #1\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test requiredEndTargetEntity exists\", function () {",
+							"    pm.expect(jsonData[0]).to.include(pm.environment.get(pm.environment.get(\"requiredEndTargetEntityName\") + \" Object\"));",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8181/api/entity_with_associations/demo_ap/RequiredEndTargetEntity/get",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_with_associations",
+						"demo_ap",
+						"RequiredEndTargetEntity",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create RequiredTargetEntity: requiredTargetEntity",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "111bb81d-64dc-468b-956d-494b30bf12d4",
+						"exec": [
+							"pm.environment.set(\"requiredTargetEntityName\", \"requiredTargetEntity\")",
+							"pm.environment.set(\"requiredEndTargetEntityID\", pm.environment.get(\"requiredEndTargetEntity ID\"));"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "cc156f5b-12d0-4e4f-84a0-2a05b4ea70ed",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"requiredTargetEntityName\")+\" ID\";",
+							"var object = pm.environment.get(\"requiredTargetEntityName\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test identifiers existing\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"requiredTargetEntityName\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requiredEndTargetEntity\": {\n    \"__identifier\": \"{{requiredEndTargetEntityID}}\"\n  },\n  \"entityName\": \"{{requiredTargetEntityName}}\"\n}"
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_with_associations/demo_ap/RequiredTargetEntity/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_with_associations",
+						"demo_ap",
+						"RequiredTargetEntity",
+						"create"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": null,
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create ContainerEntity: containerEntity1",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "111bb81d-64dc-468b-956d-494b30bf12d4",
+						"exec": [
+							"pm.environment.set(\"containerEntityName1\", \"containerEntity1\")",
+							"pm.environment.set(\"requiredTargetEntityID\", pm.environment.get(\"requiredTargetEntity ID\"));"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "cc156f5b-12d0-4e4f-84a0-2a05b4ea70ed",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"containerEntityName1\")+\" ID\";",
+							"var object = pm.environment.get(\"containerEntityName1\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"containerEntityName1\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requiredTargetEntity\": {\n    \"__identifier\": \"{{requiredTargetEntityID}}\"\n  },\n  \"entityName\": \"{{containerEntityName1}}\"\n}"
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_with_associations/demo_ap/ContainerEntity/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_with_associations",
+						"demo_ap",
+						"ContainerEntity",
+						"create"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": null,
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"protocolProfileBehavior": {}
+}
