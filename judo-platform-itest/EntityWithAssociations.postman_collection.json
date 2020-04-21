@@ -37,7 +37,7 @@
 							"    response.to.have.status(200);",
 							"});",
 							"",
-							"pm.test(\"Test keys\", function () {",
+							"pm.test(\"Test requiredEndTargetEntity keys\", function () {",
 							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
 							"});",
 							"",
@@ -63,14 +63,14 @@
 					"raw": "{\n  \"entityName\": \"{{requiredEndTargetEntityName}}\"\n}"
 				},
 				"url": {
-					"raw": "localhost:8181/api/entity_with_associations/demo_ap/RequiredEndTargetEntity/create",
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/RequiredEndTargetEntity/create",
 					"host": [
 						"localhost"
 					],
 					"port": "8181",
 					"path": [
 						"api",
-						"entity_with_associations",
+						"entity_uniassoc_cardinality",
 						"demo_ap",
 						"RequiredEndTargetEntity",
 						"create"
@@ -111,7 +111,7 @@
 							"    response.to.have.status(200);",
 							"});",
 							"",
-							"pm.test(\"Test keys #1\", function () {",
+							"pm.test(\"Test requiredEndTargetEntity keys\", function () {",
 							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
 							"});",
 							"",
@@ -128,14 +128,14 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "localhost:8181/api/entity_with_associations/demo_ap/RequiredEndTargetEntity/get",
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/RequiredEndTargetEntity/get",
 					"host": [
 						"localhost"
 					],
 					"port": "8181",
 					"path": [
 						"api",
-						"entity_with_associations",
+						"entity_uniassoc_cardinality",
 						"demo_ap",
 						"RequiredEndTargetEntity",
 						"get"
@@ -152,8 +152,7 @@
 					"script": {
 						"id": "111bb81d-64dc-468b-956d-494b30bf12d4",
 						"exec": [
-							"pm.environment.set(\"requiredTargetEntityName\", \"requiredTargetEntity\")",
-							"pm.environment.set(\"requiredEndTargetEntityID\", pm.environment.get(\"requiredEndTargetEntity ID\"));"
+							"pm.environment.set(\"requiredTargetEntityName\", \"requiredTargetEntity\")"
 						],
 						"type": "text/javascript"
 					}
@@ -176,7 +175,7 @@
 							"    response.to.have.status(200);",
 							"});",
 							"",
-							"pm.test(\"Test identifiers existing\", function () {",
+							"pm.test(\"Test requiredTargetEntity keys\", function () {",
 							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
 							"});",
 							"",
@@ -199,17 +198,17 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"requiredEndTargetEntity\": {\n    \"__identifier\": \"{{requiredEndTargetEntityID}}\"\n  },\n  \"entityName\": \"{{requiredTargetEntityName}}\"\n}"
+					"raw": "{\n  \"requiredEndTargetEntity\": {\n    \"__identifier\": \"{{requiredEndTargetEntity ID}}\"\n  },\n  \"entityName\": \"{{requiredTargetEntityName}}\"\n}"
 				},
 				"url": {
-					"raw": "localhost:8181/api/entity_with_associations/demo_ap/RequiredTargetEntity/create",
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/RequiredTargetEntity/create",
 					"host": [
 						"localhost"
 					],
 					"port": "8181",
 					"path": [
 						"api",
-						"entity_with_associations",
+						"entity_uniassoc_cardinality",
 						"demo_ap",
 						"RequiredTargetEntity",
 						"create"
@@ -226,6 +225,64 @@
 			"response": []
 		},
 		{
+			"name": "Get list of RequiredTargetEntity",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "5bb8e779-b7d1-4c0c-af42-591714cf8345",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "c0f6f030-1919-4605-a074-88ef227a2a31",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test requiredEndTargetEntity keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test requiredEndTargetEntity exists\", function () {",
+							"    pm.expect(jsonData[0]).to.include(pm.environment.get(pm.environment.get(\"requiredTargetEntityName\") + \" Object\"));",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/RequiredTargetEntity/get",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"demo_ap",
+						"RequiredTargetEntity",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Create ContainerEntity: containerEntity1",
 			"event": [
 				{
@@ -233,8 +290,7 @@
 					"script": {
 						"id": "111bb81d-64dc-468b-956d-494b30bf12d4",
 						"exec": [
-							"pm.environment.set(\"containerEntityName1\", \"containerEntity1\")",
-							"pm.environment.set(\"requiredTargetEntityID\", pm.environment.get(\"requiredTargetEntity ID\"));"
+							"pm.environment.set(\"containerEntityName\", \"containerEntity\")"
 						],
 						"type": "text/javascript"
 					}
@@ -247,8 +303,8 @@
 							"var response = pm.response;",
 							"var jsonData = response.json();",
 							"",
-							"var id = pm.environment.get(\"containerEntityName1\")+\" ID\";",
-							"var object = pm.environment.get(\"containerEntityName1\")+\" Object\";",
+							"var id = pm.environment.get(\"containerEntityName\")+\" ID\";",
+							"var object = pm.environment.get(\"containerEntityName\")+\" Object\";",
 							"",
 							"pm.environment.set(id, jsonData.__identifier);",
 							"pm.environment.set(object, jsonData);",
@@ -261,8 +317,8 @@
 							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
 							"});",
 							"",
-							"pm.test(\"Test Entity Name\", function () {",
-							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"containerEntityName1\"));",
+							"pm.test(\"Test Container Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"containerEntityName\"));",
 							"});"
 						],
 						"type": "text/javascript"
@@ -280,17 +336,17 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"requiredTargetEntity\": {\n    \"__identifier\": \"{{requiredTargetEntityID}}\"\n  },\n  \"entityName\": \"{{containerEntityName1}}\"\n}"
+					"raw": "{\n  \"requiredTargetEntity\": {\n    \"__identifier\": \"{{requiredTargetEntity ID}}\"\n  },\n  \"entityName\": \"{{containerEntityName}}\"\n}"
 				},
 				"url": {
-					"raw": "localhost:8181/api/entity_with_associations/demo_ap/ContainerEntity/create",
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/ContainerEntity/create",
 					"host": [
 						"localhost"
 					],
 					"port": "8181",
 					"path": [
 						"api",
-						"entity_with_associations",
+						"entity_uniassoc_cardinality",
 						"demo_ap",
 						"ContainerEntity",
 						"create"
@@ -299,6 +355,794 @@
 						{
 							"key": "",
 							"value": null,
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of ContainerEntity",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "5bb8e779-b7d1-4c0c-af42-591714cf8345",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "c0f6f030-1919-4605-a074-88ef227a2a31",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test containerEntity keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test containerEntity exists\", function () {",
+							"    pm.expect(jsonData[0]).to.include(pm.environment.get(pm.environment.get(\"containerEntityName\") + \" Object\"));",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/ContainerEntity/get",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"demo_ap",
+						"ContainerEntity",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create OptionalTargetEntity: optionalTargetEntity1",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "111bb81d-64dc-468b-956d-494b30bf12d4",
+						"exec": [
+							"pm.environment.set(\"optionalTargetEntityName1\", \"optionalTargetEntity1\")"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "cc156f5b-12d0-4e4f-84a0-2a05b4ea70ed",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"optionalTargetEntityName1\")+\" ID\";",
+							"var object = pm.environment.get(\"optionalTargetEntityName1\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test optionalTargetEntityName1 Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"optionalTargetEntityName1\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"entityName\": \"{{optionalTargetEntityName1}}\"\n}"
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/OptionalTargetEntity/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"demo_ap",
+						"OptionalTargetEntity",
+						"create"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": null,
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create OptionalTargetEntity: optionalTargetEntity2",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "111bb81d-64dc-468b-956d-494b30bf12d4",
+						"exec": [
+							"pm.environment.set(\"optionalTargetEntityName2\", \"optionalTargetEntity2\")"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "cc156f5b-12d0-4e4f-84a0-2a05b4ea70ed",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"optionalTargetEntityName2\")+\" ID\";",
+							"var object = pm.environment.get(\"optionalTargetEntityName2\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test optionalTargetEntityName2 Entity Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"optionalTargetEntityName2\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"entityName\": \"{{optionalTargetEntityName2}}\"\n}"
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/OptionalTargetEntity/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"demo_ap",
+						"OptionalTargetEntity",
+						"create"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": null,
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of OptionalTargetEntity",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "5bb8e779-b7d1-4c0c-af42-591714cf8345",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "c0f6f030-1919-4605-a074-88ef227a2a31",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test optionalTargetEntity1 keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test optionalTargetEntity1 exists\", function () {",
+							"    pm.expect(jsonData[0]).to.include(pm.environment.get(pm.environment.get(\"optionalTargetEntityName1\") + \" Object\"));",
+							"});",
+							"",
+							"pm.test(\"Test optionalTargetEntity2 keys\", function () {",
+							"    pm.expect(jsonData[1]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test optionalTargetEntity2 exists\", function () {",
+							"    pm.expect(jsonData[1]).to.include(pm.environment.get(pm.environment.get(\"optionalTargetEntityName2\") + \" Object\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/OptionalTargetEntity/get",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"demo_ap",
+						"OptionalTargetEntity",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Set optionalTargetEntity2 for ContainerEntity",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "57ee8c6f-98c4-42e2-b1ac-bddad0d6aada",
+						"exec": [
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "fbb6f48d-6c69-4899-beba-d2171e8e41ac",
+						"exec": [
+							"var response = pm.response;",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"__identifier\": \"{{containerEntity ID}}\",\n  \"optionalTargetEntity\": {\n    \"__identifier\": \"{{optionalTargetEntity2 ID}}\"\n  }\n}"
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/ContainerEntity/optionalTargetEntity/set",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"demo_ap",
+						"ContainerEntity",
+						"optionalTargetEntity",
+						"set"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get optionalTargetEntity of ContainerEntity after setting optionalTargetEntity2",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "5bb8e779-b7d1-4c0c-af42-591714cf8345",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "c0f6f030-1919-4605-a074-88ef227a2a31",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test optionalTargetEntity2 is set in containerEntity\", function () {",
+							"    pm.expect(jsonData).to.include(pm.environment.get(\"optionalTargetEntity2 Object\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "__identifier",
+						"value": "{{containerEntity ID}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/_default_transferobjecttypes/ContainerEntity/optionalTargetEntity/get?=",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"_default_transferobjecttypes",
+						"ContainerEntity",
+						"optionalTargetEntity",
+						"get"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": ""
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Unset optionalTargetEntity2 from ContainerEntity",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "57ee8c6f-98c4-42e2-b1ac-bddad0d6aada",
+						"exec": [
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "fbb6f48d-6c69-4899-beba-d2171e8e41ac",
+						"exec": [
+							"var response = pm.response;",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"__identifier\": \"{{containerEntity ID}}\"\n}"
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/ContainerEntity/optionalTargetEntity/unset",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"demo_ap",
+						"ContainerEntity",
+						"optionalTargetEntity",
+						"unset"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get optionalTargetEntity of ContainerEntity after unsetting optionalTargetEntity2",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "5bb8e779-b7d1-4c0c-af42-591714cf8345",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "c0f6f030-1919-4605-a074-88ef227a2a31",
+						"exec": [
+							"var response = pm.response;",
+							"",
+							"pm.test(\"Status code is 500\", function () {",
+							"    response.to.have.status(500);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "__identifier",
+						"value": "{{containerEntity ID}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/_default_transferobjecttypes/ContainerEntity/optionalTargetEntity/get?=",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"_default_transferobjecttypes",
+						"ContainerEntity",
+						"optionalTargetEntity",
+						"get"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": ""
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Set optionalTargetEntity1 for ContainerEntity",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "57ee8c6f-98c4-42e2-b1ac-bddad0d6aada",
+						"exec": [
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "fbb6f48d-6c69-4899-beba-d2171e8e41ac",
+						"exec": [
+							"var response = pm.response;",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"__identifier\": \"{{containerEntity ID}}\",\n  \"optionalTargetEntity\": {\n    \"__identifier\": \"{{optionalTargetEntity1 ID}}\"\n  }\n}"
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/ContainerEntity/optionalTargetEntity/set",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"demo_ap",
+						"ContainerEntity",
+						"optionalTargetEntity",
+						"set"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get optionalTargetEntity1 of ContainerEntity after setting optionalTargetEntity1",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "5bb8e779-b7d1-4c0c-af42-591714cf8345",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "c0f6f030-1919-4605-a074-88ef227a2a31",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test optionalTargetEntity1 is set in containerEntity\", function () {",
+							"    pm.expect(jsonData).to.include(pm.environment.get(\"optionalTargetEntity1 Object\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "__identifier",
+						"value": "{{containerEntity ID}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/_default_transferobjecttypes/ContainerEntity/optionalTargetEntity/get?=",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"_default_transferobjecttypes",
+						"ContainerEntity",
+						"optionalTargetEntity",
+						"get"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": ""
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Set optionalTargetEntity2 for optionalTargetEntity2",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "57ee8c6f-98c4-42e2-b1ac-bddad0d6aada",
+						"exec": [
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "fbb6f48d-6c69-4899-beba-d2171e8e41ac",
+						"exec": [
+							"var response = pm.response;",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					},
+					{
+						"key": "__identifier",
+						"value": "{{optionalTargetEntity1 ID}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"__identifier\": \"{{optionalTargetEntity1 ID}}\",\n  \"optionalTargetEntity\": {\n    \"__identifier\": \"{{optionalTargetEntity2 ID}}\"\n  }\n}"
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/demo_ap/OptionalTargetEntity/optionalTargetEntity/set",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"demo_ap",
+						"OptionalTargetEntity",
+						"optionalTargetEntity",
+						"set"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get optionalTargetEntity2 of optionalTargetEntity after setting optionalTargetEntity2",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "5bb8e779-b7d1-4c0c-af42-591714cf8345",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "c0f6f030-1919-4605-a074-88ef227a2a31",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test optionalTargetEntity2 is set in optionalTargetEntity1\", function () {",
+							"    pm.expect(jsonData).to.include(pm.environment.get(\"optionalTargetEntity2 Object\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "__identifier",
+						"type": "text",
+						"value": "{{optionalTargetEntity1 ID}}"
+					}
+				],
+				"url": {
+					"raw": "localhost:8181/api/entity_uniassoc_cardinality/_default_transferobjecttypes/OptionalTargetEntity/optionalTargetEntity/get",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_uniassoc_cardinality",
+						"_default_transferobjecttypes",
+						"OptionalTargetEntity",
+						"optionalTargetEntity",
+						"get"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": "",
 							"disabled": true
 						}
 					]
