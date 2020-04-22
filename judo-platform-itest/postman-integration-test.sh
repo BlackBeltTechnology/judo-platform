@@ -8,8 +8,16 @@ rm -rf ${KARAF_DIR}
 mkdir -p ${KARAF_DIR}/etc
 mkdir ${KARAF_DIR}/deploy
 
-MODEL_FILE=./entity_attributes.model
-cp ${MODEL_FILE} ${KARAF_DIR}/deploy
+declare -a MODEL_FILES=(
+./entity_attributes.model
+./entity_uniassoc_cardinality.model
+) &&
+for i in "${MODEL_FILES[@]}"
+do
+  echo $i
+  cp $i ${KARAF_DIR}/deploy
+done
+
 
 cp -R ${CURR_DIR}/../judo-platform-karaf-offline/target/assembly/etc/ ${CURR_DIR}/.karaf/
 cp -R ${CURR_DIR}/../judo-platform-karaf-offline/target/assembly/etc/ ${CURR_DIR}/.karaf/etc
