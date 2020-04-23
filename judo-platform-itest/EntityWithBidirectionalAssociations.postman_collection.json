@@ -79,6 +79,54 @@
 			"response": []
 		},
 		{
+			"name": "Get list of RequiredTargetPartner",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "68ad05bb-01c8-42b9-9b88-070db23e0542",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test requiredTargetPartner1 keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test requiredTargetPartner1 exists\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"requiredTargetPartner1 Object\")));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/enity_biassoc_cardinality/demo_ap/RequiredTargetPartner/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"enity_biassoc_cardinality",
+						"demo_ap",
+						"RequiredTargetPartner",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Create optionalTargetPartner1",
 			"event": [
 				{
@@ -146,6 +194,54 @@
 						"demo_ap",
 						"OptionalTargetPartner",
 						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of OptionalTargetPartner",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "68ad05bb-01c8-42b9-9b88-070db23e0542",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test optionalTargetPartner1 keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test optionalTargetPartner1 exists\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"optionalTargetPartner1 Object\")));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/enity_biassoc_cardinality/demo_ap/OptionalTargetPartner/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"enity_biassoc_cardinality",
+						"demo_ap",
+						"OptionalTargetPartner",
+						"get"
 					]
 				}
 			},
@@ -371,6 +467,70 @@
 			"response": []
 		},
 		{
+			"name": "Get list of ManyTargetPartner",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "68ad05bb-01c8-42b9-9b88-070db23e0542",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetPartner1 keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetPartner1 exists\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"manyTargetPartner1 Object\")));",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetPartner2 keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetPartner2 exists\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"manyTargetPartner2 Object\")));",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetPartner3 keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test manyTargetPartner3 exists\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"manyTargetPartner3 Object\")));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/enity_biassoc_cardinality/demo_ap/ManyTargetPartner/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"enity_biassoc_cardinality",
+						"demo_ap",
+						"ManyTargetPartner",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Create entityA1",
 			"event": [
 				{
@@ -418,7 +578,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"optionalTargetPartner\": {\n  \t\"__identifier\": \"{{optionalTargetPartner1 ID}}\"\n  },\n  \"requiredTargetPartner\": {\n    \"__identifier\": \"{{requiredTargetPartner1 ID}}\"\n  },\n  \"entityName\": \"{{entityA1 Name}}\"\n}",
+					"raw": "{\n  \"optionalTargetPartner\": {\n  \t\"__identifier\": \"{{optionalTargetPartner1 ID}}\"\n  },\n  \"requiredTargetPartner\": {\n    \"__identifier\": \"{{requiredTargetPartner1 ID}}\"\n  },\n  \"manyTargetPartner\": [\n  \t{\n    \"__identifier\": \"{{manyTargetPartner1 ID}}\"\n    },\n    {\n    \"__identifier\": \"{{manyTargetPartner2 ID}}\"\n    },\n    {\n    \"__identifier\": \"{{manyTargetPartner3 ID}}\"\n    }\n  ],\n  \"entityName\": \"{{entityA1 Name}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -438,6 +598,55 @@
 						"demo_ap",
 						"EntityA",
 						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of EntityA",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "7428445f-dcf2-46f1-a787-26d775b51a5a",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test entityA1 keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityA1 exists\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"entityA1 Object\")));",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/enity_biassoc_cardinality/demo_ap/EntityA/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"enity_biassoc_cardinality",
+						"demo_ap",
+						"EntityA",
+						"get"
 					]
 				}
 			},
@@ -491,7 +700,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"requiredTargetPartner\": {\n    \"__identifier\": \"{{requiredTargetPartner1 ID}}\"\n  },\n  \"entityName\": \"{{entityB1 Name}}\"\n}",
+					"raw": "{\n  \"requiredTargetPartner\": {\n    \"__identifier\": \"{{requiredTargetPartner1 ID}}\"\n  },\n  \"manyTargetPartner\": [\n  \t{\n    \"__identifier\": \"{{manyTargetPartner1 ID}}\"\n    },\n    {\n    \"__identifier\": \"{{manyTargetPartner2 ID}}\"\n    },\n    {\n    \"__identifier\": \"{{manyTargetPartner3 ID}}\"\n    }\n  ],\n  \"entityName\": \"{{entityB1 Name}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -564,7 +773,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"requiredTargetPartner\": {\n    \"__identifier\": \"{{requiredTargetPartner1 ID}}\"\n  },\n  \"entityName\": \"{{entityB2 Name}}\"\n}",
+					"raw": "{\n  \"requiredTargetPartner\": {\n    \"__identifier\": \"{{requiredTargetPartner1 ID}}\"\n  },\n  \"manyTargetPartner\": [\n  \t{\n    \"__identifier\": \"{{manyTargetPartner1 ID}}\"\n    },\n    {\n    \"__identifier\": \"{{manyTargetPartner2 ID}}\"\n    },\n    {\n    \"__identifier\": \"{{manyTargetPartner3 ID}}\"\n    }\n  ],\n  \"entityName\": \"{{entityB2 Name}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -637,7 +846,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"requiredTargetPartner\": {\n    \"__identifier\": \"{{requiredTargetPartner1 ID}}\"\n  },\n  \"entityName\": \"{{entityB3 Name}}\"\n}",
+					"raw": "{\n  \"requiredTargetPartner\": {\n    \"__identifier\": \"{{requiredTargetPartner1 ID}}\"\n  },\n  \"manyTargetPartner\": [\n  \t{\n    \"__identifier\": \"{{manyTargetPartner1 ID}}\"\n    },\n    {\n    \"__identifier\": \"{{manyTargetPartner2 ID}}\"\n    },\n    {\n    \"__identifier\": \"{{manyTargetPartner3 ID}}\"\n    }\n  ],\n  \"entityName\": \"{{entityB3 Name}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -663,12 +872,53 @@
 			"response": []
 		},
 		{
-			"name": "get list of EntityA",
+			"name": "Get list of EntityB",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "68ad05bb-01c8-42b9-9b88-070db23e0542",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test entityB1 keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityB1 exists\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"entityB1 Object\")));",
+							"});",
+							"",
+							"pm.test(\"Test entityB2 keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityB2 exists\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"entityB2 Object\")));",
+							"});",
+							"",
+							"pm.test(\"Test entityB3 keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityB3 exists\", function () {",
+							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"entityB3 Object\")));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
 			"request": {
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:8181/api/enity_biassoc_cardinality/demo_ap/EntityA/get",
+					"raw": "http://localhost:8181/api/enity_biassoc_cardinality/demo_ap/EntityB/get",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -678,7 +928,7 @@
 						"api",
 						"enity_biassoc_cardinality",
 						"demo_ap",
-						"EntityA",
+						"EntityB",
 						"get"
 					]
 				}
