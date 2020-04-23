@@ -6,7 +6,7 @@
 	},
 	"item": [
 		{
-			"name": "Create requiredTargetPartner",
+			"name": "Create requiredTargetPartner1",
 			"event": [
 				{
 					"listen": "prerequest",
@@ -72,298 +72,6 @@
 						"enity_biassoc_cardinality",
 						"demo_ap",
 						"RequiredTargetPartner",
-						"create"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Create entityA1",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"id": "7c48221b-52b4-4111-b31d-3db0a2c9bf31",
-						"exec": [
-							"pm.environment.set(\"entityA1 Name\", \"entityA1\");"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"id": "2b12c0d6-0e80-4eae-8233-580d9e97d411",
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"var id = pm.environment.get(\"entityA1 Name\")+\" ID\";",
-							"var object = pm.environment.get(\"entityA1 Name\")+\" Object\";",
-							"",
-							"pm.environment.set(id, jsonData.__identifier);",
-							"pm.environment.set(object, jsonData);",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							"",
-							"pm.test(\"Test entityA1 keys\", function () {",
-							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
-							"});",
-							"",
-							"pm.test(\"Test entityA1 Name\", function () {",
-							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityA1 Name\"));",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n  \"requiredTargetPartner\": {\n    \"__identifier\": \"{{requiredTargetPartner ID}}\"\n  }\n  \"entityName\": \"{{entityA1 Name}}\"\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8181/api/enity_biassoc_cardinality/demo_ap/EntityA/create",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8181",
-					"path": [
-						"api",
-						"enity_biassoc_cardinality",
-						"demo_ap",
-						"EntityA",
-						"create"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Create entityB1",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"id": "7c48221b-52b4-4111-b31d-3db0a2c9bf31",
-						"exec": [
-							"pm.environment.set(\"entityB1 Name\", \"entityB1\");"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"id": "2b12c0d6-0e80-4eae-8233-580d9e97d411",
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"var id = pm.environment.get(\"entityB1 Name\")+\" ID\";",
-							"var object = pm.environment.get(\"entityB1 Name\")+\" Object\";",
-							"",
-							"pm.environment.set(id, jsonData.__identifier);",
-							"pm.environment.set(object, jsonData);",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							"",
-							"pm.test(\"Test entityB1 keys\", function () {",
-							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
-							"});",
-							"",
-							"pm.test(\"Test entityB1 Name\", function () {",
-							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityB1 Name\"));",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n  \"entityName\": \"{{entityB1 Name}}\"\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8181/api/enity_biassoc_cardinality/demo_ap/EntityB/create",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8181",
-					"path": [
-						"api",
-						"enity_biassoc_cardinality",
-						"demo_ap",
-						"EntityB",
-						"create"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Create entityB2",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"id": "7c48221b-52b4-4111-b31d-3db0a2c9bf31",
-						"exec": [
-							"pm.environment.set(\"entityB2 Name\", \"entityB2\");"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"id": "2b12c0d6-0e80-4eae-8233-580d9e97d411",
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"var id = pm.environment.get(\"entityB2 Name\")+\" ID\";",
-							"var object = pm.environment.get(\"entityB2 Name\")+\" Object\";",
-							"",
-							"pm.environment.set(id, jsonData.__identifier);",
-							"pm.environment.set(object, jsonData);",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							"",
-							"pm.test(\"Test entityB2 keys\", function () {",
-							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
-							"});",
-							"",
-							"pm.test(\"Test entityB2 Name\", function () {",
-							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityB2 Name\"));",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n  \"entityName\": \"{{entityB2 Name}}\"\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8181/api/enity_biassoc_cardinality/demo_ap/EntityB/create",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8181",
-					"path": [
-						"api",
-						"enity_biassoc_cardinality",
-						"demo_ap",
-						"EntityB",
-						"create"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Create entityB3",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"id": "7c48221b-52b4-4111-b31d-3db0a2c9bf31",
-						"exec": [
-							"pm.environment.set(\"entityB3 Name\", \"entityB3\");"
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "test",
-					"script": {
-						"id": "2b12c0d6-0e80-4eae-8233-580d9e97d411",
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"var id = pm.environment.get(\"entityB3 Name\")+\" ID\";",
-							"var object = pm.environment.get(\"entityB3 Name\")+\" Object\";",
-							"",
-							"pm.environment.set(id, jsonData.__identifier);",
-							"pm.environment.set(object, jsonData);",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							"",
-							"pm.test(\"Test entityB3 keys\", function () {",
-							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
-							"});",
-							"",
-							"pm.test(\"Test entityB3 Name\", function () {",
-							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityB3 Name\"));",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n  \"entityName\": \"{{entityB3 Name}}\"\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://localhost:8181/api/enity_biassoc_cardinality/demo_ap/EntityB/create",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8181",
-					"path": [
-						"api",
-						"enity_biassoc_cardinality",
-						"demo_ap",
-						"EntityB",
 						"create"
 					]
 				}
@@ -656,6 +364,298 @@
 						"enity_biassoc_cardinality",
 						"demo_ap",
 						"ManyTargetPartner",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create entityA1",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "7c48221b-52b4-4111-b31d-3db0a2c9bf31",
+						"exec": [
+							"pm.environment.set(\"entityA1 Name\", \"entityA1\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "2b12c0d6-0e80-4eae-8233-580d9e97d411",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"entityA1 Name\")+\" ID\";",
+							"var object = pm.environment.get(\"entityA1 Name\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test entityA1 keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityA1 Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityA1 Name\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"optionalTargetPartner\": {\n  \t\"__identifier\": \"{{optionalTargetPartner1 ID}}\"\n  },\n  \"requiredTargetPartner\": {\n    \"__identifier\": \"{{requiredTargetPartner1 ID}}\"\n  },\n  \"entityName\": \"{{entityA1 Name}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/enity_biassoc_cardinality/demo_ap/EntityA/create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"enity_biassoc_cardinality",
+						"demo_ap",
+						"EntityA",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create entityB1",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "7c48221b-52b4-4111-b31d-3db0a2c9bf31",
+						"exec": [
+							"pm.environment.set(\"entityB1 Name\", \"entityB1\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "2b12c0d6-0e80-4eae-8233-580d9e97d411",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"entityB1 Name\")+\" ID\";",
+							"var object = pm.environment.get(\"entityB1 Name\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test entityB1 keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityB1 Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityB1 Name\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requiredTargetPartner\": {\n    \"__identifier\": \"{{requiredTargetPartner1 ID}}\"\n  },\n  \"entityName\": \"{{entityB1 Name}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/enity_biassoc_cardinality/demo_ap/EntityB/create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"enity_biassoc_cardinality",
+						"demo_ap",
+						"EntityB",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create entityB2",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "7c48221b-52b4-4111-b31d-3db0a2c9bf31",
+						"exec": [
+							"pm.environment.set(\"entityB2 Name\", \"entityB2\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "2b12c0d6-0e80-4eae-8233-580d9e97d411",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"entityB2 Name\")+\" ID\";",
+							"var object = pm.environment.get(\"entityB2 Name\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test entityB2 keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityB2 Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityB2 Name\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requiredTargetPartner\": {\n    \"__identifier\": \"{{requiredTargetPartner1 ID}}\"\n  },\n  \"entityName\": \"{{entityB2 Name}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/enity_biassoc_cardinality/demo_ap/EntityB/create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"enity_biassoc_cardinality",
+						"demo_ap",
+						"EntityB",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create entityB3",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "7c48221b-52b4-4111-b31d-3db0a2c9bf31",
+						"exec": [
+							"pm.environment.set(\"entityB3 Name\", \"entityB3\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "2b12c0d6-0e80-4eae-8233-580d9e97d411",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"entityB3 Name\")+\" ID\";",
+							"var object = pm.environment.get(\"entityB3 Name\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test entityB3 keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test entityB3 Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"entityB3 Name\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"requiredTargetPartner\": {\n    \"__identifier\": \"{{requiredTargetPartner1 ID}}\"\n  },\n  \"entityName\": \"{{entityB3 Name}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/enity_biassoc_cardinality/demo_ap/EntityB/create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"enity_biassoc_cardinality",
+						"demo_ap",
+						"EntityB",
 						"create"
 					]
 				}
