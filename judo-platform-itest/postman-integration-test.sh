@@ -11,7 +11,10 @@ mkdir ${KARAF_DIR}/deploy
 declare -a MODEL_FILES=(
 ./entity_attributes.model
 ./entity_uniassoc_cardinality.model
+./entity_biassoc_cardinality.model
+./entity_assoc_crud.model
 ) &&
+
 for i in "${MODEL_FILES[@]}"
 do
   echo $i
