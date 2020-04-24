@@ -1,0 +1,574 @@
+{
+	"info": {
+		"_postman_id": "69ffe7d7-9b40-49a7-b707-f614f28f36d5",
+		"name": "EntityAggregationAndCompositionWithCRUD",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "clear & Create secondContainment1",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "340ea598-f371-416a-8233-fe6034ac1c4a",
+						"exec": [
+							"pm.environment.clear();",
+							"pm.environment.set(\"secondContainment1 Name\", \"secondContainment1\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "99ac6dc9-c3c8-4196-922f-c4836cb99fcb",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"secondContainment1 Name\")+\" ID\";",
+							"var object = pm.environment.get(\"secondContainment1 Name\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test secondContainment1 keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test secondContainment1 Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"secondContainment1 Name\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"entityName\": \"{{secondContainment1 Name}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/SecondContainment/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"SecondContainment",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create firstContainment1",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "340ea598-f371-416a-8233-fe6034ac1c4a",
+						"exec": [
+							"pm.environment.set(\"firstContainment1 Name\", \"firstContainment1\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "99ac6dc9-c3c8-4196-922f-c4836cb99fcb",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"firstContainment1 Name\")+\" ID\";",
+							"var object = pm.environment.get(\"firstContainment1 Name\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test firstContainment1 keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test firstContainment1 Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"firstContainment1 Name\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"secondContainments\": [\n    {\n      \"__identifier\": \"{{secondContainment1 ID}}\"\n    }\n  ],\n  \"entityName\": \"{{firstContainment1 Name}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/FirstContainment/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"FirstContainment",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create container1",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "340ea598-f371-416a-8233-fe6034ac1c4a",
+						"exec": [
+							"pm.environment.set(\"container1 Name\", \"container1\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "99ac6dc9-c3c8-4196-922f-c4836cb99fcb",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"container1 Name\")+\" ID\";",
+							"var object = pm.environment.get(\"container1 Name\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test container1 keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test container1 Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"container1 Name\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"firstContainments\": [\n    {\n      \"__identifier\": \"{{firstContainment1 ID}}\"\n    }\n  ],\n  \"entityName\": \"{{container1 Name}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/Container/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"Container",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create aggregator1",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "340ea598-f371-416a-8233-fe6034ac1c4a",
+						"exec": [
+							"pm.environment.set(\"aggregator1 Name\", \"aggregator1\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "99ac6dc9-c3c8-4196-922f-c4836cb99fcb",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var id = pm.environment.get(\"aggregator1 Name\")+\" ID\";",
+							"var object = pm.environment.get(\"aggregator1 Name\")+\" Object\";",
+							"",
+							"pm.environment.set(id, jsonData.__identifier);",
+							"pm.environment.set(object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test aggregator1 keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test aggregator1 Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"aggregator1 Name\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"entityName\": \"{{aggregator1 Name}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/Aggregator/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"Aggregator",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create aggregator2 with container2, firstContainment2, secondContainment2",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "340ea598-f371-416a-8233-fe6034ac1c4a",
+						"exec": [
+							"pm.environment.set(\"firstContainment2 Name\", \"firstContainment2\");",
+							"pm.environment.set(\"secondContainment2 Name\", \"secondContainment2\");",
+							"pm.environment.set(\"container2 Name\", \"container2\");",
+							"pm.environment.set(\"aggregator2 Name\", \"aggregator2\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "99ac6dc9-c3c8-4196-922f-c4836cb99fcb",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var aggregatorId = pm.environment.get(\"aggregator2 Name\")+\" ID\";",
+							"var aggregatorObject = pm.environment.get(\"aggregator2 Name\")+\" Object\";",
+							"",
+							"pm.environment.set(aggregatorId, jsonData.__identifier);",
+							"pm.environment.set(aggregatorObject, jsonData);",
+							"",
+							"var containerId = pm.environment.get(\"container2 Name\")+\" ID\";",
+							"var containerObject = pm.environment.get(\"container2 Name\")+\" Object\";",
+							"",
+							"pm.environment.set(containerId, jsonData.containers[0].__identifier);",
+							"pm.environment.set(containerObject, jsonData.containers[0]);",
+							"",
+							"var firstContainmentId = pm.environment.get(\"firstContainment2 Name\")+\" ID\";",
+							"var firstContainmentObject = pm.environment.get(\"firstContainment2 Name\")+\" Object\";",
+							"",
+							"pm.environment.set(firstContainmentId, jsonData.firstContainments[0].__identifier);",
+							"pm.environment.set(firstContainmentObject, jsonData.firstContainments[0]);",
+							"",
+							"var secondContainmentId = pm.environment.get(\"secondContainment2 Name\")+\" ID\";",
+							"var secondContainmentObject = pm.environment.get(\"secondContainment2 Name\")+\" Object\";",
+							"",
+							"pm.environment.set(secondContainmentId, jsonData.secondContainments[0].__identifier);",
+							"pm.environment.set(secondContainmentObject, jsonData.secondContainments[0]);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test aggregator2 keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test aggregator2 Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"aggregator2 Name\"));",
+							"});",
+							"",
+							"pm.test(\"Test aggregator2 references\", function() {",
+							"    pm.expect(jsonData.secondContainments).to.include(pm.environment.get(\"secondContainment2 Object\"));",
+							"})"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"secondContainments\": [\n    {\n      \"entityName\": \"{{secondContainment2 Name}}\"\n    }\n  ],\n  \"firstContainments\": [\n    {\n      \"entityName\": \"{{secondContainment2 Name}}\"\n    }\n  ],\n  \"containers\": [\n    {\n      \"entityName\": \"{{container2 Name}}\"\n    }\n  ],\n  \"entityName\": \"{{aggregator2 Name}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/Aggregator/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"Aggregator",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of Aggregator (untested)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "68ad05bb-01c8-42b9-9b88-070db23e0542",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/Aggregator/get",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"Aggregator",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of Container (untested)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "68ad05bb-01c8-42b9-9b88-070db23e0542",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/Container/get",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"Container",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of FirstContainment (untested)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "68ad05bb-01c8-42b9-9b88-070db23e0542",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/FirstContainment/get",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"FirstContainment",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of SecondContainment (untested)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "68ad05bb-01c8-42b9-9b88-070db23e0542",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/SecondContainment/get",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"SecondContainment",
+						"get"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"id": "2325c29e-8469-45aa-9d9f-e7fd1577c40c",
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"id": "b017e04d-491e-47ee-9f0e-00551e78430f",
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"protocolProfileBehavior": {}
+}
