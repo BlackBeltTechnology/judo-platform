@@ -894,7 +894,7 @@
 			"response": []
 		},
 		{
-			"name": "Create firstContainment3 through secondContainment",
+			"name": "Create firstContainment21, secondContainment21, secondContainment23 through container2",
 			"event": [
 				{
 					"listen": "prerequest",
@@ -996,6 +996,359 @@
 						"Container",
 						"firstContainments",
 						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update secondContainment21 through firstContainment21",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "d05acc9d-73a2-4620-bcb8-62551631426c",
+						"exec": [
+							"pm.environment.unset(\"secondContainment21 Object\");",
+							"pm.environment.set(\"secondContainment21 Name\", \"secondContainment21 updated\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "c996dbdd-61d6-4cee-b59e-4de6572b8d30",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var secondContainment21Object = pm.environment.get(\"secondContainment21 Name\")+\" Object\";",
+							"",
+							"pm.environment.set(secondContainment21Object, jsonData);",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test updated secondContainment21 Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"secondContainment21 Name\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__identifier",
+						"type": "text",
+						"value": "{{firstContainment21 ID}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"__identifier\": \"{{secondContainment21 ID}}\",\n  \"entityName\": \"{{secondContainment21 Name}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/_default_transferobjecttypes/FirstContainment/secondContainments/update",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"_default_transferobjecttypes",
+						"FirstContainment",
+						"secondContainments",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete secondContainment22 through firstContainment21",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "d05acc9d-73a2-4620-bcb8-62551631426c",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "c996dbdd-61d6-4cee-b59e-4de6572b8d30",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.environment.unset(\"secondContainment22 ID\");",
+							"pm.environment.unset(\"secondContainment22 Name\");",
+							"pm.environment.unset(\"secondContainment22 Object\");"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__identifier",
+						"type": "text",
+						"value": "{{firstContainment21 ID}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"__identifier\": \"{{secondContainment22 ID}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/_default_transferobjecttypes/FirstContainment/secondContainments/delete",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"_default_transferobjecttypes",
+						"FirstContainment",
+						"secondContainments",
+						"delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete firstContainment21 through container2",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "d05acc9d-73a2-4620-bcb8-62551631426c",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "c996dbdd-61d6-4cee-b59e-4de6572b8d30",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.environment.unset(\"firstContainment21 ID\");",
+							"pm.environment.unset(\"firstContainment21 Name\");",
+							"pm.environment.unset(\"firstContainment21 Object\");"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__identifier",
+						"type": "text",
+						"value": "{{container2 ID}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"__identifier\": \"{{firstContainment21 ID}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/_default_transferobjecttypes/Container/firstContainments/delete",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"_default_transferobjecttypes",
+						"Container",
+						"firstContainments",
+						"delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete secondContainment2 (check if allowed!)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "21cd2022-cde7-46d7-816a-012bea4b3187",
+						"exec": [
+							"pm.test(\"Status code is 500\", function () {",
+							"    pm.response.to.have.status(500);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"__identifier\": \"{{secondContainment2 ID}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/SecondContainment/delete",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"SecondContainment",
+						"delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete container2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "21cd2022-cde7-46d7-816a-012bea4b3187",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.environment.unset(\"container2 ID\");",
+							"pm.environment.unset(\"container2 Name\");",
+							"pm.environment.unset(\"container2 Object\");",
+							"",
+							"pm.environment.unset(\"firstContainment2 ID\");",
+							"pm.environment.unset(\"firstContainment2 Name\");",
+							"pm.environment.unset(\"firstContainment2 Object\");"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"__identifier\": \"{{container2 ID}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/Container/delete",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"Container",
+						"delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete firstContainment1 (check if allowed!)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "21cd2022-cde7-46d7-816a-012bea4b3187",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"__identifier\": \"{{firstContainment1 ID}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/FirstContainment/delete",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"FirstContainment",
+						"delete"
 					]
 				}
 			},
