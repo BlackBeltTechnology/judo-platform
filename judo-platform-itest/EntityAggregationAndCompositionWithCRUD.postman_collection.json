@@ -51,7 +51,13 @@
 			],
 			"request": {
 				"method": "POST",
-				"header": [],
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
 				"body": {
 					"mode": "raw",
 					"raw": "{\n  \"entityName\": \"{{secondContainment1 Name}}\"\n}",
@@ -123,7 +129,13 @@
 			],
 			"request": {
 				"method": "POST",
-				"header": [],
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
 				"body": {
 					"mode": "raw",
 					"raw": "{\n  \"secondContainments\": [\n    {\n      \"__identifier\": \"{{secondContainment1 ID}}\"\n    }\n  ],\n  \"entityName\": \"{{firstContainment1 Name}}\"\n}",
@@ -195,7 +207,13 @@
 			],
 			"request": {
 				"method": "POST",
-				"header": [],
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
 				"body": {
 					"mode": "raw",
 					"raw": "{\n  \"firstContainments\": [\n    {\n      \"__identifier\": \"{{firstContainment1 ID}}\"\n    }\n  ],\n  \"entityName\": \"{{container1 Name}}\"\n}",
@@ -217,6 +235,13 @@
 						"demo_ap",
 						"Container",
 						"create"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": null,
+							"disabled": true
+						}
 					]
 				}
 			},
@@ -267,7 +292,13 @@
 			],
 			"request": {
 				"method": "POST",
-				"header": [],
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
 				"body": {
 					"mode": "raw",
 					"raw": "{\n  \"entityName\": \"{{aggregator1 Name}}\"\n}",
@@ -364,10 +395,16 @@
 			],
 			"request": {
 				"method": "POST",
-				"header": [],
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"secondContainments\": [\n    {\n      \"entityName\": \"{{secondContainment2 Name}}\"\n    }\n  ],\n  \"firstContainments\": [\n    {\n      \"entityName\": \"{{secondContainment2 Name}}\"\n    }\n  ],\n  \"containers\": [\n    {\n      \"entityName\": \"{{container2 Name}}\"\n    }\n  ],\n  \"entityName\": \"{{aggregator2 Name}}\"\n}",
+					"raw": "{\n  \"secondContainments\": [\n    {\n      \"entityName\": \"{{secondContainment2 Name}}\"\n    }\n  ],\n  \"firstContainments\": [\n    {\n      \"entityName\": \"{{firstContainment2 Name}}\"\n    }\n  ],\n  \"containers\": [\n    {\n      \"entityName\": \"{{container2 Name}}\"\n    }\n  ],\n  \"entityName\": \"{{aggregator2 Name}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -402,6 +439,9 @@
 							"var response = pm.response;",
 							"var jsonData = response.json();",
 							"",
+							"console.log(\"rawJson\", jsonData);",
+							"console.log(\"stringifiedJson\", JSON.stringify(jsonData));",
+							"",
 							"pm.test(\"Status code is 200\", function () {",
 							"    response.to.have.status(200);",
 							"});",
@@ -411,6 +451,8 @@
 							"});",
 							"",
 							"pm.test(\"Test aggregator1 exists\", function () {",
+							"    console.log(\"raw aggr1obj\", pm.environment.get(\"aggregator1 Object\"));",
+							"    console.log(\"stringified aggr1obj\", JSON.stringify(pm.environment.get(\"aggregator1 Object\")));",
 							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"aggregator1 Object\")));",
 							"});",
 							"",
@@ -419,6 +461,8 @@
 							"});",
 							"",
 							"pm.test(\"Test aggregator2 exists\", function () {",
+							"    console.log(\"raw aggr2obj\", pm.environment.get(\"aggregator2 Object\"));",
+							"    console.log(\"stringified aggr2obj\", JSON.stringify(pm.environment.get(\"aggregator2 Object\")));",
 							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"aggregator2 Object\")));",
 							"});"
 						],
@@ -844,6 +888,114 @@
 						"demo_ap",
 						"Aggregator",
 						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create firstContainment3 through secondContainment",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "d05acc9d-73a2-4620-bcb8-62551631426c",
+						"exec": [
+							"pm.environment.set(\"firstContainment21 Name\", \"firstContainment21\");",
+							"pm.environment.set(\"secondContainment21 Name\", \"secondContainment21\");",
+							"pm.environment.set(\"secondContainment22 Name\", \"secondContainment22\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "c996dbdd-61d6-4cee-b59e-4de6572b8d30",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"var firstContainmentId = pm.environment.get(\"firstContainment21 Name\")+\" ID\";",
+							"var firstContainmentObject = pm.environment.get(\"firstContainment21 Name\")+\" Object\";",
+							"",
+							"pm.environment.set(firstContainmentId, jsonData.__identifier);",
+							"pm.environment.set(firstContainmentObject, jsonData);",
+							"",
+							"var secondContainment21Id = pm.environment.get(\"secondContainment21 Name\")+\" ID\";",
+							"var secondContainment21Object = pm.environment.get(\"secondContainment21 Name\")+\" Object\";",
+							"",
+							"var secondContainment22Id = pm.environment.get(\"secondContainment22 Name\")+\" ID\";",
+							"var secondContainment22Object = pm.environment.get(\"secondContainment22 Name\")+\" Object\";",
+							"",
+							"for (i in jsonData.secondContainments) {",
+							"  if (jsonData.secondContainments[i].entityName == pm.environment.get(\"secondContainment21 Name\")) {",
+							"    pm.environment.set(secondContainment21Id, jsonData.secondContainments[i].__identifier);",
+							"    pm.environment.set(secondContainment21Object, jsonData.secondContainments[i]);",
+							"  } else if (jsonData.secondContainments[i].entityName == pm.environment.get(\"secondContainment22 Name\")) {",
+							"    pm.environment.set(secondContainment22Id, jsonData.secondContainments[i].__identifier);",
+							"    pm.environment.set(secondContainment22Object, jsonData.secondContainments[i]);",
+							"  }",
+							"}",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    for (var i=0; i < jsonData.secondContainments.length; ++i) {",
+							"        pm.expect(jsonData.secondContainments[i]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"    }",
+							"    pm.expect(jsonData).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Test firstContainment21 Name\", function () {",
+							"    pm.expect(jsonData.entityName).to.eql(pm.environment.get(\"firstContainment21 Name\"));",
+							"});",
+							"",
+							"pm.test(\"Test firstContainment21's secondContainment21\", function() {",
+							"    pm.expect(jsonData.secondContainments).to.include(pm.environment.get(\"secondContainment21 Object\"));",
+							"})",
+							"",
+							"pm.test(\"Test firstContainment21's secondContainment22\", function() {",
+							"    pm.expect(jsonData.secondContainments).to.include(pm.environment.get(\"secondContainment22 Object\"));",
+							"})"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__identifier",
+						"value": "{{container2 ID}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"container\": {\n    \"__identifier\": \"{{container2 ID}}\"\n  },\n  \"secondContainments\": [\n    {\n      \"entityName\": \"{{secondContainment21 Name}}\"\n    },\n    {\n      \"entityName\": \"{{secondContainment22 Name}}\"\n    }\n  ],\n  \"entityName\": \"{{firstContainment21 Name}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/_default_transferobjecttypes/Container/firstContainments/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"_default_transferobjecttypes",
+						"Container",
+						"firstContainments",
+						"create"
 					]
 				}
 			},
