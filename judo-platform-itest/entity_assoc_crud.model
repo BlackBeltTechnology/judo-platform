@@ -188,9 +188,9 @@
     </elements>
   </elements>
   <elements xsi:type="structure:EntityType" name="Aggregator">
-    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="firstContainments" target="//@elements.5" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" aggregation="true" containment="true" binding="//@elements.2/@relations.0" relationMemberType="RELATION" getterExpression=""/>
-    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="containers" target="//@elements.4" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" aggregation="true" containment="true" binding="//@elements.2/@relations.1" relationMemberType="RELATION" getterExpression=""/>
-    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="secondContainments" target="//@elements.7" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" aggregation="true" containment="true" binding="//@elements.2/@relations.2" relationMemberType="RELATION" getterExpression=""/>
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="firstContainments" target="//@elements.5" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" aggregation="true" containment="false" binding="//@elements.2/@relations.0" relationMemberType="RELATION" getterExpression=""/>
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="containers" target="//@elements.4" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" aggregation="true" containment="false" binding="//@elements.2/@relations.1" relationMemberType="RELATION" getterExpression=""/>
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="secondContainments" target="//@elements.7" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" aggregation="true" containment="false" binding="//@elements.2/@relations.2" relationMemberType="RELATION" getterExpression=""/>
     <generalizations target="//@elements.6"/>
     <mapping target="//@elements.2"/>
   </elements>
@@ -202,13 +202,12 @@
     <exposedGraphs name="SecondContainment" lower="0" upper="-1" target="//@elements.7" getterExpression="entity_assoc_crud::SecondContainment" deleteable="true" createable="true" updateable="true"/>
   </elements>
   <elements xsi:type="structure:EntityType" name="Container">
-    <relations xsi:type="structure:TwoWayRelationMember" lower="0" upper="-1" name="firstContainments" target="//@elements.5" reverseCascadeDelete="false" defaultExpression="" rangeExpression="entity_assoc_crud::FirstContainment" createable="true" updateable="true" deleteable="true" aggregation="true" partner="//@elements.5/@relations.0" primary="true"/>
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="firstContainments" target="//@elements.5" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" aggregation="true" containment="true" binding="//@elements.4/@relations.0" relationMemberType="RELATION" getterExpression=""/>
     <generalizations target="//@elements.6"/>
     <mapping target="//@elements.4"/>
   </elements>
   <elements xsi:type="structure:EntityType" name="FirstContainment">
-    <relations xsi:type="structure:TwoWayRelationMember" lower="0" upper="1" name="container" target="//@elements.4" reverseCascadeDelete="false" defaultExpression="" rangeExpression="entity_assoc_crud::Container" createable="true" updateable="true" deleteable="true" aggregation="false" partner="//@elements.4/@relations.0" primary="false"/>
-    <relations xsi:type="structure:TwoWayRelationMember" lower="0" upper="-1" name="secondContainments" target="//@elements.7" reverseCascadeDelete="false" defaultExpression="" rangeExpression="entity_assoc_crud::SecondContainment" createable="true" updateable="true" deleteable="true" aggregation="true" partner="//@elements.7/@relations.0" primary="true"/>
+    <relations xsi:type="structure:OneWayRelationMember" lower="0" upper="-1" name="secondContainments" target="//@elements.7" reverseCascadeDelete="false" defaultExpression="" rangeExpression="" createable="true" updateable="true" deleteable="true" aggregation="true" containment="true" binding="//@elements.5/@relations.0" relationMemberType="RELATION" getterExpression=""/>
     <generalizations target="//@elements.6"/>
     <mapping target="//@elements.5"/>
   </elements>
@@ -217,7 +216,6 @@
     <mapping target="//@elements.6"/>
   </elements>
   <elements xsi:type="structure:EntityType" name="SecondContainment">
-    <relations xsi:type="structure:TwoWayRelationMember" lower="0" upper="1" name="firstContainment" target="//@elements.5" reverseCascadeDelete="false" defaultExpression="" rangeExpression="entity_assoc_crud::FirstContainment" createable="true" updateable="true" deleteable="true" aggregation="false" partner="//@elements.5/@relations.1" primary="false"/>
     <generalizations target="//@elements.6"/>
     <mapping target="//@elements.7"/>
   </elements>
