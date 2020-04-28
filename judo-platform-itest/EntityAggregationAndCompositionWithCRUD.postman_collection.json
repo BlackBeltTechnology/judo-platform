@@ -397,7 +397,7 @@
 			"response": []
 		},
 		{
-			"name": "Get list of Aggregator",
+			"name": "Get list of Aggregator and save updated aggregator2 Object",
 			"event": [
 				{
 					"listen": "test",
@@ -407,30 +407,38 @@
 							"var response = pm.response;",
 							"var jsonData = response.json();",
 							"",
-							"console.log(\"rawJson\", jsonData);",
-							"console.log(\"stringifiedJson\", JSON.stringify(jsonData));",
-							"",
 							"pm.test(\"Status code is 200\", function () {",
 							"    response.to.have.status(200);",
 							"});",
 							"",
-							"pm.test(\"Test aggregator keys #1\", function () {",
-							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
-							"});",
-							"",
-							"pm.test(\"Test aggregator1 exists\", function () {",
-							"    console.log(\"raw aggr1obj\", pm.environment.get(\"aggregator1 Object\"));",
-							"    console.log(\"stringified aggr1obj\", JSON.stringify(pm.environment.get(\"aggregator1 Object\")));",
+							"pm.test(\"Test aggregators and save objects\", function () {",
+							"    for (i in jsonData) {",
+							"      if (jsonData[i].__identifier == pm.environment.get(\"aggregator1 ID\")) {",
+							"        /*",
+							"            needed because aggregator1 object has been saved,",
+							"            but the usual test method does not return true even though all fields are equal",
+							"            (possibly because the order of said fields differs?)",
+							"        */",
+							"        pm.expect(JSON.stringify(jsonData[i].entityName)).to.eql(JSON.stringify(pm.environment.get(\"aggregator1 Name\")));",
+							"        pm.expect(JSON.stringify(jsonData[i].containers[0])).to.eql(JSON.stringify(pm.environment.get(\"container1 Object\")));",
+							"        pm.expect(JSON.stringify(jsonData[i].firstContainments[0])).to.eql(JSON.stringify(pm.environment.get(\"firstContainment1 Object\")));",
+							"        pm.expect(JSON.stringify(jsonData[i].secondContainments[0])).to.eql(JSON.stringify(pm.environment.get(\"secondContainment1 Object\")));",
+							"        pm.environment.set(pm.environment.get(\"aggregator1 Name\") + \" Object\", jsonData[i]);",
+							"      } else if (jsonData[i].__identifier == pm.environment.get(\"aggregator2 ID\")) {",
+							"        /*",
+							"            needed because aggregator2 members have been modified by ",
+							"            \"Add firstContainment2 for aggregator2\" and \"Set secondContainment2 for aggregator2\",",
+							"            but aggregator2 object has not been updated",
+							"            (as they didn't have a response json to get the aggregator object from)",
+							"        */",
+							"        pm.expect(JSON.stringify(jsonData[i].entityName)).to.eql(JSON.stringify(pm.environment.get(\"aggregator2 Name\")));",
+							"        pm.expect(JSON.stringify(jsonData[i].containers[0])).to.eql(JSON.stringify(pm.environment.get(\"container2 Object\")));",
+							"        pm.expect(JSON.stringify(jsonData[i].firstContainments[0])).to.eql(JSON.stringify(pm.environment.get(\"firstContainment2 Object\")));",
+							"        pm.expect(JSON.stringify(jsonData[i].secondContainments[0])).to.eql(JSON.stringify(pm.environment.get(\"secondContainment2 Object\")));",
+							"        pm.environment.set(pm.environment.get(\"aggregator2 Name\") + \" Object\", jsonData[i]);",
+							"      }",
+							"    }",
 							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"aggregator1 Object\")));",
-							"});",
-							"",
-							"pm.test(\"Test aggregator keys #2\", function () {",
-							"    pm.expect(jsonData[1]).to.include.all.keys(\"__identifier\", \"entityName\");",
-							"});",
-							"",
-							"pm.test(\"Test aggregator2 exists\", function () {",
-							"    console.log(\"raw aggr2obj\", pm.environment.get(\"aggregator2 Object\"));",
-							"    console.log(\"stringified aggr2obj\", JSON.stringify(pm.environment.get(\"aggregator2 Object\")));",
 							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"aggregator2 Object\")));",
 							"});"
 						],
@@ -617,138 +625,6 @@
 						"entity_assoc_crud",
 						"demo_ap",
 						"SecondContainment",
-						"get"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Get container of firstContainment2 (and save updated objects to variables)",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"id": "e894e15a-66e9-4be8-b475-de9b76507e7e",
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							"",
-							"pm.test(\"Test firstContaiment2 ID\", function() {",
-							"    pm.expect(jsonData.firstContainments[0].__identifier).to.eql(pm.environment.get(\"firstContainment2 ID\"));",
-							"})",
-							"",
-							"pm.test(\"Test secondContaiment2 ID\", function() {",
-							"    pm.expect(jsonData.firstContainments[0].secondContainments[0].__identifier).to.eql(pm.environment.get(\"secondContainment2 ID\"));",
-							"})",
-							"",
-							"pm.environment.set(\"secondContainment2 Object\" , jsonData.firstContainments[0].secondContainments[0]);",
-							"pm.environment.set(\"firstContainment2 Object\" , jsonData.firstContainments[0]);"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"protocolProfileBehavior": {
-				"disableBodyPruning": true
-			},
-			"request": {
-				"method": "GET",
-				"header": [
-					{
-						"key": "__identifier",
-						"type": "text",
-						"value": "{{firstContainment2 ID}}"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8181/api/entity_assoc_crud/_default_transferobjecttypes/FirstContainment/container/get",
-					"host": [
-						"localhost"
-					],
-					"port": "8181",
-					"path": [
-						"api",
-						"entity_assoc_crud",
-						"_default_transferobjecttypes",
-						"FirstContainment",
-						"container",
-						"get"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Get list of Aggregator after setting up composition (and save updated aggregator2 to variable)",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"id": "68ad05bb-01c8-42b9-9b88-070db23e0542",
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							"",
-							"pm.test(\"Test aggregator keys #1\", function () {",
-							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
-							"});",
-							"",
-							"pm.test(\"Test aggregator1 exists\", function () {",
-							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"aggregator1 Object\")));",
-							"});",
-							"",
-							"pm.test(\"Test aggregator keys #2\", function () {",
-							"    pm.expect(jsonData[1]).to.include.all.keys(\"__identifier\", \"entityName\");",
-							"});",
-							"",
-							"pm.test(\"Test aggregator2 exists and update corresponding environment variable\", function() {",
-							"    var aggregator2Object;",
-							"    for (i in jsonData) {",
-							"      if (jsonData[i].entityName == pm.environment.get(\"aggregator2 Name\")) {",
-							"        aggregator2Object = jsonData[i];",
-							"        pm.environment.set(pm.environment.get(\"aggregator2 Name\") + \" Object\", jsonData[i]);",
-							"      }",
-							"    }",
-							"    ",
-							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"aggregator2 Object\")));",
-							"});"
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/Aggregator/get",
-					"host": [
-						"localhost"
-					],
-					"port": "8181",
-					"path": [
-						"api",
-						"entity_assoc_crud",
-						"demo_ap",
-						"Aggregator",
 						"get"
 					]
 				}
@@ -1081,8 +957,8 @@
 					"script": {
 						"id": "21cd2022-cde7-46d7-816a-012bea4b3187",
 						"exec": [
-							"pm.test(\"Status code is 500\", function () {",
-							"    pm.response.to.have.status(500);",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
 							"});"
 						],
 						"type": "text/javascript"
@@ -1211,6 +1087,178 @@
 						"demo_ap",
 						"FirstContainment",
 						"delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of Aggregator after deletions",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "07883306-5b19-44ae-84e2-5e3ee8d6f9eb",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test list of aggregators size\", function () {",
+							"    pm.expect(jsonData.length).to.eql(2);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/Aggregator/get",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"Aggregator",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of FirstContainment",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "75dae66a-989b-452e-b12d-36d90d252ad5",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test list of firstContainments size\", function () {",
+							"    pm.expect(jsonData.length).to.equal(0);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/FirstContainment/get",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"FirstContainment",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of Container",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "92981f5d-0ad8-4395-92e1-778ef4a783c2",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test list of containers\", function () {",
+							"    pm.expect(jsonData[0].entityName).to.equal(pm.environment.get(\"container1 Name\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/Container/get",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"Container",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of SecondContainment",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "e4b77976-b585-415f-b913-fc6486d4ba6a",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test list of secondContainments size\", function () {",
+							"    pm.expect(jsonData.length).to.equal(0);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8181/api/entity_assoc_crud/demo_ap/SecondContainment/get",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_assoc_crud",
+						"demo_ap",
+						"SecondContainment",
+						"get"
 					]
 				}
 			},
