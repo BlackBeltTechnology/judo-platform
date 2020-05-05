@@ -190,13 +190,13 @@
   <elements xsi:type="structure:EntityType" name="EntityWithOperation">
     <generalizations target="//@elements.6"/>
     <mapping target="//@elements.2"/>
-    <operations name="operationWithRequiredInputEntity" customImplementation="true" body="" stateful="true" binding="" bound="false" initializer="false">
+    <operations name="operationWithRequiredInputEntity" customImplementation="false" body="var entity_operations::InputEntity requiredInputEntity = input;&#xA;&#xA;input.entityName = input.entityName + (&quot; accessed by &quot; + this.entityName);" stateful="true" binding="" bound="false" initializer="false">
       <input lower="1" upper="1" name="input" target="//@elements.5"/>
     </operations>
-    <operations name="operationWithOptionalInputEntity" customImplementation="true" body="" stateful="true" binding="" bound="false" initializer="false">
+    <operations name="operationWithOptionalInputEntity" customImplementation="false" body="var entity_operations::InputEntity optionalInputEntity = input;&#xA;&#xA;input.entityName = input.entityName + (&quot; accessed by &quot; + this.entityName);" stateful="true" binding="" bound="false" initializer="false">
       <input lower="0" upper="1" name="input" target="//@elements.5"/>
     </operations>
-    <operations name="operationWithManyInputEntity" customImplementation="true" body="" stateful="true" binding="" bound="false" initializer="false">
+    <operations name="operationWithManyInputEntity" customImplementation="false" body="var entity_operations::InputEntity[] manyInputEntities = input;&#xA;&#xA;for(manyInputEntity in manyInputEntities) {&#xA;&#x9;manyInputEntity.entityName = manyInputEntity.entityName + (&quot; accessed by &quot; + this.entityName);&#xA;}" stateful="true" binding="" bound="false" initializer="false">
       <input lower="0" upper="-1" name="input" target="//@elements.5"/>
     </operations>
     <operations name="operationWithRequiredInputTransferObject" customImplementation="true" body="" stateful="true" binding="" bound="false" initializer="false">
@@ -286,6 +286,6 @@
   </elements>
   <elements xsi:type="structure:EntityType" name="InitializerEntityB" abstract="true">
     <mapping target="//@elements.10"/>
-    <operations name="initB" customImplementation="false" body="var entity_operations::EntityWithOperation entityWithOperation = new entity_operations::EntityWithOperation(entityName = &quot;entityWithOperation&quot;);&#xA;var entity_operations::ChildEntityWithOperation childEntityWithOperation = new entity_operations::ChildEntityWithOperation(entityName = &quot;childEntityWithOperation&quot;);" stateful="true" modifier="STATIC" binding="" bound="false" initializer="true"/>
+    <operations name="initB" customImplementation="false" body="//This is a single-line comment.&#xA;var entity_operations::EntityWithOperation entityWithOperation = new entity_operations::EntityWithOperation(entityName = &quot;entityWithOperation&quot;);&#xA;var entity_operations::ChildEntityWithOperation childEntityWithOperation = new entity_operations::ChildEntityWithOperation(entityName = &quot;childEntityWithOperation&quot;);&#xA;/* This is a&#xA; * multi-line&#xA; * comment.&#xA; */" stateful="true" modifier="STATIC" binding="" bound="false" initializer="true"/>
   </elements>
 </namespace:Model>
