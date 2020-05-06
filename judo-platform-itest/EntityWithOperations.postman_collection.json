@@ -752,6 +752,285 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "Invoke operationWithRequiredOutputEntity",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "52597517-c634-44eb-a08d-1997ed54bc60",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test response keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Save outputEntity\", function () {",
+							"    pm.expect(jsonData.length).to.eql(1);",
+							"    pm.environment.set(\"requiredOutputEntity Name\", jsonData[0].entityName);",
+							"    pm.environment.set(\"requiredOutputEntity ID\", jsonData[0].__identifier);",
+							"    pm.environment.set(\"requiredOutputEntity Object\", jsonData[0]);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__identifier",
+						"type": "text",
+						"value": "{{entityWithOperation ID}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"__identifier\": \"{{requiredInputEntity ID}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/entity_operations/_default_transferobjecttypes/EntityWithOperation/operationWithRequiredOutputEntity",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_operations",
+						"_default_transferobjecttypes",
+						"EntityWithOperation",
+						"operationWithRequiredOutputEntity"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Invoke operationWithOptionalOutputEntity",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "833f306a-d4fa-4cc0-9e89-5f2fb0847a7b",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test response keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Save outputEntity\", function () {",
+							"    pm.expect(jsonData.length).to.eql(1);",
+							"    pm.environment.set(\"optionalOutputEntity Name\", jsonData[0].entityName);",
+							"    pm.environment.set(\"optionalOutputEntity ID\", jsonData[0].__identifier);",
+							"    pm.environment.set(\"optionalOutputEntity Object\", jsonData[0]);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__identifier",
+						"type": "text",
+						"value": "{{entityWithOperation ID}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"__identifier\": \"{{optionalInputEntity ID}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/entity_operations/_default_transferobjecttypes/EntityWithOperation/operationWithOptionalOutputEntity",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_operations",
+						"_default_transferobjecttypes",
+						"EntityWithOperation",
+						"operationWithOptionalOutputEntity"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Invoke operationWithManyOutputEntity",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "64901fe6-3180-4ce9-9bb5-a43c250e21d5",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test response keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"    pm.expect(jsonData[1]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});",
+							"",
+							"pm.test(\"Save outputEntity\", function () {",
+							"    pm.expect(jsonData.length).to.eql(2);",
+							"    for (i in jsonData) {",
+							"      if (jsonData[i].entityName == pm.environment.get(\"manyOutputEntity1 Name\")) {",
+							"        pm.environment.set(\"manyOutputEntity1 ID\", jsonData[i].__identifier);",
+							"        pm.environment.set(\"manyOutputEntity1 Object\", jsonData[i]);",
+							"        ",
+							"      } else if (jsonData[i].entityName == pm.environment.get(\"manyOutputEntity2 Name\")) {",
+							"        pm.environment.set(\"manyOutputEntity2 ID\", jsonData[i].__identifier);",
+							"        pm.environment.set(\"manyOutputEntity2 Object\", jsonData[i]);",
+							"        ",
+							"      }",
+							"    }",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "251c22b5-d6c7-423f-995c-cd485f5af03e",
+						"exec": [
+							"pm.environment.set(\"manyOutputEntity1 Name\", \"manyOutputEntity by \" + pm.environment.get(\"manyInputEntity1 Name\"));",
+							"pm.environment.set(\"manyOutputEntity2 Name\", \"manyOutputEntity by \" + pm.environment.get(\"manyInputEntity2 Name\"));"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__identifier",
+						"type": "text",
+						"value": "{{entityWithOperation ID}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n\t{\n\t\t\"__identifier\": \"{{manyInputEntity1 ID}}\"\n\t},\n\t{\n\t\t\"__identifier\": \"{{manyInputEntity2 ID}}\"\n\t}\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/entity_operations/_default_transferobjecttypes/EntityWithOperation/operationWithManyOutputEntity",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_operations",
+						"_default_transferobjecttypes",
+						"EntityWithOperation",
+						"operationWithManyOutputEntity"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get OutputEntity (todo)",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "83dcf1b7-d0f0-4c75-a48a-985d56fe4ea0",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "1afc3fbe-aad8-4737-ad46-a526ce8ef5e7",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData[0]).to.include.all.keys(\"__identifier\", \"entityName\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/entity_operations/demo_ap/OutputEntity/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"entity_operations",
+						"demo_ap",
+						"OutputEntity",
+						"get"
+					]
+				}
+			},
+			"response": []
 		}
 	],
 	"protocolProfileBehavior": {}
