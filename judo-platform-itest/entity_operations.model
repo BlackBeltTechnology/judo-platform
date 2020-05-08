@@ -199,26 +199,26 @@
     <operations name="operationWithManyInputEntity" customImplementation="false" body="for(manyInputEntity in input) {&#xA;&#x9;manyInputEntity.entityName = manyInputEntity.entityName + (&quot; accessed by &quot; + this.entityName);&#xA;}" stateful="true" binding="" bound="false" initializer="false">
       <input lower="0" upper="-1" name="input" target="//@elements.5"/>
     </operations>
-    <operations name="operationWithRequiredInputTransferObject" customImplementation="false" body="input.transferObjectName = input.transferObjectName + (&quot; accessed by &quot; + this.entityName);" stateful="true" binding="" bound="false" initializer="false">
-      <input lower="1" upper="1" name="input" target="//@elements.8"/>
-    </operations>
-    <operations name="operationWithManyInputTransferObject" customImplementation="false" stateful="true" binding="" bound="false" initializer="false">
-      <input lower="0" upper="-1" name="input" target="//@elements.8"/>
-    </operations>
-    <operations name="operationWithRequiredOutputEntity" customImplementation="false" body="return new entity_operations::OutputEntity(entityName = &quot;requiredOutputEntity by &quot; + input.entityName)" stateful="true" binding="" bound="false" initializer="false">
+    <operations name="operationWithRequiredOutputEntityFromRequiredInput" customImplementation="false" body="return new entity_operations::OutputEntity(entityName = &quot;requiredOutputEntity by &quot; + input.entityName)" stateful="true" binding="" bound="false" initializer="false">
       <input lower="1" upper="1" name="input" target="//@elements.5"/>
       <output lower="1" upper="1" name="output" target="//@elements.4"/>
     </operations>
-    <operations name="operationWithOptionalOutputEntity" customImplementation="false" body="return new entity_operations::OutputEntity(entityName = &quot;optionalOutputEntity by &quot; + input.entityName)" stateful="true" binding="" bound="false" initializer="false">
+    <operations name="operationWithOptionalOutputEntityFromOptionalInputEntity" customImplementation="false" body="return new entity_operations::OutputEntity(entityName = &quot;optionalOutputEntity by &quot; + input.entityName)" stateful="true" binding="" bound="false" initializer="false">
       <input lower="0" upper="1" name="input" target="//@elements.5"/>
       <output lower="0" upper="1" name="output" target="//@elements.4"/>
     </operations>
-    <operations name="operationWithManyOutputEntity" customImplementation="false" body="var entity_operations::OutputEntity[] outputEntities;&#xA;for (inputEntity in input) {&#xA;&#x9;outputEntities += new entity_operations::OutputEntity(entityName = &quot;manyOutputEntity by &quot; + inputEntity.entityName);&#xA;}&#xA;&#xA;return outputEntities" stateful="true" binding="" bound="false" initializer="false">
+    <operations name="operationWithManyOutputEntityFromManyInputEntity" customImplementation="false" body="var entity_operations::OutputEntity[] outputEntities;&#xA;for (inputEntity in input) {&#xA;&#x9;outputEntities += new entity_operations::OutputEntity(entityName = &quot;manyOutputEntity by &quot; + inputEntity.entityName);&#xA;}&#xA;&#xA;return outputEntities" stateful="true" binding="" bound="false" initializer="false">
       <input lower="0" upper="-1" name="input" target="//@elements.5"/>
       <output lower="0" upper="-1" name="output" target="//@elements.4"/>
     </operations>
-    <operations name="operationWithOptionalInputTransferObject" customImplementation="false" body="input.transferObjectName = input.transferObjectName + (&quot; accessed by &quot; + this.entityName);" stateful="true" binding="" bound="false" initializer="false">
-      <input lower="0" upper="1" name="input" target="//@elements.8"/>
+    <operations name="operationWithRequiredOutputEntity" customImplementation="false" body="return new entity_operations::OutputEntity(entityName = &quot;requiredOutputEntity of &quot; + this.entityName)" stateful="true" binding="" bound="false" initializer="false">
+      <output lower="1" upper="1" name="output" target="//@elements.4"/>
+    </operations>
+    <operations name="operationWithOptionalOutputEntity" customImplementation="false" body="return new entity_operations::OutputEntity(entityName = &quot;optionalOutputEntity of &quot; + this.entityName)" stateful="true" binding="" bound="false" initializer="false">
+      <output lower="0" upper="1" name="output" target="//@elements.4"/>
+    </operations>
+    <operations name="operationWithManyOutputEntity" customImplementation="false" body="var entity_operations::OutputEntity[] outputEntities;&#xA;outputEntities += new entity_operations::OutputEntity(entityName = &quot;manyOutputEntity1 of &quot; + this.entityName)&#xA;outputEntities += new entity_operations::OutputEntity(entityName = &quot;manyOutputEntity2 of &quot; + this.entityName)&#xA;return outputEntities" stateful="true" binding="" bound="false" initializer="false">
+      <output lower="0" upper="-1" name="output" target="//@elements.4"/>
     </operations>
   </elements>
   <elements xsi:type="accesspoint:AccessPoint" name="demo_ap" demo="true">
@@ -227,8 +227,8 @@
     <exposedGraphs name="InputEntity" lower="0" upper="-1" target="//@elements.5" getterExpression="entity_operations::InputEntity" deleteable="true" createable="true" updateable="true"/>
     <exposedGraphs name="SuperEntity" lower="0" upper="-1" target="//@elements.6" getterExpression="entity_operations::SuperEntity" deleteable="true" createable="false" updateable="true"/>
     <exposedGraphs name="ChildEntityWithOperation" lower="0" upper="-1" target="//@elements.7" getterExpression="entity_operations::ChildEntityWithOperation" deleteable="true" createable="true" updateable="true"/>
-    <exposedGraphs name="InitializerEntityA" lower="0" upper="-1" target="//@elements.9" getterExpression="entity_operations::InitializerEntityA" deleteable="true" createable="false" updateable="true"/>
-    <exposedGraphs name="InitializerEntityB" lower="0" upper="-1" target="//@elements.10" getterExpression="entity_operations::InitializerEntityB" deleteable="true" createable="false" updateable="true"/>
+    <exposedGraphs name="InitializerEntityA" lower="0" upper="-1" target="//@elements.8" getterExpression="entity_operations::InitializerEntityA" deleteable="true" createable="false" updateable="true"/>
+    <exposedGraphs name="InitializerEntityB" lower="0" upper="-1" target="//@elements.9" getterExpression="entity_operations::InitializerEntityB" deleteable="true" createable="false" updateable="true"/>
   </elements>
   <elements xsi:type="structure:EntityType" name="OutputEntity">
     <generalizations target="//@elements.6"/>
@@ -254,38 +254,34 @@
     <operations name="operationWithOptionalInputEntity" customImplementation="false" body="input.entityName = input.entityName + (&quot; accessed by &quot; + this.entityName);" stateful="true" binding="" bound="false" initializer="false">
       <input lower="0" upper="1" name="input" target="//@elements.5"/>
     </operations>
-    <operations name="operationWithOptionalInputTransferObject" customImplementation="false" body="input.transferObjectName = input.transferObjectName + (&quot; accessed by &quot; + this.entityName);" stateful="true" binding="" bound="false" initializer="false">
-      <input lower="0" upper="1" name="input" target="//@elements.8"/>
-    </operations>
-    <operations name="operationWithRequiredInputTransferObject" customImplementation="false" stateful="true" binding="" bound="false" initializer="false">
-      <input lower="1" upper="1" name="input" target="//@elements.8"/>
-    </operations>
-    <operations name="operationWithManyInputTransferObject" customImplementation="false" body="for(manyInputTransferObject in input) {&#xA;&#x9;manyInputTransferObject.transferObjectName = manyInputTransferObject.transferObjectName + (&quot; accessed by &quot; + this.entityName);&#xA;}" stateful="true" binding="" bound="false" initializer="false">
-      <input lower="0" upper="-1" name="input" target="//@elements.8"/>
-    </operations>
-    <operations name="operationWithRequiredOutputEntity" customImplementation="false" body="return new entity_operations::OutputEntity(entityName = &quot;requiredOutputEntity by &quot; + input.entityName)" stateful="true" binding="" bound="false" initializer="false">
+    <operations name="operationWithRequiredOutputEntityFromRequiredInput" customImplementation="false" body="return new entity_operations::OutputEntity(entityName = &quot;requiredOutputEntity by &quot; + input.entityName)" stateful="true" binding="" bound="false" initializer="false">
       <input lower="1" upper="1" name="input" target="//@elements.5"/>
       <output lower="1" upper="1" name="output" target="//@elements.4"/>
     </operations>
-    <operations name="operationWithOptionalOutputEntity" customImplementation="false" body="return new entity_operations::OutputEntity(entityName = &quot;optionalOutputEntity by &quot; + input.entityName)" stateful="true" binding="" bound="false" initializer="false">
+    <operations name="operationWithOptionalOutputEntityFromOptionalInputEntity" customImplementation="false" body="return new entity_operations::OutputEntity(entityName = &quot;optionalOutputEntity by &quot; + input.entityName)" stateful="true" binding="" bound="false" initializer="false">
       <input lower="0" upper="1" name="input" target="//@elements.5"/>
       <output lower="0" upper="1" name="output" target="//@elements.4"/>
     </operations>
-    <operations name="operationWithManyOutputEntity" customImplementation="false" body="var entity_operations::OutputEntity[] outputEntities;&#xA;for (inputEntity in input) {&#xA;&#x9;outputEntities += new entity_operations::OutputEntity(entityName = &quot;manyOutputEntity by &quot; + inputEntity.entityName);&#xA;}&#xA;&#xA;return outputEntities" stateful="true" binding="" bound="false" initializer="false">
+    <operations name="operationWithManyOutputEntityFromManyInputEntity" customImplementation="false" body="var entity_operations::OutputEntity[] outputEntities;&#xA;for (inputEntity in input) {&#xA;&#x9;outputEntities += new entity_operations::OutputEntity(entityName = &quot;manyOutputEntity by &quot; + inputEntity.entityName);&#xA;}&#xA;&#xA;return outputEntities" stateful="true" binding="" bound="false" initializer="false">
       <input lower="0" upper="-1" name="input" target="//@elements.5"/>
       <output lower="0" upper="-1" name="output" target="//@elements.4"/>
     </operations>
-  </elements>
-  <elements xsi:type="structure:TransferObjectType" name="InputTransferObject">
-    <attributes xsi:type="structure:DataMember" name="transferObjectName" dataType="_XqR60orbEeqts5QfUft9pA" defaultExpression="" dataMemberType="PROPERTY" getterExpression="self.entityName + &quot;TransferObject&quot;" identifier="false"/>
-    <mapping target="//@elements.5"/>
+    <operations name="operationWithRequiredOutputEntity" customImplementation="false" body="return new entity_operations::OutputEntity(entityName = &quot;requiredOutputEntity of &quot; + this.entityName)" stateful="true" binding="" bound="false" initializer="false">
+      <output lower="1" upper="1" name="output" target="//@elements.4"/>
+    </operations>
+    <operations name="operationWithOptionalOutputEntity" customImplementation="false" body="return new entity_operations::OutputEntity(entityName = &quot;optionalOutputEntity of &quot; + this.entityName)" stateful="true" binding="" bound="false" initializer="false">
+      <output lower="0" upper="1" name="output" target="//@elements.4"/>
+    </operations>
+    <operations name="operationWithManyOutputEntity" customImplementation="false" body="var entity_operations::OutputEntity[] outputEntities;&#xA;outputEntities += new entity_operations::OutputEntity(entityName = &quot;manyOutputEntity1 of &quot; + this.entityName)&#xA;outputEntities += new entity_operations::OutputEntity(entityName = &quot;manyOutputEntity2 of &quot; + this.entityName)&#xA;return outputEntities" stateful="true" binding="" bound="false" initializer="false">
+      <output lower="0" upper="-1" name="output" target="//@elements.4"/>
+    </operations>
   </elements>
   <elements xsi:type="structure:EntityType" name="InitializerEntityA" abstract="true">
-    <mapping target="//@elements.9"/>
+    <mapping target="//@elements.8"/>
     <operations name="initA" customImplementation="false" body="var entity_operations::InputEntity optionalInputEntity = new entity_operations::InputEntity(entityName = &quot;optionalInputEntity&quot;);&#xA;var entity_operations::InputEntity requiredInputEntity = new entity_operations::InputEntity(entityName = &quot;requiredInputEntity&quot;);&#xA;var entity_operations::InputEntity manyInputEntity1 = new entity_operations::InputEntity(entityName = &quot;manyInputEntity1&quot;);&#xA;var entity_operations::InputEntity manyInputEntity2 = new entity_operations::InputEntity(entityName = &quot;manyInputEntity2&quot;);" stateful="true" modifier="STATIC" binding="" bound="false" initializer="true"/>
   </elements>
   <elements xsi:type="structure:EntityType" name="InitializerEntityB" abstract="true">
-    <mapping target="//@elements.10"/>
+    <mapping target="//@elements.9"/>
     <operations name="initB" customImplementation="false" body="var entity_operations::EntityWithOperation entityWithOperation = new entity_operations::EntityWithOperation(entityName = &quot;entityWithOperation&quot;);&#xA;var entity_operations::ChildEntityWithOperation childEntityWithOperation = new entity_operations::ChildEntityWithOperation(entityName = &quot;childEntityWithOperation&quot;);" stateful="true" modifier="STATIC" binding="" bound="false" initializer="true"/>
   </elements>
 </namespace:Model>
