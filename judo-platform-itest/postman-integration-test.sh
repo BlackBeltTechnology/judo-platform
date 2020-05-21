@@ -27,7 +27,7 @@ export KARAF_BASE=${KARAF_DIR}
 # if model is too "big" this time should be increased
 if [[ -z "$1" ]]
 then
-    SLEEP_TIME=30
+    SLEEP_TIME=40
 else
     SLEEP_TIME=${1}
 fi
