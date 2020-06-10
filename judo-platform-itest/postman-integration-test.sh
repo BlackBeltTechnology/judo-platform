@@ -1,43 +1,67 @@
 #!/bin/bash
 
-VERSION_NUMBER=2.0.1-SNAPSHOT
-CURR_DIR=$(pwd)
+#CURR_DIR=$(pwd)
+CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
+MAX_TRIES=100
+RETRY_INTERVAL=1
 
-KARAF_DIR=${CURR_DIR}/.karaf
-rm -rf ${KARAF_DIR}
-mkdir -p ${KARAF_DIR}/etc
-mkdir ${KARAF_DIR}/deploy
+# Unpack model
 
-MODEL_FILE=./northwind-esm.model
-cp ${MODEL_FILE} ${KARAF_DIR}/deploy
-
-cp -R ${CURR_DIR}/../judo-platform-karaf-offline/target/assembly/etc/ ${CURR_DIR}/.karaf/
-cp -R ${CURR_DIR}/../judo-platform-karaf-offline/target/assembly/etc/ ${CURR_DIR}/.karaf/etc
-
-RUN_DIR=/tmp/.karaf
-rm -rf ${RUN_DIR}
-mkdir ${RUN_DIR}
-
-export KARAF_BASE=${KARAF_DIR}
-
-# navigate to running directory, extract karaf then start it
-(export EXTRA_JAVA_OPTS="-Xmx512m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"; cd ${RUN_DIR} && tar xvvzf ${CURR_DIR}/../judo-platform-karaf-offline/target/judo-platform-karaf-offline-${VERSION_NUMBER}.tar.gz && ./judo-platform-karaf-offline-${VERSION_NUMBER}/bin/start clean)
-
-# wait until model is deployed
-# if model is too "big" this time should be increased
-if [[ -z "$1" ]]
-then
-    SLEEP_TIME=40
+if [[ -z "${CI}" ]]; then
+  mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model
 else
-    SLEEP_TIME=${1}
+  mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -s ${WERCKER_ROOT}/.maven.xml
 fi
 
-echo "Wait ${SLEEP_TIME} seconds to deploy model ..."
-sleep ${SLEEP_TIME}
-echo "Start running tests ..."
+MODEL_FILE=${CURR_DIR}/target/northwind-esm/northwind-esm.model
 
-# run tests on model
-mvn clean install
+RUN_DIR=./.karaf
+rm -rf ${RUN_DIR}
+mkdir ${RUN_DIR}
+mkdir ${RUN_DIR}/judo-platform-karaf-offline
 
-# navitage to running directory then stop karaf
-(cd ${RUN_DIR} && ./judo-platform-karaf-offline-${VERSION_NUMBER}/bin/stop)
+# navigate to running directory, extract karaf then start it
+(export EXTRA_JAVA_OPTS="-Xmx512m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"; \
+  cd ${RUN_DIR} && \
+  tar xvvzf ${CURR_DIR}/../judo-platform-karaf-offline/target/judo-platform-karaf-offline-*.tar.gz -C ./judo-platform-karaf-offline --strip-components=1 && \
+  cp -R ${CURR_DIR}/../judo-platform-karaf-offline/target/assembly/etc/ ./judo-platform-karaf-offline/etc && \
+  cp ${MODEL_FILE} ./judo-platform-karaf-offline/deploy && \
+   ./judo-platform-karaf-offline/bin/start clean \
+)
+
+tries=0
+response=""
+
+# wait until model is deployed
+while [[ $response != "200" ]] && [[ $tries -lt $MAX_TRIES ]]; do
+  response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/northwind/ExternalAP/swagger.json)"
+  echo "Try $tries Response: $response"
+  sleep $RETRY_INTERVAL
+  ((tries=tries+1))
+done
+
+rc=0
+if [ $tries -eq $MAX_TRIES ] ; then
+  cat ${RUN_DIR}/judo-platform-karaf-offline/data/log/karaf.log
+  rc=1
+fi
+
+if [ $rc -eq 0 ] ; then
+  echo "Start running tests ..."
+  
+  # run tests on model
+  if [[ -z "${CI}" ]]; then
+    mvn clean install -f $CURR_DIR/pom.xml -P execute-postman-itest
+  else
+    mvn clean install -f $CURR_DIR/pom.xml -P execute-postman-itest -s ${WERCKER_ROOT}/.maven.xml
+  fi
+  rc=$?
+fi
+
+# navigate to running directory then stop karaf
+(cd ${RUN_DIR} && ./judo-platform-karaf-offline/bin/stop)
+
+if [ $rc -ne 0 ] ; then
+  exit $rc
+fi
+
