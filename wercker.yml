@@ -57,6 +57,11 @@ build:
       maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -Djib.baseImageCache=${WERCKER_CACHE_DIR}/jib
       cache_repo: true
 
+    - script:
+      name: Run integration test
+      code: |-
+        ./judo-platform-itest/postman-integration-test.sh
+
     - wercker/maven:
       goals: deploy
       settings: .maven.xml
@@ -183,6 +188,11 @@ release:
       settings: .maven.xml
       maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true
       cache_repo: true
+
+    - script:
+      name: Run integration test
+      code: |-
+        ./judo-platform-itest/postman-integration-test.sh
 
     - wercker/maven:
       goals: deploy
