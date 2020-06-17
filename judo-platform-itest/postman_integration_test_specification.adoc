@@ -1,14 +1,14 @@
-Create Entity 
-=============
+= Integration Test Specification
+:sectnums:
 
-Empty Entity
-~~~~~~~~~~~~
+== Create Entity
+
+=== Empty Entity
 * EmptyEntity without any members
 * `EmptyEntity/create` EE1, EE2
 * `EmptyEntity/get` should return EE1 & EE2
 
-with attributes
-~~~~~~~~~~~~~~~
+=== with attributes
 * Simple: EntityWithAttributes with attribute fields for each primitive type
 ** `EntityWithAttributes/create`: entityWithAttributes1 & entityWithAttributes2
 ** `EntityWithAttributes/get` (should return both with correct *attr* values)
@@ -19,8 +19,7 @@ with attributes
 * (multiple with built in functions) `create` EntityWithCollectionDerivedAttributes with 0..inf relation to entityWithAttributes1 and entityWithAttributes2. *propertyOfCollection* field to a field in EntityWithAttributes instances
 * read aggregated *propertyOfCollection* value through `EntityWithRequiredAttribute` instances (should return aggregated value with correct values)
 
-with associations
-~~~~~~~~~~~~~~~~~
+=== with associations
 * Unidirectional Association: ContainerEntity -> TargetEntity
 ** `ContainerEntity/create` C1 & `TargetEntity/create` T1, T2
 ** `ContainerEntity/get` should return C1
@@ -47,8 +46,7 @@ with associations
 ** create entity1, entity2, entity3 with unidirectional associations (0..1) and reverse cascade delete set
 ** testing: navigation through entity1 to entity3
 
-cardinality
-~~~~~~~~~~~
+=== cardinality
 (of unidirectional associations)
 
 * containerEntity -(0..1)-> optionalTargetEntity: set optionalTargetEntity instance, (negative test) add another (not allowed)
@@ -76,8 +74,7 @@ cardinality
 * targetEntity4 -(0..inf)-(1..1)-> targetEntity4
 * manyPartnerEntity1 -(0..inf)-(0..inf)-> manyPartnerEntity3,4,5
 
-with inheritance
-~~~~~~~~~~~~~~~~
+=== with inheritance
 
 * (2-parent) new ChildEntity inheriting ParentEntityA's and ParentEntityB's: attributes, derived attrributes, operations: C1, PA1, PB1
 
@@ -90,8 +87,7 @@ with inheritance
 ** `GrandParentEntity/create`: GP
 ** `..get`: should return GP; PA2 & PB2 with GP's members; C2 with GP's, PA2's, PB2's members
 
-operation
-~~~~~~~~~
+=== operation
 * create entityWithOperation, inputEntity
 * operation1 in entityWithOperation
 ** input type: 1..1 inputEntity
@@ -120,19 +116,16 @@ operation
             U P D A T E   below
 ////
 
-Update Entity
-=============
+== Update Entity
 
-with attributes
-~~~~~~~~~~~~~~~
+=== with attributes
 * Simple:
 ** `EntityWithAttributes/update`(entityWithAttributes1) changing value
 ** `EntityWithAttributes/get` should return with newly updated attributes
 * Derived:
 ** `get` EntityWithCollectionDerivedAttributes *property* refering to `EntityWithAttributes` instance's _updated_ attribute value
 
-with associations with cardinality
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== with associations with cardinality
 * Unidirectional Association:
 ** containerEntity1 -(0..1)-> optionalTargetEntity: unset previous instance, set another instance
 ** containerEntity1 -(1..1)-> requiredTargetEntity: removing added entity2 instance (not allowed)
@@ -156,21 +149,17 @@ with associations with cardinality
             D E L E T E   below
 ////
 
-Delete Entity
-=============
+== Delete Entity
 
-Empty Entity
-~~~~~~~~~~~~
+=== Empty Entity
 * `EmptyEntity/delete` by id of EE1 => `EmptyEntity/get` should return with EE2 only
 
-with attributes
-~~~~~~~~~~~~~~~
+=== with attributes
 ** `EntityWithAttributes/delete`(entityWithAttributes2)
 ** `EntityWithAttributes/get`: should be entityWithAttributes1 instance only
 ** `EntityWithCollectionDerivedAttributes/get`: should return aggregated value from the only remaining entityWithAttributes1
 
-with associations
-~~~~~~~~~~~~~~~~~
+=== with associations
 
 * Unidirectional Association
 ** ...
@@ -188,17 +177,15 @@ with associations
 * reverse cascade delete: entity1 -> entity2 -> entity 3
 ** del entity2 => entity1 should be deleted (but not entity3)
 
-CRUD
-~~~~
+=== CRUD
 
 * containerEntity -> targetEntity
 * create several targetEntity (t1, t2, t3, t4), update: t1, t2, delete: t2, t3
 * `containerEntity/targetEntities/get` should return (updated) t1, (original) t4
 
-with inheritance
-~~~~~~~~~~~~~~~~
+=== with inheritance
 * ChildEntity (C1) inheriting from ParentEntityA (PA1) and ParentEntityB (PB1)
-** deletion(?) of parent/child instance, the other should remain untouched 
+** deletion(?) of parent/child instance, the other should remain untouched
 
 ////
     ENTITY above
@@ -206,17 +193,14 @@ with inheritance
     TRANSFEROBJECT below
 ////
 
-Create Transfer Object
-======================
+== Create Transfer Object
 
-transfer objects
-~~~~~~~~~~~~~~~~
-* transferObject1 mapped to entity /  , etc.
+=== transfer objects
+* transferObject1 mapped to entity / , etc.
 * transferObject2 mapped to targetTransferObjectWithAttributes
 * unmappedTransferobject with attributes, setting then getting them by operation
 
-associations
-~~~~~~~~~~~~
+=== associations
 
 * (mapped2entity) create mappedTransferObject1 targeting entityWithAttributesAndAssociation1
 ** ... (assoc, derived assoc, cont, derived cont), add & check if returned with values
@@ -230,13 +214,11 @@ associations
 * (unmapped2unmapped) create unmappedTransferObject2 targeting mappedTransferObject3
 ** ... (cont), add & check if returned with values
 
-derived associations
-~~~~~~~~~~~~~~~~~~~~
+=== derived associations
 * transfer object mapping to entity association with getter expression
 * test with new entity instances and after deleting them
 
-transfer association
-~~~~~~~~~~~~~~~~~~~~
+=== transfer association
 * transfObj1 -> entity1 & transfObj1 -> transfObj2
 * transfObj3 aggregates entity1 & transfObj3 aggregates transfObj2
 * testing cardinalities (as with normal associations): 0..1, 1..1, 0..inf
@@ -244,18 +226,16 @@ transfer association
 * testing crud (as with normal associations): create, update, delete
 * negative test: circular dependency, crud without being allowed
 
-transfer attributes
-~~~~~~~~~~~~~~~~~~~
+=== transfer attributes
 * create entity1 with attributes, transferobject1 with (transfer) attributes
 * kinds:
 ** simple: testing access to them by script
-** property: testing them with getter expression getting entity1's attribute. Negative test: access on not mapped entity
+** property: testing them with getter expression getting entity1's attribute.Negative test: access on not mapped entity
 ** bound: testing them by binding to entity1's attribute.
 
 * negative test: circular dependency (?)
 
-operation
-~~~~~~~~~
+=== operation
 * create transferObjectWithOperation, inputEntity
 * operation1 in transferObjectWithOperation
 ** input type: one inputEntity
@@ -268,8 +248,7 @@ operation
 * operation4 in transferObjectWithOperation
 ** input type: many inputTransferObject
 
-mixin
-~~~~~
+=== mixin
 * create mixin parentTransferObject exporting members to childTransferObject
 * getting members from transfobj4 => all should be visible when getting transfobj4
 * create requiredAssociation from parentTransferObject to targetTransferObjectWithAttribute
@@ -282,16 +261,12 @@ mixin
 
 * testing modifiers: none (create container instance & call method including "this"), abstract (abstract entity & calling method of inheriting subclass including "this"), static (no new instance & call method excluding "this" (as it is not allowed))
 
-Update Transfer Object
-======================
-transfer attributes
-~~~~~~~~~~~~~~~~~~~
-** bound: Update member value then get transferobject1's transfer attribute again. & Update value in transfObj1, then member's entity1. (should be updated in both case on both end)
+== Update Transfer Object
+=== transfer attributes
+** bound: Update member value then get transferobject1's transfer attribute again.& Update value in transfObj1, then member's entity1. (should be updated in both case on both end)
 
-Delete Transfer Object
-======================
-derived assoc
-~~~~~~~~~~~~~
+== Delete Transfer Object
+=== derived assoc
 * testing after deleting partaking instances
 
 ////
@@ -300,14 +275,12 @@ derived assoc
     ACCESSPOINT below
 ////
 
-Accesspoint
-===========
+== Accesspoint
 * create AP1 exposedGraph targeting Entity1, create AP2 and targeting transferObject1 targeting Entity1
 * new Entity1 instance from AP1, read it by AP2 through transferObject1
 
-Exposed Graph
-=============
-* AP accesspoint with 
+== Exposed Graph
+* AP accesspoint with
 ** exposedGraphTargetingMapped,
 ** exposedGraphTargetingUnmapped,
 ** exposedGraphTargetingEntity exposed graphs
@@ -321,7 +294,6 @@ Exposed Graph
 ** [update] target transfer object instances (mto3, mto4), `get` should return transfer objects with updated values
 ** [delete] target transfer object instances (mto2, mto3) , `get` should not return deteled transfer object
 
-Package, AP (fq name)
-~~~~~~~~~~~~~~~~~~~~~
+=== Package, AP (fq name)
 * pack1::ap1 -> entity1, pack2::ap2 -> entity1
 * testing methods with same name => correct ap should be called
