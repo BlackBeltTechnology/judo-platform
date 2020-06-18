@@ -4,7 +4,7 @@ var exitCode = 0;
 
 // call newman.run to pass `options` object and wait for callback
 newman.run({
-    collection: require('./test-jsons/Northwind.postman_collection.json'),
+    collection: require('./Northwind.postman_collection.json'),
     // environment: require('./PostmanEnvironment/Test.postman_environment.json'),
     reporters: ['html','cli','json'],
     reporter : { html : { export : './report/html/htmlReport.html'}, json: { export: './report/json/jsonReport.json'}},
