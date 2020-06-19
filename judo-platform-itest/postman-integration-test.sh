@@ -8,14 +8,12 @@ RETRY_INTERVAL=1
 # Unpack model
 
 if [[ -z "${CI}" ]]; then
-  mvn clean install -f ${CURR_DIR}/pom.xml -P unpack-northwind-esm=model
+  mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model
 else
-  mvn clean install -f ${CURR_DIR}/pom.xml -P unpack-northwind-esm=model -s ${WERCKER_ROOT}/.maven.xml
+  mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -s ${WERCKER_ROOT}/.maven.xml
 fi
 
 MODEL_FILE=${CURR_DIR}/target/northwind-esm/northwind-esm.model
-# TODO use this
-#MODEL_FILE=$(find . | egrep "itest\.model$") # temporary solution
 
 RUN_DIR=./.karaf
 rm -rf ${RUN_DIR}
@@ -35,28 +33,27 @@ tries=0
 response=""
 
 # wait until model is deployed
-while [[ ${response} != "200" ]] && [[ ${tries} -lt ${MAX_TRIES} ]]; do
-  # TODO change url
-  response="$(curl -s -o /dev/null -w ''%http_code'' http://localhost:8181/api-spec/northwind/ExternalAP/swagger.json)"
+while [[ $response != "200" ]] && [[ $tries -lt $MAX_TRIES ]]; do
+  response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/northwind/ExternalAP/swagger.json)"
   echo "Try $tries Response: $response"
-  sleep ${RETRY_INTERVAL}
+  sleep $RETRY_INTERVAL
   ((tries=tries+1))
 done
 
 rc=0
-if [[ ${tries} -eq ${MAX_TRIES} ]] ; then
+if [ $tries -eq $MAX_TRIES ] ; then
   cat ${RUN_DIR}/judo-platform-karaf-offline/data/log/karaf.log
   rc=1
 fi
 
-if [[ ${rc} -eq 0 ]] ; then
+if [ $rc -eq 0 ] ; then
   echo "Start running tests ..."
   
   # run tests on model
   if [[ -z "${CI}" ]]; then
-    mvn clean install -f ${CURR_DIR}/pom.xml -P execute-postman-itest
+    mvn clean install -f $CURR_DIR/pom.xml -P execute-postman-itest
   else
-    mvn clean install -f ${CURR_DIR}/pom.xml -P execute-postman-itest -s ${WERCKER_ROOT}/.maven.xml
+    mvn clean install -f $CURR_DIR/pom.xml -P execute-postman-itest -s ${WERCKER_ROOT}/.maven.xml
   fi
   rc=$?
 fi
@@ -64,7 +61,7 @@ fi
 # navigate to running directory then stop karaf
 (cd ${RUN_DIR} && ./judo-platform-karaf-offline/bin/stop)
 
-if [[ ${rc} -ne 0 ]] ; then
-  exit ${rc}
+if [ $rc -ne 0 ] ; then
+  exit $rc
 fi
 
