@@ -1,13 +1,10 @@
-box: adoptopenjdk/maven-openjdk11-openj9
+box: maven:3.5.4-jdk-8
 no-response-timeout: 15
 command-timeout: 60
 ignore-file: .gitignore
 
 build:
   steps:
-    - install-packages:
-      packages: gpg
-
     - blackbelttechnology/import-gpg-keys@1.0.4:
       secretkeys: $GPG_SECRET_KEYS
       ownertrust: $GPG_OWNERTRUST
@@ -91,9 +88,6 @@ build:
 # Based on http://vincent.demeester.fr/posts/2012-07-23-maven-release-gitflow/
 release:
   steps:
-    - install-packages:
-      packages: gpg
-      
     - blackbelttechnology/import-gpg-keys@1.0.4:
       secretkeys: $GPG_SECRET_KEYS
       ownertrust: $GPG_OWNERTRUST
@@ -165,7 +159,7 @@ release:
       settings: .maven.xml
       cache_repo: true
 
-# Deploy using release plugin      
+# Deploy using release plugin
 #    - wercker/maven:
 #      goals: validate
 #      pom: ./judo-tatami-eclipse-targetdefinition/pom.xml
