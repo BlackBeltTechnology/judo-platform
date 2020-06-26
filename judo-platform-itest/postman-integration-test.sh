@@ -14,6 +14,7 @@ else
 fi
 
 MODEL_FILE=${CURR_DIR}/target/northwind-esm/northwind-esm.model
+# TODO add itest model files
 
 RUN_DIR=./.karaf
 rm -rf ${RUN_DIR}
@@ -26,6 +27,7 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
   tar xvvzf ${CURR_DIR}/../judo-platform-karaf-offline/target/judo-platform-karaf-offline-*.tar.gz -C ./judo-platform-karaf-offline --strip-components=1 && \
   cp -R ${CURR_DIR}/../judo-platform-karaf-offline/target/assembly/etc/ ./judo-platform-karaf-offline/etc && \
   cp ${MODEL_FILE} ./judo-platform-karaf-offline/deploy && \
+  #cp ${ITEST_MODEL_FILES} ./judo-platform-karaf-offline/deploy && \
    ./judo-platform-karaf-offline/bin/start clean \
 )
 
