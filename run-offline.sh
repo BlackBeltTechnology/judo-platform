@@ -7,7 +7,11 @@ CURR_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 KARAF_DIR=$CURR_DIR/.karaf
 mkdir $KARAF_DIR
 mkdir $KARAF_DIR/etc
+rm -rf $KARAF_DIR/deploy # TODO MUST REMOVE IF TASK IS DONE
 mkdir $KARAF_DIR/deploy
+
+MODEL_FILES=$(find ./judo-platform-itest/target/test-classes/ | egrep "\.model$") # TODO MUST REMOVE IF TASK IS DONE
+cp $MODEL_FILES $KARAF_DIR/deploy # TODO MUST REMOVE IF TASK IS DONE
 
 cp -R $CURR_DIR/judo-platform-karaf-offline/target/assembly/etc/ $CURR_DIR/.karaf/
 cp -R $CURR_DIR/judo-platform-karaf-offline/target/assembly/etc/ $CURR_DIR/.karaf/etc

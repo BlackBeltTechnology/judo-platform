@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
@@ -9,7 +9,7 @@
         <version>2.0.1-SNAPSHOT</version>
         <relativePath>..</relativePath>
     </parent>
-    
+
     <artifactId>judo-platform-itest</artifactId>
     <packaging>pom</packaging>
 
@@ -22,9 +22,37 @@
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-jdk14</artifactId>
-            <version>1.7.29</version>
+            <version>${org-slf4j-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>${org-junit-version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>${org-junit-version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
+            <version>${org-junit-version}</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven-surefire-version}</version>
+            </plugin>
+        </plugins>
+    </build>
 
     <profiles>
         <profile>
@@ -61,7 +89,7 @@
                 </plugins>
             </build>
         </profile>
-        
+
         <profile>
             <id>execute-postman-itest</id>
             <activation>
@@ -81,7 +109,7 @@
                                 </goals>
                                 <phase>generate-resources</phase>
                             </execution>
-                            
+
                             <execution>
                                 <id>run npm install</id>
                                 <goals>
@@ -91,8 +119,8 @@
                                     <arguments>install</arguments>
                                 </configuration>
                             </execution>
-                            
-                            
+
+
                             <execution>
                                 <id>run npm test</id>
                                 <goals>
@@ -105,7 +133,7 @@
                                 </configuration>
                                 <phase>test</phase>
                             </execution>
-                            
+
                         </executions>
                         <configuration>
                             <nodeVersion>v10.15.2</nodeVersion>
@@ -113,7 +141,7 @@
                             <installDirectory>target</installDirectory>
                         </configuration>
                     </plugin>
-                    
+
                 </plugins>
             </build>
         </profile>
