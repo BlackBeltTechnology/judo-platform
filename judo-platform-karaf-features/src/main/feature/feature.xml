@@ -22,6 +22,7 @@
     <repository>mvn:hu.blackbelt.karaf.features/eclipse-epsilon-features/${eclipse-epsilon-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/eclipse-xtext-features/${eclipse-xtext-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/tinybundles-features/${tinybundles-karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/openapi-generator-features/${openapi-generator-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.osgi.utils/features/${osgi-utils-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.epsilon/features/${epsilon-runtime-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.judo.framework/features/${judo-framework-version}/xml/features</repository>
@@ -30,7 +31,6 @@
 
 
     <feature name="judo-platform-cxf-jaxrs" version="${project.version}" description="JUDO Platform - CXF JAXRS" install="true">
-        <feature dependency="true" prerequisite="true">wrap</feature>
         <feature>cxf-jackson</feature>
         <feature>cxf-jaxrs</feature>
         <feature>cxf-commands</feature>
@@ -257,6 +257,33 @@
 
 
     <feature name="judo-platform-prototype" version="${project.version}" description="JUDO Platform" install="false">
+
+        <!--
+        <feature>cxf-rs-description-swagger2</feature>
+        <bundle>mvn:com.github.ben-manes.caffeine/caffeine/2.8.4</bundle>
+        <bundle>mvn:com.github.jknack/handlebars/4.2.0</bundle>
+        <bundle>mvn:com.samskivert/jmustache/1.15</bundle>
+        <bundle>mvn:io.swagger.core.v3/swagger-annotations/2.1.1</bundle>
+        <bundle>mvn:io.swagger.core.v3/swagger-core/2.1.1</bundle>
+        <bundle>mvn:io.swagger.core.v3/swagger-models/2.1.1</bundle>
+
+        <bundle>mvn:hu.blackbelt.bundles.swagger-parser/io.swagger.parser/1.0.47_1</bundle>
+        <bundle>mvn:hu.blackbelt.bundles.swagger-parser-v3/io.swagger.parser.v3/2.0.19_1</bundle>
+        <bundle>mvn:hu.blackbelt.bundles.openapitools.openapi-generator/org.openapitools.openapi-generator/4.3.1_1</bundle> -->
+
+        <!--
+        <feature>openapi-generator</feature>
+        <config name="hu.blackbelt.judo.tatami.openapi2restclient.osgi.Openapi2RestClientOpenAPIModelTracker">
+            placeholder = true
+        </config>
+        <config name="hu.blackbelt.judo.tatami.openapi2restclient.osgi.Openapi2RestClientService">
+            outputDirectory = /tmp
+            languages = dart2-api,asciidoc
+            dart2-api.enablePostProcessFile = true
+        </config>
+        <bundle>mvn:hu.blackbelt.judo.tatami/judo-tatami-openapi2restclient/1.1.0-SNAPSHOT</bundle>
+        -->
+
         <config name="hu.blackbelt.judo.services.dispatcher.osgi.DispatcherServiceActivator">
             placeholder = true
         </config>
@@ -264,7 +291,6 @@
         <config name="hu.blackbelt.judo.services.datatypemanager.osgi.DataTypeManagerActivator">
             placeholder = true
         </config>
-        <feature dependency="true" prerequisite="true">wrap</feature>
         <feature>judo-platform-core</feature>
         <feature>judo-platform-configuration-pipeline-psm-workflow</feature>
         <feature>judo-platform-configuration-datasource-based-dao</feature>
