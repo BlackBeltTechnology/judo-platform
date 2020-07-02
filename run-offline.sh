@@ -1,7 +1,8 @@
 #!/bin/bash
 export EXTRA_JAVA_OPTS=-Dfile.encoding=UTF-8
 
-(cd ./judo-platform-itest/; mvn clean install -P build-itest-models)
+#(cd ./judo-platform-itest/; mvn clean install -P build-itest-models)
+(cd ./judo-platform-itest/; mvn clean install)
 
 VERSION_NUMBER=2.0.1-SNAPSHOT
 CURR_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"

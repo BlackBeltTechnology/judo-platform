@@ -8,10 +8,11 @@ RETRY_INTERVAL=1
 # Unpack model
 
 if [[ -z "${CI}" ]]; then
-  mvn clean install -f $CURR_DIR/pom.xml -P build-itest-models
+  mvn clean install -f $CURR_DIR/pom.xml #-P build-itest-models
 #  mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -P build-itest-models
 else
-  mvn clean install -f $CURR_DIR/pom.xml -P build-itest-models -s ${WERCKER_ROOT}/.maven.xml
+  mvn clean install -f $CURR_DIR/pom.xml -s ${WERCKER_ROOT}/.maven.xml
+#  mvn clean install -f $CURR_DIR/pom.xml -P build-itest-models -s ${WERCKER_ROOT}/.maven.xml
 #  mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -P build-itest-models -s ${WERCKER_ROOT}/.maven.xml
 fi
 
