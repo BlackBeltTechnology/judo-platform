@@ -5,10 +5,7 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.MemberType;
-import hu.blackbelt.judo.meta.esm.structure.RelationKind;
-import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
@@ -24,8 +21,8 @@ public class CRUD_Object_Attribute implements TestObject {
     public void buildEsmModel() {
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>();
 
-        final StringType stringType = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
-        namespaceElements.add(stringType);
+        final StringType String = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
+        namespaceElements.add(String);
 
         // kind: STORED     MAPPED      DERIVED     TRANSIENT
         //       entity     mapped to   entity      entity
@@ -37,28 +34,36 @@ public class CRUD_Object_Attribute implements TestObject {
                         DataMemberBuilder.create()
                                 .withName("storedAttribute")
                                 .withRequired(true)
-                                .withDataType(stringType)
+                                .withDataType(String)
                                 .withMemberType(MemberType.STORED)
                                 .build(),
                         DataMemberBuilder.create()
                                 .withName("derivedAttribute")
-                                .withDataType(stringType)
+                                .withDataType(String)
                                 .withMemberType(MemberType.DERIVED)
                                 .withGetterExpression("self.storedAttribute")
-                                .build()//,
-//                        DataMemberBuilder.create() todo new in esm
-//                                .withName("transientAttribute")
-//                                .withDataType(stringType)
-//                                .withMemberType(MemberType.TRANSIENT)
-//                                .withGetterExpression("self.storedAttribute")
-//                                .build()
+                                .build()
                 ))
                 .build();
         entityType.setMapping(MappingBuilder.create().withTarget(entityType).build());
         namespaceElements.add(entityType);
 
-        final EntityType entityType1 = EntityTypeBuilder.use(entityType)
+        final DataMember derivedAttribute = DataMemberBuilder.create()
+                .withName("derivedAttribute")
+                .withDataType(String)
+                .withMemberType(MemberType.DERIVED)
+                .withGetterExpression("self.storedAttribute")
+                .build();
+
+        final DataMember storedAttribute = DataMemberBuilder.create()
+                .withName("storedAttribute")
+                .withDataType(String)
+                .withMemberType(MemberType.STORED)
+                .build();
+
+        final EntityType entityType1 = EntityTypeBuilder.create()
                 .withName("Entity1")
+                .withAttributes(Arrays.asList(derivedAttribute, storedAttribute))
                 .build();
         namespaceElements.add(entityType1);
 
@@ -66,36 +71,26 @@ public class CRUD_Object_Attribute implements TestObject {
                 .withName("TransferEntity")
                 .withMapping(MappingBuilder.create().withTarget(entityType1).build())
                 .withAttributes(Arrays.asList(
-//                        DataMemberBuilder.create() todo new in esm
-//                                .withName("storedAttribute")
-//                                .withRequired(true)
-//                                .withDataType(stringType)
-//                                .withMemberType(MemberType.MAPPED)
-//                                .build(),
-//                        DataMemberBuilder.create() todo once mapped is alive
-//                                .withName("derivedAttribute")
-//                                .withDataType(stringType)
-//                                .withMemberType(MemberType.DERIVED)
-//                                .withGetterExpression("self.storedAttribute")
-//                                .build()//,
-//                        DataMemberBuilder.create() todo new in esm
-//                                .withName("transientAttribute")
-//                                .withDataType(stringType)
-//                                .withMemberType(MemberType.TRANSIENT)
-//                                .withGetterExpression("self.storedAttribute")
-//                                .build()
                         DataMemberBuilder.create()
-                                .withName("derivedAttribute")
-                                .withDataType(stringType)
-                                .withMemberType(MemberType.DERIVED)
-                                .withGetterExpression("'apple'")
+                                .withName(derivedAttribute.getName())
+                                .withDataType(String)
+                                .withMemberType(MemberType.BOUND)
+                                .withBinding(derivedAttribute)
+                                .withGetterExpression(entityType1.getName() + derivedAttribute.getName())
+                                .build(),
+                        DataMemberBuilder.create()
+                                .withName("mapped_" + storedAttribute.getName())
+                                .withDataType(String)
+                                .withMemberType(MemberType.BOUND)
+                                .withBinding(storedAttribute)
+                                .withGetterExpression(entityType1.getName() + storedAttribute.getName())
                                 .build()
                 ))
                 .build();
         namespaceElements.add(transferEntity);
 
         final TransferObjectType accesspoint = TransferObjectTypeBuilder.create()
-                .withName("AccessPoint")
+                .withName(ACCESSPOINT_NAME)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(Arrays.asList(
                         OneWayRelationMemberBuilder.create()

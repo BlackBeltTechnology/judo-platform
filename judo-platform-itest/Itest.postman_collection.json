@@ -387,7 +387,7 @@
 									"",
 									"var response = JSON.parse(responseBody);",
 									"",
-									"pm.test(\"Previously added transfer entities exist\", function() {",
+									"pm.test(\"Previously added entities exist\", function() {",
 									"    pm.expect(response).to.have.lengthOf(2);",
 									"})",
 									"",
@@ -536,27 +536,518 @@
 				}
 			],
 			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "CRUD_Object_Attribute",
+			"item": [
+				{
+					"name": "Add Entity with attribute",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "4a07864d-464d-4472-82c5-346a4d45ed05",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var response = JSON.parse(responseBody)",
+									"",
+									"pm.test(\"Test entity's storedAttribute is valid\", function () {",
+									"    pm.expect(response.storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test entity's derivedAttribute is valid\", function () {",
+									"    pm.expect(response.derivedAttribute).to.equal(response.storedAttribute);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "00319d42-696f-4876-8154-e81623d25ab7",
+								"exec": [
+									"pm.collectionVariables.set(\"testAttribute\", \"apple\");"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"storedAttribute\": \"{{testAttribute}}\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Attribute/AccessPoint/accessToEntity/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Attribute",
+								"AccessPoint",
+								"accessToEntity",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Entity with attribute",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "84f356e3-7b15-4ecc-8407-637018737e7d",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var response = JSON.parse(responseBody)",
+									"",
+									"pm.test(\"There is only one entity\", function () {",
+									"    pm.expect(response).to.have.lengthOf(1);",
+									"});",
+									"",
+									"pm.test(\"Test entity's storedAttribute is valid\", function () {",
+									"    pm.expect(response[0].storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test entity's derivedAttribute is valid\", function () {",
+									"    pm.expect(response[0].derivedAttribute).to.equal(response[0].storedAttribute);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"entity\", response[0].__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Attribute/AccessPoint/accessToEntity/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Attribute",
+								"AccessPoint",
+								"accessToEntity",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Entity with attribute",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "f44e2af2-32f5-49ff-9517-c56de1c2e6d7",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var response = JSON.parse(responseBody);",
+									"",
+									"pm.test(\"Test entity's storedAttribute updated correctly\", function () {",
+									"    pm.expect(response.storedAttribute).to.equal(\"pear\");",
+									"});",
+									"",
+									"pm.test(\"Test entity's derivedAttribute updated correctly\", function () {",
+									"    pm.expect(response.derivedAttribute).to.equal(response.storedAttribute);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"__identifier\" : \"{{entity}}\",\n    \"storedAttribute\" : \"pear\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Attribute/AccessPoint/accessToEntity/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Attribute",
+								"AccessPoint",
+								"accessToEntity",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Entity with attribute",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "9bc22d95-f9b2-447b-8c1e-45672565d213",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "d5791f07-3787-45e2-8ff2-accb75496a61",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"__identifier\" : \"{{entity}}\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Attribute/AccessPoint/accessToEntity/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Attribute",
+								"AccessPoint",
+								"accessToEntity",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add TransferEntity with attribute",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "cf5f8ea8-03b9-429a-ba41-bde80be87a3f",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var response = JSON.parse(responseBody)",
+									"",
+									"pm.test(\"Test entity's mapped_storedAttribute is valid\", function () {",
+									"    pm.expect(response.mapped_storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test entity's derivedAttribute is valid\", function () {",
+									"    pm.expect(response.derivedAttribute).to.equal(response.mapped_storedAttribute);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "0b7c66c9-1aeb-4284-b53f-b13fecb36334",
+								"exec": [
+									"pm.collectionVariables.set(\"testAttribute\", \"apple\");"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"mapped_storedAttribute\": \"{{testAttribute}}\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Attribute/AccessPoint/accessToTransferEntity/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Attribute",
+								"AccessPoint",
+								"accessToTransferEntity",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get TransferEntity with attribute",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "233e2ffc-0759-4fc9-8022-cdf464bb5b6f",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var response = JSON.parse(responseBody)",
+									"",
+									"pm.test(\"There is only one transfer entity\", function () {",
+									"    pm.expect(response).to.have.lengthOf(1);",
+									"});",
+									"",
+									"pm.test(\"Test entity's mapped_storedAttribute is valid\", function () {",
+									"    pm.expect(response[0].mapped_storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Test entity's derivedAttribute is valid\", function () {",
+									"    pm.expect(response[0].derivedAttribute).to.equal(response[0].mapped_storedAttribute);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"transferentity\", response[0].__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Attribute/AccessPoint/accessToTransferEntity/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Attribute",
+								"AccessPoint",
+								"accessToTransferEntity",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update TransferEntity with attribute",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "fef5a911-535c-4487-af4b-bc34aee6fa27",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var response = JSON.parse(responseBody);",
+									"",
+									"pm.test(\"Test entity's mapped_storedAttribute updated correctly\", function () {",
+									"    pm.expect(response.mapped_storedAttribute).to.equal(\"pear\");",
+									"});",
+									"",
+									"pm.test(\"Test entity's derivedAttribute updated correctly\", function () {",
+									"    pm.expect(response.derivedAttribute).to.equal(response.mapped_storedAttribute);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "28b7c266-a926-4cd8-9a3a-8a33d3db05f0",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"mapped_storedAttribute\" : \"pear\",\n    \"__identifier\" : \"{{transferentity}}\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Attribute/AccessPoint/accessToTransferEntity/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Attribute",
+								"AccessPoint",
+								"accessToTransferEntity",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete TransferEntity with attribute",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "57a77067-38f4-4b1c-8dbc-03a3b0ec333f",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "b8440080-4072-4e33-9c8d-98b9e95d83d7",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity}}\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Attribute/AccessPoint/accessToTransferEntity/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Attribute",
+								"AccessPoint",
+								"accessToTransferEntity",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
 		}
 	],
 	"variable": [
 		{
-			"id": "17842de6-5b2f-4480-af4d-1b79acce01ac",
+			"id": "7aeb384f-72d7-4c98-8373-5b927884583c",
 			"key": "entity",
 			"value": ""
 		},
 		{
-			"id": "970912c6-2e2f-4662-8e49-2520ac55510d",
+			"id": "a2a9bb3c-d07a-4bc6-b6c3-1e8b7d555c39",
 			"key": "entity1",
 			"value": ""
 		},
 		{
-			"id": "a3e28076-037c-4846-8467-78189888ca67",
+			"id": "5775b951-406d-4f04-bc20-4c1e59a50392",
 			"key": "transferentity",
 			"value": ""
 		},
 		{
-			"id": "80786a9e-372e-45d6-88fb-16ea95a16a75",
+			"id": "726899e9-fdb4-49cc-904a-0dfacb2c24b6",
 			"key": "transferentity1",
+			"value": ""
+		},
+		{
+			"id": "eb189556-059e-4434-8186-9f7c8d6c7efa",
+			"key": "testAttribute",
 			"value": ""
 		}
 	],

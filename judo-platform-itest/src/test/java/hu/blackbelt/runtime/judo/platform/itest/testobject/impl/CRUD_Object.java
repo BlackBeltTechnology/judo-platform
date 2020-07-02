@@ -44,7 +44,7 @@ public class CRUD_Object implements TestObject {
         classes.add(transferEntity);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
-                .withName("AccessPoint")
+                .withName(ACCESSPOINT_NAME)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(Arrays.asList(
                         OneWayRelationMemberBuilder.create()

@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 public interface TestObject {
     String TARGET_TEST_CLASSES = "target/test-classes";
+    String ACCESSPOINT_NAME = "AccessPoint";
 
     void buildEsmModel();
 
