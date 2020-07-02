@@ -99,7 +99,7 @@ public class CRUD_Object_Attribute implements TestObject {
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(Arrays.asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName("toEntity")
+                                .withName("accessToEntity")
                                 .withTarget(entityType)
                                 .withLower(0)
                                 .withUpper(-1)
@@ -111,7 +111,7 @@ public class CRUD_Object_Attribute implements TestObject {
                                 .withGetterExpression(MODEL_NAME + "::" + entityType.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName("toTransferEntity")
+                                .withName("accessToTransferEntity")
                                 .withTarget(transferEntity)
                                 .withLower(0)
                                 .withUpper(-1)

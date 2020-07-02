@@ -20,8 +20,7 @@ public class TestRunner {
     @ParameterizedTest
     @MethodSource("testObjectParameter")
     public void testObject(TestObject testObject) {
-//        testObject.buildEsmModel();
-        (new CRUD_Object_Attribute()).buildEsmModel();
+        testObject.buildEsmModel();
     }
 
 }

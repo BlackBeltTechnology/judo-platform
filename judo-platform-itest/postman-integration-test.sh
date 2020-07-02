@@ -8,13 +8,15 @@ RETRY_INTERVAL=1
 # Unpack model
 
 if [[ -z "${CI}" ]]; then
-  mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model
+  mvn clean install -f $CURR_DIR/pom.xml -P build-itest-models
+#  mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -P build-itest-models
 else
-  mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -s ${WERCKER_ROOT}/.maven.xml
+  mvn clean install -f $CURR_DIR/pom.xml -P build-itest-models -s ${WERCKER_ROOT}/.maven.xml
+#  mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -P build-itest-models -s ${WERCKER_ROOT}/.maven.xml
 fi
 
 MODEL_FILE=${CURR_DIR}/target/northwind-esm/northwind-esm.model
-# TODO add itest model files
+ITEST_MODEL_FILES=$(find ${CURR_DIR}/target/test-classes | egrep "[^-]+-esm\.model$")
 
 RUN_DIR=./.karaf
 rm -rf ${RUN_DIR}
@@ -26,28 +28,38 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
   cd ${RUN_DIR} && \
   tar xvvzf ${CURR_DIR}/../judo-platform-karaf-offline/target/judo-platform-karaf-offline-*.tar.gz -C ./judo-platform-karaf-offline --strip-components=1 && \
   cp -R ${CURR_DIR}/../judo-platform-karaf-offline/target/assembly/etc/ ./judo-platform-karaf-offline/etc && \
-  cp ${MODEL_FILE} ./judo-platform-karaf-offline/deploy && \
+#  cp ${MODEL_FILE} ./judo-platform-karaf-offline/deploy && \
+  cp ${ITEST_MODEL_FILES} ./judo-platform-karaf-offline/deploy && \
    ./judo-platform-karaf-offline/bin/start clean \
 )
 
 tries=0
-response=""
+allDone=1
 
-# wait until model is deployed
-while [[ $response != "200" ]] && [[ $tries -lt $MAX_TRIES ]]; do
-  response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/northwind/ExternalAP/swagger.json)"
-  echo "Try $tries Response: $response"
+# wait until all models are deployed
+while [[ $allDone -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
+  allDone=0
+  echo "Try $tries:"
+  for i in $ITEST_MODEL_FILES ; do
+    modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
+    response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/$modelName/AccessPoint/swagger.json)"
+    echo "    $modelName's response: $response"
+    if [[ $response != "200" ]] ; then
+      ((allDone=allDone+1))
+    fi
+  done
+  echo ""
   sleep $RETRY_INTERVAL
   ((tries=tries+1))
 done
 
 rc=0
-if [ $tries -eq $MAX_TRIES ] ; then
+if [[ $tries -eq $MAX_TRIES ]] ; then
   cat ${RUN_DIR}/judo-platform-karaf-offline/data/log/karaf.log
   rc=1
 fi
 
-if [ $rc -eq 0 ] ; then
+if [[ $rc -eq 0 ]] ; then
   echo "Start running tests ..."
   
   # run tests on model
@@ -62,7 +74,6 @@ fi
 # navigate to running directory then stop karaf
 (cd ${RUN_DIR} && ./judo-platform-karaf-offline/bin/stop)
 
-if [ $rc -ne 0 ] ; then
+if [[ $rc -ne 0 ]] ; then
   exit $rc
 fi
-

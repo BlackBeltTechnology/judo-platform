@@ -1,7 +1,7 @@
 #!/bin/bash
 export EXTRA_JAVA_OPTS=-Dfile.encoding=UTF-8
 
-(cd ./judo-platform-itest/; mvn clean install)
+(cd ./judo-platform-itest/; mvn clean install -P build-itest-models)
 
 VERSION_NUMBER=2.0.1-SNAPSHOT
 CURR_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
@@ -12,7 +12,7 @@ mkdir $KARAF_DIR
 mkdir $KARAF_DIR/etc
 mkdir $KARAF_DIR/deploy
 
-MODEL_FILES=$(find ./judo-platform-itest/target/test-classes/ | egrep "\.model$") # TODO MUST REMOVE IF TASK IS DONE
+MODEL_FILES=$(find ./judo-platform-itest/target/test-classes/ | egrep "[^-]+-esm\.model$") # TODO MUST REMOVE IF TASK IS DONE
 cp $MODEL_FILES $KARAF_DIR/deploy # TODO MUST REMOVE IF TASK IS DONE
 
 cp -R $CURR_DIR/judo-platform-karaf-offline/target/assembly/etc/ $CURR_DIR/.karaf/
