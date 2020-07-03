@@ -24,9 +24,19 @@ public class CRUD_Object_Attribute implements TestObject {
         final StringType String = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
         namespaceElements.add(String);
 
-        // kind: STORED     MAPPED      DERIVED     TRANSIENT
-        //       entity     mapped to   entity      entity
-        //                              mapped to   mapped to
+        /* Member type
+
+        |-------------|--------|--------|---------|-----------|
+        |     \\\     | STORED | MAPPED | DERIVED | TRANSIENT |
+        |-------------|--------|--------|---------|-----------|
+        | ENTITY      |   x    |        |    x    |           |
+        |-------------|--------|--------|---------|-----------|
+        | MAPPED TO   |        |   x    |    x    |     x     |
+        |-------------|--------|--------|---------|-----------|
+        | UNMAPPED TO |        |        |    x    |     x     |
+        |-------------|--------|--------|---------|-----------|
+
+        Member type */
 
         final EntityType entityType = EntityTypeBuilder.create()
                 .withName("Entity")
@@ -58,12 +68,16 @@ public class CRUD_Object_Attribute implements TestObject {
         final DataMember storedAttribute = DataMemberBuilder.create()
                 .withName("storedAttribute")
                 .withDataType(String)
+                .withRequired(true)
                 .withMemberType(MemberType.STORED)
                 .build();
 
         final EntityType entityType1 = EntityTypeBuilder.create()
                 .withName("Entity1")
-                .withAttributes(Arrays.asList(derivedAttribute, storedAttribute))
+                .withAttributes(Arrays.asList(
+                        derivedAttribute,
+                        storedAttribute
+                ))
                 .build();
         namespaceElements.add(entityType1);
 
@@ -74,16 +88,23 @@ public class CRUD_Object_Attribute implements TestObject {
                         DataMemberBuilder.create()
                                 .withName(derivedAttribute.getName())
                                 .withDataType(String)
-                                .withMemberType(MemberType.BOUND)
+                                .withMemberType(MemberType.MAPPED)
                                 .withBinding(derivedAttribute)
-                                .withGetterExpression(entityType1.getName() + derivedAttribute.getName())
+                                .withGetterExpression(entityType1.getName() + "." + derivedAttribute.getName())
                                 .build(),
                         DataMemberBuilder.create()
                                 .withName("mapped_" + storedAttribute.getName())
                                 .withDataType(String)
-                                .withMemberType(MemberType.BOUND)
+                                .withRequired(true)
+                                .withMemberType(MemberType.MAPPED)
                                 .withBinding(storedAttribute)
-                                .withGetterExpression(entityType1.getName() + storedAttribute.getName())
+                                .withGetterExpression(entityType1.getName() + "." + storedAttribute.getName())
+                                .build(),
+                        DataMemberBuilder.create()
+                                .withName("transientAttribute") // todo postman, note: attribute cannot be seen on rest api
+                                .withDataType(String)
+                                .withRequired(false)
+                                .withMemberType(MemberType.TRANSIENT)
                                 .build()
                 ))
                 .build();
