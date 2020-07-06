@@ -175,6 +175,7 @@
         <feature>judo-services-query</feature>
         <feature>judo-services-persistence</feature>
         <feature>judo-services-karaf-model-deployer</feature>
+        <feature>judo-services-model-bundle-deployer</feature>
         <feature>judo-services-swagger-ui</feature>
         <feature>judo-services-dispatcher</feature>
         <feature>judo-services-jackson-objectmapper</feature>
@@ -211,15 +212,16 @@
         <config name="hu.blackbelt.judo.services.persistence.hsqldb.ModelDataSourceHsqldbInitTracker">
             placeholder = true
         </config>
+    </feature>
 
+    <feature name="judo-platform-psm-workflow-inmemory" version="${project.version}" description="JUDO Platform In-Memory PSM Model workfl tracker" install="false">
         <config name="hu.blackbelt.judo.tatami.workflow.osgi.PsmWorkflowDefaultPsmModelTracker">
             sqlDialect = hsqldb
             ignoreAsm2Sdk = true
         </config>
-
     </feature>
 
-    <feature name="judo-platform-persistence-postgresql" version="${project.version}" description="JUDO Platform In-memory persistence" install="false">
+    <feature name="judo-platform-persistence-postgresql" version="${project.version}" description="JUDO Platform Postgresql persistence" install="false">
         <!--
                 <feature dependency="true">pax-transx-tm-api</feature>
                 <feature dependency="true">pax-transx-tm-narayana</feature>
@@ -253,6 +255,25 @@
             ignoreAsm2Sdk = true
         </config>
 
+    </feature>
+
+    <feature name="judo-platform-psm-workflow-postgresql" version="${project.version}" description="JUDO Platform Postgresql PSM Model workflow tracker" install="false">
+        <config name="hu.blackbelt.judo.tatami.workflow.osgi.PsmWorkflowDefaultPsmModelTracker">
+            sqlDialect = postgresql
+            ignoreAsm2Sdk = true
+        </config>
+    </feature>
+
+    <feature name="judo-platform-psm-bundle-deployer-postgresql" version="${project.version}" description="JUDO Platform Postgresql PSM Model Loader tracker" install="false">
+        <config name="hu.blackbelt.judo.services.model.bundle.deployer.ModelBundleTracker">
+            dialects = postgresql
+        </config>
+    </feature>
+
+    <feature name="judo-platform-psm-bundle-deployer-inmemory" version="${project.version}" description="JUDO Platform Inmemory PSM Model Loader tracker" install="false">
+        <config name="hu.blackbelt.judo.services.model.bundle.deployer.ModelBundleTracker">
+            dialects = hsqldb
+        </config>
     </feature>
 
 
@@ -295,7 +316,19 @@
         <feature>judo-platform-configuration-pipeline-psm-workflow</feature>
         <feature>judo-platform-configuration-datasource-based-dao</feature>
         <feature>judo-platform-persistence-inmemory</feature>
-<!--        <feature>judo-platform-persistence-postgresql</feature> -->
+
+        <!--
+        <feature>judo-platform-psm-workflow-inmemory</feature>
+        -->
+
+        <feature>judo-platform-psm-bundle-deployer-inmemory</feature>
+
+        <!--
+        <feature>judo-platform-persistence-postgresql</feature>
+        <feature>judo-platform-psm-workflow-postgresql</feature>
+        <feature>judo-platform-psm-bundle-deployer-postgresql</feature>
+
+        -->
         <feature>judo-platform-configuration-uuid-provider</feature>
         <feature>judo-platform-configuration-default-coercer</feature>
         <feature>judo-platform-configuration-cxf-context</feature>
