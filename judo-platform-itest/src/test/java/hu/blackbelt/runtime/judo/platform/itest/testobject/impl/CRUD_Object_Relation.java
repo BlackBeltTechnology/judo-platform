@@ -18,16 +18,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class CRUD_Object_Relation implements TestObject {
-    private static final String MODEL_NAME = "CRUD_Object_Relation";
+    private static final String TEST_TOPIC = "CRUD_Object_Relation";
 
-    @Override
-    public void buildEsmModel() {
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>();
+    private static final StringType String = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
 
-        final StringType String = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
-        namespaceElements.add(String);
-
-        /*
+    /*
         STORED - S
         MAPPED - M
         DERIVED - D
@@ -44,7 +39,18 @@ public class CRUD_Object_Relation implements TestObject {
         |-------------|-------------|-------------|-------------|
         | UNMAPPED TO |      D      |    D, T     |             |
         |-------------|-------------|-------------|-------------|
-         */
+    */
+
+    @Override
+    public void buildEsmModel() {
+        entity2entityStoredSingle();
+    }
+
+    private void entity2entityStoredSingle() {
+        final String MODEL_NAME = TEST_TOPIC + "_e2eStored";
+//        final String MODEL_NAME = TEST_TOPIC + "_e2eStoredSingle";
+
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Arrays.asList(String));
 
         final EntityType entityType1 = EntityTypeBuilder.create()
                 .withName("Entity1")
@@ -67,17 +73,30 @@ public class CRUD_Object_Relation implements TestObject {
 
         final EntityType entityType = EntityTypeBuilder.create()
                 .withName("Entity")
-                .withRelations(OneWayRelationMemberBuilder.create()
-                        .withName("entity1")
-                        .withTarget(entityType1)
-                        .withCreateable(true)
-                        .withUpdateable(true)
-                        .withDeleteable(true)
-                        .withRelationKind(RelationKind.ASSOCIATION)
-                        .withMemberType(MemberType.STORED)
-                        .withLower(0)
-                        .withUpper(1)
-                        .build())
+                .withRelations(Arrays.asList(
+                        OneWayRelationMemberBuilder.create()
+                                .withName("entity1")
+                                .withTarget(entityType1)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
+                                .withRelationKind(RelationKind.ASSOCIATION)
+                                .withMemberType(MemberType.STORED)
+                                .withLower(0)
+                                .withUpper(1)
+                                .build(),
+                        OneWayRelationMemberBuilder.create()
+                                .withName("entity1s")
+                                .withTarget(entityType1)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
+                                .withRelationKind(RelationKind.ASSOCIATION)
+                                .withMemberType(MemberType.STORED)
+                                .withLower(0)
+                                .withUpper(-1)
+                                .build()
+                ))
                 .build();
         entityType.setMapping(MappingBuilder.create().withTarget(entityType).build());
         namespaceElements.add(entityType);
@@ -90,6 +109,7 @@ public class CRUD_Object_Relation implements TestObject {
                                 .withName("accessToEntity")
                                 .withTarget(entityType)
                                 .withCreateable(true)
+                                .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withRelationKind(RelationKind.ASSOCIATION)
                                 .withMemberType(MemberType.DERIVED)
@@ -101,6 +121,7 @@ public class CRUD_Object_Relation implements TestObject {
                                 .withName("accessToEntity1")
                                 .withTarget(entityType1)
                                 .withCreateable(true)
+                                .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withRelationKind(RelationKind.ASSOCIATION)
                                 .withMemberType(MemberType.DERIVED)
@@ -112,13 +133,17 @@ public class CRUD_Object_Relation implements TestObject {
                 .build();
         namespaceElements.add(accessPoint);
 
+        build(MODEL_NAME, namespaceElements);
+    }
+
+    private static void build(String modelName, ArrayList<NamespaceElement> namespaceElements) {
         Model model = ModelBuilder.create()
-                .withName(MODEL_NAME)
+                .withName(modelName)
                 .withElements(namespaceElements)
                 .build();
 
         EsmModel esmModel = EsmModel.buildEsmModel()
-                .name(MODEL_NAME)
+                .name(modelName)
                 .build();
         esmModel.addContent(model);
 

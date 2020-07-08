@@ -33,7 +33,7 @@ if [[ $SUCCESS -eq 1 ]] ; then
     MODEL_FILES=$(find $KARAF_DIR/deploy | egrep "[^-]+-esm\.model$")
     for i in $MODEL_FILES ; do
         FILE=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
-        notify-send "link for $FILE" "http://localhost:8181/api-spec/$FILE/index.html#"
+        notify-send "Link for $FILE" "http://localhost:8181/api-spec/$FILE/index.html#"
     done
 
     (export EXTRA_JAVA_OPTS="-Xmx512m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"; \
