@@ -33,7 +33,7 @@ public class CRUD_Object_Relation implements TestObject {
         |-------------|-------------|-------------|-------------|
         | FROM / WHAT | ASSOCIATION | AGGREGATION | COMPOSITION |
         |-------------|-------------|-------------|-------------|
-        | ENTITY      |     S^, D   |             |      S      |
+        | ENTITY      |     S*, D   |             |      S      |
         |-------------|-------------|-------------|-------------|
         | MAPPED TO   |     M, D    |   M, D, T   |             |
         |-------------|-------------|-------------|-------------|
@@ -48,7 +48,6 @@ public class CRUD_Object_Relation implements TestObject {
 
     private void entity2entityStoredSingle() {
         final String MODEL_NAME = TEST_TOPIC + "_e2eStored";
-//        final String MODEL_NAME = TEST_TOPIC + "_e2eStoredSingle";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Arrays.asList(String));
 
