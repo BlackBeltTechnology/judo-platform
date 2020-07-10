@@ -5,6 +5,7 @@
     xsi:schemaLocation="http://karaf.apache.org/xmlns/features/v1.5.0 http://karaf.apache.org/xmlns/features/v1.5.0">
 
     <repository>mvn:org.apache.cxf.karaf/apache-cxf/${cxf-version}/xml/features</repository>
+    <repository>mvn:org.keycloak/keycloak-osgi-features/${keycloak-version}/xml/features</repository>
     <repository>mvn:org.apache.jclouds.karaf/jclouds-karaf/${jclouds-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/bouncycastle-features/${bouncycastle-karaf-features-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.karaf.features/javax-features/${javax-karaf-features-version}/xml/features</repository>
@@ -29,17 +30,25 @@
     <repository>mvn:hu.blackbelt.judo.tatami/judo-tatami-karaf-features/${judo-tatami-version}/xml/features</repository>
     <repository>mvn:hu.blackbelt.judo.services/judo-services-karaf-features/${judo-services-version}/xml/features</repository>
 
-
     <feature name="judo-platform-cxf-jaxrs" version="${project.version}" description="JUDO Platform - CXF JAXRS" install="true">
         <feature>cxf-jackson</feature>
         <feature>cxf-jaxrs</feature>
         <feature>cxf-commands</feature>
+        <feature>keycloak-osgi-adapter</feature>
+        <feature>judo-services-jaxrs-cxf</feature>
         <bundle>mvn:com.fasterxml.jackson.module/jackson-module-jaxb-annotations/2.10.1</bundle>
-        <bundle>mvn:hu.blackbelt.cxf/cxf-jaxrs-application-manager/${cxf-jaxrs-application-manager-version}</bundle>
 
         <config name="hu.blackbelt.jaxrs.providers.JacksonProvider">
             JacksonProvider.SerializationFeature.INDENT_OUTPUT=false
             objectMapper.target=(&amp;(source=judo-services-jackson-objectmapper)(type=extended))
+        </config>
+
+        <config name="hu.blackbelt.judo.services.security.keycloak.cxf.osgi.KeycloakCxfSecurityActivator">
+            authServerUrl=https://sso.judo.technology/auth
+        </config>
+
+        <config name="hu.blackbelt.judo.services.cxf.osgi.CxfActivator">
+            placeholder=true
         </config>
     </feature>
 
