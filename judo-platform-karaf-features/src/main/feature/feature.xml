@@ -190,7 +190,9 @@
         <feature>judo-services-jaxrs</feature>
         <feature>judo-services-datatypemanager</feature>
 		<feature>judo-services-karaf-proxy-configurator</feature>
+        <feature>judo-services-karaf-bundle-watch-configurator</feature>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.services.core.DataTypeManager</capability>
+        <capability>osgi.service;effective:=active;objectClass=org.apache.karaf.bundle.core.BundleWatcher</capability>
     </feature>
 
 
@@ -300,6 +302,11 @@
         <config name="hu.blackbelt.judo.services.datatypemanager.osgi.DataTypeManagerActivator">
             placeholder = true
         </config>
+
+        <config name="bundlewatcher">
+            url = *
+        </config>
+
         <feature>judo-platform-core</feature>
         <feature>judo-platform-configuration-pipeline-psm-workflow</feature>
         <feature>judo-platform-configuration-datasource-based-dao</feature>
