@@ -4,10 +4,13 @@ export EXTRA_JAVA_OPTS=-Dfile.encoding=UTF-8
 
 
 CURR_DIR=$(cd $(dirname ${BASH_SOURCE[0]}) && pwd)
+REGEXP="/[^-]+-esm\.model$"
 
 echo "Building model..."
 (cd $CURR_DIR/judo-platform-itest/; mvn clean install -l itest_build.log)
 SUCCESS=$(cat $CURR_DIR/judo-platform-itest/itest_build.log | grep -c "BUILD SUCCESS")
+
+sleep 2
 
 if [[ $SUCCESS -eq 1 ]] ; then
     echo "Build successful. Start deploying model..."
@@ -19,7 +22,7 @@ if [[ $SUCCESS -eq 1 ]] ; then
     mkdir $KARAF_DIR/etc
     mkdir $KARAF_DIR/deploy
 
-    MODEL_FILES=$(find $CURR_DIR/judo-platform-itest/target/test-classes/ | egrep "[^-]+-esm\.model$") #TODO: remove when task is done
+    MODEL_FILES=$(find $CURR_DIR/judo-platform-itest/target/test-classes/ | egrep $REGEXP) #TODO: remove when task is done
     cp $MODEL_FILES $KARAF_DIR/deploy #TODO: remove when task is done
 
     cp -R $CURR_DIR/judo-platform-karaf-offline/target/assembly/etc/ $CURR_DIR/.karaf/
@@ -30,7 +33,7 @@ if [[ $SUCCESS -eq 1 ]] ; then
     rm -rf $RUN_DIR
     mkdir $RUN_DIR
 
-    MODEL_FILES=$(find $KARAF_DIR/deploy | egrep "[^-]+-esm\.model$")
+    MODEL_FILES=$(find $KARAF_DIR/deploy | egrep $REGEXP)
     for i in $MODEL_FILES ; do
         FILE=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
         notify-send "Link for $FILE" "http://localhost:8181/api-spec/$FILE/index.html#"
