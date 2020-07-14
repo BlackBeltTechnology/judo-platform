@@ -10,10 +10,9 @@ echo "Building model..."
 (cd $CURR_DIR/judo-platform-itest/; mvn clean install -l itest_build.log)
 SUCCESS=$(cat $CURR_DIR/judo-platform-itest/itest_build.log | grep -c "BUILD SUCCESS")
 
-sleep 2
-
 if [[ $SUCCESS -eq 1 ]] ; then
     echo "Build successful. Start deploying model..."
+    sleep 2
     VERSION_NUMBER=2.0.1-SNAPSHOT
 
     KARAF_DIR=$CURR_DIR/.karaf
@@ -46,5 +45,6 @@ if [[ $SUCCESS -eq 1 ]] ; then
         ./judo-platform-karaf-offline-${VERSION_NUMBER}/bin/karaf run clean debug)
 else
     echo "Build failure"
+    sleep 2
     cat $CURR_DIR/judo-platform-itest/itest_build.log
 fi
