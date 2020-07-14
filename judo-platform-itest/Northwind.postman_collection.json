@@ -1,10 +1,173 @@
 {
 	"info": {
-		"_postman_id": "11a27e1e-e9b7-42bb-8573-dface870fcdd",
+		"_postman_id": "2c02085b-abc2-4526-9772-00f337cd2e41",
 		"name": "Northwind",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
+		{
+			"name": "ExternalAP authentication",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "ec30fcf1-ba6f-408e-8c06-4d737c78acb6",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.environment.set(\"ExternalAPToken\", jsonData.access_token);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "5df2ddaa-8af9-47bf-993d-46cbc76648d5",
+						"exec": [
+							"pm.environment.clear();",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/x-www-form-urlencoded",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						},
+						{
+							"key": "client_id",
+							"value": "northwind.ExternalAP",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "user",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "judotest",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://sso.judo.technology/auth/realms/sandbox/protocol/openid-connect/token",
+					"protocol": "https",
+					"host": [
+						"sso",
+						"judo",
+						"technology"
+					],
+					"path": [
+						"auth",
+						"realms",
+						"sandbox",
+						"protocol",
+						"openid-connect",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "InternalAP authentication",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "343fa095-98b8-4e0f-bab6-0d2a1da494d9",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.environment.set(\"InternalAPToken\", jsonData.access_token);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/x-www-form-urlencoded",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						},
+						{
+							"key": "client_id",
+							"value": "northwind.InternalAP",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "admin",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "judotest",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://sso.judo.technology/auth/realms/sandbox/protocol/openid-connect/token",
+					"protocol": "https",
+					"host": [
+						"sso",
+						"judo",
+						"technology"
+					],
+					"path": [
+						"auth",
+						"realms",
+						"sandbox",
+						"protocol",
+						"openid-connect",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
 		{
 			"name": "Create category: Camera",
 			"event": [
@@ -44,7 +207,6 @@
 					"script": {
 						"id": "ca56ea23-f9c6-4970-9051-36b0999f2e58",
 						"exec": [
-							"pm.environment.clear();",
 							"pm.environment.set(\"catName\", \"Camera\");"
 						],
 						"type": "text/javascript"
@@ -52,6 +214,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{ExternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -134,6 +316,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{ExternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -200,7 +402,8 @@
 							"pm.test(\"Test category #2\", function () {",
 							"    pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"Memory card Object\"))); ",
 							"});",
-							""
+							"",
+							"pm.environment.set(\"ALL_CATEGORIES\",jsonData);"
 						],
 						"type": "text/javascript"
 					}
@@ -217,6 +420,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{ExternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "GET",
 				"header": [],
 				"url": {
@@ -286,6 +509,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{ExternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -377,6 +620,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{ExternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -470,6 +733,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{ExternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -562,6 +845,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{ExternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -653,6 +956,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{ExternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -740,6 +1063,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{ExternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "GET",
 				"header": [
 					{
@@ -809,6 +1152,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{ExternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "GET",
 				"header": [
 					{
@@ -869,6 +1232,7 @@
 							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"SanDiskPro128 Object\"))); ",
 							"});",
 							"",
+							"pm.environment.set(\"ALL_PRODUCTS\",jsonData);",
 							"pm.test(\"Test items #4\", function () {",
 							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"SanDiskPro32 Object\"))); ",
 							"});",
@@ -882,6 +1246,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{ExternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "GET",
 				"header": [],
 				"url": {
@@ -948,6 +1332,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -1030,6 +1434,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -1094,13 +1518,35 @@
 							"pm.test(\"Test shipper #2\", function () {",
 							"  pm.expect(JSON.stringify(jsonData)).to.include(JSON.stringify(pm.environment.get(\"FedEX Object\"))); ",
 							"});",
-							""
+							"",
+							"",
+							"pm.environment.set(\"ALL_SHIPPERS\",jsonData);"
 						],
 						"type": "text/javascript"
 					}
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "GET",
 				"header": [],
 				"url": {
@@ -1231,50 +1677,51 @@
 							"pm.environment.set(\"orderItem2_quantity\",1);",
 							"pm.environment.set(\"orderItem2_discount\", 0);",
 							"",
-							"pm.sendRequest('http://localhost:8181/api/northwind/InternalAP/allShippers/get', function (err, res) {",
-							"    if (err) {",
-							"        console.log(err);",
-							"    } else {",
-							"        var list = res.json();",
-							"        for (var i = 0; i < list.length; ++i ) {",
-							"            if (list[i].__identifier == pm.environment.get(\"order1_shipper\") ) {",
-							"                pm.environment.set(\"shipper_name_for_test\", list[i].companyName);",
-							"            }",
-							"        }",
+							"var allShippers = pm.environment.get(\"ALL_SHIPPERS\");",
+							"for (var i = 0; i < allShippers.length; ++i ) {",
+							"    if (allShippers[i].__identifier == pm.environment.get(\"order1_shipper\") ) {",
+							"        pm.environment.set(\"shipper_name_for_test\", allShippers[i].companyName);",
 							"    }",
-							"});",
+							"}",
 							"",
-							"pm.sendRequest('http://localhost:8181/api/northwind/ExternalAP/allProducts/get', function (err, res) {",
-							"    if (err) {",
-							"        console.log(err);",
-							"    } else {",
-							"        var list = res.json();",
-							"        for (var i = 0; i < list.length; ++i ) {",
-							"            if (list[i].__identifier == pm.environment.get(\"orderItem1_product\") ) {",
-							"                pm.environment.set(\"item_1_for_test\", list[i]);",
-							"            }",
-							"        }",
+							"var allProducts = pm.environment.get(\"ALL_PRODUCTS\");",
+							"for (var i = 0; i < allProducts.length; ++i ) {",
+							"    if (allProducts[i].__identifier == pm.environment.get(\"orderItem1_product\") ) {",
+							"        pm.environment.set(\"item_1_for_test\", allProducts[i]);",
 							"    }",
-							"});",
-							"",
-							"pm.sendRequest('http://localhost:8181/api/northwind/ExternalAP/allProducts/get', function (err, res) {",
-							"    if (err) {",
-							"        console.log(err);",
-							"    } else {",
-							"        var list = res.json();",
-							"        for (var i = 0; i < list.length; ++i ) {",
-							"            if (list[i].__identifier == pm.environment.get(\"orderItem2_product\") ) {",
-							"                pm.environment.set(\"item_2_for_test\", list[i]);",
-							"            }",
-							"        }",
+							"}",
+							"for (var i = 0; i < allProducts.length; ++i ) {",
+							"    if (allProducts[i].__identifier == pm.environment.get(\"orderItem2_product\") ) {",
+							"        pm.environment.set(\"item_2_for_test\", allProducts[i]);",
 							"    }",
-							"});"
+							"}",
+							""
 						],
 						"type": "text/javascript"
 					}
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -1393,7 +1840,9 @@
 							"",
 							"pm.test(\"Test price\", function() {",
 							"    return pm.expect(jsonData[0].totalPrice).to.equal(pm.environment.get(\"Order1 Object\").totalPrice);",
-							"});"
+							"});",
+							"",
+							"pm.environment.set(\"ALL_ORDERS\",jsonData);"
 						],
 						"type": "text/javascript"
 					}
@@ -1410,6 +1859,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "GET",
 				"header": [],
 				"url": {
@@ -1468,6 +1937,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "GET",
 				"header": [
 					{
@@ -1600,6 +2089,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -1679,6 +2188,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -1779,6 +2308,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "GET",
 				"header": [],
 				"url": {
@@ -1851,6 +2400,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -1922,24 +2491,18 @@
 					"script": {
 						"id": "f7812972-9f36-45f3-8d81-ebb9eb015d85",
 						"exec": [
-							"pm.sendRequest('http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/get', function (err, res) {",
-							"    if (err) {",
-							"        console.log(err);",
-							"    } else {",
-							"        var list = res.json();",
-							"        var found = false;",
-							"        for (var i = 0; i < list.length && !found; ++i ) {",
-							"            if (list[i].__identifier == pm.environment.get(\"Order1 ID\")) {",
-							"                for (var j = 0; j < list[i].items.length && !found; ++j ) {",
-							"                    if (list[i].items[j].__identifier == pm.environment.get(\"Order1 Detail2 ID\")) {",
-							"                        pm.environment.set(\"Order1 Detail2 Object\", list[i].items[j]);",
-							"                        found = true;",
-							"                    }",
-							"                }",
+							"var allInternationalOrders = pm.environment.get(\"ALL_ORDERS\");",
+							"var found = false;",
+							"for (var i = 0; i < allInternationalOrders.length && !found; ++i ) {",
+							"    if (allInternationalOrders[i].__identifier == pm.environment.get(\"Order1 ID\")) {",
+							"        for (var j = 0; j < allInternationalOrders[i].items.length && !found; ++j ) {",
+							"            if (allInternationalOrders[i].items[j].__identifier == pm.environment.get(\"Order1 Detail2 ID\")) {",
+							"                pm.environment.set(\"Order1 Detail2 Object\", allInternationalOrders[i].items[j]);",
+							"                found = true;",
 							"            }",
 							"        }",
 							"    }",
-							"});",
+							"}",
 							""
 						],
 						"type": "text/javascript"
@@ -1947,6 +2510,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "GET",
 				"header": [
 					{
@@ -1991,6 +2574,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -2070,6 +2673,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "GET",
 				"header": [],
 				"url": {
@@ -2119,6 +2742,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -2205,6 +2848,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "GET",
 				"header": [],
 				"url": {
@@ -2242,6 +2905,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -2302,6 +2985,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -2389,6 +3092,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "GET",
 				"header": [],
 				"url": {
@@ -2426,6 +3149,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -2469,6 +3212,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [],
 				"url": {
@@ -2506,6 +3269,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [],
 				"url": {
@@ -2543,6 +3326,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [
 					{
@@ -2619,6 +3422,26 @@
 				}
 			],
 			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
 				"method": "GET",
 				"header": [],
 				"url": {
