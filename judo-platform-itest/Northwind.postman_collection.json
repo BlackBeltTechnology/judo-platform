@@ -93,6 +93,70 @@
 			"response": []
 		},
 		{
+			"name": "Get ExternalAP principal",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "63a21ac0-038c-4ebf-af4c-e486100ecf9a",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "6da5f0cc-4cb1-4077-96ae-a3f7e4e8166b",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{ExternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/ExternalAP/_principal",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"ExternalAP",
+						"_principal"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "InternalAP authentication",
 			"event": [
 				{
@@ -163,6 +227,70 @@
 						"protocol",
 						"openid-connect",
 						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get InternalAP principal",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "63a21ac0-038c-4ebf-af4c-e486100ecf9a",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "6da5f0cc-4cb1-4077-96ae-a3f7e4e8166b",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/InternalAP/_principal",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"InternalAP",
+						"_principal"
 					]
 				}
 			},
