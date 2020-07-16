@@ -28,12 +28,14 @@ public class CRUD_Object_Relation implements TestObject {
         DERIVED - D
         TRANSIENT - T
 
-        NOTE: Relation from EntityType can only target EntityType
+        NOTE:
+          - Relation from EntityType can only target EntityType
+          - More than one composition to the same entity cannot exist (even with different cardinalities)
 
         |-------------|-------------|-------------|-------------|
         | FROM / WHAT | ASSOCIATION | AGGREGATION | COMPOSITION |
         |-------------|-------------|-------------|-------------|
-        | ENTITY      |    S*, D*   |             |      S      |
+        | ENTITY      |    S*, D*   |             |      S^     |
         |-------------|-------------|-------------|-------------|
         | MAPPED TO   |    M*, D    |   M, D, T   |             |
         |-------------|-------------|-------------|-------------|
@@ -46,9 +48,10 @@ public class CRUD_Object_Relation implements TestObject {
         entity2entityStored();
         entity2entityDerived();
         mapped2mappedMapped();
+        entity2entityStoredComp();
     }
 
-    private void entity2entityStored() {
+    private void entity2entityStored() { // TODO test empty
         final String MODEL_NAME = TEST_TOPIC + "_e2eStored";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Arrays.asList(String));
@@ -138,7 +141,7 @@ public class CRUD_Object_Relation implements TestObject {
         build(MODEL_NAME, namespaceElements);
     }
 
-    private void entity2entityDerived() { // TODO modify test after JNG-1522 is fixed
+    private void entity2entityDerived() { // TODO modify test after JNG-1522 is fixed, test empty
         final String MODEL_NAME = TEST_TOPIC + "_e2eDerived";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Arrays.asList(Integer));
@@ -222,7 +225,7 @@ public class CRUD_Object_Relation implements TestObject {
         build(MODEL_NAME, namespaceElements);
     }
 
-    private void mapped2mappedMapped() { // TODO modify test after JNG-1524 is fixed
+    private void mapped2mappedMapped() { // TODO modify test after JNG-1524 is fixed, test empty
         final String MODEL_NAME = TEST_TOPIC + "_m2mMapped";
 
         ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Arrays.asList(Integer));
@@ -354,6 +357,113 @@ public class CRUD_Object_Relation implements TestObject {
                 ))
                 .build();
         namespaceElements.add(AccessPoint);
+
+        build(MODEL_NAME, namespaceElements);
+
+    }
+
+    private void entity2entityStoredComp() {
+        final String MODEL_NAME = TEST_TOPIC + "_e2eComposition";
+
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Arrays.asList(String));
+
+        final EntityType Entity1 = EntityTypeBuilder.create()
+                .withName("Entity1")
+                .withAttributes(DataMemberBuilder.create()
+                        .withName("stringAttr")
+                        .withDataType(String)
+                        .withRequired(true)
+                        .withMemberType(MemberType.STORED)
+                        .build())
+                .build();
+        Entity1.setMapping(MappingBuilder.create().withTarget(Entity1).build());
+        namespaceElements.add(Entity1);
+
+        final EntityType Entity2 = EntityTypeBuilder.create()
+                .withName("Entity2")
+                .withAttributes(DataMemberBuilder.create()
+                        .withName("stringAttr")
+                        .withDataType(String)
+                        .withRequired(true)
+                        .withMemberType(MemberType.STORED)
+                        .build())
+                .build();
+        Entity2.setMapping(MappingBuilder.create().withTarget(Entity2).build());
+        namespaceElements.add(Entity2);
+
+        final EntityType Entity = EntityTypeBuilder.create()
+                .withName("Entity")
+                .withRelations(Arrays.asList(
+                        OneWayRelationMemberBuilder.create()
+                                .withName(Entity1.getName().toLowerCase() + "Composition")
+                                .withTarget(Entity1)
+                                .withLower(0)
+                                .withUpper(1)
+                                .withRelationKind(RelationKind.COMPOSITION)
+                                .withMemberType(MemberType.STORED)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
+                                .build(),
+                        OneWayRelationMemberBuilder.create()
+                                .withName(Entity2.getName().toLowerCase() + "Compositions")
+                                .withTarget(Entity2)
+                                .withLower(0)
+                                .withUpper(-1)
+                                .withRelationKind(RelationKind.COMPOSITION)
+                                .withMemberType(MemberType.STORED)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
+                                .build()
+                ))
+                .build();
+        Entity.setMapping(MappingBuilder.create().withTarget(Entity).build());
+        namespaceElements.add(Entity);
+
+        final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
+                .withName("AccessPoint")
+                .withActorType(ActorTypeBuilder.create().build())
+                .withRelations(Arrays.asList(
+                        OneWayRelationMemberBuilder.create()
+                                .withName("accessTo" + Entity.getName())
+                                .withTarget(Entity)
+                                .withLower(0)
+                                .withUpper(-1)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
+                                .withRelationKind(RelationKind.ASSOCIATION)
+                                .withMemberType(MemberType.DERIVED)
+                                .withGetterExpression(MODEL_NAME + "::" + Entity.getName())
+                                .build(),
+                        OneWayRelationMemberBuilder.create()
+                                .withName("accessTo" + Entity1.getName())
+                                .withTarget(Entity1)
+                                .withLower(0)
+                                .withUpper(-1)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
+                                .withRelationKind(RelationKind.ASSOCIATION)
+                                .withMemberType(MemberType.DERIVED)
+                                .withGetterExpression(MODEL_NAME + "::" + Entity1.getName())
+                                .build(),
+                        OneWayRelationMemberBuilder.create()
+                                .withName("accessTo" + Entity2.getName())
+                                .withTarget(Entity2)
+                                .withLower(0)
+                                .withUpper(-1)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
+                                .withRelationKind(RelationKind.ASSOCIATION)
+                                .withMemberType(MemberType.DERIVED)
+                                .withGetterExpression(MODEL_NAME + "::" + Entity2.getName())
+                                .build()
+                ))
+                .build();
+        namespaceElements.add(accessPoint);
 
         build(MODEL_NAME, namespaceElements);
 
