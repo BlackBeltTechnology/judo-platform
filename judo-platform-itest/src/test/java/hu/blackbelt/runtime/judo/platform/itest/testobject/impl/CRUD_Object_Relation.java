@@ -15,6 +15,7 @@ import hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 
 public class CRUD_Object_Relation implements TestObject {
     private static final String TEST_TOPIC = "CRUD_Object_Relation";
@@ -35,7 +36,7 @@ public class CRUD_Object_Relation implements TestObject {
         |-------------|-------------|-------------|-------------|
         | FROM / WHAT | ASSOCIATION | AGGREGATION | COMPOSITION |
         |-------------|-------------|-------------|-------------|
-        | ENTITY      |    S*, D*   |             |      S^     |
+        | ENTITY      |    S*, D*   |             |      S*     |
         |-------------|-------------|-------------|-------------|
         | MAPPED TO   |    M*, D    |   M, D, T   |             |
         |-------------|-------------|-------------|-------------|
@@ -51,27 +52,19 @@ public class CRUD_Object_Relation implements TestObject {
         entity2entityStoredComp();
     }
 
-    private void entity2entityStored() { // TODO test empty
+    private void entity2entityStored() {
         final String MODEL_NAME = TEST_TOPIC + "_e2eStored";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Arrays.asList(String));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Collections.singletonList(String));
 
         final EntityType entityType1 = EntityTypeBuilder.create()
                 .withName("Entity1")
-                .withAttributes(Arrays.asList(
-                        DataMemberBuilder.create()
-                                .withName("storedAttribute")
-                                .withDataType(String)
-                                .withRequired(true)
-                                .withMemberType(MemberType.STORED)
-                                .build(),
-                        DataMemberBuilder.create()
-                                .withName("derivedAttribute")
-                                .withDataType(String)
-                                .withMemberType(MemberType.DERIVED)
-                                .withGetterExpression("'apple'")
-                                .build()
-                ))
+                .withAttributes(DataMemberBuilder.create()
+                        .withName("storedAttribute")
+                        .withDataType(String)
+                        .withRequired(true)
+                        .withMemberType(MemberType.STORED)
+                        .build())
                 .build();
         entityType1.setMapping(MappingBuilder.create().withTarget(entityType1).build());
         namespaceElements.add(entityType1);
@@ -141,10 +134,10 @@ public class CRUD_Object_Relation implements TestObject {
         build(MODEL_NAME, namespaceElements);
     }
 
-    private void entity2entityDerived() { // TODO modify test after JNG-1522 is fixed, test empty
+    private void entity2entityDerived() { // TODO modify test after JNG-1522 is fixed
         final String MODEL_NAME = TEST_TOPIC + "_e2eDerived";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Arrays.asList(Integer));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Collections.singletonList(Integer));
 
         final EntityType entityType1 = EntityTypeBuilder.create()
                 .withName("Entity1")
@@ -225,10 +218,10 @@ public class CRUD_Object_Relation implements TestObject {
         build(MODEL_NAME, namespaceElements);
     }
 
-    private void mapped2mappedMapped() { // TODO modify test after JNG-1524 is fixed, test empty
+    private void mapped2mappedMapped() { // TODO modify test after JNG-1524 is fixed
         final String MODEL_NAME = TEST_TOPIC + "_m2mMapped";
 
-        ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Arrays.asList(Integer));
+        ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Collections.singletonList(Integer));
 
         final DataMember number = DataMemberBuilder.create()
                 .withName("number")
@@ -365,7 +358,7 @@ public class CRUD_Object_Relation implements TestObject {
     private void entity2entityStoredComp() {
         final String MODEL_NAME = TEST_TOPIC + "_e2eComposition";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Arrays.asList(String));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Collections.singletonList(String));
 
         final EntityType Entity1 = EntityTypeBuilder.create()
                 .withName("Entity1")
