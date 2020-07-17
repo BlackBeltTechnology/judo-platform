@@ -4,20 +4,20 @@
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 MAX_TRIES=50
 RETRY_INTERVAL=2
+REGEXP="[^-]+-esm\.model$"
 
 # Unpack model
 
 if [[ -z "${CI}" ]]; then
-  mvn clean install -f $CURR_DIR/pom.xml #-P build-itest-models
-#  mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -P build-itest-models
+  mvn clean install -f $CURR_DIR/pom.xml -D skip-itest-models=false
+#  mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -Dskip-itest-models=false
 else
-  mvn clean install -f $CURR_DIR/pom.xml -s ${WERCKER_ROOT}/.maven.xml
-#  mvn clean install -f $CURR_DIR/pom.xml -P build-itest-models -s ${WERCKER_ROOT}/.maven.xml
-#  mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -P build-itest-models -s ${WERCKER_ROOT}/.maven.xml
+  mvn clean install -f $CURR_DIR/pom.xml -D skip-itest-models=false -s ${WERCKER_ROOT}/.maven.xml
+#  mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -Dskip-itest-models=false -s ${WERCKER_ROOT}/.maven.xml
 fi
 
 MODEL_FILE=${CURR_DIR}/target/northwind-esm/northwind-esm.model
-ITEST_MODEL_FILES=$(find ${CURR_DIR}/target/test-classes | egrep "[^-]+-esm\.model$")
+ITEST_MODEL_FILES=$(find ${CURR_DIR}/target/test-classes | egrep $REGEXP)
 
 RUN_DIR=./.karaf
 rm -rf ${RUN_DIR}
@@ -37,6 +37,7 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
 tries=0
 allDone=1
 
+ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
 # wait until all models are deployed
 while [[ $allDone -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
   allDone=0
