@@ -14,6 +14,8 @@ import hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+import static hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject.build;
+
 public class CRUD_Object_Attribute implements TestObject {
     private static final String MODEL_NAME = "CRUD_Object_Attribute";
 
@@ -38,7 +40,7 @@ public class CRUD_Object_Attribute implements TestObject {
 
         Member type */
 
-        final EntityType entityType = EntityTypeBuilder.create()
+        final EntityType Entity = EntityTypeBuilder.create()
                 .withName("Entity")
                 .withAttributes(Arrays.asList(
                         DataMemberBuilder.create()
@@ -55,8 +57,8 @@ public class CRUD_Object_Attribute implements TestObject {
                                 .build()
                 ))
                 .build();
-        entityType.setMapping(MappingBuilder.create().withTarget(entityType).build());
-        namespaceElements.add(entityType);
+        Entity.setMapping(MappingBuilder.create().withTarget(Entity).build());
+        namespaceElements.add(Entity);
 
         final DataMember derivedAttribute = DataMemberBuilder.create()
                 .withName("derivedAttribute")
@@ -72,25 +74,25 @@ public class CRUD_Object_Attribute implements TestObject {
                 .withMemberType(MemberType.STORED)
                 .build();
 
-        final EntityType entityType1 = EntityTypeBuilder.create()
+        final EntityType Entity1 = EntityTypeBuilder.create()
                 .withName("Entity1")
                 .withAttributes(Arrays.asList(
                         derivedAttribute,
                         storedAttribute
                 ))
                 .build();
-        namespaceElements.add(entityType1);
+        namespaceElements.add(Entity1);
 
-        final TransferObjectType transferEntity = TransferObjectTypeBuilder.create()
+        final TransferObjectType TransferEntity = TransferObjectTypeBuilder.create()
                 .withName("TransferEntity")
-                .withMapping(MappingBuilder.create().withTarget(entityType1).build())
+                .withMapping(MappingBuilder.create().withTarget(Entity1).build())
                 .withAttributes(Arrays.asList(
                         DataMemberBuilder.create()
                                 .withName(derivedAttribute.getName())
                                 .withDataType(String)
                                 .withMemberType(MemberType.MAPPED)
                                 .withBinding(derivedAttribute)
-                                .withGetterExpression(entityType1.getName() + "." + derivedAttribute.getName())
+                                .withGetterExpression(Entity1.getName() + "." + derivedAttribute.getName())
                                 .build(),
                         DataMemberBuilder.create()
                                 .withName("mapped_" + storedAttribute.getName())
@@ -98,7 +100,7 @@ public class CRUD_Object_Attribute implements TestObject {
                                 .withRequired(true)
                                 .withMemberType(MemberType.MAPPED)
                                 .withBinding(storedAttribute)
-                                .withGetterExpression(entityType1.getName() + "." + storedAttribute.getName())
+                                .withGetterExpression(Entity1.getName() + "." + storedAttribute.getName())
                                 .build(),
                         DataMemberBuilder.create()
                                 .withName("transientAttribute") // todo postman, note: attribute cannot be seen on rest api
@@ -108,15 +110,15 @@ public class CRUD_Object_Attribute implements TestObject {
                                 .build()
                 ))
                 .build();
-        namespaceElements.add(transferEntity);
+        namespaceElements.add(TransferEntity);
 
         final TransferObjectType accesspoint = TransferObjectTypeBuilder.create()
-                .withName(ACCESSPOINT_NAME)
+                .withName("AccessPoint")
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(Arrays.asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessToEntity")
-                                .withTarget(entityType)
+                                .withName("accessTo" + Entity.getName())
+                                .withTarget(Entity)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
@@ -124,11 +126,11 @@ public class CRUD_Object_Attribute implements TestObject {
                                 .withDeleteable(true)
                                 .withRelationKind(RelationKind.ASSOCIATION)
                                 .withMemberType(MemberType.DERIVED)
-                                .withGetterExpression(MODEL_NAME + "::" + entityType.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + Entity.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessToTransferEntity")
-                                .withTarget(transferEntity)
+                                .withName("accessTo" + TransferEntity.getName())
+                                .withTarget(TransferEntity)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
@@ -136,22 +138,12 @@ public class CRUD_Object_Attribute implements TestObject {
                                 .withDeleteable(true)
                                 .withRelationKind(RelationKind.ASSOCIATION)
                                 .withMemberType(MemberType.DERIVED)
-                                .withGetterExpression(MODEL_NAME + "::" + transferEntity.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity.getName())
                                 .build()
                 ))
                 .build();
         namespaceElements.add(accesspoint);
 
-        final Model model = ModelBuilder.create()
-                .withName(MODEL_NAME)
-                .withElements(namespaceElements)
-                .build();
-
-        final EsmModel esmModel = EsmModel.buildEsmModel()
-                .name(MODEL_NAME)
-                .build();
-        esmModel.addContent(model);
-
-        TestObject.saveEsmModel(esmModel);
+        build(MODEL_NAME, namespaceElements);
     }
 }

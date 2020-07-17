@@ -2,7 +2,6 @@
 
 export EXTRA_JAVA_OPTS=-Dfile.encoding=UTF-8
 
-
 CURR_DIR=$(cd $(dirname ${BASH_SOURCE[0]}) && pwd)
 REGEXP="/[^-]+-esm\.model$"
 

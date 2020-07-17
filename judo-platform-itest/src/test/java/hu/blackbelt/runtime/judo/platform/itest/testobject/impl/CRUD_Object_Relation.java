@@ -1,10 +1,7 @@
 package hu.blackbelt.runtime.judo.platform.itest.testobject.impl;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
-import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
-import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
@@ -16,6 +13,9 @@ import hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+
+import static hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject.build;
+import static hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject.lowerFirst;
 
 public class CRUD_Object_Relation implements TestObject {
     private static final String TEST_TOPIC = "CRUD_Object_Relation";
@@ -38,7 +38,7 @@ public class CRUD_Object_Relation implements TestObject {
         |-------------|-------------|-------------|-------------|
         | ENTITY      |    S*, D*   |             |      S*     |
         |-------------|-------------|-------------|-------------|
-        | MAPPED TO   |    M*, D    |   M, D, T   |             |
+        | MAPPED TO   |    M*, D*   |   M, D, T   |             |
         |-------------|-------------|-------------|-------------|
         | UNMAPPED TO |      D      |    D, T     |             |
         |-------------|-------------|-------------|-------------|
@@ -50,6 +50,7 @@ public class CRUD_Object_Relation implements TestObject {
         entity2entityDerived();
         mapped2mappedMapped();
         entity2entityStoredComp();
+        mapped2mappedDerived();
     }
 
     private void entity2entityStored() {
@@ -388,7 +389,7 @@ public class CRUD_Object_Relation implements TestObject {
                 .withName("Entity")
                 .withRelations(Arrays.asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName(Entity1.getName().toLowerCase() + "Composition")
+                                .withName(lowerFirst(Entity1.getName()) + "Composition")
                                 .withTarget(Entity1)
                                 .withLower(0)
                                 .withUpper(1)
@@ -399,7 +400,7 @@ public class CRUD_Object_Relation implements TestObject {
                                 .withDeleteable(true)
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(Entity2.getName().toLowerCase() + "Compositions")
+                                .withName(lowerFirst(Entity2.getName()) + "Compositions")
                                 .withTarget(Entity2)
                                 .withLower(0)
                                 .withUpper(-1)
@@ -462,17 +463,95 @@ public class CRUD_Object_Relation implements TestObject {
 
     }
 
-    private static void build(String modelName, ArrayList<NamespaceElement> namespaceElements) {
-        Model model = ModelBuilder.create()
-                .withName(modelName)
-                .withElements(namespaceElements)
+    private void mapped2mappedDerived() {
+        final String MODEL_NAME = TEST_TOPIC + "_m2mDerived";
+
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Collections.singletonList(Integer));
+
+        final DataMemberBuilder numberBuilder = DataMemberBuilder.create()
+                .withName("number")
+                .withDataType(Integer)
+                .withRequired(true);
+
+        final DataMember number = numberBuilder
+                .withMemberType(MemberType.STORED)
                 .build();
 
-        EsmModel esmModel = EsmModel.buildEsmModel()
-                .name(modelName)
+        final EntityType Entity1 = EntityTypeBuilder.create()
+                .withName("Entity1")
+                .withAttributes(number)
                 .build();
-        esmModel.addContent(model);
+        namespaceElements.add(Entity1);
 
-        TestObject.saveEsmModel(esmModel);
+        final EntityType Entity = EntityTypeBuilder.create()
+                .withName("Entity")
+                .build();
+        namespaceElements.add(Entity);
+
+        final TransferObjectType TransferEntity1 = TransferObjectTypeBuilder.create()
+                .withName("Transfer" + Entity1.getName())
+                .withMapping(MappingBuilder.create().withTarget(Entity1).build())
+                .withAttributes(numberBuilder
+                        .withMemberType(MemberType.MAPPED)
+                        .withBinding(number)
+                        .build())
+                .build();
+        namespaceElements.add(TransferEntity1);
+
+        final OneWayRelationMemberBuilder derivedAssociationBuilder = OneWayRelationMemberBuilder.create()
+                .withLower(0)
+                .withCreateable(true)
+                .withUpdateable(true)
+                .withDeleteable(true)
+                .withRelationKind(RelationKind.ASSOCIATION)
+                .withMemberType(MemberType.DERIVED);
+
+        final TransferObjectType TransferEntity = TransferObjectTypeBuilder.create()
+                .withName("Transfer" + Entity.getName())
+                .withMapping(MappingBuilder.create().withTarget(Entity).build())
+                .withRelations(Arrays.asList(
+                        derivedAssociationBuilder
+                                .withName(lowerFirst(TransferEntity1.getName()))
+                                .withTarget(TransferEntity1)
+                                .withUpper(1)
+                                .withGetterExpression(
+                                        MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName() +
+                                                "!filter(e | e." + number.getName() + " > 5)")
+                                .build(),
+                        derivedAssociationBuilder
+                                .withName(lowerFirst(TransferEntity1.getName()) + "s")
+                                .withTarget(TransferEntity1)
+                                .withUpper(-1)
+                                .withGetterExpression(
+                                        MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName() +
+                                                "!filter(e | e." + number.getName() + " > 5)")
+                                .build()
+                ))
+                .build();
+        namespaceElements.add(TransferEntity);
+
+        final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
+                .withName("AccessPoint")
+                .withActorType(ActorTypeBuilder.create().build())
+                .withRelations(Arrays.asList(
+                        derivedAssociationBuilder
+                                .withName("accessTo" + TransferEntity.getName())
+                                .withTarget(TransferEntity)
+                                .withUpper(-1)
+                                .withGetterExpression(
+                                        MODEL_NAME + "::" + TransferEntity.getMapping().getTarget().getName())
+                                .build(),
+                        derivedAssociationBuilder
+                                .withName("accessTo" + TransferEntity1.getName())
+                                .withTarget(TransferEntity1)
+                                .withUpper(-1)
+                                .withGetterExpression(
+                                        MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName())
+                                .build()
+                ))
+                .build();
+        namespaceElements.add(AccessPoint);
+
+        build(MODEL_NAME, namespaceElements);
     }
 }

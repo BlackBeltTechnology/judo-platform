@@ -2,8 +2,8 @@
 
 #CURR_DIR=$(pwd)
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
-MAX_TRIES=100
-RETRY_INTERVAL=1
+MAX_TRIES=50
+RETRY_INTERVAL=2
 
 # Unpack model
 
@@ -40,11 +40,11 @@ allDone=1
 # wait until all models are deployed
 while [[ $allDone -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
   allDone=0
-  echo "Try $tries:"
+  echo "Try #$tries:"
   for i in $ITEST_MODEL_FILES ; do
     modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
     response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/$modelName/AccessPoint/swagger.json)"
-    echo "    $modelName's response: $response"
+    echo "  $response | $modelName"
     if [[ $response != "200" ]] ; then
       ((allDone=allDone+1))
     fi

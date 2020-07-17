@@ -1,11 +1,11 @@
 package hu.blackbelt.runtime.judo.platform.itest.testobject.impl;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
-import hu.blackbelt.judo.meta.esm.namespace.Model;
-import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
-import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
-import hu.blackbelt.judo.meta.esm.structure.Class;
-import hu.blackbelt.judo.meta.esm.structure.*;
+import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
+import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.MemberType;
+import hu.blackbelt.judo.meta.esm.structure.RelationKind;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
@@ -15,72 +15,62 @@ import hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+import static hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject.build;
+
 public class CRUD_Object implements TestObject {
     private static final String MODEL_NAME = "CRUD_Object";
 
     @Override
     public void buildEsmModel() {
-        final ArrayList<Class> classes = new ArrayList<>();
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>();
 
-        final EsmModel esmModel = EsmModel.buildEsmModel()
-                .name(MODEL_NAME)
-                .build();
-
-        final EntityType entity = EntityTypeBuilder.create()
+        final EntityType Entity = EntityTypeBuilder.create()
                 .withName("Entity")
                 .build();
-        entity.setMapping(MappingBuilder.create().withTarget(entity).build());
-        classes.add(entity);
+        Entity.setMapping(MappingBuilder.create().withTarget(Entity).build());
+        namespaceElements.add(Entity);
 
-        final EntityType entity1 = EntityTypeBuilder.create()
+        final EntityType Entity1 = EntityTypeBuilder.create()
                 .withName("Entity1")
                 .build();
-        classes.add(entity1);
+        namespaceElements.add(Entity1);
 
-        final TransferObjectType transferEntity = TransferObjectTypeBuilder.create()
+        final TransferObjectType TransferEntity = TransferObjectTypeBuilder.create()
                 .withName("TransferEntity")
-                .withMapping(MappingBuilder.create().withTarget(entity1).build())
+                .withMapping(MappingBuilder.create().withTarget(Entity1).build())
                 .build();
-        classes.add(transferEntity);
+        namespaceElements.add(TransferEntity);
 
-        final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
-                .withName(ACCESSPOINT_NAME)
+        final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
+                .withName("AccessPoint")
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(Arrays.asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessToEntity")
-                                .withTarget(entity)
+                                .withName("accessTo" + Entity.getName())
+                                .withTarget(Entity)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(MemberType.DERIVED)
                                 .withRelationKind(RelationKind.ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entity.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + Entity.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessToTransferEntity")
-                                .withTarget(transferEntity)
+                                .withName("accessTo" + TransferEntity.getName())
+                                .withTarget(TransferEntity)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(MemberType.DERIVED)
                                 .withRelationKind(RelationKind.ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + transferEntity.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity.getName())
                                 .build()
                 ))
                 .build();
-        classes.add(accessPoint);
+        namespaceElements.add(AccessPoint);
 
-        final Model model = ModelBuilder.create()
-                .withName(MODEL_NAME)
-                .withElements(classes)
-                .build();
-
-        esmModel.addContent(model);
-
-        TestObject.saveEsmModel(esmModel);
-
+        build(MODEL_NAME, namespaceElements);
     }
 }
