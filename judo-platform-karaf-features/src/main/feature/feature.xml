@@ -37,7 +37,6 @@
         <feature>cxf-jackson</feature>
         <feature>cxf-jaxrs</feature>
         <feature>cxf-commands</feature>
-        <feature>keycloak-osgi-adapter</feature>
         <feature>judo-services-jaxrs-cxf</feature>
         <bundle>mvn:com.fasterxml.jackson.module/jackson-module-jaxb-annotations/2.10.1</bundle>
 
@@ -46,8 +45,8 @@
             objectMapper.target=(&amp;(source=judo-services-jackson-objectmapper)(type=extended))
         </config>
 
-        <config name="hu.blackbelt.judo.services.security.keycloak.cxf.osgi.KeycloakCxfSecurityActivator">
-            authServerUrl=https://sso.judo.technology/auth
+        <config name="hu.blackbelt.judo.services.security.cxf.osgi.CxfSecurityActivator">
+            placeholder=true
         </config>
 
         <config name="hu.blackbelt.judo.services.cxf.osgi.CxfActivator">
@@ -247,6 +246,17 @@
 
     </feature>
 
+    <feature name="judo-platform-security-keycloak" version="${project.version}" description="JUDO Platform - CXF with Keycloak JAXRS" install="true">
+        <feature>judo-platform-cxf-jaxrs</feature>
+
+        <feature>keycloak-osgi-adapter</feature>
+        <feature>judo-services-security-keycloak-cxf</feature>
+
+        <config name="hu.blackbelt.judo.services.security.keycloak.cxf.osgi.KeycloakCxfSecurityActivator">
+            authServerUrl=https://sso.judo.technology/auth
+        </config>
+    </feature>
+
     <feature name="judo-platform-psm-workflow-postgresql" version="${project.version}" description="JUDO Platform Postgresql PSM Model workflow tracker" install="false">
         <config name="hu.blackbelt.judo.tatami.workflow.osgi.PsmWorkflowDefaultPsmModelTracker">
             sqlDialect = postgresql
@@ -314,6 +324,36 @@
         <feature>judo-platform-configuration-pipeline-psm-workflow</feature>
         <feature>judo-platform-persistence-postgresql</feature>
         <feature>judo-platform-psm-workflow-postgresql</feature>
+    </feature>
+
+    <feature name="judo-platform-prototype-bundle-deployer-inmemory-keycloak" version="${project.version}" description="JUDO Platform Bundle Deployer Inmemory Persistence Keycloak authentication" install="false">
+        <feature>judo-platform-prototype-common</feature>
+        <feature>judo-platform-persistence-inmemory</feature>
+        <feature>judo-platform-psm-bundle-deployer-inmemory</feature>
+        <feature>judo-platform-security-keycloak</feature>
+    </feature>
+
+    <feature name="judo-platform-prototype-psm-workflow-inmemory-keycloak" version="${project.version}" description="JUDO Platform PSM Workflow Inmemory Persistence Keycloak authentication" install="false">
+        <feature>judo-platform-prototype-common</feature>
+        <feature>judo-platform-configuration-pipeline-psm-workflow</feature>
+        <feature>judo-platform-persistence-inmemory</feature>
+        <feature>judo-platform-psm-workflow-inmemory</feature>
+        <feature>judo-platform-security-keycloak</feature>
+    </feature>
+
+    <feature name="judo-platform-prototype-bundle-deployer-postgresql-keycloak" version="${project.version}" description="JUDO Platform Bundle Deployer PostgreSQL Persistence Keycloak authentication" install="false">
+        <feature>judo-platform-prototype-common</feature>
+        <feature>judo-platform-persistence-postgresql</feature>
+        <feature>judo-platform-psm-bundle-deployer-postgresql</feature>
+        <feature>judo-platform-security-keycloak</feature>
+    </feature>
+
+    <feature name="judo-platform-prototype-psm-workflow-postgresql-keycloak" version="${project.version}" description="JUDO Platform PSM Workflow PostgreSQL Persistence Keycloak authentication" install="false">
+        <feature>judo-platform-prototype-common</feature>
+        <feature>judo-platform-configuration-pipeline-psm-workflow</feature>
+        <feature>judo-platform-persistence-postgresql</feature>
+        <feature>judo-platform-psm-workflow-postgresql</feature>
+        <feature>judo-platform-security-keycloak</feature>
     </feature>
 
 
