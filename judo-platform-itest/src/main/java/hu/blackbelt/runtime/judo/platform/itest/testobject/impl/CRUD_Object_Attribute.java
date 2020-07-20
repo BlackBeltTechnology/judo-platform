@@ -1,10 +1,7 @@
 package hu.blackbelt.runtime.judo.platform.itest.testobject.impl;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
-import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
-import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
 import hu.blackbelt.judo.meta.esm.type.StringType;

@@ -33,7 +33,7 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
     cp ${ITEST_MODEL_FILES} ./judo-platform-karaf-offline/deploy && \
     ./judo-platform-karaf-offline/bin/start clean)
 
-tries=0
+tries=1
 allDone=1
 
 ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)

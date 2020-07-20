@@ -10,26 +10,11 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveArgumentsBuilder;
-import static org.junit.jupiter.api.Assertions.fail;
 
 public interface TestObject {
     String TARGET_TEST_CLASSES = "target/test-classes";
 
     void buildEsmModel();
-
-    @Deprecated
-    static void saveEsmModel(EsmModel esmModel) {
-        try {
-            final File modelFile = new File(TARGET_TEST_CLASSES, esmModel.getName() + "-esm.model");
-            esmModel.saveEsmModel(esmSaveArgumentsBuilder()
-                    .file(modelFile)
-                    .build());
-        } catch (IOException e) {
-            fail("Unable to save model", e);
-        } catch (EsmModel.EsmValidationException e) {
-            fail("Esm model is not valid", e);
-        }
-    }
 
     static void build(final String modelName, final ArrayList<NamespaceElement> namespaceElements) {
         final Model model = ModelBuilder.create()
@@ -48,9 +33,9 @@ public interface TestObject {
                     .file(modelFile)
                     .build());
         } catch (IOException e) {
-            fail("Unable to save model", e);
+            throw new RuntimeException("Unable to save model", e);
         } catch (EsmModel.EsmValidationException e) {
-            fail("Esm model is not valid", e);
+            throw new RuntimeException("Esm model is not valid", e);
         }
     }
 

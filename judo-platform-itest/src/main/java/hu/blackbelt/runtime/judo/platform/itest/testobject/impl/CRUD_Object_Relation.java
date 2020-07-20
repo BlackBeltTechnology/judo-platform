@@ -14,13 +14,13 @@ import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
 import hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.*;
 import static hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject.build;
 import static hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject.lowerFirst;
+import static java.util.Arrays.asList;
+import static java.util.Collections.singletonList;
 
 public class CRUD_Object_Relation implements TestObject {
     private static final String TEST_TOPIC = "CRUD_Object_Relation";
@@ -49,7 +49,7 @@ public class CRUD_Object_Relation implements TestObject {
         |-------------|-------------|-------------|-------------|
         | ENTITY      |    S*, D*   |             |      S*     |
         |-------------|-------------|-------------|-------------|
-        | MAPPED TO   |    M*, D*   |   M^, D, T  |             |
+        | MAPPED TO   |    M*, D*   |  M*, D^, T  |             |
         |-------------|-------------|-------------|-------------|
         | UNMAPPED TO |      D      |    D, T     |             |
         |-------------|-------------|-------------|-------------|
@@ -63,12 +63,13 @@ public class CRUD_Object_Relation implements TestObject {
         entity2entityStoredComposition();
         mapped2mappedDerived();
         mapped2mappedMappedAggregation();
+        mapped2mappedDerivedAggregation();
     }
 
     private void entity2entityStored() {
         final String MODEL_NAME = TEST_TOPIC + "_e2eStored";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Collections.singletonList(String));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
 
         final EntityType entityType1 = EntityTypeBuilder.create()
                 .withName("Entity1")
@@ -84,7 +85,7 @@ public class CRUD_Object_Relation implements TestObject {
 
         final EntityType entityType = EntityTypeBuilder.create()
                 .withName("Entity")
-                .withRelations(Arrays.asList(
+                .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
                                 .withName("entity1")
                                 .withTarget(entityType1)
@@ -115,7 +116,7 @@ public class CRUD_Object_Relation implements TestObject {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName("AccessPoint")
                 .withActorType(ActorTypeBuilder.create().build())
-                .withRelations(Arrays.asList(
+                .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
                                 .withName("accessToEntity")
                                 .withTarget(entityType)
@@ -150,7 +151,7 @@ public class CRUD_Object_Relation implements TestObject {
     private void entity2entityDerived() { // TODO modify test after JNG-1522 is fixed
         final String MODEL_NAME = TEST_TOPIC + "_e2eDerived";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Collections.singletonList(Integer));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
 
         final EntityType entityType1 = EntityTypeBuilder.create()
                 .withName("Entity1")
@@ -166,7 +167,7 @@ public class CRUD_Object_Relation implements TestObject {
 
         final EntityType entityType = EntityTypeBuilder.create()
                 .withName("Entity")
-                .withRelations(Arrays.asList(
+                .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
                                 .withName("derivedRelation")
                                 .withTarget(entityType1)
@@ -199,7 +200,7 @@ public class CRUD_Object_Relation implements TestObject {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName("AccessPoint")
                 .withActorType(ActorTypeBuilder.create().build())
-                .withRelations(Arrays.asList(
+                .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
                                 .withName("accessToEntity")
                                 .withTarget(entityType)
@@ -234,7 +235,7 @@ public class CRUD_Object_Relation implements TestObject {
     private void mapped2mappedMapped() { // TODO modify test after JNG-1524 is fixed
         final String MODEL_NAME = TEST_TOPIC + "_m2mMapped";
 
-        ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Collections.singletonList(Integer));
+        ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
 
         final DataMember number = DataMemberBuilder.create()
                 .withName("number")
@@ -275,7 +276,7 @@ public class CRUD_Object_Relation implements TestObject {
 
         final EntityType Entity = EntityTypeBuilder.create()
                 .withName("Entity")
-                .withRelations(Arrays.asList(
+                .withRelations(asList(
                         storedAssociation,
                         storedAssociations
                 ))
@@ -298,7 +299,7 @@ public class CRUD_Object_Relation implements TestObject {
         final TransferObjectType TransferEntity = TransferObjectTypeBuilder.create()
                 .withName("Transfer" + Entity.getName())
                 .withMapping(MappingBuilder.create().withTarget(Entity).build())
-                .withRelations(Arrays.asList(
+                .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
                                 .withName("mappedAssociation")
                                 .withTarget(TransferEntity1)
@@ -331,7 +332,7 @@ public class CRUD_Object_Relation implements TestObject {
         final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
                 .withName("AccessPoint")
                 .withActorType(ActorTypeBuilder.create().build())
-                .withRelations(Arrays.asList(
+                .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
                                 .withName("accessTo" + TransferEntity.getName())
                                 .withTarget(TransferEntity)
@@ -371,7 +372,7 @@ public class CRUD_Object_Relation implements TestObject {
     private void entity2entityStoredComposition() {
         final String MODEL_NAME = TEST_TOPIC + "_e2eComposition";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Collections.singletonList(String));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
 
         final EntityType Entity1 = EntityTypeBuilder.create()
                 .withName("Entity1")
@@ -399,7 +400,7 @@ public class CRUD_Object_Relation implements TestObject {
 
         final EntityType Entity = EntityTypeBuilder.create()
                 .withName("Entity")
-                .withRelations(Arrays.asList(
+                .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
                                 .withName(lowerFirst(Entity1.getName()) + "Composition")
                                 .withTarget(Entity1)
@@ -430,7 +431,7 @@ public class CRUD_Object_Relation implements TestObject {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName("AccessPoint")
                 .withActorType(ActorTypeBuilder.create().build())
-                .withRelations(Arrays.asList(
+                .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
                                 .withName("accessTo" + Entity.getName())
                                 .withTarget(Entity)
@@ -478,7 +479,7 @@ public class CRUD_Object_Relation implements TestObject {
     private void mapped2mappedDerived() {
         final String MODEL_NAME = TEST_TOPIC + "_m2mDerived";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Collections.singletonList(Integer));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
 
         final DataMemberBuilder numberBuilder = DataMemberBuilder.create()
                 .withName("number")
@@ -510,30 +511,26 @@ public class CRUD_Object_Relation implements TestObject {
                 .build();
         namespaceElements.add(TransferEntity1);
 
-        final OneWayRelationMemberBuilder derivedAssociationBuilder = OneWayRelationMemberBuilder.create()
-                .withLower(0)
-                .withCreateable(true)
-                .withUpdateable(true)
-                .withDeleteable(true)
-                .withRelationKind(ASSOCIATION)
-                .withMemberType(DERIVED);
-
         final TransferObjectType TransferEntity = TransferObjectTypeBuilder.create()
                 .withName("Transfer" + Entity.getName())
                 .withMapping(MappingBuilder.create().withTarget(Entity).build())
-                .withRelations(Arrays.asList(
-                        derivedAssociationBuilder
+                .withRelations(asList(
+                        crudRelationBuilder
                                 .withName(lowerFirst(TransferEntity1.getName()))
                                 .withTarget(TransferEntity1)
                                 .withUpper(1)
+                                .withRelationKind(ASSOCIATION)
+                                .withMemberType(DERIVED)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName() +
                                                 "!filter(e | e." + number.getName() + " > 5)")
                                 .build(),
-                        derivedAssociationBuilder
+                        crudRelationBuilder
                                 .withName(lowerFirst(TransferEntity1.getName()) + "s")
                                 .withTarget(TransferEntity1)
                                 .withUpper(-1)
+                                .withRelationKind(ASSOCIATION)
+                                .withMemberType(DERIVED)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName() +
                                                 "!filter(e | e." + number.getName() + " > 5)")
@@ -545,18 +542,22 @@ public class CRUD_Object_Relation implements TestObject {
         final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
                 .withName("AccessPoint")
                 .withActorType(ActorTypeBuilder.create().build())
-                .withRelations(Arrays.asList(
-                        derivedAssociationBuilder
+                .withRelations(asList(
+                        crudRelationBuilder
                                 .withName("accessTo" + TransferEntity.getName())
                                 .withTarget(TransferEntity)
                                 .withUpper(-1)
+                                .withRelationKind(ASSOCIATION)
+                                .withMemberType(DERIVED)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + TransferEntity.getMapping().getTarget().getName())
                                 .build(),
-                        derivedAssociationBuilder
+                        crudRelationBuilder
                                 .withName("accessTo" + TransferEntity1.getName())
                                 .withTarget(TransferEntity1)
                                 .withUpper(-1)
+                                .withRelationKind(ASSOCIATION)
+                                .withMemberType(DERIVED)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName())
                                 .build()
@@ -570,7 +571,7 @@ public class CRUD_Object_Relation implements TestObject {
     private void mapped2mappedMappedAggregation() {
         final String MODEL_NAME = TEST_TOPIC + "_m2mMappedAggregation";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Collections.singletonList(String));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
 
         final DataMemberBuilder stringAttrBuilder = DataMemberBuilder.create()
                 .withName("stringAttr")
@@ -615,7 +616,7 @@ public class CRUD_Object_Relation implements TestObject {
 
         final EntityType Entity = EntityTypeBuilder.create()
                 .withName("Entity")
-                .withRelations(Arrays.asList(
+                .withRelations(asList(
                         entity1Composition,
                         entity2Composition
                 ))
@@ -647,7 +648,7 @@ public class CRUD_Object_Relation implements TestObject {
         final TransferObjectType TransferEntity = TransferObjectTypeBuilder.create()
                 .withName("Transfer" + Entity.getName())
                 .withMapping(MappingBuilder.create().withTarget(Entity).build())
-                .withRelations(Arrays.asList(
+                .withRelations(asList(
                         crudRelationBuilder
                                 .withName(lowerFirst(TransferEntity1.getName()))
                                 .withTarget(TransferEntity1)
@@ -671,7 +672,7 @@ public class CRUD_Object_Relation implements TestObject {
         final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
                 .withName("AccessPoint")
                 .withActorType(ActorTypeBuilder.create().build())
-                .withRelations(Arrays.asList(
+                .withRelations(asList(
                         crudRelationBuilder
                                 .withName("accessTo" + TransferEntity.getName())
                                 .withTarget(TransferEntity)
@@ -702,4 +703,100 @@ public class CRUD_Object_Relation implements TestObject {
 
         build(MODEL_NAME, namespaceElements);
     }
+
+    private void mapped2mappedDerivedAggregation() {
+        final String MODEL_NAME = TEST_TOPIC + "_m2mDerivedAggregation";
+
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
+
+        final DataMemberBuilder numberBuilder = DataMemberBuilder.create()
+                .withName("number")
+                .withDataType(Integer)
+                .withRequired(true);
+
+        final DataMember number = numberBuilder
+                .withMemberType(STORED)
+                .build();
+
+        final EntityType Entity1 = EntityTypeBuilder.create()
+                .withName("Entity1")
+                .withAttributes(number)
+                .build();
+        namespaceElements.add(Entity1);
+
+        final EntityType Entity = EntityTypeBuilder.create()
+                .withName("Entity")
+                .build();
+        namespaceElements.add(Entity);
+
+        final TransferObjectType TransferEntity1 = TransferObjectTypeBuilder.create()
+                .withName("Transfer" + Entity1.getName())
+                .withMapping(MappingBuilder.create().withTarget(Entity1).build())
+                .withAttributes(
+                        numberBuilder
+                                .withMemberType(MAPPED)
+                                .withBinding(number)
+                                .build())
+                .build();
+        namespaceElements.add(TransferEntity1);
+
+        final TransferObjectType TransferEntity = TransferObjectTypeBuilder.create()
+                .withName("Transfer" + Entity.getName())
+                .withMapping(MappingBuilder.create().withTarget(Entity).build())
+                .withRelations(asList(
+                        crudRelationBuilder
+                                .withName(lowerFirst(TransferEntity1.getName()))
+                                .withTarget(TransferEntity1)
+                                .withUpper(1)
+                                .withMemberType(DERIVED)
+                                .withRelationKind(AGGREGATION)
+                                .withGetterExpression(
+                                        MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName() +
+                                                "!filter(e | e." + number.getName() + " > 5)")
+                                .build(),
+                        crudRelationBuilder
+                                .withName(lowerFirst(TransferEntity1.getName()) + "s")
+                                .withTarget(TransferEntity1)
+                                .withUpper(-1)
+                                .withMemberType(DERIVED)
+                                .withRelationKind(AGGREGATION)
+                                .withGetterExpression(
+                                        MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName() +
+                                                "!filter(e | e." + number.getName() + " > 5)")
+                                .build()
+                ))
+                .build();
+        namespaceElements.add(TransferEntity);
+
+        final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
+                .withName("AccessPoint")
+                .withActorType(ActorTypeBuilder.create().build())
+                .withRelations(asList(
+                        crudRelationBuilder
+                                .withName("accessTo" + TransferEntity.getName())
+                                .withTarget(TransferEntity)
+                                .withUpper(-1)
+                                .withMemberType(DERIVED)
+                                .withRelationKind(ASSOCIATION)
+                                .withGetterExpression(
+                                        MODEL_NAME + "::" + TransferEntity.getMapping().getTarget().getName()
+                                )
+                                .build(),
+                        crudRelationBuilder
+                                .withName("accessTo" + TransferEntity1.getName())
+                                .withTarget(TransferEntity1)
+                                .withUpper(-1)
+                                .withMemberType(DERIVED)
+                                .withRelationKind(ASSOCIATION)
+                                .withGetterExpression(
+                                        MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName()
+                                )
+                                .build()
+                ))
+                .build();
+        namespaceElements.add(AccessPoint);
+
+        build(MODEL_NAME, namespaceElements);
+    }
+
 }
