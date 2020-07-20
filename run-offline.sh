@@ -6,7 +6,7 @@ CURR_DIR=$(cd $(dirname ${BASH_SOURCE[0]}) && pwd)
 REGEXP="/[^-]+-esm\.model$"
 
 echo "Building model..."
-(cd $CURR_DIR/judo-platform-itest/; mvn clean install -l itest_build.log)
+(cd $CURR_DIR/judo-platform-itest/; mvn clean install -l itest_build.log -D skip-itest-models=false)
 SUCCESS=$(cat $CURR_DIR/judo-platform-itest/itest_build.log | grep -c "BUILD SUCCESS")
 
 if [[ $SUCCESS -eq 1 ]] ; then
@@ -34,7 +34,7 @@ if [[ $SUCCESS -eq 1 ]] ; then
     MODEL_FILES=$(find $KARAF_DIR/deploy | egrep $REGEXP)
     for i in $MODEL_FILES ; do
         FILE=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
-        notify-send "Link for $FILE" "http://localhost:8181/api-spec/$FILE/index.html#"
+        notify-send "$FILE" "http://localhost:8181/api-spec/$FILE/index.html#"
     done
 
     (export EXTRA_JAVA_OPTS="-Xmx512m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"; \

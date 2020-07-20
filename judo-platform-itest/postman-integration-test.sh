@@ -2,8 +2,8 @@
 
 #CURR_DIR=$(pwd)
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
-MAX_TRIES=50
-RETRY_INTERVAL=2
+MAX_TRIES=40
+RETRY_INTERVAL=3
 REGEXP="[^-]+-esm\.model$"
 
 # Unpack model
