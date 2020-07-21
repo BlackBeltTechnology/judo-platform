@@ -28,12 +28,6 @@ public class CRUD_Object_Relation implements TestObject {
     private static final StringType String = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
     private static final NumericType Integer = NumericTypeBuilder.create().withName("Integer").withPrecision(10).withScale(0).build();
 
-    private static final OneWayRelationMemberBuilder crudRelationBuilder = OneWayRelationMemberBuilder.create()
-            .withLower(0)
-            .withCreateable(true)
-            .withUpdateable(true)
-            .withDeleteable(true);
-
     /*
         STORED - S
         MAPPED - M
@@ -514,8 +508,11 @@ public class CRUD_Object_Relation implements TestObject {
         final TransferObjectType TransferEntity = TransferObjectTypeBuilder.create()
                 .withName("Transfer" + Entity.getName())
                 .withMapping(MappingBuilder.create().withTarget(Entity).build())
-                .withRelations(asList(
-                        crudRelationBuilder
+                .withRelations(asList(OneWayRelationMemberBuilder.create()
+                                .withLower(0)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
                                 .withName(lowerFirst(TransferEntity1.getName()))
                                 .withTarget(TransferEntity1)
                                 .withUpper(1)
@@ -525,8 +522,11 @@ public class CRUD_Object_Relation implements TestObject {
                                         MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName() +
                                                 "!filter(e | e." + number.getName() + " > 5)")
                                 .build(),
-                        crudRelationBuilder
-                                .withName(lowerFirst(TransferEntity1.getName()) + "s")
+                        OneWayRelationMemberBuilder.create()
+                                .withLower(0)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true).withName(lowerFirst(TransferEntity1.getName()) + "s")
                                 .withTarget(TransferEntity1)
                                 .withUpper(-1)
                                 .withRelationKind(ASSOCIATION)
@@ -543,8 +543,11 @@ public class CRUD_Object_Relation implements TestObject {
                 .withName("AccessPoint")
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
-                        crudRelationBuilder
-                                .withName("accessTo" + TransferEntity.getName())
+                        OneWayRelationMemberBuilder.create()
+                                .withLower(0)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true).withName("accessTo" + TransferEntity.getName())
                                 .withTarget(TransferEntity)
                                 .withUpper(-1)
                                 .withRelationKind(ASSOCIATION)
@@ -552,8 +555,11 @@ public class CRUD_Object_Relation implements TestObject {
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + TransferEntity.getMapping().getTarget().getName())
                                 .build(),
-                        crudRelationBuilder
-                                .withName("accessTo" + TransferEntity1.getName())
+                        OneWayRelationMemberBuilder.create()
+                                .withLower(0)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true).withName("accessTo" + TransferEntity1.getName())
                                 .withTarget(TransferEntity1)
                                 .withUpper(-1)
                                 .withRelationKind(ASSOCIATION)
@@ -598,7 +604,11 @@ public class CRUD_Object_Relation implements TestObject {
                 .build();
         namespaceElements.add(Entity2);
 
-        final OneWayRelationMember entity1Composition = crudRelationBuilder
+        final OneWayRelationMember entity1Composition = OneWayRelationMemberBuilder.create()
+                .withLower(0)
+                .withCreateable(true)
+                .withUpdateable(true)
+                .withDeleteable(true)
                 .withName(lowerFirst(Entity1.getName()))
                 .withTarget(Entity1)
                 .withUpper(1)
@@ -606,7 +616,11 @@ public class CRUD_Object_Relation implements TestObject {
                 .withRelationKind(COMPOSITION)
                 .build();
 
-        final OneWayRelationMember entity2Composition = crudRelationBuilder
+        final OneWayRelationMember entity2Composition = OneWayRelationMemberBuilder.create()
+                .withLower(0)
+                .withCreateable(true)
+                .withUpdateable(true)
+                .withDeleteable(true)
                 .withName(lowerFirst(Entity2.getName()) + "s")
                 .withTarget(Entity2)
                 .withUpper(-1)
@@ -649,7 +663,11 @@ public class CRUD_Object_Relation implements TestObject {
                 .withName("Transfer" + Entity.getName())
                 .withMapping(MappingBuilder.create().withTarget(Entity).build())
                 .withRelations(asList(
-                        crudRelationBuilder
+                        OneWayRelationMemberBuilder.create()
+                                .withLower(0)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
                                 .withName(lowerFirst(TransferEntity1.getName()))
                                 .withTarget(TransferEntity1)
                                 .withBinding(entity1Composition)
@@ -657,7 +675,11 @@ public class CRUD_Object_Relation implements TestObject {
                                 .withMemberType(MAPPED)
                                 .withRelationKind(AGGREGATION)
                                 .build(),
-                        crudRelationBuilder
+                        OneWayRelationMemberBuilder.create()
+                                .withLower(0)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
                                 .withName(lowerFirst(TransferEntity2.getName()) + "s")
                                 .withTarget(TransferEntity2)
                                 .withBinding(entity2Composition)
@@ -673,7 +695,11 @@ public class CRUD_Object_Relation implements TestObject {
                 .withName("AccessPoint")
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
-                        crudRelationBuilder
+                        OneWayRelationMemberBuilder.create()
+                                .withLower(0)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
                                 .withName("accessTo" + TransferEntity.getName())
                                 .withTarget(TransferEntity)
                                 .withUpper(-1)
@@ -681,7 +707,11 @@ public class CRUD_Object_Relation implements TestObject {
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(MODEL_NAME + "::" + TransferEntity.getMapping().getTarget().getName())
                                 .build(),
-                        crudRelationBuilder
+                        OneWayRelationMemberBuilder.create()
+                                .withLower(0)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
                                 .withName("accessTo" + TransferEntity1.getName())
                                 .withTarget(TransferEntity1)
                                 .withUpper(-1)
@@ -689,7 +719,11 @@ public class CRUD_Object_Relation implements TestObject {
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName())
                                 .build(),
-                        crudRelationBuilder
+                        OneWayRelationMemberBuilder.create()
+                                .withLower(0)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
                                 .withName("accessTo" + TransferEntity2.getName())
                                 .withTarget(TransferEntity2)
                                 .withUpper(-1)
@@ -705,7 +739,7 @@ public class CRUD_Object_Relation implements TestObject {
     }
 
     private void mapped2mappedDerivedAggregation() {
-        final String MODEL_NAME = "korte";
+        final String MODEL_NAME = TEST_TOPIC + "_m2mDerivedAggregation";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
 
@@ -744,7 +778,11 @@ public class CRUD_Object_Relation implements TestObject {
                 .withName("Transfer" + Entity.getName())
                 .withMapping(MappingBuilder.create().withTarget(Entity).build())
                 .withRelations(asList(
-                        crudRelationBuilder
+                        OneWayRelationMemberBuilder.create()
+                                .withLower(0)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
                                 .withName(lowerFirst(TransferEntity1.getName()))
                                 .withTarget(TransferEntity1)
                                 .withUpper(1)
@@ -754,7 +792,11 @@ public class CRUD_Object_Relation implements TestObject {
                                         MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName() +
                                                 "!filter(e | e." + number.getName() + " > 5)")
                                 .build(),
-                        crudRelationBuilder
+                        OneWayRelationMemberBuilder.create()
+                                .withLower(0)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
                                 .withName(lowerFirst(TransferEntity1.getName()) + "s")
                                 .withTarget(TransferEntity1)
                                 .withUpper(-1)
@@ -772,7 +814,11 @@ public class CRUD_Object_Relation implements TestObject {
                 .withName("AccessPoint")
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
-                        crudRelationBuilder
+                        OneWayRelationMemberBuilder.create()
+                                .withLower(0)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
                                 .withName("accessTo" + TransferEntity.getName())
                                 .withTarget(TransferEntity)
                                 .withUpper(-1)
@@ -782,7 +828,11 @@ public class CRUD_Object_Relation implements TestObject {
                                         MODEL_NAME + "::" + TransferEntity.getMapping().getTarget().getName()
                                 )
                                 .build(),
-                        crudRelationBuilder
+                        OneWayRelationMemberBuilder.create()
+                                .withLower(0)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
                                 .withName("accessTo" + TransferEntity1.getName())
                                 .withTarget(TransferEntity1)
                                 .withUpper(-1)
