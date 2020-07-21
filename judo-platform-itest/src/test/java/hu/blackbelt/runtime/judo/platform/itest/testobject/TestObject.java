@@ -4,6 +4,7 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import org.junit.jupiter.api.Assertions;
 
 import java.io.File;
 import java.io.IOException;
@@ -33,9 +34,9 @@ public interface TestObject {
                     .file(modelFile)
                     .build());
         } catch (IOException e) {
-            throw new RuntimeException("Unable to save model", e);
+            Assertions.fail("Unable to save model", e);
         } catch (EsmModel.EsmValidationException e) {
-            throw new RuntimeException("Esm model is not valid", e);
+            Assertions.fail("Esm model is not valid", e);
         }
     }
 
