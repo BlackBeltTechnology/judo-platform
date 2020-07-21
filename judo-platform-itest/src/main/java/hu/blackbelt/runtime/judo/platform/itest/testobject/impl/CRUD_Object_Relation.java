@@ -63,7 +63,7 @@ public class CRUD_Object_Relation implements TestObject {
         entity2entityStoredComposition();
         mapped2mappedDerived();
         mapped2mappedMappedAggregation();
-        mapped2mappedDerivedAggregation();
+//        mapped2mappedDerivedAggregation();
     }
 
     private void entity2entityStored() {
