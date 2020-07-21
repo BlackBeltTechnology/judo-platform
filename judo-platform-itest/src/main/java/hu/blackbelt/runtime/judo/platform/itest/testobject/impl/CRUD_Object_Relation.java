@@ -63,7 +63,7 @@ public class CRUD_Object_Relation implements TestObject {
         entity2entityStoredComposition();
         mapped2mappedDerived();
         mapped2mappedMappedAggregation();
-//        mapped2mappedDerivedAggregation();
+        mapped2mappedDerivedAggregation();
     }
 
     private void entity2entityStored() {
@@ -705,7 +705,7 @@ public class CRUD_Object_Relation implements TestObject {
     }
 
     private void mapped2mappedDerivedAggregation() {
-        final String MODEL_NAME = TEST_TOPIC + "_m2mDerivedAggregation";
+        final String MODEL_NAME = "korte";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
 
@@ -798,5 +798,4 @@ public class CRUD_Object_Relation implements TestObject {
 
         build(MODEL_NAME, namespaceElements);
     }
-
 }

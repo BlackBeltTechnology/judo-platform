@@ -38,7 +38,7 @@ allDone=1
 
 ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
 # wait until all models are deployed
-while [[ $allDone -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
+while [[ $allDone -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
     allDone=0
     echo "Try #$tries:"
     for i in $ITEST_MODEL_FILES; do
