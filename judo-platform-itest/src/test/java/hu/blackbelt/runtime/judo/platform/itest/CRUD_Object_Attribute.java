@@ -1,4 +1,4 @@
-package hu.blackbelt.runtime.judo.platform.itest.testobject.impl;
+package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
@@ -6,18 +6,20 @@ import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
-import hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 
-import static hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject.build;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 
-public class CRUD_Object_Attribute implements TestObject {
+public class CRUD_Object_Attribute {
     private static final String MODEL_NAME = "CRUD_Object_Attribute";
 
-    @Override
-    public void buildEsmModel() {
+    @Test
+    @DisplayName("Test CRUD_Object_Attribute")
+    public void testCRUDObjectAttribute() {
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>();
 
         final StringType String = StringTypeBuilder.create().withName("String").withMaxLength(255).build();

@@ -1,31 +1,38 @@
-package hu.blackbelt.runtime.judo.platform.itest.testobject.impl;
+package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
-import hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
-import static hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject.build;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.lowerFirst;
 import static java.util.Arrays.asList;
+import static java.util.Collections.singletonList;
 
-public class CRUD_Object_Relation_m2mMapped implements TestObject {
-    @Override
-    public void buildEsmModel() {
-        final String MODEL_NAME = "CRUD_Object_Relation_m2mMapped";
+public class CRUD_Object_Relation_m2mDerived implements ITest {
 
-        ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(Integer));
+    @Test
+    @DisplayName("Test CRUD_Object_Relation_m2mDerived")
+    public void testCRUDObjectRelationm2mDerived() {
+        final String MODEL_NAME = "CRUD_Object_Relation_m2mDerived";
 
-        final DataMember number = DataMemberBuilder.create()
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
+
+        final DataMemberBuilder numberBuilder = DataMemberBuilder.create()
                 .withName("number")
                 .withDataType(Integer)
+                .withRequired(true);
+
+        final DataMember number = numberBuilder
                 .withMemberType(STORED)
                 .build();
 
@@ -35,47 +42,17 @@ public class CRUD_Object_Relation_m2mMapped implements TestObject {
                 .build();
         namespaceElements.add(Entity1);
 
-        final OneWayRelationMember storedAssociation = OneWayRelationMemberBuilder.create()
-                .withName("storedAssociation")
-                .withTarget(Entity1)
-                .withLower(0)
-                .withUpper(1)
-                .withMemberType(STORED)
-                .withRelationKind(ASSOCIATION)
-                .withCreateable(true)
-                .withUpdateable(true)
-                .withDeleteable(true)
-                .build();
-
-        final OneWayRelationMember storedAssociations = OneWayRelationMemberBuilder.create()
-                .withName("storedAssociations")
-                .withTarget(Entity1)
-                .withLower(0)
-                .withUpper(-1)
-                .withMemberType(STORED)
-                .withRelationKind(ASSOCIATION)
-                .withCreateable(true)
-                .withUpdateable(true)
-                .withDeleteable(true)
-                .build();
-
         final EntityType Entity = EntityTypeBuilder.create()
                 .withName("Entity")
-                .withRelations(asList(
-                        storedAssociation,
-                        storedAssociations
-                ))
                 .build();
         namespaceElements.add(Entity);
 
         final TransferObjectType TransferEntity1 = TransferObjectTypeBuilder.create()
                 .withName("Transfer" + Entity1.getName())
                 .withMapping(MappingBuilder.create().withTarget(Entity1).build())
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("number")
-                        .withDataType(Integer)
-                        .withBinding(number)
+                .withAttributes(numberBuilder
                         .withMemberType(MAPPED)
+                        .withBinding(number)
                         .build())
                 .build();
         namespaceElements.add(TransferEntity1);
@@ -83,30 +60,33 @@ public class CRUD_Object_Relation_m2mMapped implements TestObject {
         final TransferObjectType TransferEntity = TransferObjectTypeBuilder.create()
                 .withName("Transfer" + Entity.getName())
                 .withMapping(MappingBuilder.create().withTarget(Entity).build())
-                .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("mappedAssociation")
+                .withRelations(asList(OneWayRelationMemberBuilder.create()
+                                .withName(lowerFirst(TransferEntity1.getName()))
                                 .withTarget(TransferEntity1)
-                                .withBinding(storedAssociation)
                                 .withLower(0)
                                 .withUpper(1)
-                                .withMemberType(MAPPED)
-                                .withRelationKind(ASSOCIATION)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
+                                .withMemberType(DERIVED)
+                                .withRelationKind(ASSOCIATION)
+                                .withGetterExpression(
+                                        MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName() +
+                                                "!filter(e | e." + number.getName() + " > 5)")
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName("mappedAssociations")
+                                .withName(lowerFirst(TransferEntity1.getName()) + "s")
                                 .withTarget(TransferEntity1)
-                                .withBinding(storedAssociations)
                                 .withLower(0)
                                 .withUpper(-1)
-                                .withMemberType(MAPPED)
-                                .withRelationKind(ASSOCIATION)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
+                                .withMemberType(DERIVED)
+                                .withRelationKind(ASSOCIATION)
+                                .withGetterExpression(
+                                        MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName() +
+                                                "!filter(e | e." + number.getName() + " > 5)")
                                 .build()
                 ))
                 .build();
@@ -121,11 +101,11 @@ public class CRUD_Object_Relation_m2mMapped implements TestObject {
                                 .withTarget(TransferEntity)
                                 .withLower(0)
                                 .withUpper(-1)
-                                .withRelationKind(ASSOCIATION)
-                                .withMemberType(DERIVED)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
+                                .withMemberType(DERIVED)
+                                .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(MODEL_NAME + "::" + TransferEntity.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
@@ -133,11 +113,11 @@ public class CRUD_Object_Relation_m2mMapped implements TestObject {
                                 .withTarget(TransferEntity1)
                                 .withLower(0)
                                 .withUpper(-1)
-                                .withRelationKind(ASSOCIATION)
-                                .withMemberType(DERIVED)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
+                                .withMemberType(DERIVED)
+                                .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(MODEL_NAME + "::" + TransferEntity1.getName())
                                 .build()
                 ))

@@ -1,4 +1,4 @@
-package hu.blackbelt.runtime.judo.platform.itest.testobject;
+package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
@@ -16,12 +16,10 @@ import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveArgumentsBuilder;
 
-public interface TestObject {
+public interface ITest {
     String TARGET_TEST_CLASSES = "target/test-classes";
     StringType String = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
     NumericType Integer = NumericTypeBuilder.create().withName("Integer").withPrecision(10).withScale(0).build();
-
-    void buildEsmModel();
 
     static void build(final String modelName, final ArrayList<NamespaceElement> namespaceElements) {
         final Model model = ModelBuilder.create()

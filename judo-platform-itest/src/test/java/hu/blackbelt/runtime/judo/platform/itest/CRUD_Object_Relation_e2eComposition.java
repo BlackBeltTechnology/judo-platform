@@ -1,11 +1,12 @@
-package hu.blackbelt.runtime.judo.platform.itest.testobject.impl;
+package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
-import hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
@@ -13,22 +14,25 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION;
-import static hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject.build;
-import static hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject.lowerFirst;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.lowerFirst;
 import static java.util.Arrays.asList;
+import static java.util.Collections.singletonList;
 
-public class CRUD_Object_Relation_e2eComposition implements TestObject {
-    @Override
-    public void buildEsmModel() {
+public class CRUD_Object_Relation_e2eComposition {
+
+    @Test
+    @DisplayName("Test CRUD_Object_Relation_e2eComposition")
+    public void testCRUDObjectRelatione2eComposition() {
         final String MODEL_NAME = "CRUD_Object_Relation_e2eComposition";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(String));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(ITest.String));
 
         final EntityType Entity1 = EntityTypeBuilder.create()
                 .withName("Entity1")
                 .withAttributes(DataMemberBuilder.create()
                         .withName("stringAttr")
-                        .withDataType(String)
+                        .withDataType(ITest.String)
                         .withRequired(true)
                         .withMemberType(STORED)
                         .build())
@@ -40,7 +44,7 @@ public class CRUD_Object_Relation_e2eComposition implements TestObject {
                 .withName("Entity2")
                 .withAttributes(DataMemberBuilder.create()
                         .withName("stringAttr")
-                        .withDataType(String)
+                        .withDataType(ITest.String)
                         .withRequired(true)
                         .withMemberType(STORED)
                         .build())

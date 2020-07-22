@@ -1,0 +1,2266 @@
+{
+	"info": {
+		"_postman_id": "975586a7-af8d-4f67-aa30-61f6cc3e82d7",
+		"name": "CRUD_Object_Relation_m2mMapped",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Single",
+			"item": [
+				{
+					"name": "Create TransferEntity",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "41c954db-d073-43d1-bac8-6ba7dcc5cc0f",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"transferentity\", pm.response.json().__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "1354390b-bc1a-4a96-b383-37c914e7c6a1",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Relation content is empty\", function () {",
+									"    pm.expect(pm.response.text()).to.eql(\"\");",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociation/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociation",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create TransferEntity1 through TransferEntity relation",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "70cb22c2-5633-4918-9a89-9e725c4ef535",
+								"exec": [
+									"pm.collectionVariables.set(\"testAttribute\", 314);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "57420ec7-8e2c-4a93-9f8d-1e0d3661a30a",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"transferentity1\", pm.response.json().__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__identifier",
+								"value": "{{transferentity}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"number\" : \"{{testAttribute}}\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociation/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociation",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "dcc4719b-5954-4a02-bbd1-9cabbfce352d",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"TransferEntity1 is present\", function () {",
+									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity1\"));",
+									"});",
+									"",
+									"pm.test(\"TransferEntity1's attribute is valid\", function () {",
+									"    pm.expect(jsonData.number).to.eql(pm.collectionVariables.get(\"testAttribute\"));",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"value": "{{transferentity}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociation/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociation",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update TransferEntity1 through TransferEntity relation",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "ae2b860b-5140-418e-953d-ab5325df1916",
+								"exec": [
+									"pm.collectionVariables.set(\"testAttribute1\", 413);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "0f4bbc80-54a7-4d07-9292-130a67850110",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__identifier",
+								"value": "{{transferentity}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity1}}\",\n    \"number\" : \"{{testAttribute1}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociation/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociation",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "ab176546-9be0-4374-a52a-a6e86e4c315b",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"TransferEntity1 is present\", function () {",
+									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity1\"));",
+									"});",
+									"",
+									"pm.test(\"TransferEntity1's attribute is updated\", function () {",
+									"    pm.expect(jsonData.number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociation/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociation",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete TransferEntity1 through TransferEntity relation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "2e9b3e99-e06c-4a2e-9005-4d40c2f94319",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__identifier",
+								"value": "{{transferentity}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity1}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociation/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociation",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "056214cc-6c77-46ce-ae98-ab2680bc22ab",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Relation content is empty\", function () {",
+									"    pm.expect(pm.response.text()).to.eql(\"\");",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociation/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociation",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create TransferEntity1_1",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "7a8b8cf3-cf70-4c98-8196-25c518b865cc",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "95030814-c36e-4ea3-9bee-a6dff9d89357",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"transferentity1_1\", pm.response.json().__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"number\" : {{testAttribute}}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity1/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity1",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set TransferEntity1_1 to TransferEntity object relation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "5cbe67b6-ec04-44fa-81cb-ee09115d0795",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"mappedAssociation\" : {\n        \"__identifier\" : \"{{transferentity1_1}}\"\n    },\n    \"__identifier\" : \"{{transferentity}}\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity/mappedAssociation/set",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity",
+								"mappedAssociation",
+								"set"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "d1a16bf6-43f5-4b34-b851-55c66e91cc7d",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"TransferEntity1_1 is present\", function () {",
+									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_1\"));",
+									"});",
+									"",
+									"pm.test(\"TransferEntity1's attribute is valid\", function () {",
+									"    pm.expect(jsonData.number).to.eql(pm.collectionVariables.get(\"testAttribute\"));",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"value": "{{transferentity}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociation/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociation",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create TransferEntity1_2",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "e92ab314-1005-4e9f-a694-2c005b0215d0",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "1955e42f-b72b-42b0-9cc7-baa87564b115",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"transferentity1_2\", pm.response.json().__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"number\" : {{testAttribute1}}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity1/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity1",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set TransferEntity1_2 to TransferEntity object relation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "e2f056e5-8705-4cbd-89aa-d69717cb840f",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"mappedAssociation\" : {\n        \"__identifier\" : \"{{transferentity1_2}}\"\n    },\n    \"__identifier\" : \"{{transferentity}}\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity/mappedAssociation/set",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity",
+								"mappedAssociation",
+								"set"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "cadae694-4be9-4a9b-8dc7-7d3ab5bee8c9",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"TransferEntity1_2 is present\", function () {",
+									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_2\"));",
+									"});",
+									"",
+									"pm.test(\"TransferEntity1_2's attribute is valid\", function () {",
+									"    pm.expect(jsonData.number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociation/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociation",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Unset TransferEntity",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "723845e6-dd18-481a-b039-34fcf1bb529b",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity/mappedAssociation/unset",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity",
+								"mappedAssociation",
+								"unset"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "8d56d1ed-9f49-4099-8e3f-6b09857882a0",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Relation content is empty\", function () {",
+									"    pm.expect(pm.response.text()).to.eql(\"\");",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociation/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociation",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete TransferEntity1_1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "01a68968-1f8e-4054-b946-76e025339086",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity1_1}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity1/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity1",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete TransferEntity1_2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "76d42699-5b42-43e4-b9b5-25c1b3f70c79",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity1_2}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity1/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity1",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "Multi",
+			"item": [
+				{
+					"name": "Get relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "416390a5-f46a-426f-afef-f0e82839d905",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Relation content is empty\", function () {",
+									"    pm.expect(pm.response.json()).to.have.lengthOf(0);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociations/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociations",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create TransferEntity1_1 through TransferEntity relation",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "31b698c2-ccfd-48da-abac-d9819ca14b08",
+								"exec": [
+									"pm.collectionVariables.set(\"testAttribute\", 314);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "1c63dc20-2b27-439c-b9e2-30bfa6243414",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"transferentity1_1\", pm.response.json().__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__identifier",
+								"value": "{{transferentity}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"number\" : {{testAttribute}}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociations/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociations",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create TransferEntity1_2 through TransferEntity relation",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "cd4cdfb6-33e8-4745-b772-8065e7c9c51b",
+								"exec": [
+									"pm.collectionVariables.set(\"testAttribute1\", 413);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "04707377-ddca-4dcc-9dbb-3b7db27ad629",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"transferentity1_2\", pm.response.json().__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"number\" : {{testAttribute1}}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociations/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociations",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "65f58b98-0d0e-4061-ba31-eb008fc4ae80",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Relation contains certain amount of objects\", function () {",
+									"    pm.expect(pm.response.json()).to.have.lengthOf(2);",
+									"});",
+									"",
+									"var i_1 = jsonData[0].__identifier == pm.collectionVariables.get(\"transferentity1_1\") ? 0 : 1;",
+									"var i_2 = i_1 == 0 ? 1 : 0;",
+									"",
+									"pm.test(\"Transferentity1_1 is present\", function () {",
+									"    pm.expect(jsonData[i_1].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_1\"));",
+									"});",
+									"",
+									"pm.test(\"Transferentity1_2 is present\", function () {",
+									"    pm.expect(jsonData[i_2].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_2\"));",
+									"});",
+									"",
+									"pm.test(\"Transferentity1_1's attribute is valid\", function () {",
+									"    pm.expect(jsonData[i_1].number).to.eql(pm.collectionVariables.get(\"testAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Transferentity1_2's attribute is valid\", function () {",
+									"    pm.expect(jsonData[i_2].number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociations/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociations",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update TransferEntity1_1 through TransferEntity relation",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "f7048167-f0e5-4c6a-bea1-84f21e96c525",
+								"exec": [
+									"pm.collectionVariables.set(\"testAttribute2\", 666);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "08b036d4-0a7e-4743-a475-e94655573130",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__identifier",
+								"value": "{{transferentity}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity1_1}}\",\n    \"number\" : {{testAttribute2}}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociations/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociations",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "b452ddbe-52f7-4f35-ba2f-0f1bf2b9c9ee",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Relation contains certain amount of objects\", function () {",
+									"    pm.expect(pm.response.json()).to.have.lengthOf(2);",
+									"});",
+									"",
+									"var i_1 = jsonData[0].__identifier == pm.collectionVariables.get(\"transferentity1_1\") ? 0 : 1;",
+									"var i_2 = i_1 == 0 ? 1 : 0;",
+									"",
+									"pm.test(\"Transferentity1_1 is present\", function () {",
+									"    pm.expect(jsonData[i_1].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_1\"));",
+									"});",
+									"",
+									"pm.test(\"Transferentity1_2 is present\", function () {",
+									"    pm.expect(jsonData[i_2].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_2\"));",
+									"});",
+									"",
+									"pm.test(\"Transferentity1_1's attribute is updated\", function () {",
+									"    pm.expect(jsonData[i_1].number).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
+									"});",
+									"",
+									"pm.test(\"Transferentity1_2's attribute is valid\", function () {",
+									"    pm.expect(jsonData[i_2].number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociations/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociations",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete TransferEntity1_1 through TransferEntity collection relation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "4939b97d-850d-4172-8f32-c816025c4ad2",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity1_1}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociations/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociations",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "00b977a7-14a8-412d-bd47-5730f5c545c3",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Relation contains certain amount of objects\", function () {",
+									"    pm.expect(pm.response.json()).to.have.lengthOf(1);",
+									"});",
+									"",
+									"pm.test(\"Transferentity1_2 is present\", function () {",
+									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_2\"));",
+									"});",
+									"",
+									"pm.test(\"Transferentity1_2's attribute is valid\", function () {",
+									"    pm.expect(jsonData[0].number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociations/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociations",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete TransferEntity1_2 through TransferEntity collection relation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "91c31e8d-7387-4093-8e98-240b4dd06850",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity1_2}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociations/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociations",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "0562840c-e5e3-464e-9456-d70f4c691cf6",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Relation content is empty\", function () {",
+									"    pm.expect(pm.response.json()).to.have.lengthOf(0);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociations/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociations",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create TransferEntity1_1",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "155cf158-0c41-4260-b7a9-b02e8b5c7d33",
+								"exec": [
+									"pm.collectionVariables.set(\"testAttribute\", 314);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "39cd963c-48d2-4f35-b68b-4af56f58533a",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"transferentity1_1\", pm.response.json().__identifier);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"number\" : {{testAttribute}}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity1/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity1",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create TransferEntity1_2",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "7a6f6622-0e9a-46d5-b859-1a0020b72fdf",
+								"exec": [
+									"pm.collectionVariables.set(\"testAttribute1\", 413);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "0db0a5d8-48eb-489e-8de0-9fff71a2418c",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"transferentity1_2\", pm.response.json().__identifier);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"number\" : {{testAttribute1}}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity1/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity1",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set TransferEntity1s to TransferEntity relation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "ecf6acb8-658c-42f1-a27f-09ef6624519f",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"mappedAssociations\": [\n    {\n      \"__identifier\": \"{{transferentity1_1}}\"\n    },\n    {\n      \"__identifier\": \"{{transferentity1_2}}\"\n    }\n  ],\n  \"__identifier\": \"{{transferentity}}\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity/mappedAssociations/set",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity",
+								"mappedAssociations",
+								"set"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "6854515d-e28c-4317-8a36-49cc2f1f48db",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Relation contains certain amount of objects\", function () {",
+									"    pm.expect(pm.response.json()).to.have.lengthOf(2);",
+									"});",
+									"",
+									"var i_1 = jsonData[0].__identifier == pm.collectionVariables.get(\"transferentity1_1\") ? 0 : 1;",
+									"var i_2 = i_1 == 0 ? 1 : 0;",
+									"",
+									"pm.test(\"Transferentity1_1 is present\", function () {",
+									"    pm.expect(jsonData[i_1].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_1\"));",
+									"});",
+									"",
+									"pm.test(\"Transferentity1_2 is present\", function () {",
+									"    pm.expect(jsonData[i_2].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_2\"));",
+									"});",
+									"",
+									"pm.test(\"Transferentity1_1's attribute is valid\", function () {",
+									"    pm.expect(jsonData[i_1].number).to.eql(pm.collectionVariables.get(\"testAttribute\"));",
+									"});",
+									"",
+									"pm.test(\"Transferentity1_2's attribute is valid\", function () {",
+									"    pm.expect(jsonData[i_2].number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociations/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociations",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set TransferEntity1_1 to TransferEntity relation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "612cde8d-84e1-4e3c-a33e-31de5e32c320",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"mappedAssociations\": [\n    {\n      \"__identifier\": \"{{transferentity1_1}}\"\n    }\n  ],\n  \"__identifier\": \"{{transferentity}}\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity/mappedAssociations/set",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity",
+								"mappedAssociations",
+								"set"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content // FIXME",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "97202b05-e410-451c-bf71-2a26839e4f7a",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// TODO fix test JNG-1525",
+									"// var jsonData = pm.response.json();",
+									"",
+									"// pm.test(\"Relation contains certain amount of objects\", function () {",
+									"//     pm.expect(pm.response.json()).to.have.lengthOf(1);",
+									"// });",
+									"",
+									"// pm.test(\"Transferentity1_1 is present\", function () {",
+									"//     pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_1\"));",
+									"// });",
+									"",
+									"// pm.test(\"Transferentity1_1's attribute is valid\", function () {",
+									"//     pm.expect(jsonData[0].number).to.eql(pm.collectionVariables.get(\"testAttribute\"));",
+									"// });",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociations/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociations",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add TransferEntity1_2 to TransferEntity collection relation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "1ec7a788-20e7-431b-93bb-da18b0262f33",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"mappedAssociations\": [\n    {\n      \"__identifier\": \"{{transferentity1_2}}\"\n    }\n  ],\n  \"__identifier\": \"{{transferentity}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity/mappedAssociations/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity",
+								"mappedAssociations",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content // FIXME",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "0e93b8a3-2dba-4843-9a98-81b8b05b8069",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// TODO fix test JNG-1525",
+									"// var jsonData = pm.response.json();",
+									"",
+									"// pm.test(\"Relation contains certain amount of objects\", function () {",
+									"//     pm.expect(pm.response.json()).to.have.lengthOf(2);",
+									"// });",
+									"",
+									"// var i_1 = jsonData[0].__identifier == pm.collectionVariables.get(\"transferentity1_1\") ? 0 : 1;",
+									"// var i_2 = i_1 == 0 ? 1 : 0;",
+									"",
+									"// pm.test(\"Transferentity1_1 is present\", function () {",
+									"//     pm.expect(jsonData[i_1].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_1\"));",
+									"// });",
+									"",
+									"// pm.test(\"Transferentity1_2 is present\", function () {",
+									"//     pm.expect(jsonData[i_2].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_2\"));",
+									"// });",
+									"",
+									"// pm.test(\"Transferentity1_1's attribute is valid\", function () {",
+									"//     pm.expect(jsonData[i_1].number).to.eql(pm.collectionVariables.get(\"testAttribute\"));",
+									"// });",
+									"",
+									"// pm.test(\"Transferentity1_2's attribute is valid\", function () {",
+									"//     pm.expect(jsonData[i_2].number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
+									"// });",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociations/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociations",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove TransferEntity1_1 from TransferEntity collection relation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "423774d8-cc53-4c07-8308-b7f85221addc",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"mappedAssociations\": [\n    {\n      \"__identifier\": \"{{transferentity1_1}}\"\n    }\n  ],\n  \"__identifier\": \"{{transferentity}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity/mappedAssociations/remove",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity",
+								"mappedAssociations",
+								"remove"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "3167897f-a967-4367-8055-d64acda68d35",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Relation contains certain amount of objects\", function () {",
+									"    pm.expect(pm.response.json()).to.have.lengthOf(1);",
+									"});",
+									"",
+									"pm.test(\"Transferentity1_2 is present\", function () {",
+									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_2\"));",
+									"});",
+									"",
+									"pm.test(\"Transferentity1_2's attribute is valid\", function () {",
+									"    pm.expect(jsonData[0].number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/TransferEntity/mappedAssociations/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"TransferEntity",
+								"mappedAssociations",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete TransferEntity1_1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "b065877c-ce3a-4642-aa41-94c99e67f6f1",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity1_1}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity1/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity1",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete TransferEntity1_2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "7155c311-fec3-4f8e-836c-7cceea1a2d3e",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity1_2}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity1/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity1",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete TransferEntity",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "76e58247-c5af-4108-9552-4508572799fc",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMapped/AccessPoint/accessToTransferEntity/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMapped",
+								"AccessPoint",
+								"accessToTransferEntity",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		}
+	],
+	"protocolProfileBehavior": {}
+}

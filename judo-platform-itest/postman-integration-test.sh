@@ -1,19 +1,24 @@
 #!/bin/bash
 
-#CURR_DIR=$(pwd)
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 MAX_TRIES=40
 RETRY_INTERVAL=3
 REGEXP="[^-]+-esm\.model$"
 
-# Unpack model
+if [[ -z $1 ]]; then
+    MAVEN_PREPERATION_PARAMETERS="-D skip-itest-models=false"
+    MAVEN_EXECUTION_PARAMETERS="-P run-all-postman-itests"
+else
+    MAVEN_PREPERATION_PARAMETERS="-D skip-itest-models=false -D model-name=$1"
+    MAVEN_EXECUTION_PARAMETERS="-P run-specific-postman-itest -D model-name=$1"
+fi
 
 if [[ -z "${CI}" ]]; then
-    mvn clean install -f $CURR_DIR/pom.xml -D skip-itest-models=false
-#    mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -Dskip-itest-models=false
+    mvn clean install -f $CURR_DIR/pom.xml $MAVEN_PREPERATION_PARAMETERS
+#    mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model
 else
-    mvn clean install -f $CURR_DIR/pom.xml -D skip-itest-models=false -s ${WERCKER_ROOT}/.maven.xml
-#    mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -Dskip-itest-models=false -s ${WERCKER_ROOT}/.maven.xml
+    mvn clean install -f $CURR_DIR/pom.xml $MAVEN_PREPERATION_PARAMETERS -s ${WERCKER_ROOT}/.maven.xml
+#    mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -s ${WERCKER_ROOT}/.maven.xml
 fi
 
 MODEL_FILE=${CURR_DIR}/target/northwind-esm/northwind-esm.model
@@ -65,9 +70,11 @@ if [[ $rc -eq 0 ]] ; then
 
     # run tests on model
     if [[ -z "${CI}" ]]; then
-        mvn clean install -f $CURR_DIR/pom.xml -P execute-postman-itest
+        mvn clean install -f $CURR_DIR/pom.xml $MAVEN_EXECUTION_PARAMETERS
+#        mvn clean install -f $CURR_DIR/pom.xml -P run-all-postman-itests
     else
-        mvn clean install -f $CURR_DIR/pom.xml -P execute-postman-itest -s ${WERCKER_ROOT}/.maven.xml
+        mvn clean install -f $CURR_DIR/pom.xml $MAVEN_EXECUTION_PARAMETERS -s ${WERCKER_ROOT}/.maven.xml
+#        mvn clean install -f $CURR_DIR/pom.xml -P run-all-postman-itests -s ${WERCKER_ROOT}/.maven.xml
     fi
     rc=$?
 fi

@@ -5,8 +5,14 @@ export EXTRA_JAVA_OPTS=-Dfile.encoding=UTF-8
 CURR_DIR=$(cd $(dirname ${BASH_SOURCE[0]}) && pwd)
 REGEXP="/[^-]+-esm\.model$"
 
+if [[ -z $1 ]]; then
+    MAVEN_PREPERATION_PARAMETERS="-D skip-itest-models=false"
+else
+    MAVEN_PREPERATION_PARAMETERS="-D skip-itest-models=false -D model-name=$1"
+fi
+
 echo "Building model(s)..."
-(mvn clean install -l itest_build.log -D skip-itest-models=false)
+(mvn clean install -l itest_build.log $MAVEN_PREPERATION_PARAMETERS)
 SUCCESS=$(cat itest_build.log | grep -c "BUILD SUCCESS")
 
 if [[ $SUCCESS -eq 1 ]] ; then
