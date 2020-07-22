@@ -1,11 +1,7 @@
 package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.runtime.judo.platform.itest.testobject.TestObject;
-import hu.blackbelt.runtime.judo.platform.itest.testobject.impl.CRUD_Object;
-import hu.blackbelt.runtime.judo.platform.itest.testobject.impl.CRUD_Object_Attribute;
-import hu.blackbelt.runtime.judo.platform.itest.testobject.impl.CRUD_Object_Relation;
-import org.junit.jupiter.api.Disabled;
-import org.junit.jupiter.api.Test;
+import hu.blackbelt.runtime.judo.platform.itest.testobject.impl.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -17,7 +13,13 @@ public class TestRunner {
         return Stream.of(
                 new CRUD_Object(),
                 new CRUD_Object_Attribute(),
-                new CRUD_Object_Relation()
+                new CRUD_Object_Relation_e2eComposition(),
+                new CRUD_Object_Relation_e2eDerived(),
+                new CRUD_Object_Relation_e2eStored(),
+                new CRUD_Object_Relation_m2mDerived(),
+                new CRUD_Object_Relation_m2mDerivedAggregation(),
+                new CRUD_Object_Relation_m2mMapped(),
+                new CRUD_Object_Relation_m2mMappedAggregation()
         );
     }
 
@@ -26,11 +28,4 @@ public class TestRunner {
     public void testObject(TestObject testObject) {
         testObject.buildEsmModel();
     }
-
-    @Test
-    @Disabled
-    public void testObject() {
-        (new CRUD_Object_Relation()).buildEsmModel();
-    }
-
 }

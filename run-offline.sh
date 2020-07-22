@@ -15,13 +15,13 @@ if [[ $SUCCESS -eq 1 ]] ; then
     VERSION_NUMBER=2.0.1-SNAPSHOT
 
     KARAF_DIR=$CURR_DIR/.karaf
-    rm -rf $KARAF_DIR #TODO: remove when task is done
+    rm -rf $KARAF_DIR
     mkdir $KARAF_DIR
     mkdir $KARAF_DIR/etc
     mkdir $KARAF_DIR/deploy
 
-    MODEL_FILES=$(find $CURR_DIR/judo-platform-itest/target/test-classes/ | egrep $REGEXP) #TODO: remove when task is done
-    cp $MODEL_FILES $KARAF_DIR/deploy #TODO: remove when task is done
+    MODEL_FILES=$(find $CURR_DIR/judo-platform-itest/target/test-classes/ | egrep $REGEXP)
+    cp $MODEL_FILES $KARAF_DIR/deploy
 
     cp -R $CURR_DIR/judo-platform-karaf-offline/target/assembly/etc/ $CURR_DIR/.karaf/
     cp -R $CURR_DIR/judo-platform-karaf-offline/target/assembly/etc/ $CURR_DIR/.karaf/etc

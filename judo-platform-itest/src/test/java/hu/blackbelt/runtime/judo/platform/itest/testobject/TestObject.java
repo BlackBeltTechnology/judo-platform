@@ -4,6 +4,10 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.type.NumericType;
+import hu.blackbelt.judo.meta.esm.type.StringType;
+import hu.blackbelt.judo.meta.esm.type.util.builder.NumericTypeBuilder;
+import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
 import org.junit.jupiter.api.Assertions;
 
 import java.io.File;
@@ -14,6 +18,8 @@ import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveA
 
 public interface TestObject {
     String TARGET_TEST_CLASSES = "target/test-classes";
+    StringType String = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
+    NumericType Integer = NumericTypeBuilder.create().withName("Integer").withPrecision(10).withScale(0).build();
 
     void buildEsmModel();
 
