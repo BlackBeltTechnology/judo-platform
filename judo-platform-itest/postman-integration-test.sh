@@ -6,13 +6,20 @@ MAX_TRIES=40
 RETRY_INTERVAL=3
 REGEXP="[^-]+-esm\.model$"
 
+TEST_TARGET=$1
+
+
+if [[ -z "$TEST_TARGET" ]]; then
+	TEST_TARGET=all
+fi
+
 # Unpack model
 
 if [[ -z "${CI}" ]]; then
     mvn clean install -f $CURR_DIR/pom.xml -D skip-itest-models=false
 #    mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -Dskip-itest-models=false
 else
-    mvn clean install -f $CURR_DIR/pom.xml -D skip-itest-models=false -s ${WERCKER_ROOT}/.maven.xml
+    mvn clean install -f $CURR_DIR/pom.xml -D skip-itest-models=false -Pgenerate-model-${TEST_TARGET} -s ${WERCKER_ROOT}/.maven.xml
 #    mvn clean install -f $CURR_DIR/pom.xml -P unpack-northwind-esm=model -Dskip-itest-models=false -s ${WERCKER_ROOT}/.maven.xml
 fi
 
@@ -65,9 +72,9 @@ if [[ $rc -eq 0 ]] ; then
 
     # run tests on model
     if [[ -z "${CI}" ]]; then
-        mvn clean install -f $CURR_DIR/pom.xml -P execute-postman-itest
+        mvn clean install -f $CURR_DIR/pom.xml -P execute-postman-itest,execute-postman-${TEST_TARGET}
     else
-        mvn clean install -f $CURR_DIR/pom.xml -P execute-postman-itest -s ${WERCKER_ROOT}/.maven.xml
+        mvn clean install -f $CURR_DIR/pom.xml -P execute-postman-itest,execute-postman-${TEST_TARGET} -s ${WERCKER_ROOT}/.maven.xml
     fi
     rc=$?
 fi

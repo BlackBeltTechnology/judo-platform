@@ -28,6 +28,18 @@
                 </configuration>
             </plugin>
         </plugins>
+        <pluginManagement>
+            <plugin>
+                <groupId>com.github.eirslett</groupId>
+                <artifactId>frontend-maven-plugin</artifactId>
+                <version>1.9.1</version>
+                <configuration>
+                    <nodeVersion>v10.15.2</nodeVersion>
+                    <npmVersion>6.9.0</npmVersion>
+                    <installDirectory>target</installDirectory>
+                </configuration>
+            </plugin>
+        </pliginManagement>
     </build>
 
     <dependencies>
@@ -99,7 +111,7 @@
         </profile>
 
         <profile>
-            <id>execute-postman-itest</id>
+            <id>execute-postman-prepare</id>
             <activation>
                 <activeByDefault>false</activeByDefault>
             </activation>
@@ -128,6 +140,56 @@
                                 </configuration>
                             </execution>
 
+                            <!--
+                            <execution>
+                                <id>run npm test</id>
+                                <goals>
+                                    <goal>npm</goal>
+                                </goals>
+                                <configuration>
+                                    <arguments>run itest</arguments>
+                                    <testFailureIgnore>false</testFailureIgnore>
+                                </configuration>
+                                <phase>test</phase>
+                            </execution> -->
+
+                        </executions>
+                    </plugin>
+
+                </plugins>
+            </build>
+        </profile>
+
+        
+        <profile>
+            <id>generate-model-all</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <!-- Select test suite -->
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>execute-postman-all</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>com.github.eirslett</groupId>
+                        <artifactId>frontend-maven-plugin</artifactId>
+                        <executions>
                             <execution>
                                 <id>run npm test</id>
                                 <goals>
@@ -142,16 +204,60 @@
                             </execution>
 
                         </executions>
-                        <configuration>
-                            <nodeVersion>v10.15.2</nodeVersion>
-                            <npmVersion>6.9.0</npmVersion>
-                            <installDirectory>target</installDirectory>
-                        </configuration>
                     </plugin>
 
                 </plugins>
             </build>
         </profile>
+
+
+        
+        <profile>
+            <id>generate-model-single</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <!-- Select test suite -->
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>execute-postman-single</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>com.github.eirslett</groupId>
+                        <artifactId>frontend-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>run npm test</id>
+                                <goals>
+                                    <goal>npm</goal>
+                                </goals>
+                                <configuration>
+                                    <arguments>run single</arguments>
+                                    <testFailureIgnore>false</testFailureIgnore>
+                                </configuration>
+                                <phase>test</phase>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
     </profiles>
 </project>
 

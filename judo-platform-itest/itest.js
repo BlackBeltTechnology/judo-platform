@@ -4,7 +4,7 @@ var exitCode = 0;
 
 newman.run({
     // collection: require('./Northwind.postman_collection.json'),
-    collection: require('./Itest.postman_collection.json'),
+    collection: [require('./Itest.postman_collection.json'), require('./Itest.postman_collection22.json')],
     reporters: ['html', 'cli', 'json'],
     reporter: {
         html: { export: './report/html/htmlReport.html' },

@@ -20,8 +20,8 @@ if [[ $SUCCESS -eq 1 ]] ; then
     mkdir $KARAF_DIR/etc
     mkdir $KARAF_DIR/deploy
 
-    MODEL_FILES=$(find $CURR_DIR/judo-platform-itest/target/test-classes/ | egrep $REGEXP) #TODO: remove when task is done
-    cp $MODEL_FILES $KARAF_DIR/deploy #TODO: remove when task is done
+#    MODEL_FILES=$(find $CURR_DIR/judo-platform-itest/target/test-classes/ | egrep $REGEXP) #TODO: remove when task is done
+#    cp $MODEL_FILES $KARAF_DIR/deploy #TODO: remove when task is done
 
     cp -R $CURR_DIR/judo-platform-karaf-offline/target/assembly/etc/ $CURR_DIR/.karaf/
     cp -R $CURR_DIR/judo-platform-karaf-offline/target/assembly/etc/ $CURR_DIR/.karaf/etc
@@ -31,11 +31,11 @@ if [[ $SUCCESS -eq 1 ]] ; then
     rm -rf $RUN_DIR
     mkdir $RUN_DIR
 
-    MODEL_FILES=$(find $KARAF_DIR/deploy | egrep $REGEXP)
-    for i in $MODEL_FILES ; do
-        FILE=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
-        notify-send "$FILE" "http://localhost:8181/api-spec/$FILE/index.html#"
-    done
+#    MODEL_FILES=$(find $KARAF_DIR/deploy | egrep $REGEXP)
+#    for i in $MODEL_FILES ; do
+#        FILE=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
+#        # notify-send "$FILE" "http://localhost:8181/api-spec/$FILE/index.html#"
+#    done
 
     (export EXTRA_JAVA_OPTS="-Xmx512m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"; \
     export KARAF_BASE=$KARAF_DIR; \
