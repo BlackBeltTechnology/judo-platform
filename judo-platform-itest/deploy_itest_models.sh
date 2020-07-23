@@ -6,9 +6,9 @@ CURR_DIR=$(cd $(dirname ${BASH_SOURCE[0]}) && pwd)
 REGEXP="/[^-]+-esm\.model$"
 
 if [[ -z $1 ]]; then
-    MAVEN_PREPERATION_PARAMETERS="-D skip-itest-models=false"
+    MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models"
 else
-    MAVEN_PREPERATION_PARAMETERS="-D skip-itest-models=false -D model-name=$1"
+    MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
 fi
 
 echo "Building model(s)..."
