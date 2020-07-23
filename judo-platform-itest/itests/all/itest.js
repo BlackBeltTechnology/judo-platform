@@ -16,6 +16,7 @@ newman.run({
         require('./../CRUD_Object_Relation_m2mMapped/CRUD_Object_Relation_m2mMapped.postman_collection.json'),
         require('./../CRUD_Object_Relation_m2mMappedAggregation/CRUD_Object_Relation_m2mMappedAggregation.postman_collection.json')
     ],
+//    collection: require('./Itest.postman_collection.json'),
     reporters: ['html', 'cli', 'json'],
     reporter: {
         html: { export: './../../report/html/htmlReport.html' },
