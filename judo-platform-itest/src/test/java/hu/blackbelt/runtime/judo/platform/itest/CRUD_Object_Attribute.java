@@ -4,8 +4,6 @@ import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
-import hu.blackbelt.judo.meta.esm.type.StringType;
-import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -13,31 +11,15 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
+import static java.util.Collections.singletonList;
 
-public class CRUD_Object_Attribute {
+public class CRUD_Object_Attribute implements ITest {
     private static final String MODEL_NAME = "CRUD_Object_Attribute";
 
     @Test
     @DisplayName("Test CRUD_Object_Attribute")
     public void testCRUDObjectAttribute() {
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>();
-
-        final StringType String = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
-        namespaceElements.add(String);
-
-        /* Member type
-
-        |-------------|--------|--------|---------|-----------|
-        |     \\\     | STORED | MAPPED | DERIVED | TRANSIENT |
-        |-------------|--------|--------|---------|-----------|
-        | ENTITY      |   x    |        |    x    |           |
-        |-------------|--------|--------|---------|-----------|
-        | MAPPED TO   |        |   x    |    x    |     x     |
-        |-------------|--------|--------|---------|-----------|
-        | UNMAPPED TO |        |        |    x    |     x     |
-        |-------------|--------|--------|---------|-----------|
-
-        Member type */
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
 
         final EntityType Entity = EntityTypeBuilder.create()
                 .withName("Entity")
@@ -100,12 +82,6 @@ public class CRUD_Object_Attribute {
                                 .withMemberType(MemberType.MAPPED)
                                 .withBinding(storedAttribute)
                                 .withGetterExpression(Entity1.getName() + "." + storedAttribute.getName())
-                                .build(),
-                        DataMemberBuilder.create()
-                                .withName("transientAttribute") // todo postman, note: attribute cannot be seen on rest api
-                                .withDataType(String)
-                                .withRequired(false)
-                                .withMemberType(MemberType.TRANSIENT)
                                 .build()
                 ))
                 .build();

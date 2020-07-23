@@ -18,7 +18,7 @@ import java.util.Arrays;
 
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 
-public class CRUD_Object {
+public class CRUD_Object implements ITest {
     private static final String MODEL_NAME = "CRUD_Object";
 
     @Test

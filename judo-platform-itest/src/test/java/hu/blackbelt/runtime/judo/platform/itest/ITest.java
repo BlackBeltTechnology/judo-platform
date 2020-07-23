@@ -4,6 +4,7 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.NumericTypeBuilder;
@@ -39,7 +40,7 @@ public interface ITest {
                     .build());
         } catch (IOException e) {
             Assertions.fail("Unable to save model", e);
-        } catch (EsmModel.EsmValidationException e) {
+        } catch (EsmValidationException e) {
             Assertions.fail("Esm model is not valid", e);
         }
     }
