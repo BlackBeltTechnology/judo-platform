@@ -143,7 +143,7 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
         namespaceElements.add(TransferEntity);
 
         final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
-                .withName("AccessPoint")
+                .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()

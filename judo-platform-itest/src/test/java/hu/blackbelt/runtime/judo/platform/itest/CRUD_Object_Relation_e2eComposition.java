@@ -83,7 +83,7 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
         namespaceElements.add(Entity);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
-                .withName("AccessPoint")
+                .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()

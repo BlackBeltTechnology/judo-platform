@@ -6,9 +6,13 @@ CURR_DIR=$(cd $(dirname ${BASH_SOURCE[0]}) && pwd)
 REGEXP="/[^-]+-esm\.model$"
 
 if [[ -z $1 ]]; then
-    MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models"
+    MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models -P unpack-northwind-esm=model"
 else
-    MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
+    if [[ $1 == "northwind" ]]; then
+        MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -P unpack-northwind-esm=model -D model-name=$1"
+    else
+        MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
+    fi
 fi
 
 echo "Building model(s)..."
@@ -26,7 +30,7 @@ if [[ $SUCCESS -eq 1 ]] ; then
     mkdir $KARAF_DIR/etc
     mkdir $KARAF_DIR/deploy
 
-    MODEL_FILES=$(find target/test-classes/ | egrep $REGEXP)
+    MODEL_FILES=$(find target | egrep $REGEXP)
     cp $MODEL_FILES $KARAF_DIR/deploy
 
     cp -R $CURR_DIR/../judo-platform-karaf-offline/target/assembly/etc/ $CURR_DIR/.karaf/

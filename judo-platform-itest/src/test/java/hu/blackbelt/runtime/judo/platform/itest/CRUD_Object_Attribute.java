@@ -88,7 +88,7 @@ public class CRUD_Object_Attribute implements ITest {
         namespaceElements.add(TransferEntity);
 
         final TransferObjectType accesspoint = TransferObjectTypeBuilder.create()
-                .withName("AccessPoint")
+                .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(Arrays.asList(
                         OneWayRelationMemberBuilder.create()

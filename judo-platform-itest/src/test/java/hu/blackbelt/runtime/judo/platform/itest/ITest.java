@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveArgumentsBuilder;
 
 public interface ITest {
+    String ACCESS_POINT = "AccessPoint";
     String TARGET_TEST_CLASSES = "target/test-classes";
     StringType String = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
     NumericType Integer = NumericTypeBuilder.create().withName("Integer").withPrecision(10).withScale(0).build();
