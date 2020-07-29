@@ -20,8 +20,6 @@ echo "Building model(s)..."
 SUCCESS=$(cat itest_build.log | grep -c "BUILD SUCCESS")
 
 if [[ $SUCCESS -eq 1 ]] ; then
-    echo "Build successful. Start deploying model..."
-    sleep 2
     VERSION_NUMBER=2.0.1-SNAPSHOT
 
     KARAF_DIR=$CURR_DIR/.karaf
@@ -53,7 +51,5 @@ if [[ $SUCCESS -eq 1 ]] ; then
         tar xvvzf $CURR_DIR/../judo-platform-karaf-offline/target/judo-platform-karaf-offline-${VERSION_NUMBER}.tar.gz &&
         ./judo-platform-karaf-offline-${VERSION_NUMBER}/bin/karaf run clean debug)
 else
-    echo "Build failure"
-    sleep 2
     cat itest_build.log
 fi
