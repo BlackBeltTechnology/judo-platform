@@ -2,10 +2,12 @@ package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
+import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.MemberType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
 import org.junit.jupiter.api.DisplayName;
@@ -14,8 +16,9 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
-import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
+import static hu.blackbelt.judo.meta.esm.operation.OperationType.MAPPED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.lowerFirst;
@@ -31,35 +34,24 @@ public class CRUD_Object_Operations implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
 
-        final DataMember number = DataMemberBuilder.create()
-                .withName("number")
-                .withRequired(true)
-                .withMemberType(STORED)
-                .withDataType(Integer)
-                .build();
-
-        final EntityType Entity1 = EntityTypeBuilder.create()
-                .withName("Entity1")
-                .withAttributes(number)
-                .build();
-        Entity1.setMapping(MappingBuilder.create().withTarget(Entity1).build());
-        namespaceElements.add(Entity1);
-
-        final TransferObjectType TransferEntity1 = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + Entity1.getName())
-                .withMapping(MappingBuilder.create().withTarget(Entity1).build())
+        ///////////////////////////////////////////
+        // ENTITY_B ///////////////////////////////
+        final EntityType Entity_B = EntityTypeBuilder.create()
+                .withName("Entity_B")
                 .withAttributes(DataMemberBuilder.create()
                         .withName("number")
-                        .withRequired(true)
-                        .withMemberType(MAPPED)
+                        .withMemberType(STORED)
                         .withDataType(Integer)
-                        .withBinding(number)
+                        .withRequired(true)
                         .build())
                 .build();
-        namespaceElements.add(TransferEntity1);
+        Entity_B.setMapping(MappingBuilder.create().withTarget(Entity_B).build());
+        namespaceElements.add(Entity_B);
 
-        final EntityType Entity = EntityTypeBuilder.create()
-                .withName("Entity")
+        ///////////////////////////////////////////
+        // ENTITY_A ///////////////////////////////
+        final EntityType Entity_A = EntityTypeBuilder.create()
+                .withName("Entity_A")
                 .withAttributes(DataMemberBuilder.create()
                         .withName("number")
                         .withRequired(true)
@@ -68,103 +60,281 @@ public class CRUD_Object_Operations implements ITest {
                         .build())
                 .withOperations(asList(
                         OperationBuilder.create()
-                                .withName("squareAttribute")
+                                .withName("increaseAttribute")
                                 .withBinding("")
-                                .withOperationType(INSTANCE)
                                 .withStateful(true)
                                 .withCustomImplementation(false)
-                                .withBody("this.number = this.number * this.number;\n")
+                                .withOperationType(INSTANCE)
+                                .withBody("this.number = this.number + 1")
                                 .build(),
                         OperationBuilder.create()
-                                .withName(lowerFirst(Entity1.getName()) + "Operation")
-                                .withBinding(lowerFirst(Entity1.getName()) + "Operation")
+                                .withName("increaseParamNumber")
+                                .withBinding("")
+                                .withStateful(true)
+                                .withCustomImplementation(false)
+                                .withOperationType(INSTANCE)
+                                .withInput(ParameterBuilder.create()
+                                        .withName("input")
+                                        .withTarget(Entity_B)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .withBody("" +
+                                        "input.number = input.number + 1\n" +
+                                        "\n" +
+                                        "return input\n")
+                                .withOutput(ParameterBuilder.create()
+                                        .withName("output")
+                                        .withTarget(Entity_B)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .build(),
+                        OperationBuilder.create()
+                                .withName("returnInput")
+                                .withBinding("")
                                 .withStateful(false)
                                 .withCustomImplementation(false)
                                 .withOperationType(INSTANCE)
                                 .withInput(ParameterBuilder.create()
                                         .withName("input")
-                                        .withTarget(Entity1)
+                                        .withTarget(Entity_B)
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
+                                .withBody("return input")
                                 .withOutput(ParameterBuilder.create()
                                         .withName("output")
-                                        .withTarget(Entity1)
+                                        .withTarget(Entity_B)
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
-                                .withBody("return input\n") // TODO: add ';' when fixed JNG-1541
                                 .build()
                 ))
                 .build();
-        namespaceElements.add(Entity);
-        Entity.setMapping(MappingBuilder.create().withTarget(Entity).build());
+        Entity_A.setMapping(MappingBuilder.create().withTarget(Entity_A).build());
+        namespaceElements.add(Entity_A);
 
-        final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
-                .withName(ACCESS_POINT)
-                .withActorType(ActorTypeBuilder.create().build())
+        ///////////////////////////////////////////
+        // ENTITY_D ///////////////////////////////
+        final DataMember Entity_D_number = DataMemberBuilder.create()
+                .withName("number")
+                .withMemberType(STORED)
+                .withDataType(Integer)
+                .withRequired(true)
+                .build();
+
+        final EntityType Entity_D = EntityTypeBuilder.create()
+                .withName("Entity_D")
+                .withAttributes(Entity_D_number)
+                .build();
+        namespaceElements.add(Entity_D);
+
+        ///////////////////////////////////////////
+        // TRANSFER_ENTITY_D //////////////////////
+        final TransferObjectType TransferEntity_D = TransferObjectTypeBuilder.create()
+                .withName("Transfer" + Entity_D.getName())
+                .withMapping(MappingBuilder.create().withTarget(Entity_D).build())
+                .withAttributes(DataMemberBuilder.create()
+                        .withName("number")
+                        .withMemberType(MemberType.MAPPED)
+                        .withBinding(Entity_D_number)
+                        .withDataType(Integer)
+                        .withRequired(true)
+                        .build())
+                .build();
+        namespaceElements.add(TransferEntity_D);
+
+        ///////////////////////////////////////////
+        // ENTITY_C ///////////////////////////////
+        final DataMember Entity_C_number = DataMemberBuilder.create()
+                .withName("number")
+                .withRequired(true)
+                .withMemberType(STORED)
+                .withDataType(Integer)
+                .build();
+
+        final Operation Entity_C_increaseAttribute = OperationBuilder.create()
+                .withName("increaseAttribute")
+                .withBinding("")
+                .withStateful(true)
+                .withCustomImplementation(false)
+                .withOperationType(INSTANCE)
+                .withBody("this.number = this.number + 1")
+                .build();
+
+        final Operation Entity_C_increaseParamNumber = OperationBuilder.create()
+                .withName("increaseParamNumber")
+                .withBinding("")
+                .withStateful(true)
+                .withCustomImplementation(false)
+                .withOperationType(INSTANCE)
+                .withInput(ParameterBuilder.create()
+                        .withName("input")
+                        .withTarget(Entity_D)
+                        .withLower(1)
+                        .withUpper(1)
+                        .build())
+                .withBody("" +
+                        "input.number = input.number + 1\n" +
+                        "\n" +
+                        "return input\n")
+                .withOutput(ParameterBuilder.create()
+                        .withName("output")
+                        .withTarget(Entity_D)
+                        .withLower(1)
+                        .withUpper(1)
+                        .build())
+                .build();
+
+        final Operation Entity_C_returnInput = OperationBuilder.create()
+                .withName("returnInput")
+                .withBinding("")
+                .withStateful(false)
+                .withCustomImplementation(false)
+                .withOperationType(INSTANCE)
+                .withInput(ParameterBuilder.create()
+                        .withName("input")
+                        .withTarget(Entity_D)
+                        .withLower(1)
+                        .withUpper(1)
+                        .build())
+                .withBody("return input")
+                .withOutput(ParameterBuilder.create()
+                        .withName("output")
+                        .withTarget(Entity_D)
+                        .withLower(1)
+                        .withUpper(1)
+                        .build())
+                .build();
+
+        final EntityType Entity_C = EntityTypeBuilder.create()
+                .withName("Entity_C")
+                .withAttributes(Entity_C_number)
+                .withOperations(asList(
+                        Entity_C_increaseAttribute,
+                        Entity_C_increaseParamNumber,
+                        Entity_C_returnInput
+                ))
+                .build();
+        namespaceElements.add(Entity_C);
+
+        ///////////////////////////////////////////
+        // TRANSFER_ENTITY_C //////////////////////
+        final TransferObjectType TransferEntity_C = TransferObjectTypeBuilder.create()
+                .withName("Transfer" + Entity_C.getName())
+                .withMapping(MappingBuilder.create().withTarget(Entity_C).build())
                 .withOperations(asList(
                         OperationBuilder.create()
-                                .withName("deleteAll")
+                                .withName("increaseAttribute")
                                 .withBinding("")
                                 .withStateful(true)
                                 .withCustomImplementation(false)
-                                .withOperationType(STATIC)
-                                .withBody("" +
-                                        "delete " + MODEL_NAME + "::TransferEntity1\n" +
-                                        "delete " + MODEL_NAME + "::Entity\n")
+                                .withOperationType(MAPPED)
+                                .withBinding("increaseAttribute")
                                 .build(),
                         OperationBuilder.create()
-                                .withName(lowerFirst(TransferEntity1.getName()) + "Operation")
-                                .withBinding(lowerFirst(TransferEntity1.getName()) + "Operation")
-                                .withStateful(false)
+                                .withName("increaseParamNumber")
+                                .withBinding("")
+                                .withStateful(true)
                                 .withCustomImplementation(false)
-                                .withOperationType(STATIC)
+                                .withOperationType(MAPPED)
+                                .withBinding("increaseParamNumber")
                                 .withInput(ParameterBuilder.create()
                                         .withName("input")
-                                        .withTarget(TransferEntity1)
+                                        .withTarget(TransferEntity_D)
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
+                                .withBody("" +
+                                        "input.number = input.number + 1\n" +
+                                        "\n" +
+                                        "return input\n")
                                 .withOutput(ParameterBuilder.create()
                                         .withName("output")
-                                        .withTarget(TransferEntity1)
+                                        .withTarget(TransferEntity_D)
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
-                                .withBody("return input\n") // TODO: add ';' when fixed JNG-1541
+                                .build(),
+                        OperationBuilder.create()
+                                .withName("returnInput")
+                                .withBinding("")
+                                .withStateful(false)
+                                .withCustomImplementation(false)
+                                .withOperationType(MAPPED)
+                                .withBinding("returnInput")
+                                .withInput(ParameterBuilder.create()
+                                        .withName("input")
+                                        .withTarget(TransferEntity_D)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .withBody("return input")
+                                .withOutput(ParameterBuilder.create()
+                                        .withName("output")
+                                        .withTarget(TransferEntity_D)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
                                 .build()
                 ))
+                .build();
+        namespaceElements.add(TransferEntity_C);
+
+        ///////////////////////////////////////////
+        // ACCESS_POINT ///////////////////////////
+        final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
+                .withName(ACCESS_POINT)
+                .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(Entity.getName()) + "s")
-                                .withTarget(Entity)
+                                .withName(lowerFirst(Entity_A.getName()) + "s")
+                                .withTarget(Entity_A)
                                 .withLower(0)
                                 .withUpper(-1)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withCreateable(true)
-                                .withGetterExpression(MODEL_NAME + "::" + Entity.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + Entity_A.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(Entity1.getName()) + "s")
-                                .withTarget(Entity1)
+                                .withName(lowerFirst(Entity_B.getName()) + "s")
+                                .withTarget(Entity_B)
                                 .withLower(0)
                                 .withUpper(-1)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withCreateable(true)
-                                .withGetterExpression(MODEL_NAME + "::" + Entity1.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + Entity_B.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(TransferEntity1.getName()) + "s")
-                                .withTarget(TransferEntity1)
+                                .withName(lowerFirst(TransferEntity_C.getName()) + "s")
+                                .withTarget(TransferEntity_C)
                                 .withLower(0)
                                 .withUpper(-1)
+                                .withCreateable(true)
+                                .withUpdateable(true)
+                                .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
+                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity_C.getName())
+                                .build(),
+                        OneWayRelationMemberBuilder.create()
+                                .withName(lowerFirst(TransferEntity_D.getName()) + "s")
+                                .withTarget(TransferEntity_D)
+                                .withLower(0)
+                                .withUpper(-1)
                                 .withCreateable(true)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity1.getName())
+                                .withUpdateable(true)
+                                .withDeleteable(true)
+                                .withMemberType(DERIVED)
+                                .withRelationKind(ASSOCIATION)
+                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity_D.getName())
                                 .build()
                 ))
                 .build();
