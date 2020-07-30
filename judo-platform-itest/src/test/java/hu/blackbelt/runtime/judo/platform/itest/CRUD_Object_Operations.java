@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
+import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
@@ -290,6 +291,63 @@ public class CRUD_Object_Operations implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
+                .withOperations(asList(
+                        OperationBuilder.create()
+                                .withName("deleteAll")
+                                .withBinding("")
+                                .withOperationType(STATIC)
+                                .withStateful(true)
+                                .withCustomImplementation(false)
+                                .withBody("" +
+                                        "delete " + MODEL_NAME + "::" + entity_A.getName() + "\n" +
+                                        "delete " + MODEL_NAME + "::" + entity_B.getName() + "\n" +
+                                        "delete " + MODEL_NAME + "::" + entity_C.getName() + "\n" +
+                                        "delete " + MODEL_NAME + "::" + entity_D.getName() + "\n")
+                                .build(),
+                        OperationBuilder.create()
+                                .withName("increaseParamNumber")
+                                .withBinding("")
+                                .withStateful(true)
+                                .withCustomImplementation(false)
+                                .withOperationType(STATIC)
+                                .withInput(ParameterBuilder.create()
+                                        .withName("input")
+                                        .withTarget(transferEntity_D)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .withBody("" +
+                                        "input.number = input.number + 1\n" +
+                                        "\n" +
+                                        "return input\n")
+                                .withOutput(ParameterBuilder.create()
+                                        .withName("output")
+                                        .withTarget(transferEntity_D)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .build(),
+                        OperationBuilder.create()
+                                .withName("returnInput")
+                                .withBinding("")
+                                .withStateful(false)
+                                .withCustomImplementation(false)
+                                .withOperationType(STATIC)
+                                .withInput(ParameterBuilder.create()
+                                        .withName("input")
+                                        .withTarget(transferEntity_D)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .withBody("return input")
+                                .withOutput(ParameterBuilder.create()
+                                        .withName("output")
+                                        .withTarget(transferEntity_D)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .build()
+                ))
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
                                 .withName(lowerFirst(entity_A.getName()) + "s")

@@ -38,7 +38,7 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
 
 ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
 
-MAX_TRIES=$(( $(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 10 ))
+MAX_TRIES=$(( $(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 20 ))
 RETRY_INTERVAL=3
 
 tries=0
