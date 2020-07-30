@@ -6,8 +6,8 @@ newman.run({
     collection: require('./CRUD_Object.postman_collection.json'),
     reporters: ['html', 'cli', 'json'],
     reporter: {
-        html: { export: './../../report/html/htmlReport.html' },
-        json: { export: './../../report/json/jsonReport.json' }
+        html: { export: './report/html/htmlReport.html' },
+        json: { export: './report/json/jsonReport.json' }
     },
     insecure: true, // allow self-signed certs, required in postman too
     timeout: 180000,

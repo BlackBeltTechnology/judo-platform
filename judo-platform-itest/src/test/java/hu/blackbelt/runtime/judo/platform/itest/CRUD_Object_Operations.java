@@ -17,8 +17,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.lowerFirst;
@@ -224,25 +223,30 @@ public class CRUD_Object_Operations implements ITest {
         final TransferObjectType transferEntity_C = TransferObjectTypeBuilder.create()
                 .withName("Transfer" + entity_C.getName())
                 .withMapping(MappingBuilder.create().withTarget(entity_C).build())
+                .withAttributes(DataMemberBuilder.create()
+                        .withName("number")
+                        .withRequired(true)
+                        .withMemberType(MAPPED)
+                        .withBinding(entity_C_number)
+                        .withDataType(Integer)
+                        .build())
                 .withOperations(asList(
                         OperationBuilder.create()
                                 .withName("increaseAttribute")
-                                .withBinding("")
+                                .withBinding("increaseAttribute")
                                 .withStateful(true)
                                 .withCustomImplementation(false)
                                 .withOperationType(OperationType.MAPPED)
-                                .withBinding("increaseAttribute")
                                 .build(),
                         OperationBuilder.create()
                                 .withName("increaseParamNumber")
-                                .withBinding("")
+                                .withBinding("increaseParamNumber")
                                 .withStateful(true)
                                 .withCustomImplementation(false)
                                 .withOperationType(OperationType.MAPPED)
-                                .withBinding("increaseParamNumber")
                                 .withInput(ParameterBuilder.create()
                                         .withName("input")
-                                        .withTarget(transferEntity_D)
+                                        .withTarget(transferEntity_D.getMapping().getTarget())
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
@@ -252,28 +256,27 @@ public class CRUD_Object_Operations implements ITest {
                                         "return input\n")
                                 .withOutput(ParameterBuilder.create()
                                         .withName("output")
-                                        .withTarget(transferEntity_D)
+                                        .withTarget(transferEntity_D.getMapping().getTarget())
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
                                 .build(),
                         OperationBuilder.create()
                                 .withName("returnInput")
-                                .withBinding("")
+                                .withBinding("returnInput")
                                 .withStateful(false)
                                 .withCustomImplementation(false)
                                 .withOperationType(OperationType.MAPPED)
-                                .withBinding("returnInput")
                                 .withInput(ParameterBuilder.create()
                                         .withName("input")
-                                        .withTarget(transferEntity_D)
+                                        .withTarget(transferEntity_D.getMapping().getTarget())
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
                                 .withBody("return input")
                                 .withOutput(ParameterBuilder.create()
                                         .withName("output")
-                                        .withTarget(transferEntity_D)
+                                        .withTarget(transferEntity_D.getMapping().getTarget())
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
