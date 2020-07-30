@@ -1,8 +1,6 @@
 #!/bin/bash
 
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
-MAX_TRIES=40
-RETRY_INTERVAL=3
 REGEXP="[^-]+-esm\.model$"
 
 if [[ -z $1 ]]; then
@@ -38,13 +36,15 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
     cp ${ITEST_MODEL_FILES} ./judo-platform-karaf-offline/deploy && \
     ./judo-platform-karaf-offline/bin/start clean debug)
 
-tries=0
-allDone=1
-
 ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
 
+MAX_TRIES=$(( $(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 10 ))
+RETRY_INTERVAL=3
+
+tries=0
+allDone=1
 # wait until all models are deployed
-while [[ $allDone -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
+while [[ $allDone -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
     sleep $RETRY_INTERVAL
     ((tries=tries+1))
     allDone=0
@@ -61,7 +61,7 @@ while [[ $allDone -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
 done
 
 rc=0
-if [[ $tries -gt $MAX_TRIES ]]; then
+if [[ $tries -ge $MAX_TRIES ]] && [[ $allDone -ne 0 ]]; then
     cat ${RUN_DIR}/judo-platform-karaf-offline/data/log/karaf.log
     rc=1
 fi
