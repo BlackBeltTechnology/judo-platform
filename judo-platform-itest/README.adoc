@@ -3,9 +3,9 @@
 = POSTMAN INTEGRATION TEST
 
 == Preperation
-* Model builders can be found in _src/test/java_ folder
-** built models can be found in _target/test-classes_ folder
-* Postman collections (tests) for each model can be found in _itests_ folder
+* Model builders can be found in _./src/test/java_ folder
+** built models can be found in _./target/test-classes_ folder
+* Postman collections (tests) for each model can be found in _./itests_ folder
 
 == Build and deploy offline
 === Build and deploy all models
@@ -27,4 +27,29 @@
 === Build and run specific model and itest
 ----
     $ ./postman-integration-test.sh [MODEL_NAME]
+----
+
+== Add new itest
+=== Add model builder
+. add java file with _CRUD_ prefix that implements _ITest_ (not required)
+. create a model builder test method
+. the end of the model builder method must contain a call of _ITest.build_ method or save the model _manually_ into _./target/test-classes_ folder
+----
+// namespaceElements (ArrayList) contains required model elements like Entities etc.
+ITest.build(MODEL_NAME, namespaceElements);
+----
+
+=== Add postman collection
+. create postman collection test in postman app
+. export postman collection into _./itests/[MODEL_NAME]_ folder
+. add itest.js that refers to the postman collection previously added
+
+=== Connect to itest runner
+==== add new line to scripts in _./package.json_
+----
+"[MODEL_NAME]" : "node ./itests/[MODEL_NAME]/itest.js"
+----
+==== if the itest can be included in all itests then concat the following to _all_ script:
+----
+"&& npm run [MODEL_NAME]"
 ----
