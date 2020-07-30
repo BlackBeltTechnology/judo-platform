@@ -130,7 +130,7 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity.getMapping().getTarget().getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
                                 .withName("accessTo" + TransferEntity1.getName())
@@ -142,7 +142,7 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity1.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName())
                                 .build()
                 ))
                 .build();

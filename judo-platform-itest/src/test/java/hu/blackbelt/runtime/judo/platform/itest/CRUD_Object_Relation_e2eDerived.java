@@ -50,7 +50,7 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(
-                                        MODEL_NAME + "::" + entityType1.getName() + "!filter(e | e.number > 5)")
+                                        MODEL_NAME + "::" + entityType1.getName() + "!filter(e | e.number > 5)!any()")
                                 .withLower(0)
                                 .withUpper(1)
                                 .build(),

@@ -72,7 +72,7 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName() +
-                                                "!filter(e | e." + number.getName() + " > 5)")
+                                                "!filter(e | e.number > 5)!any()")
                                 .build(),
                         OneWayRelationMemberBuilder.create()
                                 .withName(lowerFirst(TransferEntity1.getName()) + "s")
@@ -86,7 +86,7 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName() +
-                                                "!filter(e | e." + number.getName() + " > 5)")
+                                                "!filter(e | e.number > 5)")
                                 .build()
                 ))
                 .build();
@@ -106,7 +106,7 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity.getMapping().getTarget().getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
                                 .withName("accessTo" + TransferEntity1.getName())
@@ -118,7 +118,7 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity1.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName())
                                 .build()
                 ))
                 .build();

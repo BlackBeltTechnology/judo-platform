@@ -156,7 +156,7 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity.getMapping().getTarget().getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
                                 .withName("accessTo" + TransferEntity1.getName())
@@ -168,7 +168,7 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity1.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity1.getMapping().getTarget().getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
                                 .withName("accessTo" + TransferEntity2.getName())
@@ -180,7 +180,7 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity2.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity2.getMapping().getTarget().getName())
                                 .build()
                 ))
                 .build();

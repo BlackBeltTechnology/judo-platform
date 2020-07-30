@@ -67,7 +67,7 @@ public class CRUD_Object implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(MemberType.DERIVED)
                                 .withRelationKind(RelationKind.ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity.getMapping().getTarget().getName())
                                 .build()
                 ))
                 .build();

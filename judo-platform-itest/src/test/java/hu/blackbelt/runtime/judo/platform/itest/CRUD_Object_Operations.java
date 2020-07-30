@@ -322,7 +322,7 @@ public class CRUD_Object_Operations implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity_C.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity_C.getMapping().getTarget().getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
                                 .withName(lowerFirst(TransferEntity_D.getName()) + "s")
@@ -334,7 +334,7 @@ public class CRUD_Object_Operations implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity_D.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity_D.getMapping().getTarget().getName())
                                 .build()
                 ))
                 .build();
