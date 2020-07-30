@@ -3,6 +3,7 @@ package hu.blackbelt.runtime.judo.platform.itest;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
@@ -16,7 +17,6 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
-import static hu.blackbelt.judo.meta.esm.operation.OperationType.MAPPED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
@@ -36,21 +36,21 @@ public class CRUD_Object_Operations implements ITest {
 
         ///////////////////////////////////////////
         // ENTITY_B ///////////////////////////////
-        final EntityType Entity_B = EntityTypeBuilder.create()
+        final EntityType entity_B = EntityTypeBuilder.create()
                 .withName("Entity_B")
                 .withAttributes(DataMemberBuilder.create()
                         .withName("number")
+                        .withRequired(true)
                         .withMemberType(STORED)
                         .withDataType(Integer)
-                        .withRequired(true)
                         .build())
                 .build();
-        Entity_B.setMapping(MappingBuilder.create().withTarget(Entity_B).build());
-        namespaceElements.add(Entity_B);
+        entity_B.setMapping(MappingBuilder.create().withTarget(entity_B).build());
+        namespaceElements.add(entity_B);
 
         ///////////////////////////////////////////
         // ENTITY_A ///////////////////////////////
-        final EntityType Entity_A = EntityTypeBuilder.create()
+        final EntityType entity_A = EntityTypeBuilder.create()
                 .withName("Entity_A")
                 .withAttributes(DataMemberBuilder.create()
                         .withName("number")
@@ -75,7 +75,7 @@ public class CRUD_Object_Operations implements ITest {
                                 .withOperationType(INSTANCE)
                                 .withInput(ParameterBuilder.create()
                                         .withName("input")
-                                        .withTarget(Entity_B)
+                                        .withTarget(entity_B)
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
@@ -85,7 +85,7 @@ public class CRUD_Object_Operations implements ITest {
                                         "return input\n")
                                 .withOutput(ParameterBuilder.create()
                                         .withName("output")
-                                        .withTarget(Entity_B)
+                                        .withTarget(entity_B)
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
@@ -98,63 +98,63 @@ public class CRUD_Object_Operations implements ITest {
                                 .withOperationType(INSTANCE)
                                 .withInput(ParameterBuilder.create()
                                         .withName("input")
-                                        .withTarget(Entity_B)
+                                        .withTarget(entity_B)
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
                                 .withBody("return input")
                                 .withOutput(ParameterBuilder.create()
                                         .withName("output")
-                                        .withTarget(Entity_B)
+                                        .withTarget(entity_B)
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
                                 .build()
                 ))
                 .build();
-        Entity_A.setMapping(MappingBuilder.create().withTarget(Entity_A).build());
-        namespaceElements.add(Entity_A);
+        entity_A.setMapping(MappingBuilder.create().withTarget(entity_A).build());
+        namespaceElements.add(entity_A);
 
         ///////////////////////////////////////////
         // ENTITY_D ///////////////////////////////
-        final DataMember Entity_D_number = DataMemberBuilder.create()
+        final DataMember entity_D_number = DataMemberBuilder.create()
                 .withName("number")
+                .withRequired(true)
                 .withMemberType(STORED)
                 .withDataType(Integer)
-                .withRequired(true)
                 .build();
 
-        final EntityType Entity_D = EntityTypeBuilder.create()
+        final EntityType entity_D = EntityTypeBuilder.create()
                 .withName("Entity_D")
-                .withAttributes(Entity_D_number)
+                .withAttributes(entity_D_number)
                 .build();
-        namespaceElements.add(Entity_D);
+        namespaceElements.add(entity_D);
 
         ///////////////////////////////////////////
         // TRANSFER_ENTITY_D //////////////////////
-        final TransferObjectType TransferEntity_D = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + Entity_D.getName())
-                .withMapping(MappingBuilder.create().withTarget(Entity_D).build())
+        final TransferObjectType transferEntity_D = TransferObjectTypeBuilder.create()
+                .withName("Transfer" + entity_D.getName())
+                .withMapping(MappingBuilder.create().withTarget(entity_D).build())
                 .withAttributes(DataMemberBuilder.create()
                         .withName("number")
                         .withMemberType(MemberType.MAPPED)
-                        .withBinding(Entity_D_number)
+                        .withBinding(entity_D_number)
                         .withDataType(Integer)
                         .withRequired(true)
                         .build())
                 .build();
-        namespaceElements.add(TransferEntity_D);
+        namespaceElements.add(transferEntity_D);
 
         ///////////////////////////////////////////
         // ENTITY_C ///////////////////////////////
-        final DataMember Entity_C_number = DataMemberBuilder.create()
+        final DataMember entity_C_number = DataMemberBuilder.create()
                 .withName("number")
                 .withRequired(true)
                 .withMemberType(STORED)
                 .withDataType(Integer)
                 .build();
 
-        final Operation Entity_C_increaseAttribute = OperationBuilder.create()
+        final Operation entity_C_increaseAttribute = OperationBuilder.create()
                 .withName("increaseAttribute")
                 .withBinding("")
                 .withStateful(true)
@@ -163,7 +163,7 @@ public class CRUD_Object_Operations implements ITest {
                 .withBody("this.number = this.number + 1")
                 .build();
 
-        final Operation Entity_C_increaseParamNumber = OperationBuilder.create()
+        final Operation entity_C_increaseParamNumber = OperationBuilder.create()
                 .withName("increaseParamNumber")
                 .withBinding("")
                 .withStateful(true)
@@ -171,7 +171,7 @@ public class CRUD_Object_Operations implements ITest {
                 .withOperationType(INSTANCE)
                 .withInput(ParameterBuilder.create()
                         .withName("input")
-                        .withTarget(Entity_D)
+                        .withTarget(entity_D)
                         .withLower(1)
                         .withUpper(1)
                         .build())
@@ -181,13 +181,13 @@ public class CRUD_Object_Operations implements ITest {
                         "return input\n")
                 .withOutput(ParameterBuilder.create()
                         .withName("output")
-                        .withTarget(Entity_D)
+                        .withTarget(entity_D)
                         .withLower(1)
                         .withUpper(1)
                         .build())
                 .build();
 
-        final Operation Entity_C_returnInput = OperationBuilder.create()
+        final Operation entity_C_returnInput = OperationBuilder.create()
                 .withName("returnInput")
                 .withBinding("")
                 .withStateful(false)
@@ -195,42 +195,42 @@ public class CRUD_Object_Operations implements ITest {
                 .withOperationType(INSTANCE)
                 .withInput(ParameterBuilder.create()
                         .withName("input")
-                        .withTarget(Entity_D)
+                        .withTarget(entity_D)
                         .withLower(1)
                         .withUpper(1)
                         .build())
                 .withBody("return input")
                 .withOutput(ParameterBuilder.create()
                         .withName("output")
-                        .withTarget(Entity_D)
+                        .withTarget(entity_D)
                         .withLower(1)
                         .withUpper(1)
                         .build())
                 .build();
 
-        final EntityType Entity_C = EntityTypeBuilder.create()
+        final EntityType entity_C = EntityTypeBuilder.create()
                 .withName("Entity_C")
-                .withAttributes(Entity_C_number)
+                .withAttributes(entity_C_number)
                 .withOperations(asList(
-                        Entity_C_increaseAttribute,
-                        Entity_C_increaseParamNumber,
-                        Entity_C_returnInput
+                        entity_C_increaseAttribute,
+                        entity_C_increaseParamNumber,
+                        entity_C_returnInput
                 ))
                 .build();
-        namespaceElements.add(Entity_C);
+        namespaceElements.add(entity_C);
 
         ///////////////////////////////////////////
         // TRANSFER_ENTITY_C //////////////////////
-        final TransferObjectType TransferEntity_C = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + Entity_C.getName())
-                .withMapping(MappingBuilder.create().withTarget(Entity_C).build())
+        final TransferObjectType transferEntity_C = TransferObjectTypeBuilder.create()
+                .withName("Transfer" + entity_C.getName())
+                .withMapping(MappingBuilder.create().withTarget(entity_C).build())
                 .withOperations(asList(
                         OperationBuilder.create()
                                 .withName("increaseAttribute")
                                 .withBinding("")
                                 .withStateful(true)
                                 .withCustomImplementation(false)
-                                .withOperationType(MAPPED)
+                                .withOperationType(OperationType.MAPPED)
                                 .withBinding("increaseAttribute")
                                 .build(),
                         OperationBuilder.create()
@@ -238,11 +238,11 @@ public class CRUD_Object_Operations implements ITest {
                                 .withBinding("")
                                 .withStateful(true)
                                 .withCustomImplementation(false)
-                                .withOperationType(MAPPED)
+                                .withOperationType(OperationType.MAPPED)
                                 .withBinding("increaseParamNumber")
                                 .withInput(ParameterBuilder.create()
                                         .withName("input")
-                                        .withTarget(TransferEntity_D)
+                                        .withTarget(transferEntity_D)
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
@@ -252,7 +252,7 @@ public class CRUD_Object_Operations implements ITest {
                                         "return input\n")
                                 .withOutput(ParameterBuilder.create()
                                         .withName("output")
-                                        .withTarget(TransferEntity_D)
+                                        .withTarget(transferEntity_D)
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
@@ -262,35 +262,35 @@ public class CRUD_Object_Operations implements ITest {
                                 .withBinding("")
                                 .withStateful(false)
                                 .withCustomImplementation(false)
-                                .withOperationType(MAPPED)
+                                .withOperationType(OperationType.MAPPED)
                                 .withBinding("returnInput")
                                 .withInput(ParameterBuilder.create()
                                         .withName("input")
-                                        .withTarget(TransferEntity_D)
+                                        .withTarget(transferEntity_D)
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
                                 .withBody("return input")
                                 .withOutput(ParameterBuilder.create()
                                         .withName("output")
-                                        .withTarget(TransferEntity_D)
+                                        .withTarget(transferEntity_D)
                                         .withLower(1)
                                         .withUpper(1)
                                         .build())
                                 .build()
                 ))
                 .build();
-        namespaceElements.add(TransferEntity_C);
+        namespaceElements.add(transferEntity_C);
 
         ///////////////////////////////////////////
         // ACCESS_POINT ///////////////////////////
-        final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
+        final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(Entity_A.getName()) + "s")
-                                .withTarget(Entity_A)
+                                .withName(lowerFirst(entity_A.getName()) + "s")
+                                .withTarget(entity_A)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
@@ -298,11 +298,11 @@ public class CRUD_Object_Operations implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + Entity_A.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + entity_A.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(Entity_B.getName()) + "s")
-                                .withTarget(Entity_B)
+                                .withName(lowerFirst(entity_B.getName()) + "s")
+                                .withTarget(entity_B)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
@@ -310,11 +310,11 @@ public class CRUD_Object_Operations implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + Entity_B.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + entity_B.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(TransferEntity_C.getName()) + "s")
-                                .withTarget(TransferEntity_C)
+                                .withName(lowerFirst(transferEntity_C.getName()) + "s")
+                                .withTarget(transferEntity_C)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
@@ -322,11 +322,12 @@ public class CRUD_Object_Operations implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity_C.getMapping().getTarget().getName())
+                                .withGetterExpression(
+                                        MODEL_NAME + "::" + transferEntity_C.getMapping().getTarget().getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(TransferEntity_D.getName()) + "s")
-                                .withTarget(TransferEntity_D)
+                                .withName(lowerFirst(transferEntity_D.getName()) + "s")
+                                .withTarget(transferEntity_D)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
@@ -334,11 +335,12 @@ public class CRUD_Object_Operations implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity_D.getMapping().getTarget().getName())
+                                .withGetterExpression(
+                                        MODEL_NAME + "::" + transferEntity_D.getMapping().getTarget().getName())
                                 .build()
                 ))
                 .build();
-        namespaceElements.add(AccessPoint);
+        namespaceElements.add(accessPoint);
 
         build(MODEL_NAME, namespaceElements);
     }

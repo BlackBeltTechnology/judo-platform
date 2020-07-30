@@ -28,7 +28,7 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
 
-        final EntityType Entity1 = EntityTypeBuilder.create()
+        final EntityType entity1 = EntityTypeBuilder.create()
                 .withName("Entity1")
                 .withAttributes(DataMemberBuilder.create()
                         .withName("stringAttr")
@@ -37,10 +37,10 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
                         .withMemberType(STORED)
                         .build())
                 .build();
-        Entity1.setMapping(MappingBuilder.create().withTarget(Entity1).build());
-        namespaceElements.add(Entity1);
+        entity1.setMapping(MappingBuilder.create().withTarget(entity1).build());
+        namespaceElements.add(entity1);
 
-        final EntityType Entity2 = EntityTypeBuilder.create()
+        final EntityType entity2 = EntityTypeBuilder.create()
                 .withName("Entity2")
                 .withAttributes(DataMemberBuilder.create()
                         .withName("stringAttr")
@@ -49,15 +49,15 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
                         .withMemberType(STORED)
                         .build())
                 .build();
-        Entity2.setMapping(MappingBuilder.create().withTarget(Entity2).build());
-        namespaceElements.add(Entity2);
+        entity2.setMapping(MappingBuilder.create().withTarget(entity2).build());
+        namespaceElements.add(entity2);
 
-        final EntityType Entity = EntityTypeBuilder.create()
+        final EntityType entity = EntityTypeBuilder.create()
                 .withName("Entity")
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(Entity1.getName()) + "Composition")
-                                .withTarget(Entity1)
+                                .withName(lowerFirst(entity1.getName()) + "Composition")
+                                .withTarget(entity1)
                                 .withLower(0)
                                 .withUpper(1)
                                 .withMemberType(STORED)
@@ -67,8 +67,8 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
                                 .withDeleteable(true)
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(Entity2.getName()) + "Compositions")
-                                .withTarget(Entity2)
+                                .withName(lowerFirst(entity2.getName()) + "Compositions")
+                                .withTarget(entity2)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withMemberType(STORED)
@@ -79,16 +79,16 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
                                 .build()
                 ))
                 .build();
-        Entity.setMapping(MappingBuilder.create().withTarget(Entity).build());
-        namespaceElements.add(Entity);
+        entity.setMapping(MappingBuilder.create().withTarget(entity).build());
+        namespaceElements.add(entity);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + Entity.getName())
-                                .withTarget(Entity)
+                                .withName("accessTo" + entity.getName())
+                                .withTarget(entity)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
@@ -96,11 +96,11 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + Entity.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + entity.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + Entity1.getName())
-                                .withTarget(Entity1)
+                                .withName("accessTo" + entity1.getName())
+                                .withTarget(entity1)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
@@ -108,11 +108,11 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + Entity1.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + entity1.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + Entity2.getName())
-                                .withTarget(Entity2)
+                                .withName("accessTo" + entity2.getName())
+                                .withTarget(entity2)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
@@ -120,7 +120,7 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + Entity2.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + entity2.getName())
                                 .build()
                 ))
                 .build();

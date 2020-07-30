@@ -14,6 +14,7 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.lowerFirst;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -26,7 +27,7 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
 
-        final EntityType entityType1 = EntityTypeBuilder.create()
+        final EntityType entity1 = EntityTypeBuilder.create()
                 .withName("Entity1")
                 .withAttributes(DataMemberBuilder.create()
                         .withName("storedAttribute")
@@ -35,15 +36,15 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
                         .withMemberType(STORED)
                         .build())
                 .build();
-        entityType1.setMapping(MappingBuilder.create().withTarget(entityType1).build());
-        namespaceElements.add(entityType1);
+        entity1.setMapping(MappingBuilder.create().withTarget(entity1).build());
+        namespaceElements.add(entity1);
 
-        final EntityType entityType = EntityTypeBuilder.create()
+        final EntityType entity = EntityTypeBuilder.create()
                 .withName("Entity")
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName("entity1")
-                                .withTarget(entityType1)
+                                .withName(lowerFirst(entity1.getName()))
+                                .withTarget(entity1)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
@@ -53,8 +54,8 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
                                 .withUpper(1)
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName("entity1s")
-                                .withTarget(entityType1)
+                                .withName(lowerFirst(entity1.getName()) + "s")
+                                .withTarget(entity1)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
@@ -65,34 +66,34 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
                                 .build()
                 ))
                 .build();
-        entityType.setMapping(MappingBuilder.create().withTarget(entityType).build());
-        namespaceElements.add(entityType);
+        entity.setMapping(MappingBuilder.create().withTarget(entity).build());
+        namespaceElements.add(entity);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessToEntity")
-                                .withTarget(entityType)
+                                .withName("accessTo" + entity.getName())
+                                .withTarget(entity)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withRelationKind(ASSOCIATION)
                                 .withMemberType(DERIVED)
-                                .withGetterExpression(MODEL_NAME + "::" + entityType.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + entity.getName())
                                 .withLower(0)
                                 .withUpper(-1)
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessToEntity1")
-                                .withTarget(entityType1)
+                                .withName("accessTo" + entity1.getName())
+                                .withTarget(entity1)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withRelationKind(ASSOCIATION)
                                 .withMemberType(DERIVED)
-                                .withGetterExpression(MODEL_NAME + "::" + entityType1.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + entity1.getName())
                                 .withLower(0)
                                 .withUpper(-1)
                                 .build()

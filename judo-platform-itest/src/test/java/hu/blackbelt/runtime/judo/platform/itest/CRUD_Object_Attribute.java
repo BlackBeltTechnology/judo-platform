@@ -2,7 +2,9 @@ package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.structure.*;
+import hu.blackbelt.judo.meta.esm.structure.DataMember;
+import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -10,110 +12,114 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static java.util.Collections.singletonList;
 
 public class CRUD_Object_Attribute implements ITest {
-    private static final String MODEL_NAME = "CRUD_Object_Attribute";
 
     @Test
     @DisplayName("Test CRUD_Object_Attribute")
     public void testCRUDObjectAttribute() {
+        final String MODEL_NAME = "CRUD_Object_Attribute";
+
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
 
-        final EntityType Entity = EntityTypeBuilder.create()
+        final EntityType entity = EntityTypeBuilder.create()
                 .withName("Entity")
                 .withAttributes(Arrays.asList(
                         DataMemberBuilder.create()
                                 .withName("storedAttribute")
                                 .withRequired(true)
+                                .withMemberType(STORED)
                                 .withDataType(String)
-                                .withMemberType(MemberType.STORED)
                                 .build(),
                         DataMemberBuilder.create()
                                 .withName("derivedAttribute")
+                                .withMemberType(DERIVED)
                                 .withDataType(String)
-                                .withMemberType(MemberType.DERIVED)
                                 .withGetterExpression("self.storedAttribute")
                                 .build()
                 ))
                 .build();
-        Entity.setMapping(MappingBuilder.create().withTarget(Entity).build());
-        namespaceElements.add(Entity);
+        entity.setMapping(MappingBuilder.create().withTarget(entity).build());
+        namespaceElements.add(entity);
 
         final DataMember derivedAttribute = DataMemberBuilder.create()
                 .withName("derivedAttribute")
+                .withMemberType(DERIVED)
                 .withDataType(String)
-                .withMemberType(MemberType.DERIVED)
                 .withGetterExpression("self.storedAttribute")
                 .build();
 
         final DataMember storedAttribute = DataMemberBuilder.create()
                 .withName("storedAttribute")
-                .withDataType(String)
                 .withRequired(true)
-                .withMemberType(MemberType.STORED)
+                .withMemberType(STORED)
+                .withDataType(String)
                 .build();
 
-        final EntityType Entity1 = EntityTypeBuilder.create()
+        final EntityType entity1 = EntityTypeBuilder.create()
                 .withName("Entity1")
                 .withAttributes(Arrays.asList(
                         derivedAttribute,
                         storedAttribute
                 ))
                 .build();
-        namespaceElements.add(Entity1);
+        namespaceElements.add(entity1);
 
-        final TransferObjectType TransferEntity = TransferObjectTypeBuilder.create()
+        final TransferObjectType transferEntity = TransferObjectTypeBuilder.create()
                 .withName("TransferEntity")
-                .withMapping(MappingBuilder.create().withTarget(Entity1).build())
+                .withMapping(MappingBuilder.create().withTarget(entity1).build())
                 .withAttributes(Arrays.asList(
                         DataMemberBuilder.create()
                                 .withName(derivedAttribute.getName())
+                                .withMemberType(MAPPED)
                                 .withDataType(String)
-                                .withMemberType(MemberType.MAPPED)
                                 .withBinding(derivedAttribute)
-                                .withGetterExpression(Entity1.getName() + "." + derivedAttribute.getName())
+                                .withGetterExpression(entity1.getName() + "." + derivedAttribute.getName())
                                 .build(),
                         DataMemberBuilder.create()
                                 .withName("mapped_" + storedAttribute.getName())
-                                .withDataType(String)
                                 .withRequired(true)
-                                .withMemberType(MemberType.MAPPED)
+                                .withMemberType(MAPPED)
+                                .withDataType(String)
                                 .withBinding(storedAttribute)
-                                .withGetterExpression(Entity1.getName() + "." + storedAttribute.getName())
+                                .withGetterExpression(entity1.getName() + "." + storedAttribute.getName())
                                 .build()
                 ))
                 .build();
-        namespaceElements.add(TransferEntity);
+        namespaceElements.add(transferEntity);
 
         final TransferObjectType accesspoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(Arrays.asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + Entity.getName())
-                                .withTarget(Entity)
+                                .withName("accessTo" + entity.getName())
+                                .withTarget(entity)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
-                                .withRelationKind(RelationKind.ASSOCIATION)
-                                .withMemberType(MemberType.DERIVED)
-                                .withGetterExpression(MODEL_NAME + "::" + Entity.getName())
+                                .withMemberType(DERIVED)
+                                .withRelationKind(ASSOCIATION)
+                                .withGetterExpression(MODEL_NAME + "::" + entity.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + TransferEntity.getName())
-                                .withTarget(TransferEntity)
+                                .withName("accessTo" + transferEntity.getName())
+                                .withTarget(transferEntity)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
-                                .withRelationKind(RelationKind.ASSOCIATION)
-                                .withMemberType(MemberType.DERIVED)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity.getMapping().getTarget().getName())
+                                .withMemberType(DERIVED)
+                                .withRelationKind(ASSOCIATION)
+                                .withGetterExpression(
+                                        MODEL_NAME + "::" + transferEntity.getMapping().getTarget().getName())
                                 .build()
                 ))
                 .build();

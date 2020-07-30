@@ -19,27 +19,28 @@ import java.util.Arrays;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 
 public class CRUD_Object implements ITest {
-    private static final String MODEL_NAME = "CRUD_Object";
 
     @Test
     @DisplayName("Test CRUD_Object")
     public void testCRUDObject() {
+        final String MODEL_NAME = "CRUD_Object";
+
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>();
 
-        final EntityType Entity = EntityTypeBuilder.create()
+        final EntityType entity = EntityTypeBuilder.create()
                 .withName("Entity")
                 .build();
-        Entity.setMapping(MappingBuilder.create().withTarget(Entity).build());
-        namespaceElements.add(Entity);
+        entity.setMapping(MappingBuilder.create().withTarget(entity).build());
+        namespaceElements.add(entity);
 
-        final EntityType Entity1 = EntityTypeBuilder.create()
+        final EntityType entity1 = EntityTypeBuilder.create()
                 .withName("Entity1")
                 .build();
-        namespaceElements.add(Entity1);
+        namespaceElements.add(entity1);
 
         final TransferObjectType TransferEntity = TransferObjectTypeBuilder.create()
                 .withName("TransferEntity")
-                .withMapping(MappingBuilder.create().withTarget(Entity1).build())
+                .withMapping(MappingBuilder.create().withTarget(entity1).build())
                 .build();
         namespaceElements.add(TransferEntity);
 
@@ -48,15 +49,15 @@ public class CRUD_Object implements ITest {
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(Arrays.asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + Entity.getName())
-                                .withTarget(Entity)
+                                .withName("accessTo" + entity.getName())
+                                .withTarget(entity)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(MemberType.DERIVED)
                                 .withRelationKind(RelationKind.ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + Entity.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + entity.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
                                 .withName("accessTo" + TransferEntity.getName())
