@@ -21,7 +21,6 @@ import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.lowerFirst;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -350,7 +349,7 @@ public class CRUD_Object_Operations implements ITest {
                 ))
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(entity_A.getName()) + "s")
+                                .withName("accessTo" + entity_A.getName())
                                 .withTarget(entity_A)
                                 .withLower(0)
                                 .withUpper(-1)
@@ -362,7 +361,7 @@ public class CRUD_Object_Operations implements ITest {
                                 .withGetterExpression(MODEL_NAME + "::" + entity_A.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(entity_B.getName()) + "s")
+                                .withName("accessTo" + entity_B.getName())
                                 .withTarget(entity_B)
                                 .withLower(0)
                                 .withUpper(-1)
@@ -374,7 +373,7 @@ public class CRUD_Object_Operations implements ITest {
                                 .withGetterExpression(MODEL_NAME + "::" + entity_B.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(transferEntity_C.getName()) + "s")
+                                .withName("accessTo" + transferEntity_C.getName())
                                 .withTarget(transferEntity_C)
                                 .withLower(0)
                                 .withUpper(-1)
@@ -387,7 +386,7 @@ public class CRUD_Object_Operations implements ITest {
                                         MODEL_NAME + "::" + transferEntity_C.getMapping().getTarget().getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(transferEntity_D.getName()) + "s")
+                                .withName("accessTo" + transferEntity_D.getName())
                                 .withTarget(transferEntity_D)
                                 .withLower(0)
                                 .withUpper(-1)
