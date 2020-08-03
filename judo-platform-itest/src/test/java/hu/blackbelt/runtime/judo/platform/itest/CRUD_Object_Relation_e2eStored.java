@@ -14,7 +14,7 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.lowerFirst;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -43,7 +43,7 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
                 .withName("Entity")
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(entity1.getName()))
+                                .withName(camelCase(entity1.getName()))
                                 .withTarget(entity1)
                                 .withCreateable(true)
                                 .withUpdateable(true)
@@ -54,7 +54,7 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
                                 .withUpper(1)
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(entity1.getName()) + "s")
+                                .withName(camelCase(entity1.getName()) + "s")
                                 .withTarget(entity1)
                                 .withCreateable(true)
                                 .withUpdateable(true)

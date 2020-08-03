@@ -46,7 +46,7 @@ public interface ITest {
         }
     }
 
-    static String lowerFirst(final String s) {
+    static String camelCase(final String s) {
         return s.substring(0, 1).toLowerCase() + s.substring(1);
     }
 

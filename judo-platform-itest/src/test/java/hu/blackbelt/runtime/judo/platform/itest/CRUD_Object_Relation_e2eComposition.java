@@ -15,7 +15,7 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.lowerFirst;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -56,7 +56,7 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
                 .withName("Entity")
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(entity1.getName()) + "Composition")
+                                .withName(camelCase(entity1.getName()) + "Composition")
                                 .withTarget(entity1)
                                 .withLower(0)
                                 .withUpper(1)
@@ -67,7 +67,7 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
                                 .withDeleteable(true)
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(lowerFirst(entity2.getName()) + "Compositions")
+                                .withName(camelCase(entity2.getName()) + "Compositions")
                                 .withTarget(entity2)
                                 .withLower(0)
                                 .withUpper(-1)

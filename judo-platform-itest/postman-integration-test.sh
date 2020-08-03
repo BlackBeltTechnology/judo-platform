@@ -2,6 +2,7 @@
 
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGEXP="[^-]+-esm\.model$"
+RETRY_INTERVAL=3
 
 if [[ -z $1 ]]; then
     MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models -P unpack-northwind-esm=model"
@@ -37,32 +38,37 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
     ./judo-platform-karaf-offline/bin/start clean debug)
 
 ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
-
 MAX_TRIES=$(( $(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 20 ))
-RETRY_INTERVAL=3
 
 tries=0
-allDone=1
-# wait until all models are deployed
-while [[ $allDone -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
+done=0
+waiting=1
+while [[ $waiting -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
     sleep $RETRY_INTERVAL
+
     ((tries=tries+1))
-    allDone=0
-    left=$(($MAX_TRIES - $tries))
-    echo "Try #$tries:    ($left left)"
+    echo ""
+    echo "Try #$tries:    ($((MAX_TRIES - tries)) left)"
+
+    waiting=0
+    done=0
     for i in $ITEST_MODEL_FILES; do
         modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
         response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/$modelName/index.html#)"
         echo "  $response | $modelName"
-        if [[ $response != "200" ]]; then
-            ((allDone=allDone+1))
+
+        if [[ $response == "200" ]]; then
+            ((done=done+1))
+        else
+            ((waiting=waiting+1))
         fi
     done
-    echo ""
+
+    echo "$done done, $waiting waiting"
 done
 
 rc=0
-if [[ $tries -ge $MAX_TRIES ]] && [[ $allDone -ne 0 ]]; then
+if [[ $tries -ge $MAX_TRIES ]] && [[ $waiting -ne 0 ]]; then
     cat ${RUN_DIR}/judo-platform-karaf-offline/data/log/karaf.log
     rc=1
 fi

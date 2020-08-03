@@ -18,26 +18,21 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.lowerFirst;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
 import static java.util.Arrays.asList;
+import static java.util.Collections.singletonList;
 
 public class CRUD_Object_Inheritance_normal implements ITest {
 
     @Test
     @DisplayName("Test CRUD_Object_Inheritance_normal")
-    public void testCRUDObjectInheritancenormal() {
+    public void testCRUDObjectInheritanceNormal() {
         final String MODEL_NAME = "CRUD_Object_Inheritance_normal";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(Integer, String));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
 
         final EntityType entityB = EntityTypeBuilder.create()
                 .withName("Entity_B")
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("stringAttr")
-                        .withRequired(true)
-                        .withMemberType(STORED)
-                        .withDataType(String)
-                        .build())
                 .build();
         entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
@@ -51,13 +46,11 @@ public class CRUD_Object_Inheritance_normal implements ITest {
                         .withDataType(String)
                         .build())
                 .withRelations(OneWayRelationMemberBuilder.create()
-                        .withName(lowerFirst(entityB.getName()))
+                        .withName(camelCase(entityB.getName()))
                         .withTarget(entityB)
                         .withLower(0)
                         .withUpper(-1)
                         .withCreateable(true)
-                        .withUpdateable(true)
-                        .withDeleteable(true)
                         .withMemberType(STORED)
                         .withRelationKind(ASSOCIATION)
                         .build())
