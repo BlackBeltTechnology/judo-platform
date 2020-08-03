@@ -48,7 +48,8 @@ while [[ $allDone -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
     sleep $RETRY_INTERVAL
     ((tries=tries+1))
     allDone=0
-    echo "Try #$tries:"
+    left=$(($MAX_TRIES - $tries))
+    echo "Try #$tries:    ($left left)"
     for i in $ITEST_MODEL_FILES; do
         modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
         response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/$modelName/index.html#)"
@@ -66,7 +67,7 @@ if [[ $tries -ge $MAX_TRIES ]] && [[ $allDone -ne 0 ]]; then
     rc=1
 fi
 
-if [[ $rc -eq 0 ]] ; then
+if [[ $rc -eq 0 ]]; then
     echo "Start running tests ..."
 
     # run tests on model

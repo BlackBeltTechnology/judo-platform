@@ -2,7 +2,6 @@ package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
@@ -13,6 +12,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
+import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
+import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
@@ -65,18 +66,18 @@ public class CRUD_Object_Inheritance_normal implements ITest {
                         .withBinding("")
                         .withStateful(false)
                         .withCustomImplementation(false)
-                        .withOperationType(OperationType.INSTANCE)
+                        .withOperationType(INSTANCE)
                         .withInput(ParameterBuilder.create()
                                 .withTarget(entityB)
-                                .withLower(0)
-                                .withUpper(-1)
+                                .withLower(1)
+                                .withUpper(1)
                                 .withName("input")
                                 .build())
                         .withBody("return input")
                         .withOutput(ParameterBuilder.create()
                                 .withTarget(entityB)
-                                .withLower(0)
-                                .withUpper(-1)
+                                .withLower(1)
+                                .withUpper(1)
                                 .withName("output")
                                 .build())
                         .build())
@@ -94,6 +95,17 @@ public class CRUD_Object_Inheritance_normal implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
+                .withOperations(OperationBuilder.create()
+                        .withName("deleteAll")
+                        .withBinding("")
+                        .withCustomImplementation(false)
+                        .withStateful(true)
+                        .withOperationType(STATIC)
+                        .withBody("" +
+                                "delete " + MODEL_NAME + "::" + entityB.getName() + "\n" +
+                                "delete " + MODEL_NAME + "::" + entityDerived.getName() + "\n" +
+                                "delete " + MODEL_NAME + "::" + entityParent.getName() + "\n")
+                        .build())
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
                                 .withName("accessTo" + entityB.getName())

@@ -28,7 +28,7 @@ public class CRUD_Object_Operations implements ITest {
 
     @Test
     @DisplayName("Test CRUD_Object_Operations")
-    public void testCRUDObjectOperations() {
+    public void testCRUDObjectOperations() { // TODO use collections as well in operation parameters
         final String MODEL_NAME = "CRUD_Object_Operations";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
