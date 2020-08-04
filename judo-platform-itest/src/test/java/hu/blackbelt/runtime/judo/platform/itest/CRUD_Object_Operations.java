@@ -28,7 +28,9 @@ public class CRUD_Object_Operations implements ITest {
 
     @Test
     @DisplayName("Test CRUD_Object_Operations")
-    public void testCRUDObjectOperations() { // TODO use collections as well in operation parameters
+    public void testCRUDObjectOperations() {
+        // TODO use collections as well in operation parameters
+        // TODO stateless, unparameterized operation
         final String MODEL_NAME = "CRUD_Object_Operations";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
@@ -354,8 +356,6 @@ public class CRUD_Object_Operations implements ITest {
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entity_A.getName())
@@ -366,8 +366,6 @@ public class CRUD_Object_Operations implements ITest {
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entity_B.getName())
@@ -378,8 +376,6 @@ public class CRUD_Object_Operations implements ITest {
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(
@@ -391,8 +387,6 @@ public class CRUD_Object_Operations implements ITest {
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(

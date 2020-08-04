@@ -42,6 +42,7 @@ if [[ $SUCCESS -eq 1 ]] ; then
     MODEL_FILES=$(find $KARAF_DIR/deploy | egrep $REGEXP)
     for i in $MODEL_FILES ; do
         FILE=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
+        #TODO REMOVE WHEN TASK IS DONE
         notify-send "$FILE" "http://localhost:8181/api-spec/$FILE/index.html#"
     done
 

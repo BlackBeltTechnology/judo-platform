@@ -22,6 +22,7 @@ public class CRUD_Object_Attribute implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Attribute")
     public void testCRUDObjectAttribute() {
+        // TODO check if error occurs when "leaving" mandatory field empty on creation
         final String MODEL_NAME = "CRUD_Object_Attribute";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));

@@ -38,14 +38,12 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
     ./judo-platform-karaf-offline/bin/start clean debug)
 
 ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
-MAX_TRIES=$(( $(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 20 ))
+MAX_TRIES=$(($(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 60 / RETRY_INTERVAL))
 
 tries=0
 done=0
 waiting=1
 while [[ $waiting -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
-    sleep $RETRY_INTERVAL
-
     ((tries=tries+1))
     echo ""
     echo "Try #$tries:    ($((MAX_TRIES - tries)) left)"
@@ -64,7 +62,12 @@ while [[ $waiting -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
         fi
     done
 
-    echo "$done done, $waiting waiting"
+    echo -n "$done done, $waiting waiting"
+    for i in $(seq $RETRY_INTERVAL); do
+        echo -n "."
+        sleep 1
+    done
+    echo ""
 done
 
 rc=0
