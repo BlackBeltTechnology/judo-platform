@@ -44,6 +44,12 @@ tries=0
 done=0
 waiting=1
 while [[ $waiting -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
+    for i in $(seq $RETRY_INTERVAL); do
+        echo -n "."
+        sleep 1
+    done
+    echo ""
+
     ((tries=tries+1))
     echo ""
     echo "Try #$tries:    ($((MAX_TRIES - tries)) left)"
@@ -63,11 +69,6 @@ while [[ $waiting -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
     done
 
     echo -n "$done done, $waiting waiting"
-    for i in $(seq $RETRY_INTERVAL); do
-        echo -n "."
-        sleep 1
-    done
-    echo ""
 done
 
 rc=0
@@ -77,7 +78,7 @@ if [[ $tries -ge $MAX_TRIES ]] && [[ $waiting -ne 0 ]]; then
 fi
 
 if [[ $rc -eq 0 ]]; then
-    echo "Start running tests ..."
+    echo "Start running tests..."
 
     # run tests on model
     if [[ -z "${CI}" ]]; then

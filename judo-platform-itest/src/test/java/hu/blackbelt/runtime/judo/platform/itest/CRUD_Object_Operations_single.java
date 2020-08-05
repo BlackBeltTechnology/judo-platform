@@ -61,6 +61,15 @@ public class CRUD_Object_Operations_single implements ITest {
                         .build())
                 .withOperations(asList(
                         OperationBuilder.create()
+                                .withName("blackHoleOperation") // TODO find better name
+                                .withBinding("")
+                                .withStateful(false)
+                                .withCustomImplementation(false)
+                                .withOperationType(INSTANCE)
+                                .withBody("var " + MODEL_NAME + "::" + entity_B.getName() + "[] e = " +
+                                        MODEL_NAME + "::" + entity_B.getName() + "\n")
+                                .build(),
+                        OperationBuilder.create()
                                 .withName("increaseAttribute")
                                 .withBinding("")
                                 .withStateful(true)
@@ -155,6 +164,16 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withDataType(Integer)
                 .build();
 
+        final Operation entity_C_blackHoleOperation = OperationBuilder.create()
+                .withName("blackHoleOperation") // TODO find better name
+                .withBinding("")
+                .withStateful(false)
+                .withCustomImplementation(false)
+                .withOperationType(INSTANCE)
+                .withBody("var " + MODEL_NAME + "::" + entity_B.getName() + "[] e = " +
+                        MODEL_NAME + "::" + entity_B.getName() + "\n")
+                .build();
+
         final Operation entity_C_increaseAttribute = OperationBuilder.create()
                 .withName("increaseAttribute")
                 .withBinding("")
@@ -213,6 +232,7 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withName("Entity_C")
                 .withAttributes(entity_C_number)
                 .withOperations(asList(
+                        entity_C_blackHoleOperation,
                         entity_C_increaseAttribute,
                         entity_C_increaseParamNumber,
                         entity_C_returnInput
@@ -233,6 +253,15 @@ public class CRUD_Object_Operations_single implements ITest {
                         .withDataType(Integer)
                         .build())
                 .withOperations(asList(
+                        OperationBuilder.create()
+                                .withName("blackHoleOperation") // TODO find better name
+                                .withBinding("blackHoleOperation")
+                                .withStateful(false)
+                                .withCustomImplementation(false)
+                                .withOperationType(OperationType.MAPPED)
+                                .withBody("var " + MODEL_NAME + "::" + entity_D.getName() + "[] e = " +
+                                        MODEL_NAME + "::" + entity_D.getName() + "\n")
+                                .build(),
                         OperationBuilder.create()
                                 .withName("increaseAttribute")
                                 .withBinding("increaseAttribute")
@@ -293,6 +322,15 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withOperations(asList(
+                        OperationBuilder.create()
+                                .withName("blackHoleOperation") // TODO find better name
+                                .withBinding("blackHoleOperation")
+                                .withStateful(false)
+                                .withCustomImplementation(false)
+                                .withOperationType(STATIC)
+                                .withBody("var " + MODEL_NAME + "::" + entity_D.getName() + "[] e = " +
+                                        MODEL_NAME + "::" + entity_D.getName() + "\n")
+                                .build(),
                         OperationBuilder.create()
                                 .withName("deleteAll")
                                 .withBinding("")
