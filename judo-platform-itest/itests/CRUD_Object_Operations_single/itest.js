@@ -3,7 +3,7 @@ var newman = require('newman');
 var exitCode = 0;
 
 newman.run({
-    collection: require('./CRUD_Object_Operations.postman_collection.json'),
+    collection: require('./CRUD_Object_Operations_single.postman_collection.json'),
     reporters: ['html', 'cli', 'json'],
     reporter: {
         html: { export: './report/html/htmlReport.html' },

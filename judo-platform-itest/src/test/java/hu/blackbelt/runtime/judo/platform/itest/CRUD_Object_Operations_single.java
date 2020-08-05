@@ -24,14 +24,14 @@ import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
-public class CRUD_Object_Operations implements ITest {
+public class CRUD_Object_Operations_single implements ITest {
 
     @Test
-    @DisplayName("Test CRUD_Object_Operations")
+    @DisplayName("Test CRUD_Object_Operations_single")
     public void testCRUDObjectOperations() {
         // TODO use collections as well in operation parameters
         // TODO stateless, unparameterized operation
-        final String MODEL_NAME = "CRUD_Object_Operations";
+        final String MODEL_NAME = "CRUD_Object_Operations_single";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
 
