@@ -1,0 +1,802 @@
+{
+	"info": {
+		"_postman_id": "8deb0679-533b-467f-98ae-1bfb95a364a7",
+		"name": "CRUD_Object_Operations_collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Instance",
+			"item": [
+				{
+					"name": "Create Entity_A",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "8d7279cf-254e-4d02-bb51-1cff3eb42bae",
+								"exec": [
+									"pm.collectionVariables.set(\"testAttribute0\", 0);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "e80e9650-3e68-4905-9d9f-84dc8308ca4f",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"entity_a\", pm.response.json().__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"number\" : {{testAttribute0}}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Operations_collection/AccessPoint/accessToEntity_A/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Operations_collection",
+								"AccessPoint",
+								"accessToEntity_A",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Entity_B",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "07183e53-f452-402c-a128-ad64c3425148",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "aa2008bd-47de-4fff-bc69-1b4c2ca1df70",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"entity_b\", pm.response.json().__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"number\" : {{testAttribute0}}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Operations_collection/AccessPoint/accessToEntity_B/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Operations_collection",
+								"AccessPoint",
+								"accessToEntity_B",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Call returnInput on Entity_A with Entity_B",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "e0f65c68-73e8-4a61-b6b3-7d6ed8b94fa8",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Input returned\", function () {",
+									"    pm.expect(pm.response.json()[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_b\"));",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{entity_a}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n    {\n        \"__identifier\" : \"{{entity_b}}\"\n    }\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Operations_collection/_default_transferobjecttypes/Entity_A/returnInput",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Operations_collection",
+								"_default_transferobjecttypes",
+								"Entity_A",
+								"returnInput"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Call increaseParamNumber on Entity_A with Entity_B",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "49cb0648-b386-4842-9f1e-e5e49a0c12da",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Input returned\", function () {",
+									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_b\"));",
+									"});",
+									"",
+									"pm.test(\"Input changed\", function () {",
+									"    pm.expect(jsonData[0].number).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__identifier",
+								"value": "{{entity_a}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n    {\n        \"__identifier\" : \"{{entity_b}}\"\n    }\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Operations_collection/_default_transferobjecttypes/Entity_A/increaseParamNumber",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Operations_collection",
+								"_default_transferobjecttypes",
+								"Entity_A",
+								"increaseParamNumber"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Entity_Bs",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "4055415d-f83f-4003-a964-9f7367708bbc",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"increaseParamNumber was called and made changes\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData[0].number).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Operations_collection/AccessPoint/accessToEntity_B/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Operations_collection",
+								"AccessPoint",
+								"accessToEntity_B",
+								"get"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "Mapped",
+			"item": [
+				{
+					"name": "Create TransferEntity_C",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "664ff5ef-564a-4f91-8bc3-47e3f966ecc4",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "0d306f8c-8c28-4689-a0fc-b2645eff15c4",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"transferentity_c\", pm.response.json().__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"number\" : {{testAttribute0}}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Operations_collection/AccessPoint/accessToTransferEntity_C/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Operations_collection",
+								"AccessPoint",
+								"accessToTransferEntity_C",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create TransferEntity_D",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "f28b6841-6bcc-4343-8a7b-6c8aa2c4e10f",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "61b0d2c9-9e97-4798-9aca-181f73d58e30",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"transferentity_d\", pm.response.json().__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"number\" : {{testAttribute0}}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Operations_collection/AccessPoint/accessToTransferEntity_D/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Operations_collection",
+								"AccessPoint",
+								"accessToTransferEntity_D",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Call returnInput on TransferEntity_C with TransferEntity_D",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "28ea2c5c-91b8-4c91-b008-d8ca091fd1c9",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Input returned\", function () {",
+									"    pm.expect(pm.response.json()[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_d\"));",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity_c}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n    {\n        \"__identifier\" : \"{{transferentity_d}}\"\n    }\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Operations_collection/TransferEntity_C/returnInput",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Operations_collection",
+								"TransferEntity_C",
+								"returnInput"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Call increaseParamNumber on TransferEntity_C with TransferEntity_D",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "3409b2d4-8aea-4164-8bbf-46aefbbe9bc2",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Input returned\", function () {",
+									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_d\"));",
+									"});",
+									"",
+									"pm.test(\"Input changed\", function () {",
+									"    pm.expect(jsonData[0].number).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__identifier",
+								"type": "text",
+								"value": "{{transferentity_c}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n    {\n        \"__identifier\" : \"{{transferentity_d}}\"\n    }\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Operations_collection/TransferEntity_C/increaseParamNumber",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Operations_collection",
+								"TransferEntity_C",
+								"increaseParamNumber"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get TransferEntity_Ds",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "4dfa437f-8c4e-48ce-9daa-aaa1d631e656",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"increaseParamNumber was called and made changes\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData[0].number).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Operations_collection/AccessPoint/accessToTransferEntity_D/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Operations_collection",
+								"AccessPoint",
+								"accessToTransferEntity_D",
+								"get"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "Static",
+			"item": [
+				{
+					"name": "Call returnInput with TransferEntity_D",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "da1852d3-348f-496e-abfd-5c8092f5cc6d",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Input returned\", function () {",
+									"    pm.expect(pm.response.json()[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_d\"));",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n    {\n        \"__identifier\" : \"{{transferentity_d}}\"\n    }\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Operations_collection/AccessPoint/returnInput",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Operations_collection",
+								"AccessPoint",
+								"returnInput"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Call increaseParamNumber with TransferEntity_D",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "5086f063-f686-4dfd-8d33-4a58c6d2e82c",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Input returned\", function () {",
+									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_d\"));",
+									"});",
+									"",
+									"pm.test(\"Input changed\", function () {",
+									"    pm.expect(jsonData[0].number).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 2);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n    {\n        \"__identifier\" : \"{{transferentity_d}}\"\n    }\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Operations_collection/AccessPoint/increaseParamNumber",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Operations_collection",
+								"AccessPoint",
+								"increaseParamNumber"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get TransferEntity_Ds",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "707ef224-2574-4096-92de-0dfc354f7f19",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"increaseParamNumber was called and made changes\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData[0].number).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 2);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Operations_collection/AccessPoint/accessToTransferEntity_D/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Operations_collection",
+								"AccessPoint",
+								"accessToTransferEntity_D",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Call deleteAll",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "798c9a2e-8d5d-42bf-81bb-7870facef8f3",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Operations_collection/AccessPoint/deleteAll",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Operations_collection",
+								"AccessPoint",
+								"deleteAll"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		}
+	],
+	"variable": [
+		{
+			"id": "66c17a1d-2220-4e3f-8880-8825430bdadc",
+			"key": "testAttribute0",
+			"value": ""
+		},
+		{
+			"id": "d4c362bb-fb8c-4a37-bde1-e89bdd810322",
+			"key": "entity_a",
+			"value": ""
+		},
+		{
+			"id": "35bf132a-5959-46f7-aa4b-92d8419947ee",
+			"key": "transferentity_c",
+			"value": ""
+		},
+		{
+			"id": "53423e3a-74ea-47a2-bde2-f1c1ad370b13",
+			"key": "transferentity_d",
+			"value": ""
+		},
+		{
+			"id": "730dfd08-5418-43aa-829a-2ce1a00c9a6f",
+			"key": "entity_b",
+			"value": ""
+		}
+	],
+	"protocolProfileBehavior": {}
+}
