@@ -39,13 +39,6 @@ if [[ $SUCCESS -eq 1 ]] ; then
     rm -rf $RUN_DIR
     mkdir $RUN_DIR
 
-    MODEL_FILES=$(find $KARAF_DIR/deploy | egrep $REGEXP)
-    for i in $MODEL_FILES ; do
-        FILE=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
-        #TODO REMOVE WHEN TASK IS DONE
-        notify-send "$FILE" "http://localhost:8181/api-spec/$FILE/index.html#"
-    done
-
     (export EXTRA_JAVA_OPTS="-Xmx512m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"; \
     export KARAF_BASE=$KARAF_DIR; \
     cd $RUN_DIR &&

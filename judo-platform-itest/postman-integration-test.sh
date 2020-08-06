@@ -70,6 +70,7 @@ while [[ $waiting -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
 
     echo -n "$done done, $waiting waiting"
 done
+echo ""
 
 rc=0
 if [[ $tries -ge $MAX_TRIES ]] && [[ $waiting -ne 0 ]]; then

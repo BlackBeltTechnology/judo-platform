@@ -1,0 +1,106 @@
+#!/bin/bash
+
+CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
+REGEXP="[^-]+-esm\.model$"
+RETRY_INTERVAL=3
+
+if [[ -z $1 ]]; then
+    MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models -P unpack-northwind-esm=model"
+else
+    if [[ $1 == "northwind" ]]; then
+        MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -P unpack-northwind-esm=model -D model-name=$1"
+    else
+        MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
+    fi
+fi
+
+echo "Building model(s)..."
+(mvn clean install -l itest_build.log $MAVEN_PREPERATION_PARAMETERS)
+SUCCESS=$(cat itest_build.log | grep -c "BUILD SUCCESS")
+
+if [[ $SUCCESS -eq 1 ]] ; then
+    ITEST_MODEL_FILES=$(find ${CURR_DIR}/target | egrep $REGEXP)
+
+    RUN_DIR=./.karaf
+    rm -rf ${RUN_DIR}
+    mkdir ${RUN_DIR}
+    mkdir ${RUN_DIR}/judo-platform-karaf-offline
+
+    # navigate to running directory, extract karaf then start it
+    (export EXTRA_JAVA_OPTS="-Xmx512m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"; \
+        cd ${RUN_DIR} && \
+        tar xvvzf ${CURR_DIR}/../judo-platform-karaf-offline/target/judo-platform-karaf-offline-*.tar.gz -C ./judo-platform-karaf-offline --strip-components=1 && \
+        cp -R ${CURR_DIR}/../judo-platform-karaf-offline/target/assembly/etc/ ./judo-platform-karaf-offline/etc && \
+        cp ${ITEST_MODEL_FILES} ./judo-platform-karaf-offline/deploy && \
+        ./judo-platform-karaf-offline/bin/start clean debug)
+
+    ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
+    MAX_TRIES=$(($(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 45 / RETRY_INTERVAL))
+
+    tries=0
+    done=0
+    waiting=1
+    while [[ $waiting -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
+        for i in $(seq $RETRY_INTERVAL); do
+            echo -n "."
+            sleep 1
+        done
+        echo ""
+
+        ((tries=tries+1))
+        echo ""
+        echo "Try #$tries:    ($((MAX_TRIES - tries)) left)"
+
+        waiting=0
+        done=0
+        for i in $ITEST_MODEL_FILES; do
+            modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
+            response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/$modelName/index.html#)"
+            echo "  $response | $modelName"
+
+            if [[ $response == "200" ]]; then
+                ((done=done+1))
+            else
+                ((waiting=waiting+1))
+            fi
+        done
+
+        echo -n "$done done, $waiting waiting"
+    done
+    echo ""
+
+    rc=0
+    if [[ $tries -ge $MAX_TRIES ]] && [[ $waiting -ne 0 ]]; then
+        ./karaf.sh -l
+        rc=1
+    fi
+
+    if [[ $rc -eq 0 ]]; then
+        echo ""
+        if [[ ! -z $1 ]]; then
+            echo "Opening swagger..."
+            for i in $ITEST_MODEL_FILES; do
+                modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
+                if which xdg-open > /dev/null; then
+                  xdg-open "http://localhost:8181/api-spec/$modelName/index.html#"
+                elif which gnome-open > /dev/null; then
+                  gnome-open "http://localhost:8181/api-spec/$modelName/index.html#"
+                fi
+            done
+        else
+            echo "Example swagger link for deployed model: http://localhost:8181/api-spec/[MODEL_NAME]/index.html#"
+        fi
+        rc=$?
+    fi
+
+    if [[ $rc -ne 0 ]]; then
+        ./karaf.sh -s
+        echo ""
+        echo "Model deployment is failed. See karaf log above"
+        exit $rc
+    fi
+else
+    cat itest_build.log
+    echo ""
+    echo "Model building is failed. See maven log above"
+fi

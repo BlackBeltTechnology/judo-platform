@@ -1,4 +1,6 @@
 :sectnums:
+:toc: left
+:toclevels: 3
 
 = POSTMAN INTEGRATION TEST
 
@@ -10,16 +12,64 @@
 
 == Build and deploy offline
 
-=== Build and deploy all models
+=== Classic
+
+Classic model deployment: build model, copy to karaf then start, full karaf log can be seen during deployment
+
+==== Build and deploy all models
 
 ----
     $ ./deploy_itest_models.sh
 ----
 
-=== Build and deploy specific models
+==== Build and deploy specific models
 
 ----
     $ ./deploy_itest_models.sh [MODEL_NAME]
+----
+
+==== Stop karaf
+
+`ctrl` + `c` (`command` + `c` on Mac)
+
+==== Karaf log
+
+----
+    $ ./karaf.sh -log # or -l
+----
+
+=== Ultra
+
+Enhanced model deployment: build model, copy to karaf then progress of deployment is shown to the user in a simplified way
+
+If only one model is deployed, swagger ui is automatically opens in current/default browser
+
+On failing, karaf is stopped automatically and log is printed
+
+==== Build and deploy all models
+
+----
+    $ ./deploy_itest_models_ultra.sh
+----
+
+==== Build and deploy specific models
+
+----
+    $ ./deploy_itest_models_ultra.sh [MODEL_NAME]
+----
+
+==== Stop karaf
+
+----
+    $ ./karaf.sh -stop # or -s
+----
+
+CAUTION: Never forget to stop karaf on succesful deployment when it is not needed anymore
+
+==== Karaf log
+
+----
+    $ ./karaf.sh -log # or -l
 ----
 
 == Build and run itests
