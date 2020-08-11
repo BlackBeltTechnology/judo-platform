@@ -26,7 +26,9 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Inheritance_multilevel")
     public void testCRUDObjectInheritanceMultilevel() {
+        // TODO add emptyAttr function to entities like in multiparent test
         final String MODEL_NAME = "CRUD_Object_Inheritance_multilevel";
+        final String MUTUAL_OPERATION_NAME = "emptyAttr";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Collections.singletonList(String));
 

@@ -26,7 +26,9 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Inheritance_diamond")
     public void testCRUDObjectInheritanceDiamond() {
+        // TODO add emptyAttr function to entities like in multiparent test
         final String MODEL_NAME = "CRUD_Object_Inheritance_diamond";
+        final String MUTUAL_OPERATION_NAME = "emptyAttr";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
 
