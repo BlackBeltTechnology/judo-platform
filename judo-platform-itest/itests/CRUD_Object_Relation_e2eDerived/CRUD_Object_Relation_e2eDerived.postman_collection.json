@@ -9,7 +9,7 @@
 			"name": "Single",
 			"item": [
 				{
-					"name": "Create Entity",
+					"name": "Create Entity_A",
 					"event": [
 						{
 							"listen": "test",
@@ -20,7 +20,7 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"pm.collectionVariables.set(\"entity\", JSON.parse(responseBody).__identifier);",
+									"pm.collectionVariables.set(\"entity_a\", JSON.parse(responseBody).__identifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -40,7 +40,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/AccessPoint/accessToEntity/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/AccessPoint/accessToEntity_A/create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -50,7 +50,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"AccessPoint",
-								"accessToEntity",
+								"accessToEntity_A",
 								"create"
 							]
 						}
@@ -84,11 +84,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{entity}}"
+								"value": "{{entity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelation/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelation/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -98,7 +98,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelation",
 								"get"
 							]
@@ -107,7 +107,7 @@
 					"response": []
 				},
 				{
-					"name": "Create Entity1 through Entity relation",
+					"name": "Create Entity_B through Entity_A relation",
 					"event": [
 						{
 							"listen": "prerequest",
@@ -128,7 +128,7 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"pm.collectionVariables.set(\"entity1\", JSON.parse(responseBody).__identifier);",
+									"pm.collectionVariables.set(\"entity_b\", JSON.parse(responseBody).__identifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -140,7 +140,7 @@
 						"header": [
 							{
 								"key": "__identifier",
-								"value": "{{entity}}",
+								"value": "{{entity_a}}",
 								"type": "text"
 							}
 						],
@@ -154,7 +154,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelation/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelation/create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -164,7 +164,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelation",
 								"create"
 							]
@@ -186,10 +186,10 @@
 									"",
 									"var jsonData = pm.response.json();",
 									"",
-									"pm.test(\"Entity1 is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity1\"));",
+									"pm.test(\"Entity_B is present\", function () {",
+									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b\"));",
 									"});",
-									"pm.test(\"Entity1's attribute is valid\", function () {",
+									"pm.test(\"Entity_B's attribute is valid\", function () {",
 									"    pm.expect(jsonData.number).to.eql(pm.collectionVariables.get(\"testAttribute\"));",
 									"});",
 									""
@@ -204,11 +204,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{entity}}"
+								"value": "{{entity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelation/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelation/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -218,7 +218,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelation",
 								"get"
 							]
@@ -227,7 +227,7 @@
 					"response": []
 				},
 				{
-					"name": "Update Entity1 through Entity relation",
+					"name": "Update Entity_B through Entity_A relation",
 					"event": [
 						{
 							"listen": "prerequest",
@@ -259,13 +259,13 @@
 						"header": [
 							{
 								"key": "__identifier",
-								"value": "{{entity}}",
+								"value": "{{entity_a}}",
 								"type": "text"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity1}}\",\n    \"number\" : \"{{testAttribute1}}\"\n}",
+							"raw": "{\n    \"__identifier\" : \"{{entity_b}}\",\n    \"number\" : \"{{testAttribute1}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -273,7 +273,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelation/update",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelation/update",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -283,7 +283,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelation",
 								"update"
 							]
@@ -318,11 +318,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{entity}}"
+								"value": "{{entity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelation/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelation/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -332,7 +332,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelation",
 								"get"
 							]
@@ -341,7 +341,7 @@
 					"response": []
 				},
 				{
-					"name": "Update Entity1",
+					"name": "Update Entity_B",
 					"event": [
 						{
 							"listen": "test",
@@ -362,7 +362,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity1}}\",\n    \"number\" : \"{{testAttribute}}\"\n}\n",
+							"raw": "{\n    \"__identifier\" : \"{{entity_b}}\",\n    \"number\" : \"{{testAttribute}}\"\n}\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -370,7 +370,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/AccessPoint/accessToEntity1/update",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/AccessPoint/accessToEntity_B/update",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -380,7 +380,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"AccessPoint",
-								"accessToEntity1",
+								"accessToEntity_B",
 								"update"
 							]
 						}
@@ -401,10 +401,10 @@
 									"",
 									"var jsonData = pm.response.json();",
 									"",
-									"pm.test(\"Entity1 is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity1\"));",
+									"pm.test(\"Entity_B is present\", function () {",
+									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b\"));",
 									"});",
-									"pm.test(\"Entity1's attribute is valid\", function () {",
+									"pm.test(\"Entity_B's attribute is valid\", function () {",
 									"    pm.expect(jsonData.number).to.eql(pm.collectionVariables.get(\"testAttribute\"));",
 									"});",
 									""
@@ -419,11 +419,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{entity}}"
+								"value": "{{entity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelation/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelation/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -433,7 +433,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelation",
 								"get"
 							]
@@ -442,7 +442,7 @@
 					"response": []
 				},
 				{
-					"name": "Delete Entity1",
+					"name": "Delete Entity_B",
 					"event": [
 						{
 							"listen": "test",
@@ -463,13 +463,13 @@
 						"header": [
 							{
 								"key": "__identifier",
-								"value": "{{entity}}",
+								"value": "{{entity_a}}",
 								"type": "text"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity1}}\"\n}",
+							"raw": "{\n    \"__identifier\" : \"{{entity_b}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -477,7 +477,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelation/delete",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelation/delete",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -487,7 +487,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelation",
 								"delete"
 							]
@@ -522,11 +522,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{entity}}"
+								"value": "{{entity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelation/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelation/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -536,7 +536,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelation",
 								"get"
 							]
@@ -562,7 +562,7 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"pm.test(\"There is no entity\", function () {",
+									"pm.test(\"There is no entity_a\", function () {",
 									"    pm.expect(JSON.parse(responseBody)).to.have.lengthOf(0);",
 									"});",
 									""
@@ -577,11 +577,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{entity}}"
+								"value": "{{entity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelations/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelations/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -591,7 +591,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelations",
 								"get"
 							]
@@ -600,7 +600,7 @@
 					"response": []
 				},
 				{
-					"name": "Create Entity1_1 through Entity relation",
+					"name": "Create Entity_B_1 through Entity_A relation",
 					"event": [
 						{
 							"listen": "prerequest",
@@ -621,7 +621,7 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"pm.collectionVariables.set(\"entity1_1\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_b_1\", pm.response.json().__identifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -634,7 +634,7 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{entity}}"
+								"value": "{{entity_a}}"
 							}
 						],
 						"body": {
@@ -647,7 +647,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelations/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelations/create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -657,7 +657,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelations",
 								"create"
 							]
@@ -666,7 +666,7 @@
 					"response": []
 				},
 				{
-					"name": "Create Entity1_2 through Entity relation",
+					"name": "Create Entity_B_2 through Entity_A relation",
 					"event": [
 						{
 							"listen": "prerequest",
@@ -688,7 +688,7 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"pm.collectionVariables.set(\"entity1_2\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_b_2\", pm.response.json().__identifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -701,7 +701,7 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{entity}}"
+								"value": "{{entity_a}}"
 							}
 						],
 						"body": {
@@ -714,7 +714,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelations/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelations/create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -724,7 +724,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelations",
 								"create"
 							]
@@ -750,22 +750,22 @@
 									"    pm.expect(response).to.have.lengthOf(2);",
 									"});",
 									"",
-									"var i_1 = response[0].__identifier == pm.collectionVariables.get(\"entity1_1\") ? 0 : 1;",
+									"var i_1 = response[0].__identifier == pm.collectionVariables.get(\"entity_b_1\") ? 0 : 1;",
 									"var i_2 = i_1 == 0 ? 1 : 0;",
 									"",
-									"pm.test(\"Entity1_1 is present\", function () {",
-									"    pm.expect(response[i_1].__identifier).to.eql(pm.collectionVariables.get(\"entity1_1\"));",
+									"pm.test(\"Entity_B_1 is present\", function () {",
+									"    pm.expect(response[i_1].__identifier).to.eql(pm.collectionVariables.get(\"entity_b_1\"));",
 									"});",
 									"",
-									"pm.test(\"Entity1_2 is present\", function () {",
-									"    pm.expect(response[i_2].__identifier).to.eql(pm.collectionVariables.get(\"entity1_2\"));",
+									"pm.test(\"Entity_B_2 is present\", function () {",
+									"    pm.expect(response[i_2].__identifier).to.eql(pm.collectionVariables.get(\"entity_b_2\"));",
 									"});",
 									"",
-									"pm.test(\"Entity1_1's attribute is valid\", function () {",
+									"pm.test(\"Entity_B_1's attribute is valid\", function () {",
 									"    pm.expect(response[i_1].number).to.eql(pm.collectionVariables.get(\"testAttribute\"));",
 									"});",
 									"",
-									"pm.test(\"Entity1_2's attribute is valid\", function () {",
+									"pm.test(\"Entity_B_2's attribute is valid\", function () {",
 									"    pm.expect(response[i_2].number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
 									"});"
 								],
@@ -779,11 +779,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{entity}}"
+								"value": "{{entity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelations/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelations/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -793,7 +793,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelations",
 								"get"
 							]
@@ -802,7 +802,7 @@
 					"response": []
 				},
 				{
-					"name": "Update Entity1_1 through Entity relation",
+					"name": "Update Entity_B_1 through Entity_A relation",
 					"event": [
 						{
 							"listen": "prerequest",
@@ -834,13 +834,13 @@
 						"header": [
 							{
 								"key": "__identifier",
-								"value": "{{entity}}",
+								"value": "{{entity_a}}",
 								"type": "text"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity1_1}}\",\n    \"number\" : {{testAttribute2}}\n}",
+							"raw": "{\n    \"__identifier\" : \"{{entity_b_1}}\",\n    \"number\" : {{testAttribute2}}\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -848,7 +848,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelations/update",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelations/update",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -858,7 +858,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelations",
 								"update"
 							]
@@ -884,11 +884,11 @@
 									"    pm.expect(response).to.have.lengthOf(1);",
 									"});",
 									"",
-									"pm.test(\"Entity1_2 is present\", function () {",
-									"    pm.expect(response[0].__identifier).to.eql(pm.collectionVariables.get(\"entity1_2\"));",
+									"pm.test(\"Entity_B_2 is present\", function () {",
+									"    pm.expect(response[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_b_2\"));",
 									"});",
 									"",
-									"pm.test(\"Entity1_2's attribute is valid\", function () {",
+									"pm.test(\"Entity_B_2's attribute is valid\", function () {",
 									"    pm.expect(response[0].number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
 									"});"
 								],
@@ -902,11 +902,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{entity}}"
+								"value": "{{entity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelations/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelations/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -916,7 +916,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelations",
 								"get"
 							]
@@ -925,7 +925,7 @@
 					"response": []
 				},
 				{
-					"name": "Update Entity1_1",
+					"name": "Update Entity_B_1",
 					"event": [
 						{
 							"listen": "test",
@@ -946,7 +946,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity1_1}}\",\n    \"number\" : {{testAttribute}}\n}",
+							"raw": "{\n    \"__identifier\" : \"{{entity_b_1}}\",\n    \"number\" : {{testAttribute}}\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -954,7 +954,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/AccessPoint/accessToEntity1/update",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/AccessPoint/accessToEntity_B/update",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -964,7 +964,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"AccessPoint",
-								"accessToEntity1",
+								"accessToEntity_B",
 								"update"
 							]
 						}
@@ -989,22 +989,22 @@
 									"    pm.expect(response).to.have.lengthOf(2);",
 									"});",
 									"",
-									"var i_1 = response[0].__identifier == pm.collectionVariables.get(\"entity1_1\") ? 0 : 1;",
+									"var i_1 = response[0].__identifier == pm.collectionVariables.get(\"entity_b_1\") ? 0 : 1;",
 									"var i_2 = i_1 == 0 ? 1 : 0;",
 									"",
-									"pm.test(\"Entity1_1 is present\", function () {",
-									"    pm.expect(response[i_1].__identifier).to.eql(pm.collectionVariables.get(\"entity1_1\"));",
+									"pm.test(\"Entity_B_1 is present\", function () {",
+									"    pm.expect(response[i_1].__identifier).to.eql(pm.collectionVariables.get(\"entity_b_1\"));",
 									"});",
 									"",
-									"pm.test(\"Entity1_2 is present\", function () {",
-									"    pm.expect(response[i_2].__identifier).to.eql(pm.collectionVariables.get(\"entity1_2\"));",
+									"pm.test(\"Entity_B_2 is present\", function () {",
+									"    pm.expect(response[i_2].__identifier).to.eql(pm.collectionVariables.get(\"entity_b_2\"));",
 									"});",
 									"",
-									"pm.test(\"Entity1_1's attribute is valid\", function () {",
+									"pm.test(\"Entity_B_1's attribute is valid\", function () {",
 									"    pm.expect(response[i_1].number).to.eql(pm.collectionVariables.get(\"testAttribute\"));",
 									"});",
 									"",
-									"pm.test(\"Entity1_2's attribute is valid\", function () {",
+									"pm.test(\"Entity_B_2's attribute is valid\", function () {",
 									"    pm.expect(response[i_2].number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
 									"});"
 								],
@@ -1018,11 +1018,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{entity}}"
+								"value": "{{entity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelations/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelations/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1032,7 +1032,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelations",
 								"get"
 							]
@@ -1041,7 +1041,7 @@
 					"response": []
 				},
 				{
-					"name": "Delete Entity1_1 through Entity relation",
+					"name": "Delete Entity_B_1 through Entity_A relation",
 					"event": [
 						{
 							"listen": "test",
@@ -1062,13 +1062,13 @@
 						"header": [
 							{
 								"key": "__identifier",
-								"value": "{{entity}}",
+								"value": "{{entity_a}}",
 								"type": "text"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity1_1}}\"\n}",
+							"raw": "{\n    \"__identifier\" : \"{{entity_b_1}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1076,7 +1076,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelations/delete",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelations/delete",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1086,7 +1086,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelations",
 								"delete"
 							]
@@ -1112,11 +1112,11 @@
 									"    pm.expect(response).to.have.lengthOf(1);",
 									"});",
 									"",
-									"pm.test(\"Entity1_2 is present\", function () {",
-									"    pm.expect(response[0].__identifier).to.eql(pm.collectionVariables.get(\"entity1_2\"));",
+									"pm.test(\"Entity_B_2 is present\", function () {",
+									"    pm.expect(response[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_b_2\"));",
 									"});",
 									"",
-									"pm.test(\"Entity1_2's attribute is valid\", function () {",
+									"pm.test(\"Entity_B_2's attribute is valid\", function () {",
 									"    pm.expect(response[0].number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
 									"});"
 								],
@@ -1130,11 +1130,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{entity}}"
+								"value": "{{entity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelations/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelations/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1144,7 +1144,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelations",
 								"get"
 							]
@@ -1153,7 +1153,7 @@
 					"response": []
 				},
 				{
-					"name": "Delete Entity1_2 through Entity relation",
+					"name": "Delete Entity_B_2 through Entity_A relation",
 					"event": [
 						{
 							"listen": "test",
@@ -1175,12 +1175,12 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{entity}}"
+								"value": "{{entity_a}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity1_2}}\"\n}",
+							"raw": "{\n    \"__identifier\" : \"{{entity_b_2}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1188,7 +1188,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelations/delete",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelations/delete",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1198,7 +1198,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelations",
 								"delete"
 							]
@@ -1218,7 +1218,7 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"pm.test(\"There is no entity\", function () {",
+									"pm.test(\"There is no entity_a\", function () {",
 									"    pm.expect(JSON.parse(responseBody)).to.have.lengthOf(0);",
 									"});",
 									""
@@ -1233,11 +1233,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{entity}}"
+								"value": "{{entity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity/derivedRelations/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/_default_transferobjecttypes/Entity_A/derivedRelations/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1247,7 +1247,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"_default_transferobjecttypes",
-								"Entity",
+								"Entity_A",
 								"derivedRelations",
 								"get"
 							]
@@ -1256,7 +1256,7 @@
 					"response": []
 				},
 				{
-					"name": "Delete Entity",
+					"name": "Delete Entity_A",
 					"event": [
 						{
 							"listen": "test",
@@ -1277,7 +1277,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity}}\"\n}",
+							"raw": "{\n    \"__identifier\" : \"{{entity_a}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1285,7 +1285,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/AccessPoint/accessToEntity/delete",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eDerived/AccessPoint/accessToEntity_A/delete",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1295,7 +1295,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eDerived",
 								"AccessPoint",
-								"accessToEntity",
+								"accessToEntity_A",
 								"delete"
 							]
 						}

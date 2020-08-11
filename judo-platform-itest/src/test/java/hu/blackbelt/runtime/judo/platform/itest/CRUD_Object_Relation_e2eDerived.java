@@ -26,8 +26,8 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
 
-        final EntityType entity1 = EntityTypeBuilder.create()
-                .withName("Entity1")
+        final EntityType entityB = EntityTypeBuilder.create()
+                .withName("Entity_B")
                 .withAttributes(DataMemberBuilder.create()
                         .withName("number")
                         .withDataType(Integer)
@@ -35,68 +35,68 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
                         .withMemberType(STORED)
                         .build())
                 .build();
-        entity1.setMapping(MappingBuilder.create().withTarget(entity1).build());
-        namespaceElements.add(entity1);
+        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
+        namespaceElements.add(entityB);
 
-        final EntityType entity = EntityTypeBuilder.create()
-                .withName("Entity")
+        final EntityType entityA = EntityTypeBuilder.create()
+                .withName("Entity_A")
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
                                 .withName("derivedRelation")
-                                .withTarget(entity1)
+                                .withTarget(entityB)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(
-                                        MODEL_NAME + "::" + entity1.getName() + "!filter(e | e.number > 5)!any()")
+                                        MODEL_NAME + "::" + entityB.getName() + "!filter(e | e.number > 5)!any()")
                                 .withLower(0)
                                 .withUpper(1)
                                 .build(),
                         OneWayRelationMemberBuilder.create()
                                 .withName("derivedRelations")
-                                .withTarget(entity1)
+                                .withTarget(entityB)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(
-                                        MODEL_NAME + "::" + entity1.getName() + "!filter(e | e.number > 5)")
+                                        MODEL_NAME + "::" + entityB.getName() + "!filter(e | e.number > 5)")
                                 .withLower(0)
                                 .withUpper(-1)
                                 .build()
                 ))
                 .build();
-        entity.setMapping(MappingBuilder.create().withTarget(entity).build());
-        namespaceElements.add(entity);
+        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
+        namespaceElements.add(entityA);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entity.getName())
-                                .withTarget(entity)
+                                .withName("accessTo" + entityA.getName())
+                                .withTarget(entityA)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entity.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + entityA.getName())
                                 .withLower(0)
                                 .withUpper(-1)
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entity1.getName())
-                                .withTarget(entity1)
+                                .withName("accessTo" + entityB.getName())
+                                .withTarget(entityB)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entity1.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + entityB.getName())
                                 .withLower(0)
                                 .withUpper(-1)
                                 .build()
