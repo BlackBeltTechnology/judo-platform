@@ -37,6 +37,15 @@ if [[ $SUCCESS -eq 1 ]] ; then
     ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
     MAX_TRIES=$(($(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 45 / RETRY_INTERVAL))
 
+    clear
+    echo "##    ##    ##       ########  ######## ########  ##        #######  ##    ##       ##    ##    ##"
+    echo " ##    ##    ##      ##     ## ##       ##     ## ##       ##     ##  ##  ##       ##    ##    ##"
+    echo "  ##    ##    ##     ##     ## ##       ##     ## ##       ##     ##   ####       ##    ##    ##"
+    echo "   ##    ##    ##    ##     ## ######   ########  ##       ##     ##    ##       ##    ##    ##"
+    echo "  ##    ##    ##     ##     ## ##       ##        ##       ##     ##    ##        ##    ##    ##"
+    echo " ##    ##    ##      ##     ## ##       ##        ##       ##     ##    ##         ##    ##    ##"
+    echo -n "##    ##    ##       ########  ######## ##        ########  #######     ##          ##    ##    ##"
+
     tries=0
     done=0
     waiting=1

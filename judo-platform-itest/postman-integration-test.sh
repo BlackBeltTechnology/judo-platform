@@ -40,6 +40,14 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
 ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
 MAX_TRIES=$(($(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 60 / RETRY_INTERVAL))
 
+echo "##    ##    ##       ########  ######## ########  ##        #######  ##    ##       ##    ##    ##"
+echo " ##    ##    ##      ##     ## ##       ##     ## ##       ##     ##  ##  ##       ##    ##    ##"
+echo "  ##    ##    ##     ##     ## ##       ##     ## ##       ##     ##   ####       ##    ##    ##"
+echo "   ##    ##    ##    ##     ## ######   ########  ##       ##     ##    ##       ##    ##    ##"
+echo "  ##    ##    ##     ##     ## ##       ##        ##       ##     ##    ##        ##    ##    ##"
+echo " ##    ##    ##      ##     ## ##       ##        ##       ##     ##    ##         ##    ##    ##"
+echo -n "##    ##    ##       ########  ######## ##        ########  #######     ##          ##    ##    ##"
+
 tries=0
 done=0
 waiting=1
@@ -77,6 +85,16 @@ if [[ $tries -ge $MAX_TRIES ]] && [[ $waiting -ne 0 ]]; then
     cat ${RUN_DIR}/judo-platform-karaf-offline/data/log/karaf.log
     rc=1
 fi
+
+echo ""
+echo ""
+echo "##    ##    ##       #### ######## ########  ######  ########       ##    ##    ##"
+echo " ##    ##    ##       ##     ##    ##       ##    ##    ##         ##    ##    ##"
+echo "  ##    ##    ##      ##     ##    ##       ##          ##        ##    ##    ##"
+echo "   ##    ##    ##     ##     ##    ######    ######     ##       ##    ##    ##"
+echo "  ##    ##    ##      ##     ##    ##             ##    ##        ##    ##    ##"
+echo " ##    ##    ##       ##     ##    ##       ##    ##    ##         ##    ##    ##"
+echo "##    ##    ##       ####    ##    ########  ######     ##          ##    ##    ##"
 
 if [[ $rc -eq 0 ]]; then
     echo "Start running tests..."

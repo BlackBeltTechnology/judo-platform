@@ -26,16 +26,26 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
     public void testCRUDObjectInheritanceMixin() {
         final String MODEL_NAME = "CRUD_Object_Inheritance_mixin";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(String, Integer));
 
+        /////////////////////////////////////////
+        // ENTITY_D /////////////////////////////
         final EntityType entityD = EntityTypeBuilder.create()
                 .withName("Entity_D")
                 .build();
         entityD.setMapping(MappingBuilder.create().withTarget(entityD).build());
         namespaceElements.add(entityD);
 
+        /////////////////////////////////////////
+        // TRANSFER_OBJECT_A ////////////////////
         final TransferObjectType transferObjectA = TransferObjectTypeBuilder.create()
                 .withName("TransferObject_A")
+//                .withAttributes(DataMemberBuilder.create() // FIXME
+//                        .withName("derivedAttribute")
+//                        .withMemberType(DERIVED)
+//                        .withDataType(Integer)
+//                        .withGetterExpression("15")
+//                        .build())
                 .withRelations(OneWayRelationMemberBuilder.create()
                         .withName(camelCase(entityD.getName()))
                         .withTarget(entityD)
@@ -49,12 +59,16 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                 .build();
         namespaceElements.add(transferObjectA);
 
+        /////////////////////////////////////////
+        // ENTITY_B /////////////////////////////
         final EntityType entityB = EntityTypeBuilder.create()
                 .withName("Entity_B")
                 .build();
         entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
 
+        /////////////////////////////////////////
+        // TRANSFER_ENTITY_B ////////////////////
         final TransferObjectType transferEntityB = TransferObjectTypeBuilder.create()
                 .withName("Transfer" + entityB.getName())
                 .withMapping(MappingBuilder.create().withTarget(entityB).build())
@@ -62,6 +76,8 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                 .build();
         namespaceElements.add(transferEntityB);
 
+        /////////////////////////////////////////
+        // ACCESS_POINT /////////////////////////
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
