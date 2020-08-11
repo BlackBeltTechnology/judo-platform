@@ -27,8 +27,8 @@ public class CRUD_Object_Attribute implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
 
-        final EntityType entity = EntityTypeBuilder.create()
-                .withName("Entity")
+        final EntityType entityA = EntityTypeBuilder.create()
+                .withName("Entity_A")
                 .withAttributes(Arrays.asList(
                         DataMemberBuilder.create()
                                 .withName("storedAttribute")
@@ -44,8 +44,8 @@ public class CRUD_Object_Attribute implements ITest {
                                 .build()
                 ))
                 .build();
-        entity.setMapping(MappingBuilder.create().withTarget(entity).build());
-        namespaceElements.add(entity);
+        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
+        namespaceElements.add(entityA);
 
         final DataMember derivedAttribute = DataMemberBuilder.create()
                 .withName("derivedAttribute")
@@ -61,25 +61,25 @@ public class CRUD_Object_Attribute implements ITest {
                 .withDataType(String)
                 .build();
 
-        final EntityType entity1 = EntityTypeBuilder.create()
-                .withName("Entity1")
+        final EntityType entityB = EntityTypeBuilder.create()
+                .withName("Entity_B")
                 .withAttributes(Arrays.asList(
                         derivedAttribute,
                         storedAttribute
                 ))
                 .build();
-        namespaceElements.add(entity1);
+        namespaceElements.add(entityB);
 
-        final TransferObjectType transferEntity = TransferObjectTypeBuilder.create()
-                .withName("TransferEntity")
-                .withMapping(MappingBuilder.create().withTarget(entity1).build())
+        final TransferObjectType transferEntity_B = TransferObjectTypeBuilder.create()
+                .withName("Transfer" + entityB.getName())
+                .withMapping(MappingBuilder.create().withTarget(entityB).build())
                 .withAttributes(Arrays.asList(
                         DataMemberBuilder.create()
                                 .withName(derivedAttribute.getName())
                                 .withMemberType(MAPPED)
                                 .withDataType(String)
                                 .withBinding(derivedAttribute)
-                                .withGetterExpression(entity1.getName() + "." + derivedAttribute.getName())
+                                .withGetterExpression(entityB.getName() + "." + derivedAttribute.getName())
                                 .build(),
                         DataMemberBuilder.create()
                                 .withName("mapped_" + storedAttribute.getName())
@@ -87,19 +87,19 @@ public class CRUD_Object_Attribute implements ITest {
                                 .withMemberType(MAPPED)
                                 .withDataType(String)
                                 .withBinding(storedAttribute)
-                                .withGetterExpression(entity1.getName() + "." + storedAttribute.getName())
+                                .withGetterExpression(entityB.getName() + "." + storedAttribute.getName())
                                 .build()
                 ))
                 .build();
-        namespaceElements.add(transferEntity);
+        namespaceElements.add(transferEntity_B);
 
-        final TransferObjectType accesspoint = TransferObjectTypeBuilder.create()
+        final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(Arrays.asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entity.getName())
-                                .withTarget(entity)
+                                .withName("accessTo" + entityA.getName())
+                                .withTarget(entityA)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
@@ -107,11 +107,11 @@ public class CRUD_Object_Attribute implements ITest {
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entity.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + entityA.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntity.getName())
-                                .withTarget(transferEntity)
+                                .withName("accessTo" + transferEntity_B.getName())
+                                .withTarget(transferEntity_B)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
@@ -120,11 +120,11 @@ public class CRUD_Object_Attribute implements ITest {
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntity.getMapping().getTarget().getName())
+                                        MODEL_NAME + "::" + transferEntity_B.getMapping().getTarget().getName())
                                 .build()
                 ))
                 .build();
-        namespaceElements.add(accesspoint);
+        namespaceElements.add(accessPoint);
 
         build(MODEL_NAME, namespaceElements);
     }
