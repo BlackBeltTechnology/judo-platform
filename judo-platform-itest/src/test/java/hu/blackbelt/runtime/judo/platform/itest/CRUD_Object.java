@@ -27,48 +27,48 @@ public class CRUD_Object implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>();
 
-        final EntityType entity = EntityTypeBuilder.create()
-                .withName("Entity")
+        final EntityType entityA = EntityTypeBuilder.create()
+                .withName("Entity_A")
                 .build();
-        entity.setMapping(MappingBuilder.create().withTarget(entity).build());
-        namespaceElements.add(entity);
+        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
+        namespaceElements.add(entityA);
 
-        final EntityType entity1 = EntityTypeBuilder.create()
-                .withName("Entity1")
+        final EntityType entityB = EntityTypeBuilder.create()
+                .withName("Entity_B")
                 .build();
-        namespaceElements.add(entity1);
+        namespaceElements.add(entityB);
 
-        final TransferObjectType TransferEntity = TransferObjectTypeBuilder.create()
-                .withName("TransferEntity")
-                .withMapping(MappingBuilder.create().withTarget(entity1).build())
+        final TransferObjectType transferEntityB = TransferObjectTypeBuilder.create()
+                .withName("Transfer" + entityB.getName())
+                .withMapping(MappingBuilder.create().withTarget(entityB).build())
                 .build();
-        namespaceElements.add(TransferEntity);
+        namespaceElements.add(transferEntityB);
 
         final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(Arrays.asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entity.getName())
-                                .withTarget(entity)
+                                .withName("accessTo" + entityA.getName())
+                                .withTarget(entityA)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(MemberType.DERIVED)
                                 .withRelationKind(RelationKind.ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entity.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + entityA.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + TransferEntity.getName())
-                                .withTarget(TransferEntity)
+                                .withName("accessTo" + transferEntityB.getName())
+                                .withTarget(transferEntityB)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(MemberType.DERIVED)
                                 .withRelationKind(RelationKind.ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + TransferEntity.getMapping().getTarget().getName())
+                                .withGetterExpression(MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName())
                                 .build()
                 ))
                 .build();
