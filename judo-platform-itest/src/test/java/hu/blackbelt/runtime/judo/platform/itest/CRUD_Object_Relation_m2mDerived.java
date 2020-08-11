@@ -34,20 +34,20 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
                 .withDataType(Integer)
                 .build();
 
-        final EntityType entity1 = EntityTypeBuilder.create()
-                .withName("Entity1")
+        final EntityType entityB = EntityTypeBuilder.create()
+                .withName("Entity_B")
                 .withAttributes(number)
                 .build();
-        namespaceElements.add(entity1);
+        namespaceElements.add(entityB);
 
-        final EntityType entity = EntityTypeBuilder.create()
-                .withName("Entity")
+        final EntityType entityA = EntityTypeBuilder.create()
+                .withName("Entity_A")
                 .build();
-        namespaceElements.add(entity);
+        namespaceElements.add(entityA);
 
         final TransferObjectType transferEntity1 = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entity1.getName())
-                .withMapping(MappingBuilder.create().withTarget(entity1).build())
+                .withName("Transfer" + entityB.getName())
+                .withMapping(MappingBuilder.create().withTarget(entityB).build())
                 .withAttributes(DataMemberBuilder.create()
                         .withName("number")
                         .withRequired(true)
@@ -59,8 +59,8 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
         namespaceElements.add(transferEntity1);
 
         final TransferObjectType transferEntity = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entity.getName())
-                .withMapping(MappingBuilder.create().withTarget(entity).build())
+                .withName("Transfer" + entityA.getName())
+                .withMapping(MappingBuilder.create().withTarget(entityA).build())
                 .withRelations(asList(OneWayRelationMemberBuilder.create()
                                 .withName(camelCase(transferEntity1.getName()))
                                 .withTarget(transferEntity1)
