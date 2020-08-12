@@ -59,7 +59,7 @@ public class CRUD_Object_Operations_single implements ITest {
                         .build())
                 .withOperations(asList(
                         OperationBuilder.create()
-                                .withName("blackHoleOperation") // TODO find better name
+                                .withName("emptyAssignmentOperation")
                                 .withBinding("")
                                 .withStateful(false)
                                 .withCustomImplementation(false)
@@ -162,8 +162,8 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withDataType(Integer)
                 .build();
 
-        final Operation entity_C_blackHoleOperation = OperationBuilder.create()
-                .withName("blackHoleOperation") // TODO find better name
+        final Operation entity_C_emptyAssignmentOperation = OperationBuilder.create()
+                .withName("emptyAssignmentOperation")
                 .withBinding("")
                 .withStateful(false)
                 .withCustomImplementation(false)
@@ -230,7 +230,7 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withName("Entity_C")
                 .withAttributes(entity_C_number)
                 .withOperations(asList(
-                        entity_C_blackHoleOperation,
+                        entity_C_emptyAssignmentOperation,
                         entity_C_increaseAttribute,
                         entity_C_increaseParamNumber,
                         entity_C_returnInput
@@ -252,8 +252,8 @@ public class CRUD_Object_Operations_single implements ITest {
                         .build())
                 .withOperations(asList(
                         OperationBuilder.create()
-                                .withName("blackHoleOperation") // TODO find better name
-                                .withBinding("blackHoleOperation")
+                                .withName("emptyAssignmentOperation")
+                                .withBinding("emptyAssignmentOperation")
                                 .withStateful(false)
                                 .withCustomImplementation(false)
                                 .withOperationType(OperationType.MAPPED)
@@ -321,8 +321,8 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withActorType(ActorTypeBuilder.create().build())
                 .withOperations(asList(
                         OperationBuilder.create()
-                                .withName("blackHoleOperation") // TODO find better name
-                                .withBinding("blackHoleOperation")
+                                .withName("emptyAssignmentOperation")
+                                .withBinding("emptyAssignmentOperation")
                                 .withStateful(false)
                                 .withCustomImplementation(false)
                                 .withOperationType(STATIC)
