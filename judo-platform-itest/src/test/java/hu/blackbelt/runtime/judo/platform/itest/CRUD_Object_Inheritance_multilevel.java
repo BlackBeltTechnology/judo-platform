@@ -2,7 +2,6 @@ package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
@@ -12,21 +11,22 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 
+import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
+import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
+import static java.util.Arrays.asList;
 
 public class CRUD_Object_Inheritance_multilevel implements ITest {
 
     @Test
     @DisplayName("Test CRUD_Object_Inheritance_multilevel")
     public void testCRUDObjectInheritanceMultilevel() {
-        // TODO add emptyAttr function to entities like in multiparent test
         final String MODEL_NAME = "CRUD_Object_Inheritance_multilevel";
         final String MUTUAL_OPERATION_NAME = "emptyAttr";
 
@@ -59,26 +59,36 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
                         .withMemberType(STORED)
                         .withRelationKind(ASSOCIATION)
                         .build())
-                .withOperations(OperationBuilder.create()
-                        .withName(camelCase(entityD.getName()) + "_function")
-                        .withBinding("")
-                        .withStateful(false)
-                        .withCustomImplementation(false)
-                        .withOperationType(OperationType.INSTANCE)
-                        .withInput(ParameterBuilder.create()
-                                .withName("input")
-                                .withTarget(entityD)
-                                .withLower(1)
-                                .withUpper(1)
-                                .build())
-                        .withBody("return input")
-                        .withOutput(ParameterBuilder.create()
-                                .withName("output")
-                                .withTarget(entityD)
-                                .withLower(1)
-                                .withUpper(1)
-                                .build())
-                        .build())
+                .withOperations(asList(
+                        OperationBuilder.create()
+                                .withName(camelCase(entityD.getName()) + "_function")
+                                .withBinding("")
+                                .withStateful(false)
+                                .withCustomImplementation(false)
+                                .withOperationType(INSTANCE)
+                                .withInput(ParameterBuilder.create()
+                                        .withName("input")
+                                        .withTarget(entityD)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .withBody("return input")
+                                .withOutput(ParameterBuilder.create()
+                                        .withName("output")
+                                        .withTarget(entityD)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .build(),
+                        OperationBuilder.create()
+                                .withName(MUTUAL_OPERATION_NAME)
+                                .withBinding("")
+                                .withStateful(true)
+                                .withCustomImplementation(false)
+                                .withOperationType(INSTANCE)
+                                .withBody("this.grandParentAttr = \"emptyGrandParent\"")
+                                .build()
+                ))
                 .build();
         entityGrandParent.setMapping(MappingBuilder.create().withTarget(entityGrandParent).build());
         namespaceElements.add(entityGrandParent);
@@ -111,26 +121,38 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
                         .withMemberType(STORED)
                         .withRelationKind(ASSOCIATION)
                         .build())
-                .withOperations(OperationBuilder.create()
-                        .withName(camelCase(entityE.getName()) + "_function")
-                        .withBinding("")
-                        .withStateful(false)
-                        .withCustomImplementation(false)
-                        .withOperationType(OperationType.INSTANCE)
-                        .withInput(ParameterBuilder.create()
-                                .withName("input")
-                                .withTarget(entityE)
-                                .withLower(1)
-                                .withUpper(1)
-                                .build())
-                        .withBody("return input")
-                        .withOutput(ParameterBuilder.create()
-                                .withName("output")
-                                .withTarget(entityE)
-                                .withLower(1)
-                                .withUpper(1)
-                                .build())
-                        .build())
+                .withOperations(asList(
+                        OperationBuilder.create()
+                                .withName(camelCase(entityE.getName()) + "_function")
+                                .withBinding("")
+                                .withStateful(false)
+                                .withCustomImplementation(false)
+                                .withOperationType(INSTANCE)
+                                .withInput(ParameterBuilder.create()
+                                        .withName("input")
+                                        .withTarget(entityE)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .withBody("return input")
+                                .withOutput(ParameterBuilder.create()
+                                        .withName("output")
+                                        .withTarget(entityE)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .build(),
+                        OperationBuilder.create()
+                                .withName(MUTUAL_OPERATION_NAME)
+                                .withBinding("")
+                                .withStateful(true)
+                                .withCustomImplementation(false)
+                                .withOperationType(INSTANCE)
+                                .withBody("" +
+                                        "this.grandParentAttr = \"emptyParent\"\n" +
+                                        "this.parentAttr = \"emptyParent\"\n")
+                                .build()
+                ))
                 .build();
         entityParent.setMapping(MappingBuilder.create().withTarget(entityParent).build());
         namespaceElements.add(entityParent);
@@ -140,6 +162,16 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
         final EntityType entityChild = EntityTypeBuilder.create()
                 .withName("Entity_Child")
                 .withGeneralizations(GeneralizationBuilder.create().withTarget(entityParent).build())
+                .withOperations(OperationBuilder.create()
+                        .withName(MUTUAL_OPERATION_NAME)
+                        .withBinding("")
+                        .withStateful(true)
+                        .withCustomImplementation(false)
+                        .withOperationType(INSTANCE)
+                        .withBody("" +
+                                "this.grandParentAttr = \"ampey\"\n" +
+                                "this.parentAttr = \"ampey\"\n")
+                        .build())
                 .build();
         entityChild.setMapping(MappingBuilder.create().withTarget(entityChild).build());
         namespaceElements.add(entityChild);
@@ -154,7 +186,7 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
                         .withBinding("")
                         .withStateful(true)
                         .withCustomImplementation(false)
-                        .withOperationType(OperationType.STATIC)
+                        .withOperationType(STATIC)
                         .withBody("" +
                                 "delete " + MODEL_NAME + "::" + entityChild.getName() + "\n" +
                                 "delete " + MODEL_NAME + "::" + entityE.getName() + "\n" +
@@ -162,7 +194,7 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
                                 "delete " + MODEL_NAME + "::" + entityD.getName() + "\n" +
                                 "delete " + MODEL_NAME + "::" + entityGrandParent.getName() + "\n")
                         .build())
-                .withRelations(Arrays.asList(
+                .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
                                 .withName("accessTo" + entityGrandParent.getName())
                                 .withTarget(entityGrandParent)
