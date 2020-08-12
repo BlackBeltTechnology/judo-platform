@@ -1,6 +1,6 @@
 #!/bin/bash
 
-if [[ -z $1 ]]; then
+if [[ -z $1 ]] || [[ $1 == "--help" ]] || [[ $1 == "--h" ]] || [[ $1 == "-?" ]]; then
     echo "Usage: ./karaf.sh [OPTION]"
     echo "OPTIONS"
     echo "    -l, -log   show karaf log"

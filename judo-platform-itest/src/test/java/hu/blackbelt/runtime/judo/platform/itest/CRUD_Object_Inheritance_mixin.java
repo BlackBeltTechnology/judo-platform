@@ -17,7 +17,6 @@ import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
 import static java.util.Arrays.asList;
-import static java.util.Collections.singletonList;
 
 public class CRUD_Object_Inheritance_mixin implements ITest {
 
@@ -30,31 +29,32 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_D /////////////////////////////
-        final EntityType entityD = EntityTypeBuilder.create()
-                .withName("Entity_D")
+        final EntityType entityC = EntityTypeBuilder.create()
+                .withName("Entity_C")
                 .build();
-        entityD.setMapping(MappingBuilder.create().withTarget(entityD).build());
-        namespaceElements.add(entityD);
+        entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
+        namespaceElements.add(entityC);
 
         /////////////////////////////////////////
         // TRANSFER_OBJECT_A ////////////////////
         final TransferObjectType transferObjectA = TransferObjectTypeBuilder.create()
                 .withName("TransferObject_A")
-//                .withAttributes(DataMemberBuilder.create() // FIXME
-//                        .withName("derivedAttribute")
-//                        .withMemberType(DERIVED)
-//                        .withDataType(Integer)
-//                        .withGetterExpression("15")
-//                        .build())
+                .withAttributes(DataMemberBuilder.create()
+                        .withName("derivedAttribute")
+                        .withMemberType(DERIVED)
+                        .withDataType(Integer)
+                        .withGetterExpression("15")
+                        .build())
                 .withRelations(OneWayRelationMemberBuilder.create()
-                        .withName(camelCase(entityD.getName()))
-                        .withTarget(entityD)
+                        .withName(camelCase(entityC.getName()))
+                        .withTarget(entityC)
                         .withLower(0)
                         .withUpper(-1)
                         .withCreateable(true)
                         .withMemberType(DERIVED)
                         .withRelationKind(ASSOCIATION)
-                        .withGetterExpression(MODEL_NAME + "::" + entityD.getName())
+                        .withGetterExpression(
+                                MODEL_NAME + "::" + entityC.getName())
                         .build())
                 .build();
         namespaceElements.add(transferObjectA);
@@ -73,6 +73,26 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                 .withName("Transfer" + entityB.getName())
                 .withMapping(MappingBuilder.create().withTarget(entityB).build())
                 .withGeneralizations(GeneralizationBuilder.create().withTarget(transferObjectA).build())
+                /* FIXME
+                    a)
+                        If this relation feature is included in model element, exception is caused because the name of
+                        the relation is the same as the inherited relation. Which means inheriting the relation is
+                        successful indeed, but operations to navigate through the relation is not generated in rest api.
+                    b)
+                        When creating an instance of TransferEntity_B, derivedAttribute is visible in the example model,
+                        but when reading the instances it isn't listed in the attributes
+                */
+//                .withRelations(OneWayRelationMemberBuilder.create()
+//                        .withName(camelCase(entityC.getName()))
+//                        .withTarget(entityC)
+//                        //.withInherited(InheritedRelationFeatureReferenceBuilder.create().build())
+//                        .withLower(0)
+//                        .withUpper(-1)
+//                        .withCreateable(true)
+//                        .withMemberType(DERIVED)
+//                        .withRelationKind(ASSOCIATION)
+//                        .withGetterExpression(MODEL_NAME + "::" + entityC.getName())
+//                        .build())
                 .build();
         namespaceElements.add(transferEntityB);
 
@@ -88,7 +108,7 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                         .withCustomImplementation(false)
                         .withOperationType(STATIC)
                         .withBody("" +
-                                "delete " + MODEL_NAME + "::" + entityD.getName() + "\n" +
+                                "delete " + MODEL_NAME + "::" + entityC.getName() + "\n" +
                                 "delete " + MODEL_NAME + "::" + entityB.getName() + "\n")
                         .build())
                 .withRelations(asList(
@@ -98,20 +118,22 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
+                                .withUpdateable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityD.getName())
-                                .withTarget(entityD)
+                                .withName("accessTo" + entityC.getName())
+                                .withTarget(entityC)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityD.getName())
+                                .withGetterExpression(
+                                        MODEL_NAME + "::" + entityC.getName())
                                 .build()
                 ))
                 .build();
