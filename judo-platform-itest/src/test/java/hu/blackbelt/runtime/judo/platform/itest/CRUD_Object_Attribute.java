@@ -22,8 +22,6 @@ public class CRUD_Object_Attribute implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Attribute")
     public void testCRUDObjectAttribute() {
-        // TODO check if error occurs when "leaving" mandatory field empty on creation
-        // TODO test EVERY kind of attribute in entity and
         final String MODEL_NAME = "CRUD_Object_Attribute";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
@@ -76,19 +74,23 @@ public class CRUD_Object_Attribute implements ITest {
                 .withMapping(MappingBuilder.create().withTarget(entityB).build())
                 .withAttributes(Arrays.asList(
                         DataMemberBuilder.create()
-                                .withName(derivedAttribute.getName())
+                                .withName("mapped_" + derivedAttribute.getName())
+                                .withBinding(derivedAttribute)
                                 .withMemberType(MAPPED)
                                 .withDataType(String)
-                                .withBinding(derivedAttribute)
-                                .withGetterExpression(entityB.getName() + "." + derivedAttribute.getName())
                                 .build(),
                         DataMemberBuilder.create()
                                 .withName("mapped_" + storedAttribute.getName())
+                                .withBinding(storedAttribute)
                                 .withRequired(true)
                                 .withMemberType(MAPPED)
                                 .withDataType(String)
-                                .withBinding(storedAttribute)
-                                .withGetterExpression(entityB.getName() + "." + storedAttribute.getName())
+                                .build(),
+                        DataMemberBuilder.create()
+                                .withName("derivedAttribute")
+                                .withMemberType(DERIVED)
+                                .withDataType(String)
+                                .withGetterExpression("self." + storedAttribute.getName())
                                 .build()
                 ))
                 .build();

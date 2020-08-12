@@ -14,6 +14,8 @@ else
     fi
 fi
 
+./karaf.sh -s
+
 echo "Building model(s)..."
 (mvn clean install -l itest_build.log $MAVEN_PREPERATION_PARAMETERS)
 SUCCESS=$(cat itest_build.log | grep -c "BUILD SUCCESS")
