@@ -27,6 +27,8 @@ public class CRUD_Object_Inheritance_normal implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Inheritance_normal")
     public void testCRUDObjectInheritanceNormal() {
+        // TODO inherit derived attribute, too
+        // TODO test inherited relation operations
         final String MODEL_NAME = "CRUD_Object_Inheritance_normal";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));

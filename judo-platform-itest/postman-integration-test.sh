@@ -8,7 +8,7 @@ if [[ -z $1 ]]; then
     MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models -P unpack-northwind-esm=model"
     MAVEN_EXECUTION_PARAMETERS="-P prepare-postman-itests -P run-all-postman-itests"
 else
-    if [[ $1 == "northwind" ]]; then
+    if [[ $1 == "northwind" ]] || [[ $1 == "Northwind" ]]; then
         MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -P unpack-northwind-esm=model -D model-name=$1"
     else
         MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"

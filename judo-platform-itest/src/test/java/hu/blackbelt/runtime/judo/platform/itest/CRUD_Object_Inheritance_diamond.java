@@ -27,6 +27,8 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
     @DisplayName("Test CRUD_Object_Inheritance_diamond")
     public void testCRUDObjectInheritanceDiamond() {
         // TODO add emptyAttr function to entities like in multiparent test
+        // TODO inherit derived attribute, too
+        // TODO test inherited relation operations
         final String MODEL_NAME = "CRUD_Object_Inheritance_diamond";
         final String MUTUAL_OPERATION_NAME = "emptyAttr";
 
