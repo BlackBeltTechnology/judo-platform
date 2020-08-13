@@ -29,7 +29,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
     public void testCRUDObjectInheritanceMultiparent() {
         // TODO call emptyAttr function on the "highest" possible level to see if the correct implementation of the function is called
         // TODO inherit derived attribute, too
-        // TODO test inherited relation operations
+        // TODO test inherited relation operations when JNG-1573 is done
         final String MODEL_NAME = "CRUD_Object_Inheritance_multiparent";
         final String MUTUAL_OPERATION_NAME = "emptyAttr";
 

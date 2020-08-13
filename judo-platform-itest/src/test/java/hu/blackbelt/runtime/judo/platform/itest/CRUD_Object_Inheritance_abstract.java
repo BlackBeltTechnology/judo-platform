@@ -25,9 +25,7 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
 
     @Test
     @DisplayName("Test CRUD_Object_Inheritance_abstract")
-    public void testCRUDObjectInheritanceabstract() {
-        // FIXME fix itest when JNG-* is solved
-        // TODO test inherited relation operations
+    public void testCRUDObjectInheritanceAbstract() {
         final String MODEL_NAME = "CRUD_Object_Inheritance_abstract";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));

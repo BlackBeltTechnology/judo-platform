@@ -27,8 +27,6 @@ public class CRUD_Object_Inheritance_normal implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Inheritance_normal")
     public void testCRUDObjectInheritanceNormal() {
-        // TODO inherit derived attribute, too
-        // TODO test inherited relation operations
         final String MODEL_NAME = "CRUD_Object_Inheritance_normal";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
@@ -41,12 +39,20 @@ public class CRUD_Object_Inheritance_normal implements ITest {
 
         final EntityType entityParent = EntityTypeBuilder.create()
                 .withName("Entity_Parent")
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("stringAttr")
-                        .withRequired(true)
-                        .withMemberType(STORED)
-                        .withDataType(String)
-                        .build())
+                .withAttributes(asList(
+                        DataMemberBuilder.create()
+                                .withName("stringAttr")
+                                .withRequired(true)
+                                .withMemberType(STORED)
+                                .withDataType(String)
+                                .build(),
+                        DataMemberBuilder.create()
+                                .withName("derivedAttr")
+                                .withMemberType(DERIVED)
+                                .withDataType(String)
+                                .withGetterExpression("self.stringAttr")
+                                .build()
+                ))
                 .withRelations(OneWayRelationMemberBuilder.create()
                         .withName(camelCase(entityB.getName()))
                         .withTarget(entityB)
@@ -106,8 +112,6 @@ public class CRUD_Object_Inheritance_normal implements ITest {
                                 .withName("accessTo" + entityB.getName())
                                 .withTarget(entityB)
                                 .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityB.getName())
@@ -118,8 +122,6 @@ public class CRUD_Object_Inheritance_normal implements ITest {
                                 .withName("accessTo" + entityParent.getName())
                                 .withTarget(entityParent)
                                 .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityParent.getName())
@@ -131,7 +133,6 @@ public class CRUD_Object_Inheritance_normal implements ITest {
                                 .withTarget(entityDerived)
                                 .withCreateable(true)
                                 .withUpdateable(true)
-                                .withDeleteable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityDerived.getName())

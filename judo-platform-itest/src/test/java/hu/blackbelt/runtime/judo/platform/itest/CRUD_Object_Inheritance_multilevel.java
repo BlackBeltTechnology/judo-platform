@@ -28,7 +28,7 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
     @DisplayName("Test CRUD_Object_Inheritance_multilevel")
     public void testCRUDObjectInheritanceMultilevel() {
         // TODO inherit derived attribute, too
-        // TODO test inherited relation operations
+        // TODO test inherited relation operations when JNG-1573 is done
         final String MODEL_NAME = "CRUD_Object_Inheritance_multilevel";
         final String MUTUAL_OPERATION_NAME = "emptyAttr";
 
