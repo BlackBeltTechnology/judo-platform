@@ -12,11 +12,12 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
+import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
@@ -26,8 +27,6 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Inheritance_diamond")
     public void testCRUDObjectInheritanceDiamond() {
-        // TODO add emptyAttr function to entities like in multiparent test
-        // TODO inherit derived attribute, too
         // TODO test inherited relation operations when JNG-1573 is done
         final String MODEL_NAME = "CRUD_Object_Inheritance_diamond";
         final String MUTUAL_OPERATION_NAME = "emptyAttr";
@@ -46,12 +45,20 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
         // ENTITY_GRANDPARENT ///////////////////
         final EntityType entityGrandParent = EntityTypeBuilder.create()
                 .withName("Entity_GrandParent")
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("grandParentAttr")
-                        .withRequired(true)
-                        .withMemberType(STORED)
-                        .withDataType(String)
-                        .build())
+                .withAttributes(asList(
+                        DataMemberBuilder.create()
+                                .withName("grandParentAttr")
+                                .withRequired(true)
+                                .withMemberType(STORED)
+                                .withDataType(String)
+                                .build(),
+                        DataMemberBuilder.create()
+                                .withName("derivedGrandParentAttr")
+                                .withMemberType(DERIVED)
+                                .withDataType(String)
+                                .withGetterExpression("self.grandParentAttr")
+                                .build()
+                ))
                 .withRelations(OneWayRelationMemberBuilder.create()
                         .withName(camelCase(entityE.getName()))
                         .withTarget(entityE)
@@ -61,25 +68,34 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                         .withMemberType(STORED)
                         .withRelationKind(ASSOCIATION)
                         .build())
-                .withOperations(OperationBuilder.create()
-                        .withName(camelCase(entityE.getName()) + "_function")
-                        .withBinding("")
-                        .withStateful(false)
-                        .withCustomImplementation(false)
-                        .withInput(ParameterBuilder.create()
-                                .withName("input")
-                                .withTarget(entityE)
-                                .withLower(1)
-                                .withUpper(1)
-                                .build())
-                        .withBody("return input")
-                        .withOutput(ParameterBuilder.create()
-                                .withName("output")
-                                .withTarget(entityE)
-                                .withLower(1)
-                                .withUpper(1)
-                                .build())
-                        .build())
+                .withOperations(asList(
+                        OperationBuilder.create()
+                                .withName(MUTUAL_OPERATION_NAME)
+                                .withBinding("")
+                                .withStateful(true)
+                                .withCustomImplementation(false)
+                                .withOperationType(INSTANCE)
+                                .withBody("this.grandParentAttr = \"emptyGrandParent\"")
+                                .build(),
+                        OperationBuilder.create()
+                                .withName(camelCase(entityE.getName()) + "_function")
+                                .withBinding("")
+                                .withStateful(false)
+                                .withCustomImplementation(false)
+                                .withInput(ParameterBuilder.create()
+                                        .withName("input")
+                                        .withTarget(entityE)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .withBody("return input")
+                                .withOutput(ParameterBuilder.create()
+                                        .withName("output")
+                                        .withTarget(entityE)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .build()))
                 .build();
         entityGrandParent.setMapping(MappingBuilder.create().withTarget(entityGrandParent).build());
         namespaceElements.add(entityGrandParent);
@@ -97,12 +113,20 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
         final EntityType entityParentB = EntityTypeBuilder.create()
                 .withName("Entity_Parent_B")
                 .withGeneralizations(GeneralizationBuilder.create().withTarget(entityGrandParent).build())
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("parentBAttr")
-                        .withRequired(true)
-                        .withMemberType(STORED)
-                        .withDataType(String)
-                        .build())
+                .withAttributes(asList(
+                        DataMemberBuilder.create()
+                                .withName("parentBAttr")
+                                .withRequired(true)
+                                .withMemberType(STORED)
+                                .withDataType(String)
+                                .build(),
+                        DataMemberBuilder.create()
+                                .withName("derivedParentBAttr")
+                                .withMemberType(DERIVED)
+                                .withDataType(String)
+                                .withGetterExpression("self.parentBAttr")
+                                .build()
+                ))
                 .withRelations(OneWayRelationMemberBuilder.create()
                         .withName(camelCase(entityF.getName()))
                         .withTarget(entityF)
@@ -112,25 +136,36 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                         .withMemberType(STORED)
                         .withRelationKind(ASSOCIATION)
                         .build())
-                .withOperations(OperationBuilder.create()
-                        .withName(camelCase(entityF.getName()) + "_function")
-                        .withBinding("")
-                        .withStateful(false)
-                        .withCustomImplementation(false)
-                        .withInput(ParameterBuilder.create()
-                                .withName("input")
-                                .withTarget(entityF)
-                                .withLower(1)
-                                .withUpper(1)
-                                .build())
-                        .withBody("return input")
-                        .withOutput(ParameterBuilder.create()
-                                .withName("output")
-                                .withTarget(entityF)
-                                .withLower(1)
-                                .withUpper(1)
-                                .build())
-                        .build())
+                .withOperations(asList(
+                        OperationBuilder.create()
+                                .withName(MUTUAL_OPERATION_NAME)
+                                .withBinding(MUTUAL_OPERATION_NAME)
+                                .withStateful(true)
+                                .withCustomImplementation(false)
+                                .withOperationType(INSTANCE)
+                                .withBody("" +
+                                        "this.grandParentAttr = \"emptyParentB\"\n" +
+                                        "this.parentBAttr = \"emptyParentB\"")
+                                .build(),
+                        OperationBuilder.create()
+                                .withName(camelCase(entityF.getName()) + "_function")
+                                .withBinding("")
+                                .withStateful(false)
+                                .withCustomImplementation(false)
+                                .withInput(ParameterBuilder.create()
+                                        .withName("input")
+                                        .withTarget(entityF)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .withBody("return input")
+                                .withOutput(ParameterBuilder.create()
+                                        .withName("output")
+                                        .withTarget(entityF)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .build()))
                 .build();
         entityParentB.setMapping(MappingBuilder.create().withTarget(entityParentB).build());
         namespaceElements.add(entityParentB);
@@ -148,12 +183,20 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
         final EntityType entityParentC = EntityTypeBuilder.create()
                 .withName("Entity_Parent_C")
                 .withGeneralizations(GeneralizationBuilder.create().withTarget(entityGrandParent).build())
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("parentCAttr")
-                        .withRequired(true)
-                        .withMemberType(STORED)
-                        .withDataType(String)
-                        .build())
+                .withAttributes(asList(
+                        DataMemberBuilder.create()
+                                .withName("parentCAttr")
+                                .withRequired(true)
+                                .withMemberType(STORED)
+                                .withDataType(String)
+                                .build(),
+                        DataMemberBuilder.create()
+                                .withName("derivedParentCAttr")
+                                .withMemberType(DERIVED)
+                                .withDataType(String)
+                                .withGetterExpression("self.parentCAttr")
+                                .build()
+                ))
                 .withRelations(OneWayRelationMemberBuilder.create()
                         .withName(camelCase(entityG.getName()))
                         .withTarget(entityG)
@@ -163,25 +206,36 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                         .withMemberType(STORED)
                         .withRelationKind(ASSOCIATION)
                         .build())
-                .withOperations(OperationBuilder.create()
-                        .withName(camelCase(entityG.getName()) + "_function")
-                        .withBinding("")
-                        .withStateful(false)
-                        .withCustomImplementation(false)
-                        .withInput(ParameterBuilder.create()
-                                .withName("input")
-                                .withTarget(entityG)
-                                .withLower(1)
-                                .withUpper(1)
-                                .build())
-                        .withBody("return input")
-                        .withOutput(ParameterBuilder.create()
-                                .withName("output")
-                                .withTarget(entityG)
-                                .withLower(1)
-                                .withUpper(1)
-                                .build())
-                        .build())
+                .withOperations(asList(
+                        OperationBuilder.create()
+                                .withName(MUTUAL_OPERATION_NAME)
+                                .withBinding(MUTUAL_OPERATION_NAME)
+                                .withStateful(true)
+                                .withCustomImplementation(false)
+                                .withOperationType(INSTANCE)
+                                .withBody("" +
+                                        "this.grandParentAttr = \"emptyParentC\"\n" +
+                                        "this.parentCAttr = \"emptyParentC\"")
+                                .build(),
+                        OperationBuilder.create()
+                                .withName(camelCase(entityG.getName()) + "_function")
+                                .withBinding("")
+                                .withStateful(false)
+                                .withCustomImplementation(false)
+                                .withInput(ParameterBuilder.create()
+                                        .withName("input")
+                                        .withTarget(entityG)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .withBody("return input")
+                                .withOutput(ParameterBuilder.create()
+                                        .withName("output")
+                                        .withTarget(entityG)
+                                        .withLower(1)
+                                        .withUpper(1)
+                                        .build())
+                                .build()))
                 .build();
         entityParentC.setMapping(MappingBuilder.create().withTarget(entityParentC).build());
         namespaceElements.add(entityParentC);
@@ -194,6 +248,17 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                         GeneralizationBuilder.create().withTarget(entityParentB).build(),
                         GeneralizationBuilder.create().withTarget(entityParentC).build()
                 ))
+                .withOperations(OperationBuilder.create()
+                        .withName(MUTUAL_OPERATION_NAME)
+                        .withBinding(MUTUAL_OPERATION_NAME)
+                        .withStateful(true)
+                        .withCustomImplementation(false)
+                        .withOperationType(INSTANCE)
+                        .withBody("" +
+                                "this.grandParentAttr = \"ampey\"\n" +
+                                "this.parentBAttr = \"ampey\"\n" +
+                                "this.parentCAttr = \"ampey\"\n")
+                        .build())
                 .build();
         entityChild.setMapping(MappingBuilder.create().withTarget(entityChild).build());
         namespaceElements.add(entityChild);

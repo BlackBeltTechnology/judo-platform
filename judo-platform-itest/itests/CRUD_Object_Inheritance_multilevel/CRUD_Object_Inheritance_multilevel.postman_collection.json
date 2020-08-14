@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "f0e5dd4a-507b-4c3b-b473-b7be8f14d8b3",
+		"_postman_id": "0ee9cf36-9a5f-43c9-87c4-59a348fc4744",
 		"name": "CRUD_Object_Inheritance_multilevel",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -14,7 +14,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "0815fd7d-081a-4129-960a-2ca6ef0270cd",
+								"id": "ba5dee1d-e50e-4dbc-82f9-03bcadc5be8d",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute1\", \"cherry\");",
 									""
@@ -25,7 +25,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "d0fe351b-6a50-4f5a-8f4e-e297e4cf6c9d",
+								"id": "23cbbdd2-5d66-4e4d-a11e-75aa64a7ed3f",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -74,7 +74,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "b2667f03-e6dc-430b-a3a7-1e641c17713b",
+								"id": "1734202d-e5d9-4c07-a327-6c1a571855b6",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute2\", \"pear\");",
 									"pm.collectionVariables.set(\"testAttribute3\", \"apple\");",
@@ -86,7 +86,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "4f188b5f-14b5-4051-8901-cae615167b47",
+								"id": "78aa1d1c-7622-4a64-ba00-e78847be24c6",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -135,7 +135,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "db5e135b-a69a-4f9f-b1b7-5e167a980bb0",
+								"id": "dfca47df-82af-4a16-bd13-3779895a14b5",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute4\", \"strawberry\");",
 									"pm.collectionVariables.set(\"testAttribute5\", \"grape\");",
@@ -147,7 +147,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "9f2bd2f9-7aad-418f-af7a-6c15bf67d080",
+								"id": "f93440a1-88e7-4265-bda4-e15e74c43dfc",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -196,7 +196,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "dece965a-c4af-4c7c-9c62-fe2aecf9e9dd",
+								"id": "c8e51261-f834-43c7-bf9b-a985fc5814f1",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -262,7 +262,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "d3335dd3-1727-4fc3-a37d-6492db511b43",
+								"id": "d01de74d-098f-4915-8259-0bc83d3019b2",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -324,7 +324,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "fea2d82a-148d-458c-95a7-837f440a1656",
+								"id": "29f4f30b-2c11-457a-907f-062a1144b207",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -378,7 +378,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "42884f02-67e5-4e57-9a9c-4bba88bd6793",
+								"id": "8709410e-f0b9-4f64-98c1-9e028a0331c8",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -390,10 +390,17 @@
 									"    pm.expect(jsonData[0].grandParentAttr).to.eql(pm.collectionVariables.get(\"testAttribute4\"));",
 									"});",
 									"",
+									"pm.test(\"Entity_Child's derivedGrandParentAttr is readable and valid\", function () {",
+									"    pm.expect(jsonData[0].derivedGrandParentAttr).to.eql(pm.collectionVariables.get(\"testAttribute4\"));",
+									"});",
+									"",
 									"pm.test(\"Entity_Child's parentAttr is readable and valid\", function () {",
 									"    pm.expect(jsonData[0].parentAttr).to.eql(pm.collectionVariables.get(\"testAttribute5\"));",
 									"});",
-									""
+									"",
+									"pm.test(\"Entity_Child's derivedParentAttr is readable and valid\", function () {",
+									"    pm.expect(jsonData[0].derivedParentAttr).to.eql(pm.collectionVariables.get(\"testAttribute5\"));",
+									"});"
 								],
 								"type": "text/javascript"
 							}
@@ -426,7 +433,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "7601050c-7648-48e6-a71e-210a98b06a51",
+								"id": "35952b60-edaf-414c-8a8a-d9944d1981fe",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute6\", \"blueberry\");",
 									"pm.collectionVariables.set(\"testAttribute7\", \"peach\");",
@@ -438,7 +445,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "aa6121a2-6118-44ea-a18b-a4da22ca24a4",
+								"id": "2f5a1f2d-8a03-44cf-ab1c-d4e3368a8f61",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -485,7 +492,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "469ea605-5538-4ab2-84a3-c33eb830b231",
+								"id": "2d235f02-8f63-47a0-9c85-62c08fcd9c40",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -497,8 +504,16 @@
 									"    pm.expect(jsonData[0].grandParentAttr).to.eql(pm.collectionVariables.get(\"testAttribute6\"));",
 									"});",
 									"",
+									"pm.test(\"Entity_Child's derivedGrandParentAttr is updated\", function () {",
+									"    pm.expect(jsonData[0].derivedGrandParentAttr).to.eql(pm.collectionVariables.get(\"testAttribute6\"));",
+									"});",
+									"",
 									"pm.test(\"Entity_Child's parentAttr is updated\", function () {",
 									"    pm.expect(jsonData[0].parentAttr).to.eql(pm.collectionVariables.get(\"testAttribute7\"));",
+									"});",
+									"",
+									"pm.test(\"Entity_Child's derivedParentAttr is updated\", function () {",
+									"    pm.expect(jsonData[0].derivedParentAttr).to.eql(pm.collectionVariables.get(\"testAttribute7\"));",
 									"});",
 									""
 								],
@@ -539,7 +554,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "3d2cbc86-3a16-467f-85ec-3f3b42435e4e",
+								"id": "df92afb7-06d4-4b58-8b2c-b16d8cbf04a6",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -595,7 +610,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "cf171527-2f32-42ba-aa10-9d3446803ed5",
+								"id": "09ab537d-6e93-465e-908a-23f066422a01",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -650,7 +665,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "c1a46f23-d76f-47fc-aa71-20428eea3ec3",
+								"id": "076eb121-fe3b-409b-8ab7-d0d875e2768f",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -706,7 +721,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "58d43085-e8b2-4d95-a0a1-ec2ccdce643f",
+								"id": "db4ea64e-62f9-42f0-a4ca-0ccc9abe4245",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -767,7 +782,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "54e1ccf6-6481-4036-9ccf-ab6c781d2a79",
+								"id": "6585ef48-0f04-4574-9630-ae0036c37630",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -824,7 +839,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "e53d07b1-be45-4b6c-85ed-7046fd5e69d2",
+								"id": "a46d41cd-c3b6-49e5-bf8b-24074140fa0b",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -881,7 +896,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "da55040d-be0a-48ab-a6b2-b90ffa83a1a5",
+								"id": "0f761c7d-bc38-4591-8c6d-938e44d83c09",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -925,7 +940,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "1eecf7c9-94ff-4a95-b2ec-e158df1394a2",
+								"id": "8749d8d7-9211-4bc6-b8e5-792488f93f22",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -979,7 +994,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "3b30c5bb-225b-42b0-ae41-bd0bf44a3e30",
+								"id": "1f343ba7-7a5b-4cc5-8ffd-b2fd9c57e53a",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1023,7 +1038,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "41ade353-4f90-484a-8299-802383c2259d",
+								"id": "f5182a71-adc9-4177-9358-3804bc1a1bf3",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1081,7 +1096,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "233b0bc4-d626-47a3-83be-f062d9d87fcd",
+								"id": "65e6dceb-14c7-42b1-84d9-bfb9977c1d90",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1125,7 +1140,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "56352823-c323-4551-9922-964e189478ae",
+								"id": "9c43c2e4-541e-4c72-91df-47985397124d",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1173,7 +1188,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "632a663b-303e-4bfb-a747-bfd5b6a11920",
+								"id": "d297022f-abb8-4c21-9243-517e0d43172c",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",

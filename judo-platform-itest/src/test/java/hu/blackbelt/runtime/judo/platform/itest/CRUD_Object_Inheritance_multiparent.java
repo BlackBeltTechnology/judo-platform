@@ -17,7 +17,7 @@ import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
@@ -27,8 +27,6 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Inheritance_multiparent")
     public void testCRUDObjectInheritanceMultiparent() {
-        // TODO call emptyAttr function on the "highest" possible level to see if the correct implementation of the function is called
-        // TODO inherit derived attribute, too
         // TODO test inherited relation operations when JNG-1573 is done
         final String MODEL_NAME = "CRUD_Object_Inheritance_multiparent";
         final String MUTUAL_OPERATION_NAME = "emptyAttr";
@@ -48,12 +46,20 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
         // ENTITY_PARENT1 ///////////////////////
         final EntityType entityParent1 = EntityTypeBuilder.create()
                 .withName("Entity_Parent1")
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("parent1Attr")
-                        .withRequired(true)
-                        .withMemberType(STORED)
-                        .withDataType(String)
-                        .build())
+                .withAttributes(asList(
+                        DataMemberBuilder.create()
+                                .withName("parent1Attr")
+                                .withRequired(true)
+                                .withMemberType(STORED)
+                                .withDataType(String)
+                                .build(),
+                        DataMemberBuilder.create()
+                                .withName("derivedParent1Attr")
+                                .withMemberType(DERIVED)
+                                .withDataType(String)
+                                .withGetterExpression("self.parent1Attr")
+                                .build()
+                ))
                 .withRelations(OneWayRelationMemberBuilder.create()
                         .withName(camelCase(entityD.getName()))
                         .withTarget(entityD)
@@ -109,12 +115,20 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
         // ENTITY_PARENT2 ///////////////////////
         final EntityType entityParent2 = EntityTypeBuilder.create()
                 .withName("Entity_Parent2")
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("parent2Attr")
-                        .withRequired(true)
-                        .withMemberType(STORED)
-                        .withDataType(String)
-                        .build())
+                .withAttributes(asList(
+                        DataMemberBuilder.create()
+                                .withName("parent2Attr")
+                                .withRequired(true)
+                                .withMemberType(STORED)
+                                .withDataType(String)
+                                .build(),
+                        DataMemberBuilder.create()
+                                .withName("derivedParent2Attr")
+                                .withMemberType(DERIVED)
+                                .withDataType(String)
+                                .withGetterExpression("self.parent2Attr")
+                                .build()
+                ))
                 .withRelations(OneWayRelationMemberBuilder.create()
                         .withName(camelCase(entityE.getName()))
                         .withTarget(entityE)
@@ -168,7 +182,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
                 ))
                 .withOperations(OperationBuilder.create()
                         .withName(MUTUAL_OPERATION_NAME)
-                        .withBinding("")
+                        .withBinding(MUTUAL_OPERATION_NAME)
                         .withStateful(true)
                         .withCustomImplementation(false)
                         .withOperationType(INSTANCE)

@@ -27,7 +27,6 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Inheritance_multilevel")
     public void testCRUDObjectInheritanceMultilevel() {
-        // TODO inherit derived attribute, too
         // TODO test inherited relation operations when JNG-1573 is done
         final String MODEL_NAME = "CRUD_Object_Inheritance_multilevel";
         final String MUTUAL_OPERATION_NAME = "emptyAttr";
@@ -46,12 +45,20 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
         // ENTITY_GRANDPARENT ///////////////////
         final EntityType entityGrandParent = EntityTypeBuilder.create()
                 .withName("Entity_GrandParent")
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("grandParentAttr")
-                        .withRequired(true)
-                        .withMemberType(STORED)
-                        .withDataType(String)
-                        .build())
+                .withAttributes(asList(
+                        DataMemberBuilder.create()
+                                .withName("grandParentAttr")
+                                .withRequired(true)
+                                .withMemberType(STORED)
+                                .withDataType(String)
+                                .build(),
+                        DataMemberBuilder.create()
+                                .withName("derivedGrandParentAttr")
+                                .withMemberType(DERIVED)
+                                .withDataType(String)
+                                .withGetterExpression("self.grandParentAttr")
+                                .build()
+                ))
                 .withRelations(OneWayRelationMemberBuilder.create()
                         .withName(camelCase(entityD.getName()))
                         .withTarget(entityD)
@@ -108,12 +115,20 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
         final EntityType entityParent = EntityTypeBuilder.create()
                 .withName("Entity_Parent")
                 .withGeneralizations(GeneralizationBuilder.create().withTarget(entityGrandParent).build())
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("parentAttr")
-                        .withRequired(true)
-                        .withMemberType(STORED)
-                        .withDataType(String)
-                        .build())
+                .withAttributes(asList(
+                        DataMemberBuilder.create()
+                                .withName("parentAttr")
+                                .withRequired(true)
+                                .withMemberType(STORED)
+                                .withDataType(String)
+                                .build(),
+                        DataMemberBuilder.create()
+                                .withName("derivedParentAttr")
+                                .withMemberType(DERIVED)
+                                .withDataType(String)
+                                .withGetterExpression("self.parentAttr")
+                                .build()
+                ))
                 .withRelations(OneWayRelationMemberBuilder.create()
                         .withName(camelCase(entityE.getName()))
                         .withTarget(entityE)
@@ -146,7 +161,7 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
                                 .build(),
                         OperationBuilder.create()
                                 .withName(MUTUAL_OPERATION_NAME)
-                                .withBinding("")
+                                .withBinding(MUTUAL_OPERATION_NAME)
                                 .withStateful(true)
                                 .withCustomImplementation(false)
                                 .withOperationType(INSTANCE)
@@ -166,7 +181,7 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
                 .withGeneralizations(GeneralizationBuilder.create().withTarget(entityParent).build())
                 .withOperations(OperationBuilder.create()
                         .withName(MUTUAL_OPERATION_NAME)
-                        .withBinding("")
+                        .withBinding(MUTUAL_OPERATION_NAME)
                         .withStateful(true)
                         .withCustomImplementation(false)
                         .withOperationType(INSTANCE)
