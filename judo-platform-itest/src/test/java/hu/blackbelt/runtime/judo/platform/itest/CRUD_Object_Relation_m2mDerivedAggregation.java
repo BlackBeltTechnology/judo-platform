@@ -6,6 +6,7 @@ import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -19,6 +20,7 @@ import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
+@Slf4j
 public class CRUD_Object_Relation_m2mDerivedAggregation implements ITest {
 
     @Test
@@ -39,11 +41,13 @@ public class CRUD_Object_Relation_m2mDerivedAggregation implements ITest {
                 .withName("Entity1")
                 .withAttributes(number)
                 .build();
+        entity1.setMapping(MappingBuilder.create().withTarget(entity1).build());
         namespaceElements.add(entity1);
 
         final EntityType entity = EntityTypeBuilder.create()
                 .withName("Entity")
                 .build();
+        entity.setMapping(MappingBuilder.create().withTarget(entity).build());
         namespaceElements.add(entity);
 
         final TransferObjectType transferEntity1 = TransferObjectTypeBuilder.create()
@@ -129,6 +133,6 @@ public class CRUD_Object_Relation_m2mDerivedAggregation implements ITest {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements);
+        build(MODEL_NAME, namespaceElements, log);
     }
 }

@@ -5,6 +5,7 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -17,6 +18,7 @@ import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
+@Slf4j
 public class CRUD_Object_Relation_e2eDerived implements ITest {
 
     @Test
@@ -104,6 +106,6 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements);
+        build(MODEL_NAME, namespaceElements, log);
     }
 }

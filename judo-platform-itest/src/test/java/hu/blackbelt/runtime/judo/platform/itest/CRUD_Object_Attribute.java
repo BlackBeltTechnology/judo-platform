@@ -6,6 +6,7 @@ import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -17,11 +18,13 @@ import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static java.util.Collections.singletonList;
 
+@Slf4j
 public class CRUD_Object_Attribute implements ITest {
 
     @Test
     @DisplayName("Test CRUD_Object_Attribute")
     public void testCRUDObjectAttribute() {
+        // TODO add enums as attributes, too
         final String MODEL_NAME = "CRUD_Object_Attribute";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
@@ -67,6 +70,7 @@ public class CRUD_Object_Attribute implements ITest {
                         storedAttribute
                 ))
                 .build();
+        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
 
         final TransferObjectType transferEntity_B = TransferObjectTypeBuilder.create()
@@ -129,6 +133,6 @@ public class CRUD_Object_Attribute implements ITest {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements);
+        build(MODEL_NAME, namespaceElements, log);
     }
 }

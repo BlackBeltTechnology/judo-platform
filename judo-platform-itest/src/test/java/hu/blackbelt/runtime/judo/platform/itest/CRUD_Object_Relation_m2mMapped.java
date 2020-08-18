@@ -7,6 +7,7 @@ import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -18,6 +19,7 @@ import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
+@Slf4j
 public class CRUD_Object_Relation_m2mMapped implements ITest {
 
     @Test
@@ -33,15 +35,16 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                 .withMemberType(STORED)
                 .build();
 
-        final EntityType entity1 = EntityTypeBuilder.create()
-                .withName("Entity1")
+        final EntityType entityB = EntityTypeBuilder.create()
+                .withName("Entity_B")
                 .withAttributes(number)
                 .build();
-        namespaceElements.add(entity1);
+        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
+        namespaceElements.add(entityB);
 
         final OneWayRelationMember storedAssociation = OneWayRelationMemberBuilder.create()
                 .withName("storedAssociation")
-                .withTarget(entity1)
+                .withTarget(entityB)
                 .withLower(0)
                 .withUpper(1)
                 .withMemberType(STORED)
@@ -53,7 +56,7 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
 
         final OneWayRelationMember storedAssociations = OneWayRelationMemberBuilder.create()
                 .withName("storedAssociations")
-                .withTarget(entity1)
+                .withTarget(entityB)
                 .withLower(0)
                 .withUpper(-1)
                 .withMemberType(STORED)
@@ -63,18 +66,19 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                 .withDeleteable(true)
                 .build();
 
-        final EntityType entity = EntityTypeBuilder.create()
+        final EntityType entityA = EntityTypeBuilder.create()
                 .withName("Entity")
                 .withRelations(asList(
                         storedAssociation,
                         storedAssociations
                 ))
                 .build();
-        namespaceElements.add(entity);
+        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
+        namespaceElements.add(entityA);
 
-        final TransferObjectType transferEntity1 = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entity1.getName())
-                .withMapping(MappingBuilder.create().withTarget(entity1).build())
+        final TransferObjectType transferEntityB = TransferObjectTypeBuilder.create()
+                .withName("Transfer" + entityB.getName())
+                .withMapping(MappingBuilder.create().withTarget(entityB).build())
                 .withAttributes(DataMemberBuilder.create()
                         .withName("number")
                         .withDataType(Integer)
@@ -82,15 +86,15 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                         .withMemberType(MAPPED)
                         .build())
                 .build();
-        namespaceElements.add(transferEntity1);
+        namespaceElements.add(transferEntityB);
 
-        final TransferObjectType transferEntity = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entity.getName())
-                .withMapping(MappingBuilder.create().withTarget(entity).build())
+        final TransferObjectType transferEntityA = TransferObjectTypeBuilder.create()
+                .withName("Transfer" + entityA.getName())
+                .withMapping(MappingBuilder.create().withTarget(entityA).build())
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
                                 .withName("mappedAssociation")
-                                .withTarget(transferEntity1)
+                                .withTarget(transferEntityB)
                                 .withBinding(storedAssociation)
                                 .withLower(0)
                                 .withUpper(1)
@@ -102,7 +106,7 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                                 .build(),
                         OneWayRelationMemberBuilder.create()
                                 .withName("mappedAssociations")
-                                .withTarget(transferEntity1)
+                                .withTarget(transferEntityB)
                                 .withBinding(storedAssociations)
                                 .withLower(0)
                                 .withUpper(-1)
@@ -114,15 +118,15 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                                 .build()
                 ))
                 .build();
-        namespaceElements.add(transferEntity);
+        namespaceElements.add(transferEntityA);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntity.getName())
-                                .withTarget(transferEntity)
+                                .withName("accessTo" + transferEntityA.getName())
+                                .withTarget(transferEntityA)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withRelationKind(ASSOCIATION)
@@ -131,11 +135,11 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntity.getMapping().getTarget().getName())
+                                        MODEL_NAME + "::" + transferEntityA.getMapping().getTarget().getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntity1.getName())
-                                .withTarget(transferEntity1)
+                                .withName("accessTo" + transferEntityB.getName())
+                                .withTarget(transferEntityB)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withRelationKind(ASSOCIATION)
@@ -144,12 +148,12 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntity1.getMapping().getTarget().getName())
+                                        MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName())
                                 .build()
                 ))
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements);
+        build(MODEL_NAME, namespaceElements, log);
     }
 }

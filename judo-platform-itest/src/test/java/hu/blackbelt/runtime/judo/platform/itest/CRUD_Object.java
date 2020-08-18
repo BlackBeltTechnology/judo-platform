@@ -10,6 +10,7 @@ import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -18,6 +19,7 @@ import java.util.Arrays;
 
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 
+@Slf4j
 public class CRUD_Object implements ITest {
 
     @Test
@@ -36,6 +38,7 @@ public class CRUD_Object implements ITest {
         final EntityType entityB = EntityTypeBuilder.create()
                 .withName("Entity_B")
                 .build();
+        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
 
         final TransferObjectType transferEntityB = TransferObjectTypeBuilder.create()
@@ -74,6 +77,6 @@ public class CRUD_Object implements ITest {
                 .build();
         namespaceElements.add(AccessPoint);
 
-        build(MODEL_NAME, namespaceElements);
+        build(MODEL_NAME, namespaceElements, log);
     }
 }

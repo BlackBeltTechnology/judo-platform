@@ -7,6 +7,7 @@ import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -19,6 +20,7 @@ import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
+@Slf4j
 public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
 
     @Test
@@ -45,12 +47,14 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                 .withName("Entity_B")
                 .withAttributes(stringAttr1)
                 .build();
+        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
 
         final EntityType entityC = EntityTypeBuilder.create()
                 .withName("Entity_C")
                 .withAttributes(stringAttr2)
                 .build();
+        entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
         namespaceElements.add(entityC);
 
         final OneWayRelationMember entityBComposition = OneWayRelationMemberBuilder.create()
@@ -84,6 +88,7 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                         entityCComposition
                 ))
                 .build();
+        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
         namespaceElements.add(entityA);
 
         final TransferObjectType transferEntityB = TransferObjectTypeBuilder.create()
@@ -189,6 +194,6 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements);
+        build(MODEL_NAME, namespaceElements, log);
     }
 }
