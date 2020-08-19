@@ -17,6 +17,7 @@ import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
@@ -222,7 +223,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityD.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
@@ -232,7 +233,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityE.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
@@ -242,7 +243,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityParent1.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
@@ -252,7 +253,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityParent2.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
@@ -263,7 +264,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityChild.getName())
                                 .build()
                 ))

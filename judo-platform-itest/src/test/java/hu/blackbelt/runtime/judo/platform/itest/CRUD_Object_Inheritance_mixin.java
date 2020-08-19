@@ -14,6 +14,7 @@ import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
@@ -122,7 +123,7 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName())
                                 .build(),
@@ -133,7 +134,7 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + entityC.getName())
                                 .build()

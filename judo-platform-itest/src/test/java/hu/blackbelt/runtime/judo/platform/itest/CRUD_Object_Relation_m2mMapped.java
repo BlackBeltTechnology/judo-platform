@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static java.util.Arrays.asList;
@@ -129,8 +130,8 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                                 .withTarget(transferEntityA)
                                 .withLower(0)
                                 .withUpper(-1)
-                                .withRelationKind(ASSOCIATION)
                                 .withMemberType(DERIVED)
+                                .withRelationKind(AGGREGATION)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
@@ -142,8 +143,8 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                                 .withTarget(transferEntityB)
                                 .withLower(0)
                                 .withUpper(-1)
-                                .withRelationKind(ASSOCIATION)
                                 .withMemberType(DERIVED)
+                                .withRelationKind(AGGREGATION)
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)

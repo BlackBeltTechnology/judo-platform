@@ -17,6 +17,7 @@ import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
@@ -115,7 +116,7 @@ public class CRUD_Object_Inheritance_normal implements ITest {
                                 .withTarget(entityB)
                                 .withCreateable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityB.getName())
                                 .withLower(0)
                                 .withUpper(-1)
@@ -125,7 +126,7 @@ public class CRUD_Object_Inheritance_normal implements ITest {
                                 .withTarget(entityParent)
                                 .withCreateable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityParent.getName())
                                 .withLower(0)
                                 .withUpper(-1)
@@ -136,7 +137,7 @@ public class CRUD_Object_Inheritance_normal implements ITest {
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityDerived.getName())
                                 .withLower(0)
                                 .withUpper(-1)

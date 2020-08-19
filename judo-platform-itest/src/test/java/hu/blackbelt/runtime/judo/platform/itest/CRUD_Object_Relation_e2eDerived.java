@@ -13,6 +13,7 @@ import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static java.util.Arrays.asList;
@@ -85,7 +86,7 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityA.getName())
                                 .withLower(0)
                                 .withUpper(-1)
@@ -97,7 +98,7 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityB.getName())
                                 .withLower(0)
                                 .withUpper(-1)

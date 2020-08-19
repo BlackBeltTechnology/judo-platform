@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
@@ -334,7 +334,7 @@ public class CRUD_Object_Operations_collection implements ITest {
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entity_A.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
@@ -344,7 +344,7 @@ public class CRUD_Object_Operations_collection implements ITest {
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entity_B.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
@@ -354,7 +354,7 @@ public class CRUD_Object_Operations_collection implements ITest {
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + transferEntity_C.getMapping().getTarget().getName())
                                 .build(),
@@ -365,7 +365,7 @@ public class CRUD_Object_Operations_collection implements ITest {
                                 .withUpper(-1)
                                 .withCreateable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + transferEntity_D.getMapping().getTarget().getName())
                                 .build()

@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static java.util.Collections.singletonList;
 
@@ -113,7 +113,7 @@ public class CRUD_Object_Attribute implements ITest {
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityA.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
@@ -125,7 +125,7 @@ public class CRUD_Object_Attribute implements ITest {
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + transferEntity_B.getMapping().getTarget().getName())
                                 .build()

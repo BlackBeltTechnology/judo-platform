@@ -14,7 +14,8 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.*;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
 import static java.util.Arrays.asList;
@@ -160,7 +161,7 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + transferEntityA.getMapping().getTarget().getName())
                                 .build(),
@@ -173,7 +174,7 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName())
                                 .build(),
@@ -186,7 +187,7 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                                 .withUpdateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
+                                .withRelationKind(AGGREGATION)
                                 .withGetterExpression(
                                         MODEL_NAME + "::" + transferEntityC.getMapping().getTarget().getName())
                                 .build()

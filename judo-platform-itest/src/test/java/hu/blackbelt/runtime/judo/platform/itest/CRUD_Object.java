@@ -59,7 +59,7 @@ public class CRUD_Object implements ITest {
                                 .withCreateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(MemberType.DERIVED)
-                                .withRelationKind(RelationKind.ASSOCIATION)
+                                .withRelationKind(RelationKind.AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + entityA.getName())
                                 .build(),
                         OneWayRelationMemberBuilder.create()
@@ -70,7 +70,7 @@ public class CRUD_Object implements ITest {
                                 .withCreateable(true)
                                 .withDeleteable(true)
                                 .withMemberType(MemberType.DERIVED)
-                                .withRelationKind(RelationKind.ASSOCIATION)
+                                .withRelationKind(RelationKind.AGGREGATION)
                                 .withGetterExpression(MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName())
                                 .build()
                 ))
