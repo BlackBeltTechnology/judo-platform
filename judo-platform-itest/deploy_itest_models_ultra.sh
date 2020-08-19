@@ -15,6 +15,10 @@ else
 fi
 
 ./karaf.sh -s
+sleep 2
+for i in $(ps | egrep "(karaf|java)" | cut -d' ' -f2); do
+    kill $i
+done
 
 echo "Building model(s)..."
 (mvn clean install -l itest_build.log $MAVEN_PREPERATION_PARAMETERS)
@@ -98,6 +102,7 @@ if [[ $SUCCESS -eq 1 ]] ; then
                   gnome-open "http://localhost:8181/api-spec/$modelName/index.html#"
                 fi
             done
+            sleep 1
         else
             echo "Example swagger link for deployed model: http://localhost:8181/api-spec/[MODEL_NAME]/index.html#"
         fi
