@@ -14,6 +14,7 @@ import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
@@ -34,6 +35,12 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
         // ENTITY_D /////////////////////////////
         final EntityType entityC = EntityTypeBuilder.create()
                 .withName("Entity_C")
+                .withAttributes(DataMemberBuilder.create()
+                        .withName("number")
+                        .withMemberType(STORED)
+                        .withDataType(Integer)
+                        .withRequired(true)
+                        .build())
                 .build();
         entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
         namespaceElements.add(entityC);
@@ -54,10 +61,12 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                         .withLower(0)
                         .withUpper(-1)
                         .withCreateable(true)
+                        .withUpdateable(true)
+                        .withDeleteable(true)
                         .withMemberType(DERIVED)
                         .withRelationKind(ASSOCIATION)
                         .withGetterExpression(
-                                MODEL_NAME + "::" + entityC.getName())
+                                MODEL_NAME + "::" + entityC.getName() + "!filter(e | e.number > 5)")
                         .build())
                 .build();
         namespaceElements.add(transferObjectA);
@@ -121,7 +130,6 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
-                                .withUpdateable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(AGGREGATION)
                                 .withGetterExpression(
@@ -133,10 +141,10 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
+                                .withUpdateable(true)
                                 .withMemberType(DERIVED)
                                 .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + entityC.getName())
+                                .withGetterExpression(MODEL_NAME + "::" + entityC.getName())
                                 .build()
                 ))
                 .build();

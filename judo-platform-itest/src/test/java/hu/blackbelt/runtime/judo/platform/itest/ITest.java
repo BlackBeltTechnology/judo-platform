@@ -26,6 +26,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 public interface ITest {
     // TODO test all relations with lower cardinality 1, too
     // TODO improve collection relations' operations testing (ex.: bidirectional association)
+    // TODO rename requests: CRUD sth through [ENTITY_NAME] relation -> CRUD sth through [RELATION NAME] relation
     // T O D O check when using code snippet and presence of an entity is tested, index is checked instead if "indexth" element
     String ACCESS_POINT = "AccessPoint";
     String TARGET_TEST_CLASSES = "target/test-classes";
