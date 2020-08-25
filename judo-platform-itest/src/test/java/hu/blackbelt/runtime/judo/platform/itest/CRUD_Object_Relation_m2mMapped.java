@@ -68,7 +68,7 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                 .build();
 
         final EntityType entityA = EntityTypeBuilder.create()
-                .withName("Entity")
+                .withName("Entity_A")
                 .withRelations(asList(
                         storedAssociation,
                         storedAssociations

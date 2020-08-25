@@ -9,7 +9,7 @@
 			"name": "Single",
 			"item": [
 				{
-					"name": "Create TransferEntity",
+					"name": "Create TransferEntity_A",
 					"event": [
 						{
 							"listen": "test",
@@ -20,7 +20,7 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"pm.collectionVariables.set(\"transferentity\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"transferentity_a\", pm.response.json().__identifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -40,7 +40,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/AccessPoint/accessToTransferEntity/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/AccessPoint/accessToTransferEntity_A/create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -50,7 +50,7 @@
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
 								"AccessPoint",
-								"accessToTransferEntity",
+								"accessToTransferEntity_A",
 								"create"
 							]
 						}
@@ -84,11 +84,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{transferentity}}"
+								"value": "{{transferentity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_B/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -97,8 +97,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1",
+								"TransferEntity_A",
+								"transferEntity_B",
 								"get"
 							]
 						}
@@ -106,7 +106,7 @@
 					"response": []
 				},
 				{
-					"name": "Create TransferEntity1 through TransferEntity relation",
+					"name": "Create TransferEntity_B through TransferEntity_A relation",
 					"event": [
 						{
 							"listen": "prerequest",
@@ -128,7 +128,7 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"pm.collectionVariables.set(\"transferentity1\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"transferentity_b\", pm.response.json().__identifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -140,7 +140,7 @@
 						"header": [
 							{
 								"key": "__identifier",
-								"value": "{{transferentity}}",
+								"value": "{{transferentity_a}}",
 								"type": "text"
 							}
 						],
@@ -154,7 +154,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_B/create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -163,8 +163,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1",
+								"TransferEntity_A",
+								"transferEntity_B",
 								"create"
 							]
 						}
@@ -185,11 +185,11 @@
 									"",
 									"var jsonData = pm.response.json();",
 									"",
-									"pm.test(\"TransferEntity1 is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity1\"));",
+									"pm.test(\"TransferEntity_B is present\", function () {",
+									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b\"));",
 									"});",
 									"",
-									"pm.test(\"TransferEntity1's attribute is valid\", function () {",
+									"pm.test(\"TransferEntity_B's attribute is valid\", function () {",
 									"    pm.expect(jsonData.number).to.eql(pm.collectionVariables.get(\"testAttribute\"));",
 									"});",
 									""
@@ -204,11 +204,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{transferentity}}"
+								"value": "{{transferentity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_B/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -217,8 +217,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1",
+								"TransferEntity_A",
+								"transferEntity_B",
 								"get"
 							]
 						}
@@ -226,7 +226,7 @@
 					"response": []
 				},
 				{
-					"name": "Update TransferEntity1 through TransferEntity relation",
+					"name": "Update TransferEntity_B through TransferEntity_A relation",
 					"event": [
 						{
 							"listen": "prerequest",
@@ -259,12 +259,12 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{transferentity}}"
+								"value": "{{transferentity_a}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity1}}\",\n    \"number\": {{testAttribute1}}\n}",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity_b}}\",\n    \"number\": {{testAttribute1}}\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -272,7 +272,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1/update",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_B/update",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -281,8 +281,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1",
+								"TransferEntity_A",
+								"transferEntity_B",
 								"update"
 							]
 						}
@@ -316,11 +316,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{transferentity}}"
+								"value": "{{transferentity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_B/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -329,8 +329,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1",
+								"TransferEntity_A",
+								"transferEntity_B",
 								"get"
 							]
 						}
@@ -338,7 +338,7 @@
 					"response": []
 				},
 				{
-					"name": "Update TransferEntity1",
+					"name": "Update TransferEntity_B",
 					"event": [
 						{
 							"listen": "test",
@@ -369,7 +369,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity1}}\",\n    \"number\" : {{testAttribute2}}\n}",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity_b}}\",\n    \"number\" : {{testAttribute2}}\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -377,7 +377,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/AccessPoint/accessToTransferEntity1/update",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/AccessPoint/accessToTransferEntity_B/update",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -387,7 +387,7 @@
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
 								"AccessPoint",
-								"accessToTransferEntity1",
+								"accessToTransferEntity_B",
 								"update"
 							]
 						}
@@ -408,11 +408,11 @@
 									"",
 									"var jsonData = pm.response.json();",
 									"",
-									"pm.test(\"TransferEntity1 is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity1\"));",
+									"pm.test(\"TransferEntity_B is present\", function () {",
+									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b\"));",
 									"});",
 									"",
-									"pm.test(\"TransferEntity1's attribute is valid\", function () {",
+									"pm.test(\"TransferEntity_B's attribute is valid\", function () {",
 									"    pm.expect(jsonData.number).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
 									"});",
 									""
@@ -427,11 +427,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{transferentity}}"
+								"value": "{{transferentity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_B/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -440,8 +440,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1",
+								"TransferEntity_A",
+								"transferEntity_B",
 								"get"
 							]
 						}
@@ -449,7 +449,7 @@
 					"response": []
 				},
 				{
-					"name": "Delete TransferEntity1 through TransferEntity relation",
+					"name": "Delete TransferEntity_B through TransferEntity_A relation",
 					"event": [
 						{
 							"listen": "prerequest",
@@ -481,12 +481,12 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{transferentity}}"
+								"value": "{{transferentity_a}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity1}}\"\n}",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity_b}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -494,7 +494,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1/delete",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_B/delete",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -503,8 +503,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1",
+								"TransferEntity_A",
+								"transferEntity_B",
 								"delete"
 							]
 						}
@@ -538,11 +538,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{transferentity}}"
+								"value": "{{transferentity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_B/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -551,8 +551,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1",
+								"TransferEntity_A",
+								"transferEntity_B",
 								"get"
 							]
 						}
@@ -591,12 +591,12 @@
 						"header": [
 							{
 								"key": "__identifier",
-								"value": "{{transferentity}}",
+								"value": "{{transferentity_a}}",
 								"type": "text"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1s/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_Bs/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -605,8 +605,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1s",
+								"TransferEntity_A",
+								"transferEntity_Bs",
 								"get"
 							]
 						}
@@ -614,7 +614,7 @@
 					"response": []
 				},
 				{
-					"name": "Create TransferEntity1_1 through TransferEntity relation",
+					"name": "Create TransferEntity_B_1 through TransferEntity_A relation",
 					"event": [
 						{
 							"listen": "test",
@@ -625,7 +625,7 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"pm.collectionVariables.set(\"transferentity1_1\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"transferentity_b_1\", pm.response.json().__identifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -649,7 +649,7 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{transferentity}}"
+								"value": "{{transferentity_a}}"
 							}
 						],
 						"body": {
@@ -662,7 +662,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1s/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_Bs/create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -671,8 +671,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1s",
+								"TransferEntity_A",
+								"transferEntity_Bs",
 								"create"
 							]
 						}
@@ -680,7 +680,7 @@
 					"response": []
 				},
 				{
-					"name": "Create TransferEntity1_2 through TransferEntity relation",
+					"name": "Create TransferEntity_B_2 through TransferEntity_A relation",
 					"event": [
 						{
 							"listen": "test",
@@ -691,7 +691,7 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"pm.collectionVariables.set(\"transferentity1_2\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"transferentity_b_2\", pm.response.json().__identifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -715,7 +715,7 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{transferentity}}"
+								"value": "{{transferentity_a}}"
 							}
 						],
 						"body": {
@@ -728,7 +728,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1s/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_Bs/create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -737,8 +737,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1s",
+								"TransferEntity_A",
+								"transferEntity_Bs",
 								"create"
 							]
 						}
@@ -763,22 +763,22 @@
 									"    pm.expect(jsonData).to.have.lengthOf(2);",
 									"});",
 									"",
-									"var i_1 = jsonData[0].__identifier == pm.collectionVariables.get(\"transferentity1_1\") ? 0 : 1;",
+									"var i_1 = jsonData[0].__identifier == pm.collectionVariables.get(\"transferentity_b_1\") ? 0 : 1;",
 									"var i_2 = i_1 == 0 ? 1 : 0;",
 									"",
-									"pm.test(\"TransferEntity1_1 is present\", function () {",
-									"    pm.expect(jsonData[i_1].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_1\"));",
+									"pm.test(\"TransferEntity_B_1 is present\", function () {",
+									"    pm.expect(jsonData[i_1].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
 									"});",
 									"",
-									"pm.test(\"TransferEntity1_2 is present\", function () {",
-									"    pm.expect(jsonData[i_2].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_2\"));",
+									"pm.test(\"TransferEntity_B_2 is present\", function () {",
+									"    pm.expect(jsonData[i_2].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_2\"));",
 									"});",
 									"",
-									"pm.test(\"TransferEntity1_1's attribute is valid\", function () {",
+									"pm.test(\"TransferEntity_B_1's attribute is valid\", function () {",
 									"    pm.expect(jsonData[i_1].number).to.eql(pm.collectionVariables.get(\"testAttribute\"));",
 									"});",
 									"",
-									"pm.test(\"TransferEntity1_2's attribute is valid\", function () {",
+									"pm.test(\"TransferEntity_B_2's attribute is valid\", function () {",
 									"    pm.expect(jsonData[i_2].number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
 									"});",
 									""
@@ -792,12 +792,12 @@
 						"header": [
 							{
 								"key": "__identifier",
-								"value": "{{transferentity}}",
+								"value": "{{transferentity_a}}",
 								"type": "text"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1s/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_Bs/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -806,8 +806,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1s",
+								"TransferEntity_A",
+								"transferEntity_Bs",
 								"get"
 							]
 						}
@@ -815,7 +815,7 @@
 					"response": []
 				},
 				{
-					"name": "Update TransferEntity1_1 through TransferEntity relation",
+					"name": "Update TransferEntity_B_1 through TransferEntity_A relation",
 					"event": [
 						{
 							"listen": "test",
@@ -848,12 +848,12 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{transferentity}}"
+								"value": "{{transferentity_a}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity1_1}}\",\n    \"number\" : {{testAttribute2}}\n}",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity_b_1}}\",\n    \"number\" : {{testAttribute2}}\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -861,7 +861,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1s/update",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_Bs/update",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -870,8 +870,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1s",
+								"TransferEntity_A",
+								"transferEntity_Bs",
 								"update"
 							]
 						}
@@ -896,11 +896,11 @@
 									"    pm.expect(jsonData).to.have.lengthOf(1);",
 									"});",
 									"",
-									"pm.test(\"TransferEntity1_2 is present\", function () {",
-									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_2\"));",
+									"pm.test(\"TransferEntity_B_2 is present\", function () {",
+									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_2\"));",
 									"});",
 									"",
-									"pm.test(\"TransferEntity1_2's attribute is valid\", function () {",
+									"pm.test(\"TransferEntity_B_2's attribute is valid\", function () {",
 									"    pm.expect(jsonData[0].number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
 									"});",
 									""
@@ -914,12 +914,12 @@
 						"header": [
 							{
 								"key": "__identifier",
-								"value": "{{transferentity}}",
+								"value": "{{transferentity_a}}",
 								"type": "text"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1s/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_Bs/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -928,8 +928,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1s",
+								"TransferEntity_A",
+								"transferEntity_Bs",
 								"get"
 							]
 						}
@@ -937,7 +937,7 @@
 					"response": []
 				},
 				{
-					"name": "Update TransferEntity1_1",
+					"name": "Update TransferEntity_B_1",
 					"event": [
 						{
 							"listen": "test",
@@ -969,7 +969,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity1_1}}\",\n    \"number\" : {{testAttribute3}}\n}",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity_b_1}}\",\n    \"number\" : {{testAttribute3}}\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -977,7 +977,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/AccessPoint/accessToTransferEntity1/update",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/AccessPoint/accessToTransferEntity_B/update",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -987,7 +987,7 @@
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
 								"AccessPoint",
-								"accessToTransferEntity1",
+								"accessToTransferEntity_B",
 								"update"
 							]
 						}
@@ -1012,22 +1012,22 @@
 									"    pm.expect(jsonData).to.have.lengthOf(2);",
 									"});",
 									"",
-									"var i_1 = jsonData[0].__identifier == pm.collectionVariables.get(\"transferentity1_1\") ? 0 : 1;",
+									"var i_1 = jsonData[0].__identifier == pm.collectionVariables.get(\"transferentity_b_1\") ? 0 : 1;",
 									"var i_2 = i_1 == 0 ? 1 : 0;",
 									"",
-									"pm.test(\"TransferEntity1_1 is present\", function () {",
-									"    pm.expect(jsonData[i_1].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_1\"));",
+									"pm.test(\"TransferEntity_B_1 is present\", function () {",
+									"    pm.expect(jsonData[i_1].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
 									"});",
 									"",
-									"pm.test(\"TransferEntity1_2 is present\", function () {",
-									"    pm.expect(jsonData[i_2].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_2\"));",
+									"pm.test(\"TransferEntity_B_2 is present\", function () {",
+									"    pm.expect(jsonData[i_2].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_2\"));",
 									"});",
 									"",
-									"pm.test(\"TransferEntity1_1's attribute is valid\", function () {",
+									"pm.test(\"TransferEntity_B_1's attribute is valid\", function () {",
 									"    pm.expect(jsonData[i_1].number).to.eql(pm.collectionVariables.get(\"testAttribute3\"));",
 									"});",
 									"",
-									"pm.test(\"TransferEntity1_2's attribute is valid\", function () {",
+									"pm.test(\"TransferEntity_B_2's attribute is valid\", function () {",
 									"    pm.expect(jsonData[i_2].number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
 									"});",
 									""
@@ -1042,11 +1042,11 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{transferentity}}"
+								"value": "{{transferentity_a}}"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1s/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_Bs/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1055,8 +1055,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1s",
+								"TransferEntity_A",
+								"transferEntity_Bs",
 								"get"
 							]
 						}
@@ -1064,7 +1064,7 @@
 					"response": []
 				},
 				{
-					"name": "Delete TransferEntity1_1 through TransferEntity relation",
+					"name": "Delete TransferEntity_B_1 through TransferEntity_A relation",
 					"event": [
 						{
 							"listen": "test",
@@ -1096,12 +1096,12 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{transferentity}}"
+								"value": "{{transferentity_a}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity1_1}}\"\n}",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity_b_1}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1109,7 +1109,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1s/delete",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_Bs/delete",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1118,8 +1118,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1s",
+								"TransferEntity_A",
+								"transferEntity_Bs",
 								"delete"
 							]
 						}
@@ -1144,11 +1144,11 @@
 									"    pm.expect(jsonData).to.have.lengthOf(1);",
 									"});",
 									"",
-									"pm.test(\"TransferEntity1_2 is present\", function () {",
-									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity1_2\"));",
+									"pm.test(\"TransferEntity_B_2 is present\", function () {",
+									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_2\"));",
 									"});",
 									"",
-									"pm.test(\"TransferEntity1_2's attribute is valid\", function () {",
+									"pm.test(\"TransferEntity_B_2's attribute is valid\", function () {",
 									"    pm.expect(jsonData[0].number).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
 									"});",
 									""
@@ -1162,12 +1162,12 @@
 						"header": [
 							{
 								"key": "__identifier",
-								"value": "{{transferentity}}",
+								"value": "{{transferentity_a}}",
 								"type": "text"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1s/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_Bs/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1176,8 +1176,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1s",
+								"TransferEntity_A",
+								"transferEntity_Bs",
 								"get"
 							]
 						}
@@ -1185,7 +1185,7 @@
 					"response": []
 				},
 				{
-					"name": "Delete TransferEntity1_2 through TransferEntity relation",
+					"name": "Delete TransferEntity_B_2 through TransferEntity_A relation",
 					"event": [
 						{
 							"listen": "test",
@@ -1217,12 +1217,12 @@
 							{
 								"key": "__identifier",
 								"type": "text",
-								"value": "{{transferentity}}"
+								"value": "{{transferentity_a}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity1_2}}\"\n}",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity_b_2}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1230,7 +1230,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1s/delete",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_Bs/delete",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1239,8 +1239,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1s",
+								"TransferEntity_A",
+								"transferEntity_Bs",
 								"delete"
 							]
 						}
@@ -1273,12 +1273,12 @@
 						"header": [
 							{
 								"key": "__identifier",
-								"value": "{{transferentity}}",
+								"value": "{{transferentity_a}}",
 								"type": "text"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity/transferEntity1s/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/TransferEntity_A/transferEntity_Bs/get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1287,8 +1287,8 @@
 							"path": [
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
-								"TransferEntity",
-								"transferEntity1s",
+								"TransferEntity_A",
+								"transferEntity_Bs",
 								"get"
 							]
 						}
@@ -1296,7 +1296,7 @@
 					"response": []
 				},
 				{
-					"name": "Delete TransferEntity",
+					"name": "Delete TransferEntity_A",
 					"event": [
 						{
 							"listen": "test",
@@ -1317,7 +1317,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity}}\"\n}",
+							"raw": "{\n    \"__identifier\" : \"{{transferentity_a}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1325,7 +1325,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/AccessPoint/accessToTransferEntity/delete",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mDerivedAggregation/AccessPoint/accessToTransferEntity_A/delete",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1335,7 +1335,7 @@
 								"api",
 								"CRUD_Object_Relation_m2mDerivedAggregation",
 								"AccessPoint",
-								"accessToTransferEntity",
+								"accessToTransferEntity_A",
 								"delete"
 							]
 						}
@@ -1349,7 +1349,7 @@
 	"variable": [
 		{
 			"id": "570db147-21b1-451d-9c69-8f7b43c3b2b4",
-			"key": "transferentity",
+			"key": "transferentity_a",
 			"value": ""
 		},
 		{
@@ -1359,7 +1359,7 @@
 		},
 		{
 			"id": "3b39c9de-0ab1-4643-b167-7c0bbcdfbc0a",
-			"key": "transferentity1",
+			"key": "transferentity_b",
 			"value": ""
 		},
 		{
