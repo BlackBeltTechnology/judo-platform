@@ -33,7 +33,6 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
     public void testCRUDObjectRelationBidirectionale2eStored() {
         // TODO test cascade delete
         // TODO replace thorugh -> through in collection
-        // TODO replace entit_ -> entity_ in collection
         final String MODEL_NAME = "CRUD_Object_Relation_bidirectional_e2eStored";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
@@ -181,14 +180,14 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
     }
 
     @AllArgsConstructor
-    private static class Cardinality {
-        private final int lower;
-        private final int upper;
+    protected static class Cardinality {
+        protected final int lower;
+        protected final int upper;
     }
 
     private void addBidirectionalVariation(final EntityType entity1, final EntityType entity2,
-                                           final Cardinality fromCardinality,
-                                           final Cardinality toCardinality) {
+                                           final Cardinality cardinality1,
+                                           final Cardinality cardinality2) {
         entity1.getAttributes().add(DataMemberBuilder.create()
                 .withName("number")
                 .withRequired(true)
@@ -209,8 +208,8 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
                 .withCreateable(true)
                 .withUpdateable(true)
                 .withDeleteable(true)
-                .withLower(fromCardinality.lower)
-                .withUpper(fromCardinality.upper)
+                .withLower(cardinality1.lower)
+                .withUpper(cardinality1.upper)
                 .withMemberType(STORED)
                 .withRelationKind(ASSOCIATION)
                 .build();
@@ -221,8 +220,8 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
                 .withCreateable(true)
                 .withUpdateable(true)
                 .withDeleteable(true)
-                .withLower(toCardinality.lower)
-                .withUpper(toCardinality.upper)
+                .withLower(cardinality2.lower)
+                .withUpper(cardinality2.upper)
                 .withMemberType(STORED)
                 .withRelationKind(ASSOCIATION)
                 .withPartner(toEntity1)

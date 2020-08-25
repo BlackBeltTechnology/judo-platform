@@ -15,7 +15,7 @@ else
 fi
 
 ./karaf.sh -s
-sleep 2
+sleep 3
 for i in $(ps | egrep "(karaf|java)" | cut -d' ' -f2); do
     kill $i
 done
@@ -41,7 +41,7 @@ if [[ $SUCCESS -eq 1 ]] ; then
         ./judo-platform-karaf-offline/bin/start clean debug)
 
     ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
-    MAX_TRIES=$(($(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 45 / RETRY_INTERVAL))
+    MAX_TRIES=$(($(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 60 / RETRY_INTERVAL))
 
     clear
     echo "##    ##    ##       ########  ######## ########  ##        #######  ##    ##       ##    ##    ##"

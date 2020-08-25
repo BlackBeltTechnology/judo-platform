@@ -24,6 +24,9 @@ import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveA
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
+    // TODO test all relations with lower cardinality 1, too
+    // TODO improve collection relations' operations testing (ex.: bidirectional association)
+    // T O D O check when using code snippet and presence of an entity is tested, index is checked instead if "indexth" element
     String ACCESS_POINT = "AccessPoint";
     String TARGET_TEST_CLASSES = "target/test-classes";
     StringType String = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
