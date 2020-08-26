@@ -27,7 +27,6 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Inheritance_mixin")
     public void testCRUDObjectInheritanceMixin() {
-        // TODO workaround unmapped to -> mapped to to be able to use derived attribute
         final String MODEL_NAME = "CRUD_Object_Inheritance_mixin";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(String, Integer));
@@ -80,7 +79,8 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
         entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
 
-        //transferObjectA.setMapping(MappingBuilder.create().withTarget(entityB).build());
+        // FIXME This is a workaround -> basically transferObjectA should be unmapped to
+        transferObjectA.setMapping(MappingBuilder.create().withTarget(entityB).build());
 
         /////////////////////////////////////////
         // TRANSFER_ENTITY_B ////////////////////
@@ -88,26 +88,6 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                 .withName("Transfer" + entityB.getName())
                 .withMapping(MappingBuilder.create().withTarget(entityB).build())
                 .withGeneralizations(GeneralizationBuilder.create().withTarget(transferObjectA).build())
-                /* FIXME
-                    a)
-                        If this relation feature is included in model element, exception is caused because the name of
-                        the relation is the same as the inherited relation. Which means inheriting the relation is
-                        successful indeed, but operations to navigate through the relation is not generated in rest api.
-                    b)
-                        When creating an instance of TransferEntity_B, derivedAttribute is visible in the example model,
-                        but when reading the instances it isn't listed in the attributes
-                */
-//                .withRelations(OneWayRelationMemberBuilder.create()
-//                        .withName(camelCase(entityC.getName()))
-//                        .withTarget(entityC)
-//                        //.withInherited(InheritedRelationFeatureReferenceBuilder.create().build())
-//                        .withLower(0)
-//                        .withUpper(-1)
-//                        .withCreateable(true)
-//                        .withMemberType(DERIVED)
-//                        .withRelationKind(ASSOCIATION)
-//                        .withGetterExpression(MODEL_NAME + "::" + entityC.getName())
-//                        .build())
                 .build();
         namespaceElements.add(transferEntityB);
 
