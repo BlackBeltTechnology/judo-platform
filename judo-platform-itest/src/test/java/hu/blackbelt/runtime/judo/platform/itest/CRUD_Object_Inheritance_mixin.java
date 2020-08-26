@@ -27,6 +27,7 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Inheritance_mixin")
     public void testCRUDObjectInheritanceMixin() {
+        // TODO workaround unmapped to -> mapped to to be able to use derived attribute
         final String MODEL_NAME = "CRUD_Object_Inheritance_mixin";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(String, Integer));
@@ -78,6 +79,8 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                 .build();
         entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
+
+        //transferObjectA.setMapping(MappingBuilder.create().withTarget(entityB).build());
 
         /////////////////////////////////////////
         // TRANSFER_ENTITY_B ////////////////////
