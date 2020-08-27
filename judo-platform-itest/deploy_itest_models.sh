@@ -43,6 +43,7 @@ if [[ $SUCCESS -eq 1 ]] ; then
     export KARAF_BASE=$KARAF_DIR; \
     cd $RUN_DIR &&
         tar xvvzf $CURR_DIR/../judo-platform-karaf-offline/target/judo-platform-karaf-offline-${VERSION_NUMBER}.tar.gz &&
+#        echo -e "\nlog4j2.logger.dao.name = hu.blackbelt.judo.services.dao.rdbms\nlog4j2.logger.dao.level = TRACE\n" >> ./judo-platform-karaf-offline-${VERSION_NUMBER}/etc/org.ops4j.pax.logging.cfg && \echo -e "\nlog4j2.logger.dao.name = hu.blackbelt.judo.services.dao.rdbms\nlog4j2.logger.dao.level = TRACE\n" >> ./judo-platform-karaf-offline-${VERSION_NUMBER}/etc/org.ops4j.pax.logging.cfg && \
         ./judo-platform-karaf-offline-${VERSION_NUMBER}/bin/karaf run clean debug)
 else
     cat itest_build.log

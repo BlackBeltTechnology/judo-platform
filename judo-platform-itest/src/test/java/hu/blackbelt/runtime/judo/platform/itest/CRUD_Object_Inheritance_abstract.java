@@ -55,7 +55,6 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
                                 .build(),
                         DataMemberBuilder.create()
                                 .withName("absDerivedAttr")
-                                .withRequired(true)
                                 .withMemberType(DERIVED)
                                 .withDataType(String)
                                 .withGetterExpression("self.absStoredAttr")
@@ -117,7 +116,7 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
                         OperationBuilder.create()
                                 .withName("absReturnInput")
                                 .withBinding("absReturnInput")
-                                .withStateful(true)
+                                .withStateful(false)
                                 .withCustomImplementation(false)
                                 .withOperationType(INSTANCE)
                                 .withInput(ParameterBuilder.create()
