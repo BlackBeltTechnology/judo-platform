@@ -319,7 +319,6 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
 
         transferEntity1.getRelations().add(toTransferEntity2);
         transferEntity2.getRelations().add(toTransferEntity1);
-
     }
 
 }

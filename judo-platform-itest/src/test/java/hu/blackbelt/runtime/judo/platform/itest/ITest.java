@@ -29,7 +29,6 @@ public interface ITest {
     // TODO use new linear search algorithm in postman tests
     // TODO rename requests: CRUD sth through [ENTITY_NAME] relation -> CRUD sth through [RELATION NAME] relation
     // TODO test mapping filter
-    // T O D O check when using code snippet and presence of an entity is tested, index is checked instead if "indexth" element
     String ACCESS_POINT = "AccessPoint";
     String TARGET_TEST_CLASSES = "target/test-classes";
     StringType String = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
