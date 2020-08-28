@@ -7,6 +7,12 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
+import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.NumericTypeBuilder;
@@ -17,18 +23,24 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.calculateEsmValidationScriptURI;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.validateEsm;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveArgumentsBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
+import static java.util.Arrays.asList;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
-    // TODO test all relations with lower cardinality 1, too
+    // IN PROGRESS TODO test all relations with lower cardinality 1, too
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
-    // TODO use new linear search algorithm in postman tests
     // TODO rename requests: CRUD sth through [ENTITY_NAME] relation -> CRUD sth through [RELATION NAME] relation
     // TODO test mapping filter
+    // TODO use new createAccessTo method in model builders
     String ACCESS_POINT = "AccessPoint";
     String TARGET_TEST_CLASSES = "target/test-classes";
     StringType String = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
@@ -60,6 +72,35 @@ public interface ITest {
 
     static String toLowerFirst(final String s) {
         return s.substring(0, 1).toLowerCase() + s.substring(1);
+    }
+
+    static EntityType createEntityWithStringAttribute(final String name) {
+        return EntityTypeBuilder.create()
+                .withName(name)
+                .withAttributes(DataMemberBuilder.create()
+                        .withName("stringAttr")
+                        .withDataType(String)
+                        .withRequired(true)
+                        .withMemberType(STORED)
+                        .build())
+                .build();
+    }
+
+    enum Crud {CREATE, UPDATE, DELETE}
+
+    static OneWayRelationMember createAccessTo(final String MODEL_NAME, final TransferObjectType target, final Crud... crud) {
+        return OneWayRelationMemberBuilder.create()
+                .withName("accessTo" + target.getName())
+                .withTarget(target)
+                .withLower(0)
+                .withUpper(-1)
+                .withCreateable(asList(crud).contains(CREATE))
+                .withUpdateable(asList(crud).contains(UPDATE))
+                .withDeleteable(asList(crud).contains(DELETE))
+                .withMemberType(DERIVED)
+                .withRelationKind(AGGREGATION)
+                .withGetterExpression(MODEL_NAME + "::" + target.getMapping().getTarget().getName())
+                .build();
     }
 
 }

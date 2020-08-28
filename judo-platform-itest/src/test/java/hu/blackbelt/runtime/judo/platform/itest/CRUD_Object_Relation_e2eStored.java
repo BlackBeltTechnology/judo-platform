@@ -2,9 +2,11 @@ package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import hu.blackbelt.judo.meta.esm.structure.*;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -15,10 +17,12 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
+
+import java.lang.String;
 
 @Slf4j
 public class CRUD_Object_Relation_e2eStored implements ITest {
@@ -30,80 +34,55 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
 
-        final EntityType entityB = EntityTypeBuilder.create()
-                .withName("Entity_B")
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("storedAttribute")
-                        .withDataType(String)
-                        .withRequired(true)
-                        .withMemberType(STORED)
-                        .build())
-                .build();
+        final EntityType entityA = createEntityWithStringAttribute("Entity_A");
+        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
+        namespaceElements.add(entityA);
+
+        final EntityType entityB = createEntityWithStringAttribute("Entity_B");
         entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
 
-        final EntityType entityA = EntityTypeBuilder.create()
-                .withName("Entity_A")
+        final EntityType entityC = createEntityWithStringAttribute("Entity_C");
+        entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
+        namespaceElements.add(entityC);
+
+        final EntityType entityBase = EntityTypeBuilder.create()
+                .withName("Entity_Base")
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName(toLowerFirst(entityB.getName()))
-                                .withTarget(entityB)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withRelationKind(ASSOCIATION)
-                                .withMemberType(STORED)
-                                .withLower(0)
-                                .withUpper(1)
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName(toLowerFirst(entityB.getName()) + "s")
-                                .withTarget(entityB)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withRelationKind(ASSOCIATION)
-                                .withMemberType(STORED)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .build()
+                        createStoredAssociationTo(entityA, 0, 1),
+                        createStoredAssociationTo(entityB, 1, 1),
+                        createStoredAssociationTo(entityC, 0, -1)
                 ))
                 .build();
-        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
-        namespaceElements.add(entityA);
+        entityBase.setMapping(MappingBuilder.create().withTarget(entityBase).build());
+        namespaceElements.add(entityBase);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityA.getName())
-                                .withTarget(entityA)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityA.getName())
-                                .withLower(0)
-                                .withUpper(-1)
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityB.getName())
-                                .withTarget(entityB)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityB.getName())
-                                .withLower(0)
-                                .withUpper(-1)
-                                .build()
+                        createAccessTo(MODEL_NAME, entityBase, CREATE, UPDATE),
+                        createAccessTo(MODEL_NAME, entityA, CREATE),
+                        createAccessTo(MODEL_NAME, entityB, CREATE),
+                        createAccessTo(MODEL_NAME, entityC, CREATE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);
-
         build(MODEL_NAME, namespaceElements, log);
     }
+
+    private static OneWayRelationMember createStoredAssociationTo(final EntityType target, int lower, int upper) {
+        return OneWayRelationMemberBuilder.create()
+                .withName(toLowerFirst(target.getName()))
+                .withTarget(target)
+                .withLower(lower)
+                .withUpper(upper)
+                .withCreateable(true)
+                .withUpdateable(true)
+                .withDeleteable(true)
+                .withRelationKind(ASSOCIATION)
+                .withMemberType(STORED)
+                .build();
+    }
+
 }

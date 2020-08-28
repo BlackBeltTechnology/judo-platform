@@ -26,6 +26,7 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_m2mDerived")
     public void testCRUDObjectRelationm2mDerived() {
+        // TODO: [1..1] and [1..*] refactor
         final String MODEL_NAME = "CRUD_Object_Relation_m2mDerived";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));

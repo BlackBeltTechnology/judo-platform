@@ -26,6 +26,7 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_e2eComposition")
     public void testCRUDObjectRelatione2eComposition() {
+        // TODO: [1..1] and [1..*] refactor
         final String MODEL_NAME = "CRUD_Object_Relation_e2eComposition";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));

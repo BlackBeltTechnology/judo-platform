@@ -25,6 +25,7 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_e2eDerived")
     public void testCRUDObjectRelatione2eDerived() {
+        // TODO: [1..1] and [1..*] refactor
         final String MODEL_NAME = "CRUD_Object_Relation_e2eDerived";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
