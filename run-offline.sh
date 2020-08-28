@@ -11,6 +11,7 @@ mkdir $KARAF_DIR/deploy
 
 cp -R $CURR_DIR/judo-platform-karaf-offline/target/assembly/etc/ $CURR_DIR/.karaf/
 cp -R $CURR_DIR/judo-platform-karaf-offline/target/assembly/etc/ $CURR_DIR/.karaf/etc
+cp -R $CURR_DIR/override/etc $CURR_DIR/.karaf/
 cp -R $CURR_DIR/override/etc $CURR_DIR/.karaf/etc
 
 RUN_DIR=/tmp/.karaf
