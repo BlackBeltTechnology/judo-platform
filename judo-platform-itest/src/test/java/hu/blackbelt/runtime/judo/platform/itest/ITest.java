@@ -28,6 +28,7 @@ public interface ITest {
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
     // TODO use new linear search algorithm in postman tests
     // TODO rename requests: CRUD sth through [ENTITY_NAME] relation -> CRUD sth through [RELATION NAME] relation
+    // TODO test mapping filter
     // T O D O check when using code snippet and presence of an entity is tested, index is checked instead if "indexth" element
     String ACCESS_POINT = "AccessPoint";
     String TARGET_TEST_CLASSES = "target/test-classes";
@@ -58,8 +59,7 @@ public interface ITest {
         }
     }
 
-    // TODO improve
-    static String camelCase(final String s) {
+    static String toLowerFirst(final String s) {
         return s.substring(0, 1).toLowerCase() + s.substring(1);
     }
 

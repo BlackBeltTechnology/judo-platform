@@ -21,7 +21,7 @@ import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder.create;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -203,7 +203,7 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
                 .build());
 
         final TwoWayRelationMember toEntity1 = TwoWayRelationMemberBuilder.create()
-                .withName(camelCase(entity1.getName()))
+                .withName(toLowerFirst(entity1.getName()))
                 .withTarget(entity1)
                 .withCreateable(true)
                 .withUpdateable(true)
@@ -215,7 +215,7 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
                 .build();
 
         final TwoWayRelationMember toEntity2 = TwoWayRelationMemberBuilder.create()
-                .withName(camelCase(entity2.getName()))
+                .withName(toLowerFirst(entity2.getName()))
                 .withTarget(entity2)
                 .withCreateable(true)
                 .withUpdateable(true)

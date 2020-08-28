@@ -20,7 +20,7 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -64,7 +64,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
                                 .build()
                 ))
                 .withRelations(OneWayRelationMemberBuilder.create()
-                        .withName(camelCase(entityD.getName()))
+                        .withName(toLowerFirst(entityD.getName()))
                         .withTarget(entityD)
                         .withLower(0)
                         .withUpper(-1)
@@ -82,7 +82,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
                                 .withBody("this.parent1Attr = \"empty\"")
                                 .build(),
                         OperationBuilder.create()
-                                .withName(camelCase(entityD.getName()) + "_function")
+                                .withName(toLowerFirst(entityD.getName()) + "_function")
                                 .withBinding("")
                                 .withStateful(true)
                                 .withCustomImplementation(false)
@@ -133,7 +133,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
                                 .build()
                 ))
                 .withRelations(OneWayRelationMemberBuilder.create()
-                        .withName(camelCase(entityE.getName()))
+                        .withName(toLowerFirst(entityE.getName()))
                         .withTarget(entityE)
                         .withLower(0)
                         .withUpper(-1)
@@ -151,7 +151,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
                                 .withBody("this.parent2Attr = \"empty\"")
                                 .build(),
                         OperationBuilder.create()
-                                .withName(camelCase(entityE.getName()) + "_function")
+                                .withName(toLowerFirst(entityE.getName()) + "_function")
                                 .withBinding("")
                                 .withStateful(true)
                                 .withCustomImplementation(false)

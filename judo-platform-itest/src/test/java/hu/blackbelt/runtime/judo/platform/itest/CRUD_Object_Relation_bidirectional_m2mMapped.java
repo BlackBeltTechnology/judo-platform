@@ -18,7 +18,7 @@ import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder.create;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -247,7 +247,7 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
         entity2.getAttributes().add(entity2number);
 
         final TwoWayRelationMember toEntity1 = TwoWayRelationMemberBuilder.create()
-                .withName(camelCase(entity1.getName()))
+                .withName(toLowerFirst(entity1.getName()))
                 .withTarget(entity1)
                 .withCreateable(true)
                 .withUpdateable(true)
@@ -259,7 +259,7 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
                 .build();
 
         final TwoWayRelationMember toEntity2 = TwoWayRelationMemberBuilder.create()
-                .withName(camelCase(entity2.getName()))
+                .withName(toLowerFirst(entity2.getName()))
                 .withTarget(entity2)
                 .withCreateable(true)
                 .withUpdateable(true)
@@ -292,7 +292,7 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
                 .build());
 
         final OneWayRelationMember toTransferEntity1 = OneWayRelationMemberBuilder.create()
-                .withName(camelCase(transferEntity1.getName()))
+                .withName(toLowerFirst(transferEntity1.getName()))
                 .withTarget(transferEntity1)
                 .withBinding(toEntity1)
                 .withCreateable(true)
@@ -305,7 +305,7 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
                 .build();
 
         final OneWayRelationMember toTransferEntity2 = OneWayRelationMemberBuilder.create()
-                .withName(camelCase(transferEntity2.getName()))
+                .withName(toLowerFirst(transferEntity2.getName()))
                 .withTarget(transferEntity2)
                 .withBinding(toEntity2)
                 .withCreateable(true)

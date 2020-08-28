@@ -20,7 +20,7 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -57,7 +57,7 @@ public class CRUD_Object_Inheritance_normal implements ITest {
                                 .build()
                 ))
                 .withRelations(OneWayRelationMemberBuilder.create()
-                        .withName(camelCase(entityB.getName()))
+                        .withName(toLowerFirst(entityB.getName()))
                         .withTarget(entityB)
                         .withLower(0)
                         .withUpper(-1)

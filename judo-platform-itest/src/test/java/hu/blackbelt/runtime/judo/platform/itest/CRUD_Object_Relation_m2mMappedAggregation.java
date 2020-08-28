@@ -17,7 +17,7 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -59,7 +59,7 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
         namespaceElements.add(entityC);
 
         final OneWayRelationMember entityBComposition = OneWayRelationMemberBuilder.create()
-                .withName(camelCase(entityB.getName()))
+                .withName(toLowerFirst(entityB.getName()))
                 .withTarget(entityB)
                 .withLower(0)
                 .withUpper(1)
@@ -71,7 +71,7 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                 .build();
 
         final OneWayRelationMember entityCComposition = OneWayRelationMemberBuilder.create()
-                .withName(camelCase(entityC.getName()) + "s")
+                .withName(toLowerFirst(entityC.getName()) + "s")
                 .withTarget(entityC)
                 .withLower(0)
                 .withUpper(-1)
@@ -119,7 +119,7 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                 .withMapping(MappingBuilder.create().withTarget(entityA).build())
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName(camelCase(transferEntityB.getName()))
+                                .withName(toLowerFirst(transferEntityB.getName()))
                                 .withTarget(transferEntityB)
                                 .withBinding(entityBComposition)
                                 .withUpper(entityBComposition.getUpper())
@@ -132,7 +132,7 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                                 .withRelationKind(AGGREGATION)
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(camelCase(transferEntityC.getName()) + "s")
+                                .withName(toLowerFirst(transferEntityC.getName()) + "s")
                                 .withTarget(transferEntityC)
                                 .withBinding(entityCComposition)
                                 .withUpper(entityCComposition.getUpper())

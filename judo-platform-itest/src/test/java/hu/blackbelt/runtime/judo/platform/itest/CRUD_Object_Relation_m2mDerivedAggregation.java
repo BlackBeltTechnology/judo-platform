@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -67,7 +67,7 @@ public class CRUD_Object_Relation_m2mDerivedAggregation implements ITest {
                 .withMapping(MappingBuilder.create().withTarget(entityA).build())
                 .withRelations(asList(
                         OneWayRelationMemberBuilder.create()
-                                .withName(camelCase(transferEntityB.getName()))
+                                .withName(toLowerFirst(transferEntityB.getName()))
                                 .withTarget(transferEntityB)
                                 .withLower(0)
                                 .withUpper(1)
@@ -81,7 +81,7 @@ public class CRUD_Object_Relation_m2mDerivedAggregation implements ITest {
                                                 "!filter(e | e.number > 5)!any()")
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(camelCase(transferEntityB.getName()) + "s")
+                                .withName(toLowerFirst(transferEntityB.getName()) + "s")
                                 .withTarget(transferEntityB)
                                 .withLower(0)
                                 .withUpper(-1)

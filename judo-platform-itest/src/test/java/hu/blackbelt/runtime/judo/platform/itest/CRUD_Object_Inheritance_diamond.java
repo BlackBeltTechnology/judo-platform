@@ -20,7 +20,7 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -63,7 +63,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                                 .build()
                 ))
                 .withRelations(OneWayRelationMemberBuilder.create()
-                        .withName(camelCase(entityE.getName()))
+                        .withName(toLowerFirst(entityE.getName()))
                         .withTarget(entityE)
                         .withCreateable(true)
                         .withLower(0)
@@ -81,7 +81,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                                 .withBody("this.grandParentAttr = \"emptyGrandParent\"")
                                 .build(),
                         OperationBuilder.create()
-                                .withName(camelCase(entityE.getName()) + "_function")
+                                .withName(toLowerFirst(entityE.getName()) + "_function")
                                 .withBinding("")
                                 .withStateful(false)
                                 .withCustomImplementation(false)
@@ -131,7 +131,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                                 .build()
                 ))
                 .withRelations(OneWayRelationMemberBuilder.create()
-                        .withName(camelCase(entityF.getName()))
+                        .withName(toLowerFirst(entityF.getName()))
                         .withTarget(entityF)
                         .withCreateable(true)
                         .withLower(0)
@@ -151,7 +151,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                                         "this.parentBAttr = \"emptyParentB\"")
                                 .build(),
                         OperationBuilder.create()
-                                .withName(camelCase(entityF.getName()) + "_function")
+                                .withName(toLowerFirst(entityF.getName()) + "_function")
                                 .withBinding("")
                                 .withStateful(false)
                                 .withCustomImplementation(false)
@@ -201,7 +201,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                                 .build()
                 ))
                 .withRelations(OneWayRelationMemberBuilder.create()
-                        .withName(camelCase(entityG.getName()))
+                        .withName(toLowerFirst(entityG.getName()))
                         .withTarget(entityG)
                         .withCreateable(true)
                         .withLower(0)
@@ -221,7 +221,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                                         "this.parentCAttr = \"emptyParentC\"")
                                 .build(),
                         OperationBuilder.create()
-                                .withName(camelCase(entityG.getName()) + "_function")
+                                .withName(toLowerFirst(entityG.getName()) + "_function")
                                 .withBinding("")
                                 .withStateful(false)
                                 .withCustomImplementation(false)

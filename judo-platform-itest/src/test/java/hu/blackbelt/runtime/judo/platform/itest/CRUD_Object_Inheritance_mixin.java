@@ -18,7 +18,7 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.camelCase;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
 import static java.util.Arrays.asList;
 
 @Slf4j
@@ -56,7 +56,7 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                         .withGetterExpression("15")
                         .build())
                 .withRelations(OneWayRelationMemberBuilder.create()
-                        .withName(camelCase(entityC.getName()))
+                        .withName(toLowerFirst(entityC.getName()))
                         .withTarget(entityC)
                         .withLower(0)
                         .withUpper(-1)
