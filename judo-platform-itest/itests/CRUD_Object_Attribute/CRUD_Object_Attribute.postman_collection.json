@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "fafa9ed8-dd47-4f88-a776-6876988181d9",
+		"_postman_id": "279e014a-1a79-4aa5-918f-86f958f8d36a",
 		"name": "CRUD_Object_Attribute",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -11,7 +11,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "52fff2b4-7cdf-4fd7-9f9f-e31980f03e79",
+						"id": "ff4aee37-e0b4-45b2-bf38-9e2d675f2f67",
 						"exec": [
 							"pm.test(\"Status code is 500\", function () {",
 							"    pm.response.to.have.status(500);",
@@ -24,7 +24,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "9226ce44-e7e3-4f2e-9cd0-243af5896b2b",
+						"id": "978bf5f1-2edb-4cc5-b81f-bfe5085a8bba",
 						"exec": [
 							""
 						],
@@ -68,7 +68,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "ab777566-e5c1-495b-b3cd-27f5e3060882",
+						"id": "c45adb2b-8ec7-40ad-a235-70225f6c1ab4",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -83,7 +83,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "0ad4bdc8-40bd-45c1-945f-0eb45fad6d5f",
+						"id": "25e3345b-1bac-45c2-b216-61e4a5e86678",
 						"exec": [
 							"pm.collectionVariables.set(\"testAttribute\", \"apple\");"
 						],
@@ -127,24 +127,24 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "a4dc3ea2-3fa7-498d-a7fd-015faeb1cf83",
+						"id": "982dee95-6a27-46cf-a4f8-6cefc516e6dd",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
 							"});",
 							"",
-							"var response = JSON.parse(responseBody)",
+							"var jsonData = pm.response.json();",
 							"",
 							"pm.test(\"There is only one entity_A\", function () {",
-							"    pm.expect(response).to.have.lengthOf(1);",
+							"    pm.expect(jsonData).to.have.lengthOf(1);",
 							"});",
 							"",
 							"pm.test(\"Test entity_A's storedAttribute are valid\", function () {",
-							"    pm.expect(response[0].storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+							"    pm.expect(jsonData[0].storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
 							"});",
 							"",
 							"pm.test(\"Test entity_A's derivedAttribute are valid\", function () {",
-							"    pm.expect(response[0].derivedAttribute).to.equal(response[0].storedAttribute);",
+							"    pm.expect(jsonData[0].derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
 							"});",
 							""
 						],
@@ -179,7 +179,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "408979b8-52c4-4506-9296-a0e3b4a7111e",
+						"id": "f3599b8f-efaf-482c-b1bd-9717472037a3",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -192,7 +192,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "861f69c3-0fc7-4d93-bdd0-650da88cd1d0",
+						"id": "4fe8f635-bb02-46e0-af18-63a6d8c724ba",
 						"exec": [
 							"pm.collectionVariables.set(\"testAttribute1\", \"pear\");"
 						],
@@ -236,24 +236,24 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c0ffe678-33d3-450d-8bb9-5ec66e8cbff8",
+						"id": "1c57938f-6c29-47d4-9a08-e186e25ed91b",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
 							"});",
 							"",
-							"var response = JSON.parse(responseBody)",
+							"var jsonData = pm.response.json();",
 							"",
 							"pm.test(\"There is only one entity_A\", function () {",
-							"    pm.expect(response).to.have.lengthOf(1);",
+							"    pm.expect(jsonData).to.have.lengthOf(1);",
 							"});",
 							"",
 							"pm.test(\"Test entity_A's storedAttribute is updated\", function () {",
-							"    pm.expect(response[0].storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
+							"    pm.expect(jsonData[0].storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
 							"});",
 							"",
 							"pm.test(\"Test entity_A's derivedAttribute is valid\", function () {",
-							"    pm.expect(response[0].derivedAttribute).to.equal(response[0].storedAttribute);",
+							"    pm.expect(jsonData[0].derivedAttribute).to.equal(jsonData[0].storedAttribute);",
 							"});",
 							""
 						],
@@ -288,7 +288,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "ef4798d6-3553-4535-b938-91d64aa41545",
+						"id": "ddc96cab-54e4-4c68-bbb6-8b34e102140d",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -301,7 +301,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "b1e7c8ea-2abf-42b5-a0c8-b8de06ef8f99",
+						"id": "edbfdb41-3071-4e5d-9d62-194b95f36ce6",
 						"exec": [
 							""
 						],
@@ -345,7 +345,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "cee11552-34de-445e-b2ad-4f9193943143",
+						"id": "85192bd2-3a3d-43ab-8167-bfb35a14e8b3",
 						"exec": [
 							"pm.test(\"Status code is 500\", function () {",
 							"    pm.response.to.have.status(500);",
@@ -358,7 +358,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "b37adfc8-42c2-4f57-9590-1547e075be6c",
+						"id": "f5b0e463-e015-4f5c-b81f-8d4c70c4daaa",
 						"exec": [
 							""
 						],
@@ -402,7 +402,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "d78ab6ec-4e9d-49cd-af78-3d0b08a33915",
+						"id": "b1eb8d9c-3f75-4892-a4ad-b0df7f409b39",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -417,7 +417,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "d44ad4b9-7b89-4394-ad06-212e7bd2c687",
+						"id": "d37684e0-5787-4ede-b3c3-e0f81ebdde2e",
 						"exec": [
 							""
 						],
@@ -461,29 +461,30 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "151d0d4f-d80f-451e-990e-55da9954317b",
+						"id": "a84841fe-c201-4be0-8240-b4f56f401245",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
 							"});",
 							"",
-							"var response = JSON.parse(responseBody)",
+							"var jsonData = pm.response.json();",
 							"",
 							"pm.test(\"There's only one transfer entity_B\", function () {",
-							"    pm.expect(response).to.have.lengthOf(1);",
+							"    pm.expect(jsonData).to.have.lengthOf(1);",
 							"});",
 							"",
 							"pm.test(\"Test entity_B's mapped_storedAttribute is valid\", function () {",
-							"    pm.expect(response[0].mapped_storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+							"    pm.expect(jsonData[0].mapped_storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
 							"});",
 							"",
 							"pm.test(\"Test entity_B's mapped_derivedAttribute is valid\", function () {",
-							"    pm.expect(response[0].mapped_derivedAttribute).to.equal(response[0].mapped_storedAttribute);",
+							"    pm.expect(jsonData[0].mapped_derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
 							"});",
 							"",
 							"pm.test(\"Test entity_B's derivedAttribute is valid\", function () {",
-							"    pm.expect(response[0].derivedAttribute).to.equal(response[0].mapped_storedAttribute);",
-							"});"
+							"    pm.expect(jsonData[0].derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+							"});",
+							""
 						],
 						"type": "text/javascript"
 					}
@@ -516,7 +517,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "6af3bdc7-37d2-4acb-9dae-4275a2caca0a",
+						"id": "5c9c406a-8ec1-46bf-aacd-232599628b56",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -529,7 +530,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "dc86fe3b-c214-4bae-8faf-b6b47f2bd55f",
+						"id": "6cfc3077-65b7-4c5f-914a-7f0587bde0b5",
 						"exec": [
 							""
 						],
@@ -568,33 +569,33 @@
 			"response": []
 		},
 		{
-			"name": "Get TransferEntity_B",
+			"name": "Get TransferEntity_Bs",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
-						"id": "6aa9d02b-1822-4e28-9c8a-a837a1fae859",
+						"id": "c2ff1c5b-aafc-44a5-a63f-daea14cfbc8a",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
 							"});",
 							"",
-							"var response = JSON.parse(responseBody)",
+							"var jsonData = pm.response.json();",
 							"",
 							"pm.test(\"There's only one transfer entity_B\", function () {",
-							"    pm.expect(response).to.have.lengthOf(1);",
+							"    pm.expect(jsonData).to.have.lengthOf(1);",
 							"});",
 							"",
-							"pm.test(\"Test entity_B's mapped_storedAttribute is updated\", function () {",
-							"    pm.expect(response[0].mapped_storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
+							"pm.test(\"Test entity_B's mapped_storedAttribute is valid\", function () {",
+							"    pm.expect(jsonData[0].mapped_storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
 							"});",
 							"",
 							"pm.test(\"Test entity_B's mapped_derivedAttribute is valid\", function () {",
-							"    pm.expect(response[0].mapped_derivedAttribute).to.equal(response[0].mapped_storedAttribute);",
+							"    pm.expect(jsonData[0].mapped_derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
 							"});",
 							"",
 							"pm.test(\"Test entity_B's derivedAttribute is valid\", function () {",
-							"    pm.expect(response[0].derivedAttribute).to.equal(response[0].mapped_storedAttribute);",
+							"    pm.expect(jsonData[0].derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
 							"});",
 							""
 						],
@@ -629,7 +630,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "9e708ccb-53e9-4084-9e18-8a01dd5c3d80",
+						"id": "967b0efb-1cad-40cf-a7c6-5395d80f8640",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -642,7 +643,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "1083c8bf-7399-448d-b40f-aa888f25c5cf",
+						"id": "ea69e216-fab5-4594-933d-08d12da64f14",
 						"exec": [
 							""
 						],

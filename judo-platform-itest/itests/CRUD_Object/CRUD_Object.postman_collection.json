@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "81229f0e-8ae0-4100-95d9-fd1fe69c0383",
+		"_postman_id": "e64e941b-252c-40a4-8569-23687271803b",
 		"name": "CRUD_Object",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -11,7 +11,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "7b01c2f3-3c9f-452b-aec4-737647a579ef",
+						"id": "73f37ddb-0db8-4ed3-b967-20a6c0c5acfa",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -53,7 +53,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "8fe95f6b-e15f-440f-b429-9097d9e5b992",
+						"id": "fe2080d1-e22e-4337-a2a2-42dd1e3aa228",
 						"exec": [
 							""
 						],
@@ -63,7 +63,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "b05eb351-3211-4995-b515-b9034e6a0808",
+						"id": "c60ccc24-be98-4727-89ca-b3328f7e51df",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -112,7 +112,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "7d6d2abb-4e20-4cfc-ad96-3ab1238436d0",
+						"id": "c67224c6-2228-4906-8714-65e6c995e4d2",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -161,7 +161,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "9075039d-baf0-4bbd-8022-f75ed298c8d5",
+						"id": "488fae09-8418-4eca-8a12-80515521abb1",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -222,7 +222,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "735d1759-eaea-423b-aabf-d1ae97000d17",
+						"id": "3c1c3352-cb23-425b-b6e8-b88c2b4c513f",
 						"exec": [
 							""
 						],
@@ -232,7 +232,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c30e3a14-df48-4995-a2ae-1f1641462ea0",
+						"id": "193b39af-e558-4f10-9548-36dea6370b68",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -274,12 +274,59 @@
 			"response": []
 		},
 		{
+			"name": "Get Entities",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "8f64a44c-7559-4d65-a120-784dbb45f145",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.test(\"Previously added entities exist\", function() {",
+							"    pm.expect(jsonData.length).to.eql(1);",
+							"})",
+							"",
+							"pm.test(\"Entity_A_2 is present\", function () {",
+							"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_a_2\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object/AccessPoint/accessToEntity_A/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object",
+						"AccessPoint",
+						"accessToEntity_A",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Delete Entity_A_2",
 			"event": [
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "4e35ffc1-e53e-4b69-b7d9-caf6321fb31d",
+						"id": "f680dbf3-c6ca-41df-8938-72b04f1aeef0",
 						"exec": [
 							""
 						],
@@ -289,7 +336,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "b619683a-4d51-4167-80cb-268eaf66e764",
+						"id": "47c08fc0-9771-4722-a8c4-fb95ca671fcf",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -336,16 +383,14 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "6832a345-53ca-4990-93df-1a52dd3497ac",
+						"id": "6658b5ba-6756-4010-ab6c-fb8335ed6ed9",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
 							"});",
 							"",
-							"var response = JSON.parse(responseBody);",
-							"",
 							"pm.test(\"All Entities deleted\", function() {",
-							"    pm.expect(response).to.have.lengthOf(0);",
+							"    pm.expect(pm.response.json().length).to.eql(0);",
 							"})",
 							""
 						],
@@ -380,7 +425,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "3d968387-7e95-4a6f-b267-e3aab6babf41",
+						"id": "9320de6e-8272-4369-b3ae-a3513a62f075",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -422,7 +467,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "44daf72d-5583-4a51-ab3f-932105072274",
+						"id": "bd5fd85c-7226-4ddf-a5c0-2f39f3633839",
 						"exec": [
 							""
 						],
@@ -432,7 +477,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "dd2dad0c-711b-46c5-9f61-c17ce94e4e9b",
+						"id": "eb258181-82c5-426b-831d-91dba087e8b4",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -481,7 +526,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "1ce76a1d-dca6-41f2-9f11-069cd5fac468",
+						"id": "c55e419d-189a-4322-a71e-875949b5a393",
 						"exec": [
 							""
 						],
@@ -491,7 +536,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "11fed1de-c7ce-441a-82ac-1084bead1e32",
+						"id": "15c01f65-c8fc-4822-a8e8-39fd5a5a7a10",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -540,7 +585,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "441d67f2-8445-4a3f-899f-72e663848fce",
+						"id": "aac78b65-47d0-44e9-ba1a-677961177c14",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -601,7 +646,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "60b5987b-0a5f-41ea-a26f-fcb5924ef5b3",
+						"id": "6c2723b3-5efa-47d7-b2f7-a42fb3c281a6",
 						"exec": [
 							""
 						],
@@ -611,7 +656,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "ef2ab218-d7c2-4ea3-bf09-3d51be734fe2",
+						"id": "b09b69d0-3b02-4b40-a153-b9ca34b0390f",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -653,12 +698,59 @@
 			"response": []
 		},
 		{
+			"name": "Get TransferEntity_Bs",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "f319ae9f-b37f-483b-b305-170f2a3efc8f",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.test(\"Previously added transferentities exist\", function() {",
+							"    pm.expect(jsonData.length).to.eql(1);",
+							"})",
+							"",
+							"pm.test(\"TransferEntity_B_2 is present\", function () {",
+							"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_2\"));",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object/AccessPoint/accessToTransferEntity_B/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object",
+						"AccessPoint",
+						"accessToTransferEntity_B",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Delete TransferEntity_B_2",
 			"event": [
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "580d6f98-48fd-4605-a9c3-dec107b768ef",
+						"id": "67a0cdc8-0520-454f-92e9-c24e66b1487d",
 						"exec": [
 							""
 						],
@@ -668,7 +760,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "4e4fdc68-8755-4ee8-ac37-4d3f553c3d98",
+						"id": "9cfb2b34-3b2f-4043-a2ce-67dc767685ec",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -715,7 +807,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "416b1d53-2d80-4548-a9ac-60928ebd2598",
+						"id": "473a309f-c673-4a6c-9c4d-d28172c72a10",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",

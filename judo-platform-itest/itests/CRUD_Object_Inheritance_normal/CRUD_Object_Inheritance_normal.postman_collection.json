@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "3f4cbd04-0aa6-48d1-9c41-4bfe68f7d722",
+		"_postman_id": "d24b9604-782b-41bc-83b1-ba03d58609c2",
 		"name": "CRUD_Object_Inheritance_normal",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -14,7 +14,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "c5b05ce7-c7c5-4384-87c6-6fbe17017437",
+								"id": "19ce9f54-06f8-436b-9abd-6535e2c71126",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute1\", \"cherry\");",
 									""
@@ -25,7 +25,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "8962f94c-6fa9-4319-bfa5-371f687ac0b6",
+								"id": "04ef0a58-a04f-4317-8d48-45f4d2a4faa8",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -74,7 +74,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "98054a63-c04e-4fbe-a0ed-757f769b5ab7",
+								"id": "cb3a9f84-dc14-4d2c-b366-40b77363c947",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute2\", \"apple\");",
 									""
@@ -85,7 +85,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "58cf5087-609b-4e35-8fed-60888daca556",
+								"id": "5a84b2a4-faed-4fea-86bc-5aa17ff24ff0",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -134,16 +134,37 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "7d47e546-ff46-4f3a-8607-ea87f4c90dd9",
+								"id": "b672e404-352b-4af0-9587-855c4538dfcc",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
 									"var jsonData = pm.response.json();",
+									"var expectedLength = 2;",
 									"",
-									"pm.test(\"There is a valid number of entity_parent instances\", function () {",
-									"    pm.expect(jsonData).to.have.lengthOf(2);",
+									"// returns -1 if objectID not exists",
+									"function getIndex(objectID) {",
+									"    var i = 0;",
+									"    while(i < expectedLength && jsonData[i].__identifier != objectID) {",
+									"        i++;",
+									"    }",
+									"    return i < expectedLength ? i : -1;",
+									"};",
+									"",
+									"var ep = getIndex(pm.collectionVariables.get(\"entity_parent\"));",
+									"var ed = getIndex(pm.collectionVariables.get(\"entity_derived\"));",
+									"",
+									"pm.test(\"Relation contains valid number of items\", function () {",
+									"    pm.expect(jsonData.length).to.eql(expectedLength);",
+									"});",
+									"",
+									"pm.test(\"Entity_Parent is present\", function() {",
+									"    pm.expect(ep).to.not.eql(-1);",
+									"});",
+									"",
+									"pm.test(\"Entity_Derived is present\", function() {",
+									"    pm.expect(ep).to.not.eql(-1);",
 									"});",
 									""
 								],
@@ -178,7 +199,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "c4c17740-1e6c-43e2-bc7a-e419d9d8e360",
+								"id": "22bfe875-9ae3-4026-81aa-717e2d549806",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -187,7 +208,11 @@
 									"var jsonData = pm.response.json();",
 									"",
 									"pm.test(\"There is a valid number of entity_derived instances\", function () {",
-									"    pm.expect(jsonData).to.have.lengthOf(1);",
+									"    pm.expect(jsonData.length).to.eql(1);",
+									"});",
+									"",
+									"pm.test(\"Entity_Derived is present\", function() {",
+									"    pm.expect(jsonData[0].__identifier).to.not.eql(pm.collectionVariables.get(\"entity_derived\"));",
 									"});",
 									""
 								],
@@ -228,7 +253,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "3ac5e3f7-2304-48d0-afc4-0eb6c7483d16",
+								"id": "688ff798-9d5c-4438-b380-c84213459a74",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -279,7 +304,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "7ee484c0-b9bf-4147-ab1c-68b549bd57d8",
+								"id": "ade66f19-00c8-4dd7-8736-767ca44dc1d7",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute3\", \"pear\");",
 									""
@@ -290,7 +315,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "08e10b2b-0347-4dfc-bbad-491b25ce2a36",
+								"id": "af749b92-374b-47ed-b13e-8c4bdc40058a",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -337,7 +362,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "c008f17e-95c7-4c39-bc37-a1ca680e1cde",
+								"id": "8e1d5a5a-57e2-462a-8c99-42423d819b00",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -395,7 +420,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "101bec94-2346-4ddb-a53d-8b61ce801b42",
+								"id": "30afa23a-fcfc-43aa-9871-01e8923392ac",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -446,7 +471,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "fd612804-6b5e-424f-a842-a7146991c1e9",
+								"id": "75b3e4e0-3023-4064-9d83-41cc2e5c0bd5",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute4\", \"strawberry\");",
 									""
@@ -457,7 +482,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "feaf2272-e863-4caa-80ac-742c71f8c1ff",
+								"id": "bf6fcbc5-29ca-4931-99fb-066f7ad45b24",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -513,7 +538,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "a4296a68-09b6-4334-9d7f-0773a0800a16",
+								"id": "b654e616-0f67-4afc-990c-4eb74f0156a1",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute5\", \"orange\");",
 									""
@@ -524,7 +549,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "6d54be37-29e6-4127-9bea-28c474bebcfa",
+								"id": "f41019cf-f77c-4819-957d-29dafb2f49c4",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -580,7 +605,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "9e4f9fed-268b-4e01-b4db-f9b76b816102",
+								"id": "c1d09da4-011d-4580-af61-64819934b986",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -649,7 +674,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "91bc1593-5b6f-430e-af13-eecdca6f1374",
+								"id": "a9ff8c87-e144-4df0-a88b-b8eee6532f54",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -703,7 +728,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "2c7c5c81-66db-47d1-94e9-0ee33264d142",
+								"id": "16eb5acc-0e8b-459b-adc3-ded6f7dec848",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -772,7 +797,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "6771a272-b48b-4ada-a5c0-a7805299355f",
+								"id": "d65ef4c5-f394-4eec-a21b-44dc75d2109f",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -826,7 +851,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "82fd3c0e-34dd-4e0b-b230-763761ad4853",
+								"id": "7b6df96c-4209-4057-a6f9-437a19113c5a",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -881,7 +906,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "f3340639-78a1-4df0-8765-6a9b658ff80b",
+								"id": "6b1005a7-8cf7-4b28-92d1-8dac1362f52a",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -935,7 +960,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "3051f8de-0fd9-408b-8477-a6fb9eefaef9",
+								"id": "2da5b9d8-4fc3-4acd-a615-fb6363f73f36",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1010,7 +1035,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "b68fbb58-a826-45f6-be01-6e3f9f8b5fab",
+								"id": "e202d3d0-53cf-4b9b-9292-f8f65c898622",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1068,7 +1093,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "442e203e-616f-40dd-8b07-bf33a5286c7b",
+								"id": "0f5a6147-c8fb-4173-9474-52d9ef8f55ae",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
