@@ -115,7 +115,7 @@ public interface ITest {
     static Operation createDeleteAllOperation(final String MODEL_NAME, final EntityType... entities) {
         if (entities.length == 0) return null;
 
-        StringBuilder operationBodyBuilder = new StringBuilder();
+        final StringBuilder operationBodyBuilder = new StringBuilder();
         for (EntityType entityType : entities) {
             operationBodyBuilder.append(format("delete %s::%s\n", MODEL_NAME, entityType.getName()));
         }
