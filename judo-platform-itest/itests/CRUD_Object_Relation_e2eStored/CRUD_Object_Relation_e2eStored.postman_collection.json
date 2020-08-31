@@ -1,462 +1,22 @@
 {
 	"info": {
-		"_postman_id": "3fc4ec16-45ec-40cc-8670-7a397a2e52b0",
+		"_postman_id": "3feaf5f2-5096-4ffb-afcf-6a7cfa003f85",
 		"name": "CRUD_Object_Relation_e2eStored",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
 		{
-			"name": "Single",
+			"name": "Preparation",
 			"item": [
-				{
-					"name": "Create Entity_A",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "25620fb5-d0d8-463e-8b61-8eef04f35f58",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.collectionVariables.set(\"entity_a\", JSON.parse(responseBody).__identifier);",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_A/create",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"AccessPoint",
-								"accessToEntity_A",
-								"create"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "99d8ad8b-0b22-418c-83df-380fab64171e",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Relation content is empty\", function () {",
-									"    pm.expect(pm.response.text()).to.eql(\"\");",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_B/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_B",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Create Entity_B through Entity_A relation",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "5be0fb7e-3d3e-4108-835e-a1bf2e95aa45",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.collectionVariables.set(\"entity_b\", JSON.parse(responseBody).__identifier);"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "19c92c46-ce2f-487c-b08e-8f1a5f3b149f",
-								"exec": [
-									"pm.collectionVariables.set(\"testAttribute\", \"pear\");",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__identifier",
-								"value": "{{entity_a}}",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"storedAttribute\": \"{{testAttribute}}\"\n}\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_B/create",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_B",
-								"create"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "b397b492-778a-4b64-97d2-eb5473b1113b",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var response = JSON.parse(responseBody);",
-									"",
-									"pm.test(\"Entity_B is present\", function() {",
-									"    pm.expect(response.__identifier).to.equal(pm.collectionVariables.get(\"entity_b\"));",
-									"});",
-									"",
-									"pm.test(\"Test stored attribute has valid value\", function() {",
-									"    pm.expect(response.storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"value": "{{entity_a}}",
-								"type": "text"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_B/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_B",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Update Entity_B's through Entity_A relation",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "938daba6-2f47-4e0b-81b4-b2a40790a2b7",
-								"exec": [
-									"pm.collectionVariables.set(\"testAttribute1\", \"cherry\");"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"id": "9c20c9d2-3073-4969-9b5e-b1f9e2b46e35",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__identifier",
-								"value": "{{entity_a}}",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity_b}}\",\n    \"storedAttribute\" : \"{{testAttribute1}}\"\n}\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_B/update",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_B",
-								"update"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "3c174e0f-8108-4ac5-b00e-d703cb79e20d",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var response = JSON.parse(responseBody);",
-									"",
-									"pm.test(\"Entity_B is present\", function() {",
-									"    pm.expect(response.__identifier).to.equal(pm.collectionVariables.get(\"entity_b\"));",
-									"});",
-									"",
-									"pm.test(\"Test stored attribute is updated\", function() {",
-									"    pm.expect(response.storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_B/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_B",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Delete Entity_B through Entity_A relation",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "5845f82e-06b9-47ed-8b90-53712e16cfe9",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__identifier",
-								"value": "{{entity_a}}",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity_b}}\"\n}\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_B/delete",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_B",
-								"delete"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "e1580b2c-0a78-4864-a1c6-c2eea35d9f00",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Relation content is empty\", function () {",
-									"    pm.expect(pm.response.text()).to.eql(\"\");",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_B/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_B",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
 				{
 					"name": "Create Entity_B_1",
 					"event": [
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "7d6c5b29-c2ca-4dd3-b9f7-3a3b527f5c81",
+								"id": "fbbdc6f2-b462-4ba4-9ca0-fbfd4f25c6e0",
 								"exec": [
+									"pm.collectionVariables.set(\"testAttribute1\", \"apple\");",
 									""
 								],
 								"type": "text/javascript"
@@ -465,13 +25,13 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "f3d99a8a-9eac-4786-9064-6717b6afce92",
+								"id": "8220e9bb-8e18-4a2f-8b29-5ae6efaea634",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"pm.collectionVariables.set(\"entity_b_1\", JSON.parse(responseBody).__identifier);",
+									"pm.collectionVariables.set(\"entity_b_1\", pm.response.json().__identifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -483,7 +43,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"storedAttribute\" : \"{{testAttribute}}\"\n}",
+							"raw": "{\n    \"stringAttr\": \"{{testAttribute1}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -509,28 +69,18 @@
 					"response": []
 				},
 				{
-					"name": "Create Entity_B_2",
+					"name": "Create Entity_Base with Entity_B_1",
 					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "632b7fbb-963a-4798-8f9c-f416099b4eda",
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
 						{
 							"listen": "test",
 							"script": {
-								"id": "e4ee2ca8-fa52-4643-9891-bc015c76d566",
+								"id": "fe7b2446-cb4a-4572-8094-60e9614bde9c",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"pm.collectionVariables.set(\"entity_b_2\", JSON.parse(responseBody).__identifier);",
+									"pm.collectionVariables.set(\"entity_base\", pm.response.json().__identifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -542,7 +92,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"storedAttribute\" : \"{{testAttribute1}}\"\n}",
+							"raw": "{\n    \"entity_B\": {\n        \"__identifier\": \"{{entity_b_1}}\"\n    }\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -550,7 +100,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_B/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_Base/create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -560,299 +110,8 @@
 								"api",
 								"CRUD_Object_Relation_e2eStored",
 								"AccessPoint",
-								"accessToEntity_B",
+								"accessToEntity_Base",
 								"create"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Set Entity_B_1 to Entity_A relation",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "bca2fbc9-f097-4ab9-abe8-f69d0c0ebe4f",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"entity_B\" : {\n        \"__identifier\" : \"{{entity_b_1}}\"\n    },\n    \"__identifier\" : \"{{entity_a}}\"\n}\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_A/entity_B/set",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"AccessPoint",
-								"accessToEntity_A",
-								"entity_B",
-								"set"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "f9e0c4b1-b80d-4710-8c96-79145d87b69e",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Entity_B_1 is present\", function() {",
-									"    pm.expect(JSON.parse(responseBody).__identifier).to.equal(pm.collectionVariables.get(\"entity_b_1\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_B/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_B",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Set Entity_B_2 to Entity_A relation",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "a41f9aac-7352-4e46-9e51-e09962114219",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"entity_B\" : {\n        \"__identifier\" : \"{{entity_b_2}}\"\n    },\n    \"__identifier\" : \"{{entity_a}}\"\n}\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_A/entity_B/set",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"AccessPoint",
-								"accessToEntity_A",
-								"entity_B",
-								"set"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "f0bdb53c-9183-45c6-ab3f-58da9573c43f",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Entity_B_2 is present\", function() {",
-									"    pm.expect(JSON.parse(responseBody).__identifier).to.equal(pm.collectionVariables.get(\"entity_b_2\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_B/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_B",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Unset Entity_A",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "9128e935-2899-485d-878d-602f96ea1014",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity_a}}\"\n}\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_A/entity_B/unset",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"AccessPoint",
-								"accessToEntity_A",
-								"entity_B",
-								"unset"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "b7afffb7-6a78-48c4-875c-afa2232f3758",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Relation content is empty\", function () {",
-									"    pm.expect(pm.response.text()).to.eql(\"\");",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_B/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_B",
-								"get"
 							]
 						}
 					},
@@ -862,638 +121,2955 @@
 			"protocolProfileBehavior": {}
 		},
 		{
-			"name": "Multi",
+			"name": "----> [0..1] Entity_A",
 			"item": [
 				{
-					"name": "Get relation content",
-					"event": [
+					"name": "Instance",
+					"item": [
 						{
-							"listen": "test",
-							"script": {
-								"id": "1f5d84df-e8cf-4a5d-a1e5-9a964ff70ad3",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"There's no entity_B\", function () {",
-									"    pm.expect(pm.response.json().length).to.eql(0);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_Bs/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_Bs",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Create Entity_B_1 through Entity_A relation",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "33cc1b61-ef17-421b-bf64-41878f59164d",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.collectionVariables.set(\"entity_b_1\", JSON.parse(responseBody).__identifier);",
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "091ab4bf-dbcf-46b2-92f1-8bce14dad8a1",
-								"exec": [
-									"pm.collectionVariables.set(\"testAttribute\", \"pear\");"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__identifier",
-								"value": "{{entity_a}}",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"storedAttribute\" : \"{{testAttribute}}\"\n}\n",
-							"options": {
-								"raw": {
-									"language": "json"
+							"name": "Get entity_A relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "c156f075-0d81-4fcf-9e14-d340f6279ca8",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Relation content is empty\", function () {",
+											"    pm.expect(pm.response.text()).to.eql(\"\");",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
 								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_Bs/create",
-							"protocol": "http",
-							"host": [
-								"localhost"
 							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_Bs",
-								"create"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Create Entity_B_2 through Entity_A relation",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "1ce6c59c-df92-475f-a23e-a92764a0c9d1",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.collectionVariables.set(\"entity_b_2\", JSON.parse(responseBody).__identifier);",
-									""
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"value": "{{entity_base}}",
+										"type": "text"
+									}
 								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "84f70e83-c550-437a-9994-f8387174b5b9",
-								"exec": [
-									"pm.collectionVariables.set(\"testAttribute1\", \"cherry\");"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"storedAttribute\" : \"{{testAttribute1}}\"\n}\n",
-							"options": {
-								"raw": {
-									"language": "json"
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_A/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_A",
+										"get"
+									]
 								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_Bs/create",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_Bs",
-								"create"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "9601350f-6bc4-4487-aed6-0784170970e2",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"var expectedLength = 2;",
-									"",
-									"// returns -1 if objectID not exists",
-									"function getIndex(objectID) {",
-									"    var i = 0;",
-									"    while(i < expectedLength && jsonData[i].__identifier != objectID) {",
-									"        i++;",
-									"    }",
-									"    return i < expectedLength ? i : -1;",
-									"};",
-									"",
-									"pm.test(\"Relation contains valid number of items\", function () {",
-									"    pm.expect(jsonData.length).to.eql(expectedLength);",
-									"});",
-									"",
-									"var eb1 = getIndex(pm.collectionVariables.get(\"entity_b_1\"));",
-									"var eb2 = getIndex(pm.collectionVariables.get(\"entity_b_2\"));",
-									"",
-									"pm.test(\"Entity_B_1 is present\", function () {",
-									"    pm.expect(eb1).to.not.eql(-1);",
-									"});",
-									"",
-									"pm.test(\"Entity_B_2 is present\", function () {",
-									"    pm.expect(eb2).to.not.eql(-1);",
-									"});",
-									"",
-									"pm.test(\"Entity_B_1's stored attribute is valid\", function () {",
-									"    pm.expect(jsonData[eb1].storedAttribute).to.eql(pm.collectionVariables.get(\"testAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Entity_B_2's stored attribute is valid\", function () {",
-									"    pm.expect(jsonData[eb2].storedAttribute).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_Bs/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_Bs",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Update Entity_B_1 through Entity_A relation",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"id": "eba77fb4-dd63-4183-b8fc-c0f77c6c2eee",
-								"exec": [
-									"pm.collectionVariables.set(\"testAttribute2\", \"pie\");"
-								],
-								"type": "text/javascript"
-							}
+							},
+							"response": []
 						},
 						{
-							"listen": "test",
-							"script": {
-								"id": "e5254a51-cef1-4d49-abfa-fef4226fdcf4",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity_b_1}}\",\n    \"storedAttribute\" : \"{{testAttribute2}}\"\n}\n",
-							"options": {
-								"raw": {
-									"language": "json"
+							"name": "Create Entity_A_1 through entity_A relation",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "6e0c18b9-699c-4d83-aa6c-9b01295a66a8",
+										"exec": [
+											""
+										],
+										"type": "text/javascript"
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"id": "4b019160-5b47-4d0b-b697-addc591dc123",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.collectionVariables.set(\"entity_a_1\", pm.response.json().__identifier);",
+											""
+										],
+										"type": "text/javascript"
+									}
 								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_Bs/update",
-							"protocol": "http",
-							"host": [
-								"localhost"
 							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_Bs",
-								"update"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "6034ddaf-c30b-4fcd-a55d-75fc319e8379",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"var expectedLength = 2;",
-									"",
-									"// returns -1 if objectID not exists",
-									"function getIndex(objectID) {",
-									"    var i = 0;",
-									"    while(i < expectedLength && jsonData[i].__identifier != objectID) {",
-									"        i++;",
-									"    }",
-									"    return i < expectedLength ? i : -1;",
-									"};",
-									"",
-									"pm.test(\"Relation contains valid number of items\", function () {",
-									"    pm.expect(jsonData.length).to.eql(expectedLength);",
-									"});",
-									"",
-									"var eb1 = getIndex(pm.collectionVariables.get(\"entity_b_1\"));",
-									"var eb2 = getIndex(pm.collectionVariables.get(\"entity_b_2\"));",
-									"",
-									"pm.test(\"Entity_B_1 is present\", function () {",
-									"    pm.expect(eb1).to.not.eql(-1);",
-									"});",
-									"",
-									"pm.test(\"Entity_B_2 is present\", function () {",
-									"    pm.expect(eb2).to.not.eql(-1);",
-									"});",
-									"",
-									"pm.test(\"Entity_B_1's stored attribute is updated\", function () {",
-									"    pm.expect(jsonData[eb1].storedAttribute).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
-									"});",
-									"",
-									"pm.test(\"Entity_B_2's stored attribute is valid\", function () {",
-									"    pm.expect(jsonData[eb2].storedAttribute).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									""
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
 								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_Bs/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_Bs",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Delete Entity_B_1 through Entity_A relation",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "8fc7fb66-51d8-4608-9e3c-1b2190203bed",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__identifier",
-								"value": "{{entity_a}}",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity_b_1}}\"\n}\n",
-							"options": {
-								"raw": {
-									"language": "json"
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"stringAttr\": \"{{testAttribute1}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_A/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_A",
+										"create"
+									]
 								}
-							}
+							},
+							"response": []
 						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_Bs/delete",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_Bs",
-								"delete"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
 						{
-							"listen": "test",
-							"script": {
-								"id": "505a1c9c-8291-4def-bcb9-740e2002b886",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"pm.test(\"Relation contains valid number of elements\", function () {",
-									"    pm.expect(jsonData.length).to.eql(1);",
-									"});",
-									"",
-									"pm.test(\"Entity_B_2 is present\", function () {",
-									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_b_2\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_Bs/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_Bs",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Delete Entity_B_2 through Entity_A relation",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "d1e70411-673a-483e-8c1c-cd448150a319",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity_b_2}}\"\n}\n",
-							"options": {
-								"raw": {
-									"language": "json"
+							"name": "Get entity_A relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "2c6cdb14-a476-496c-a113-a62a6809ffa9",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"pm.test(\"Entity_A_1 is present\", function () {",
+											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_a_1\"));",
+											"});",
+											"",
+											"pm.test(\"Entity_A_1's stringAttr is valid\", function () {",
+											"    pm.expect(jsonData.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
 								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_Bs/delete",
-							"protocol": "http",
-							"host": [
-								"localhost"
 							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_Bs",
-								"delete"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "bbdc04e3-8bd3-494c-9aa7-fb570946312e",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"There's no entity_B\", function () {",
-									"    pm.expect(pm.response.json().length).to.eql(0);",
-									"});",
-									""
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
 								],
-								"type": "text/javascript"
-							}
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_A/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_A",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Entity_A_2 through entity_A relation",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "8ba1182a-179b-4767-a01a-9cdc6b872e2c",
+										"exec": [
+											"pm.collectionVariables.set(\"testAttribute2\", \"pie\");",
+											""
+										],
+										"type": "text/javascript"
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"id": "a50b442f-c6e2-4691-8647-51d22f053f33",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.collectionVariables.set(\"entity_a_2\", pm.response.json().__identifier);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"stringAttr\": \"{{testAttribute2}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_A/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_A",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_A relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "fc2b356b-cd35-4972-ab23-938f16c36d52",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"pm.test(\"Entity_A_2 is present\", function () {",
+											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_a_2\"));",
+											"});",
+											"",
+											"pm.test(\"Entity_A_2's stringAttr is valid\", function () {",
+											"    pm.expect(jsonData.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_A/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_A",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Entity_A_2 through entity_A relation",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "63ad939b-4521-4dc6-917b-95e952787fd8",
+										"exec": [
+											"pm.collectionVariables.set(\"testAttribute3\", \"cherry\");",
+											""
+										],
+										"type": "text/javascript"
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"id": "db1551e8-4c44-4fdb-83c4-c62af19af59b",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"stringAttr\": \"{{testAttribute3}}\",\n    \"__identifier\": \"{{entity_a_2}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_A/update",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_A",
+										"update"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_A relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "30768650-3580-4943-b0b9-9e3a9395e008",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"pm.test(\"Entity_A_2 is present\", function () {",
+											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_a_2\"));",
+											"});",
+											"",
+											"pm.test(\"Entity_A_2's stringAttr is valid\", function () {",
+											"    pm.expect(jsonData.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute3\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_A/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_A",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Entity_A_2 through entity_A relation",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "38ac8759-f9c3-41a4-9ca7-c41146cab463",
+										"exec": [
+											""
+										],
+										"type": "text/javascript"
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"id": "a9bc6b6d-b70f-428b-9f89-6d22d6b0ef01",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__identifier\": \"{{entity_a_2}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_A/delete",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_A",
+										"delete"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_A relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "f16788cb-e088-4ada-bcd6-6e8aead9fdad",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Relation content is empty\", function () {",
+											"    pm.expect(pm.response.text()).to.eql(\"\");",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"value": "{{entity_base}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_A/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_A",
+										"get"
+									]
+								}
+							},
+							"response": []
 						}
 					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_Bs/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_Bs",
-								"get"
-							]
-						}
-					},
-					"response": []
+					"protocolProfileBehavior": {},
+					"_postman_isSubFolder": true
 				},
 				{
-					"name": "Create Entity_B_1",
+					"name": "Operation",
+					"item": [
+						{
+							"name": "Create Entity_A_1",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "41998b36-bdaa-4f27-bdfa-2b29fe4fa374",
+										"exec": [
+											""
+										],
+										"type": "text/javascript"
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"id": "7224883c-6548-4121-b395-f0b7200e7d0b",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.collectionVariables.set(\"entity_a_1\", pm.response.json().__identifier);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"stringAttr\": \"redcar\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_A/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_A",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Entity_A_2",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "88f5c31e-04d0-4ab1-b6fc-badb8f2dfc62",
+										"exec": [
+											""
+										],
+										"type": "text/javascript"
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"id": "46186b32-7614-4232-845b-c976af0773a1",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.collectionVariables.set(\"entity_a_2\", pm.response.json().__identifier);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"stringAttr\": \"bluecar\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_A/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_A",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Set Entity_A_1 to entity_A relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "fc7a1921-9f89-494b-be3f-28f2ab1792df",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"entity_A\": {\n        \"__identifier\": \"{{entity_a_1}}\"\n    },\n    \"__identifier\": \"{{entity_base}}\"\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_Base/entity_A/set",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_Base",
+										"entity_A",
+										"set"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_A relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "b223f4c2-eac5-49ed-ae17-3a1a20ed2194",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Entity_A_1 is present\", function () {",
+											"    pm.expect(pm.response.json().__identifier).to.eql(pm.collectionVariables.get(\"entity_a_1\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_A/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_A",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Set Entity_A_2 to entity_A relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "0ca63650-f65f-47cd-bcf9-f8ab1cfeab69",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"entity_A\": {\n        \"__identifier\": \"{{entity_a_2}}\"\n    },\n    \"__identifier\": \"{{entity_base}}\"\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_Base/entity_A/set",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_Base",
+										"entity_A",
+										"set"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_A relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "76a9f72d-99d4-432c-ad71-1c9cc5a6578e",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Entity_A_2 is present\", function () {",
+											"    pm.expect(pm.response.json().__identifier).to.eql(pm.collectionVariables.get(\"entity_a_2\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_A/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_A",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Unset entity_A relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "df340155-f171-4dcf-9b1b-8a74d22cb941",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__identifier\": \"{{entity_base}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_Base/entity_A/unset",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_Base",
+										"entity_A",
+										"unset"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_A relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "82bb1ea8-50e2-41ed-ae45-e1e973bb83e4",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Relation content is empty\", function () {",
+											"    pm.expect(pm.response.text()).to.eql(\"\");",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"value": "{{entity_base}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_A/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_A",
+										"get"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"protocolProfileBehavior": {},
+					"_postman_isSubFolder": true
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "----> [1..1] Entity_B",
+			"item": [
+				{
+					"name": "Instance",
+					"item": [
+						{
+							"name": "Get entity_B relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "43eb9d7a-f924-43f5-88ff-c90921ec37f0",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"pm.test(\"Entity_B_1 is present\", function () {",
+											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b_1\"));",
+											"});",
+											"",
+											"pm.test(\"Entity_B_1's stringAttr is valid\", function () {",
+											"    pm.expect(jsonData.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"value": "{{entity_base}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_B/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_B",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Entity_B_2 through entity_B relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "1f45740a-32e7-421c-8bd7-5f95913f57be",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.collectionVariables.set(\"entity_b_2\", pm.response.json().__identifier);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__identifier",
+										"value": "{{entity_base}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"stringAttr\": \"{{testAttribute2}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_B/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_B",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_B relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "7b424002-41ba-4901-9692-6ab031cfe89c",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"pm.test(\"Entity_B_2 is present\", function () {",
+											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b_2\"));",
+											"});",
+											"",
+											"pm.test(\"Entity_B_2's stringAttr is valid\", function () {",
+											"    pm.expect(jsonData.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_B/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_B",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Entity_B_2 through entity_B relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "723cd764-949e-4541-b426-10bde87670f6",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "fba478e0-db35-4c1c-b52a-84ccc394d697",
+										"exec": [
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__identifier\": \"{{entity_b_2}}\",\n    \"stringAttr\": \"{{testAttribute3}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_B/update",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_B",
+										"update"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_B relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "681ee155-3349-47ab-aa35-519e5a69605d",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"pm.test(\"Entity_B_2 is present\", function () {",
+											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b_2\"));",
+											"});",
+											"",
+											"pm.test(\"Entity_B_2's stringAttr is updated\", function () {",
+											"    pm.expect(jsonData.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute3\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_B/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_B",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Entity_B_2 through entity_B relation ???",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "0ee081fe-f2d2-4399-a94a-221566d95d13",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "aaa63d3d-fb35-459c-9683-de6215b9e6a4",
+										"exec": [
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__identifier\": \"{{entity_b_2}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_B/delete",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_B",
+										"delete"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"protocolProfileBehavior": {},
+					"_postman_isSubFolder": true
+				},
+				{
+					"name": "Operation",
+					"item": [
+						{
+							"name": "Set Entity_B_1 to entity_B relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "dc7c753a-506b-4444-ba85-c65730ec6df1",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__identifier\": \"{{entity_base}}\",\n    \"entity_B\": {\n        \"__identifier\": \"{{entity_b_1}}\"\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_Base/entity_B/set",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_Base",
+										"entity_B",
+										"set"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_B relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "7b582e0b-982b-4835-8b6f-381a93583683",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"pm.test(\"Entity_B_1 is present\", function () {",
+											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b_1\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"value": "{{entity_base}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_B/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_B",
+										"get"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"protocolProfileBehavior": {},
+					"_postman_isSubFolder": true
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "----> [0..*] Entity_C",
+			"item": [
+				{
+					"name": "Instance",
+					"item": [
+						{
+							"name": "Get entity_C relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "a5d339d5-a582-47f0-8177-3851332cc03d",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Relation content is empty\", function () {",
+											"    pm.expect(pm.response.json().length).to.eql(0);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"value": "{{entity_base}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Entity_C_1 through entity_C relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "344b77c1-8512-4c79-ad5b-6486a3d75743",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.collectionVariables.set(\"entity_c_1\", pm.response.json().__identifier);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__identifier",
+										"value": "{{entity_base}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"stringAttr\": \"{{testAttribute1}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Entity_C_2 through entity_C relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "3b8b0370-029a-4f40-b43b-f37c8cb7514c",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.collectionVariables.set(\"entity_c_2\", pm.response.json().__identifier);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"stringAttr\": \"{{testAttribute2}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_C relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "d3eb2090-e8dd-48f2-abb0-5bd7b11f5ce1",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"var expectedLength = 2;",
+											"",
+											"// returns -1 if objectID not exists",
+											"function getIndex(objectID) {",
+											"    var i = 0;",
+											"    while(i < expectedLength && jsonData[i].__identifier != objectID) {",
+											"        i++;",
+											"    }",
+											"    return i < expectedLength ? i : -1;",
+											"};",
+											"",
+											"pm.test(\"Relation contains valid number of items\", function () {",
+											"    pm.expect(jsonData.length).to.eql(expectedLength);",
+											"});",
+											"",
+											"var ec1 = getIndex(pm.collectionVariables.get(\"entity_c_1\"));",
+											"var ec2 = getIndex(pm.collectionVariables.get(\"entity_c_2\"));",
+											"",
+											"pm.test(\"Entity_C_1 is present\", function () {",
+											"    pm.expect(ec1).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_2 is present\", function () {",
+											"    pm.expect(ec2).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_1's stringAttr is valid\", function () {",
+											"    pm.expect(jsonData[ec1].stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
+											"});",
+											"",
+											"pm.test(\"Entity_C_2's stringAttr is valid\", function () {",
+											"    pm.expect(jsonData[ec2].stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Entity_C_1 through entity_C relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "5728203b-196f-42e1-b7c7-0602d0ac26e3",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"stringAttr\": \"{{testAttribute3}}\",\n    \"__identifier\": \"{{entity_c_1}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/update",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"update"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_C relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "be72ada3-d4b0-4c3b-9975-37d896b473be",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"var expectedLength = 2;",
+											"",
+											"// returns -1 if objectID not exists",
+											"function getIndex(objectID) {",
+											"    var i = 0;",
+											"    while(i < expectedLength && jsonData[i].__identifier != objectID) {",
+											"        i++;",
+											"    }",
+											"    return i < expectedLength ? i : -1;",
+											"};",
+											"",
+											"pm.test(\"Relation contains valid number of items\", function () {",
+											"    pm.expect(jsonData.length).to.eql(expectedLength);",
+											"});",
+											"",
+											"var ec1 = getIndex(pm.collectionVariables.get(\"entity_c_1\"));",
+											"var ec2 = getIndex(pm.collectionVariables.get(\"entity_c_2\"));",
+											"",
+											"pm.test(\"Entity_C_1 is present\", function () {",
+											"    pm.expect(ec1).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_2 is present\", function () {",
+											"    pm.expect(ec2).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_1's stringAttr is updated\", function () {",
+											"    pm.expect(jsonData[ec1].stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute3\"));",
+											"});",
+											"",
+											"pm.test(\"Entity_C_2's stringAttr is valid\", function () {",
+											"    pm.expect(jsonData[ec2].stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Entity_C_1 through entity_C relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "24c438a5-40ec-42de-a7dc-707e93e8ac78",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__identifier\": \"{{entity_c_1}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/delete",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"delete"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_C relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "6fcbd0bf-dbfa-4d94-9d4c-59a9a09171cd",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"pm.test(\"Relation contains valid number of items\", function () {",
+											"    pm.expect(jsonData.length).to.eql(1);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_2 is present\", function () {",
+											"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_c_2\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Entity_C_2 through entity_C relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "ed7a484b-7f10-4b6f-8adc-9deab9461a1d",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__identifier\": \"{{entity_c_2}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/delete",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"delete"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_C relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "e66ec410-b4a8-49d7-87b4-fe9eb3416575",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Relation content is empty\", function () {",
+											"    pm.expect(pm.response.json().length).to.eql(0);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"value": "{{entity_base}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"get"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"protocolProfileBehavior": {},
+					"_postman_isSubFolder": true
+				},
+				{
+					"name": "Operation",
+					"item": [
+						{
+							"name": "Create Entity_C_1",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "48f2d646-abf3-4014-97c7-7a4de7fb1c10",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.collectionVariables.set(\"entity_c_1\", pm.response.json().__identifier);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"stringAttr\": \"redcar\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_C/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_C",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Entity_C_2",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "8c1a78c5-55c8-4d2f-a9ff-89cfc94d473e",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.collectionVariables.set(\"entity_c_2\", pm.response.json().__identifier);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"stringAttr\": \"bluecar\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_C/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_C",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Entity_C_3",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "cbd8bfce-3371-47a1-8de2-a0a71e6afac0",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.collectionVariables.set(\"entity_c_3\", pm.response.json().__identifier);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"stringAttr\": \"yellowcar\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_C/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_C",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Set Entity_C_1/2 to entity_C relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "066e06f7-f14d-4856-a799-7b8fc4f74e7f",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__identifier\": \"{{entity_base}}\",\n    \"entity_C\": [\n        {\n            \"__identifier\": \"{{entity_c_1}}\"\n        },\n        {\n            \"__identifier\": \"{{entity_c_2}}\"\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_Base/entity_C/set",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_Base",
+										"entity_C",
+										"set"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_C relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "f2977777-5ee5-4a58-8ccc-715bb876c0fe",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"var expectedLength = 2;",
+											"",
+											"// returns -1 if objectID not exists",
+											"function getIndex(objectID) {",
+											"    var i = 0;",
+											"    while(i < expectedLength && jsonData[i].__identifier != objectID) {",
+											"        i++;",
+											"    }",
+											"    return i < expectedLength ? i : -1;",
+											"};",
+											"",
+											"pm.test(\"Relation contains valid number of items\", function () {",
+											"    pm.expect(jsonData.length).to.eql(expectedLength);",
+											"});",
+											"",
+											"var ec1 = getIndex(pm.collectionVariables.get(\"entity_c_1\"));",
+											"var ec2 = getIndex(pm.collectionVariables.get(\"entity_c_2\"));",
+											"",
+											"pm.test(\"Entity_C_1 is present\", function () {",
+											"    pm.expect(ec1).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_2 is present\", function () {",
+											"    pm.expect(ec2).to.not.eql(-1);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Set Entity_C_3 to entity_C relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "55a36f67-8c80-40ee-81e9-5696b52621cb",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__identifier\": \"{{entity_base}}\",\n    \"entity_C\": [\n        {\n            \"__identifier\": \"{{entity_c_3}}\"\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_Base/entity_C/set",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_Base",
+										"entity_C",
+										"set"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_C relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "5ca78a86-2609-47f8-aa6d-6d5fe0690681",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"pm.test(\"Relation contains valid number of items\", function () {",
+											"    pm.expect(jsonData.length).to.eql(1);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_3 is present\", function () {",
+											"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_c_3\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Remove Entity_C_3 from entity_C relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "761d90b7-5977-4cf8-8c49-9e05358336ff",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__identifier\": \"{{entity_base}}\",\n    \"entity_C\": [\n        {\n            \"__identifier\": \"{{entity_c_3}}\"\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_Base/entity_C/remove",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_Base",
+										"entity_C",
+										"remove"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_C relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "75923f77-6181-4056-80aa-aa1d9b3f97c8",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Relation content is empty\", function () {",
+											"    pm.expect(pm.response.json().length).to.eql(0);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"value": "{{entity_base}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Add Entity_C_1/2 to entity_C relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "f25e8014-eb57-491c-9d5b-90ea03df2321",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__identifier\": \"{{entity_base}}\",\n    \"entity_C\": [\n        {\n            \"__identifier\": \"{{entity_c_1}}\"\n        },\n        {\n            \"__identifier\": \"{{entity_c_2}}\"\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_Base/entity_C/add",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_Base",
+										"entity_C",
+										"add"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_C relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "33947226-5107-4e94-bb71-cbed98fd519d",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"var expectedLength = 2;",
+											"",
+											"// returns -1 if objectID not exists",
+											"function getIndex(objectID) {",
+											"    var i = 0;",
+											"    while(i < expectedLength && jsonData[i].__identifier != objectID) {",
+											"        i++;",
+											"    }",
+											"    return i < expectedLength ? i : -1;",
+											"};",
+											"",
+											"pm.test(\"Relation contains valid number of items\", function () {",
+											"    pm.expect(jsonData.length).to.eql(expectedLength);",
+											"});",
+											"",
+											"var ec1 = getIndex(pm.collectionVariables.get(\"entity_c_1\"));",
+											"var ec2 = getIndex(pm.collectionVariables.get(\"entity_c_2\"));",
+											"",
+											"pm.test(\"Entity_C_1 is present\", function () {",
+											"    pm.expect(ec1).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_2 is present\", function () {",
+											"    pm.expect(ec2).to.not.eql(-1);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Remove Entity_C_1 from entity_C relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "365c042f-a913-453a-a2f8-0a8954dc1397",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__identifier\": \"{{entity_base}}\",\n    \"entity_C\": [\n        {\n            \"__identifier\": \"{{entity_c_1}}\"\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_Base/entity_C/remove",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_Base",
+										"entity_C",
+										"remove"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_C relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "1896408a-842f-4888-abcd-11286b4543df",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"pm.test(\"Relation contains valid number of items\", function () {",
+											"    pm.expect(jsonData.length).to.eql(1);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_2 is present\", function () {",
+											"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_c_2\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Add Entity_C_3 to entity_C relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "9b894e31-c647-48af-b77e-1c2491a37ac2",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__identifier\": \"{{entity_base}}\",\n    \"entity_C\": [\n        {\n            \"__identifier\": \"{{entity_c_3}}\"\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_Base/entity_C/add",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_Base",
+										"entity_C",
+										"add"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_C relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "141b947b-155a-4f1f-819d-0d2dce3966e5",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"var expectedLength = 2;",
+											"",
+											"// returns -1 if objectID not exists",
+											"function getIndex(objectID) {",
+											"    var i = 0;",
+											"    while(i < expectedLength && jsonData[i].__identifier != objectID) {",
+											"        i++;",
+											"    }",
+											"    return i < expectedLength ? i : -1;",
+											"};",
+											"",
+											"pm.test(\"Relation contains valid number of items\", function () {",
+											"    pm.expect(jsonData.length).to.eql(expectedLength);",
+											"});",
+											"",
+											"var ec2 = getIndex(pm.collectionVariables.get(\"entity_c_2\"));",
+											"var ec3 = getIndex(pm.collectionVariables.get(\"entity_c_3\"));",
+											"",
+											"pm.test(\"Entity_C_2 is present\", function () {",
+											"    pm.expect(ec2).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_3 is present\", function () {",
+											"    pm.expect(ec3).to.not.eql(-1);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"type": "text",
+										"value": "{{entity_base}}"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Remove Entity_C_2/3 from entity_C relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "489643da-bc0c-4697-b0a6-67df1334d0d7",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__identifier\": \"{{entity_base}}\",\n    \"entity_C\": [\n        {\n            \"__identifier\": \"{{entity_c_2}}\"\n        },\n        {\n            \"__identifier\": \"{{entity_c_3}}\"\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_Base/entity_C/remove",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"AccessPoint",
+										"accessToEntity_Base",
+										"entity_C",
+										"remove"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_C relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "34da9a29-7626-4542-b61b-1300c65d7541",
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Relation content is empty\", function () {",
+											"    pm.expect(pm.response.json().length).to.eql(0);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "__identifier",
+										"value": "{{entity_base}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"get"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"protocolProfileBehavior": {},
+					"_postman_isSubFolder": true
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "Cleanup",
+			"item": [
+				{
+					"name": "deleteAll",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
-								"id": "f326c3e9-cd1c-4c4c-b82d-db75a6a4a97a",
+								"id": "606a1549-7649-4438-b697-52dc11cb191e",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
 									"});",
-									"",
-									"pm.collectionVariables.set(\"entity_b_1\", JSON.parse(responseBody).__identifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -1503,17 +3079,8 @@
 					"request": {
 						"method": "POST",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"storedAttribute\" : \"{{testAttribute}}\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_B/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/deleteAll",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1523,629 +3090,7 @@
 								"api",
 								"CRUD_Object_Relation_e2eStored",
 								"AccessPoint",
-								"accessToEntity_B",
-								"create"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Create Entity_B_2",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "fd88397e-91cb-4a09-8df4-24cc4616fa54",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.collectionVariables.set(\"entity_b_2\", JSON.parse(responseBody).__identifier);",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"storedAttribute\" : \"{{testAttribute1}}\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_B/create",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"AccessPoint",
-								"accessToEntity_B",
-								"create"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Add Entity_Bs to Entity_A relation",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "a47166f5-3b76-4485-bda4-fafa96b9ef68",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"entity_Bs\": [\n    {\n      \"__identifier\": \"{{entity_b_1}}\"\n    },\n    {\n      \"__identifier\": \"{{entity_b_2}}\"\n    }\n  ],\n  \"__identifier\": \"{{entity_a}}\"\n}\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_A/entity_Bs/add",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"AccessPoint",
-								"accessToEntity_A",
-								"entity_Bs",
-								"add"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "386d9a4e-22b6-42bd-9e78-84d92476f94e",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"var expectedLength = 2;",
-									"",
-									"// returns -1 if objectID not exists",
-									"function getIndex(objectID) {",
-									"    var i = 0;",
-									"    while(i < expectedLength && jsonData[i].__identifier != objectID) {",
-									"        i++;",
-									"    }",
-									"    return i < expectedLength ? i : -1;",
-									"};",
-									"",
-									"pm.test(\"Relation contains valid number of items\", function () {",
-									"    pm.expect(jsonData.length).to.eql(expectedLength);",
-									"});",
-									"",
-									"var eb1 = getIndex(pm.collectionVariables.get(\"entity_b_1\"));",
-									"var eb2 = getIndex(pm.collectionVariables.get(\"entity_b_2\"));",
-									"",
-									"pm.test(\"Entity_B_1 is present\", function () {",
-									"    pm.expect(eb1).to.not.eql(-1);",
-									"});",
-									"",
-									"pm.test(\"Entity_B_2 is present\", function () {",
-									"    pm.expect(eb2).to.not.eql(-1);",
-									"});",
-									"",
-									"pm.test(\"Entity_B_1's stored attribute is valid\", function () {",
-									"    pm.expect(jsonData[eb1].storedAttribute).to.eql(pm.collectionVariables.get(\"testAttribute\"));",
-									"});",
-									"",
-									"pm.test(\"Entity_B_2's stored attribute is valid\", function () {",
-									"    pm.expect(jsonData[eb2].storedAttribute).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_Bs/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_Bs",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Remove Entity_B_1 from Entity_A relation",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "21d4ac7a-156e-48e6-ab56-580db779cc29",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"entity_Bs\": [\n    {\n      \"__identifier\": \"{{entity_b_1}}\"\n    }\n  ],\n  \"__identifier\": \"{{entity_a}}\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_A/entity_Bs/remove",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"AccessPoint",
-								"accessToEntity_A",
-								"entity_Bs",
-								"remove"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "d6433644-995b-458b-8461-0daa4b55b00e",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"pm.test(\"Relation contains valid number of elements\", function () {",
-									"    pm.expect(jsonData.length).to.eql(1);",
-									"});",
-									"",
-									"pm.test(\"Entity_B_2 is present\", function () {",
-									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_b_2\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_Bs/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_Bs",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Set Entity_B_1 to Entity_A relation",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "5a261f63-6946-47df-bd90-682afbbca287",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"entity_Bs\": [\n    {\n      \"__identifier\": \"{{entity_b_1}}\"\n    }\n  ],\n  \"__identifier\": \"{{entity_a}}\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_A/entity_Bs/set",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"AccessPoint",
-								"accessToEntity_A",
-								"entity_Bs",
-								"set"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "816a7ace-dff6-4784-8763-9e77f9c5c85e",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"pm.test(\"Relation contains valid number of elements\", function () {",
-									"    pm.expect(jsonData.length).to.eql(1);",
-									"});",
-									"",
-									"pm.test(\"Entity_B_1 is present\", function () {",
-									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_b_1\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_Bs/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_Bs",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Remove Entity_B_1 from Entity_A relation",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "0926f8c1-19af-44d7-b8f9-84c22808c0db",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"entity_Bs\": [\n    {\n      \"__identifier\": \"{{entity_b_1}}\"\n    }\n  ],\n  \"__identifier\": \"{{entity_a}}\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_A/entity_Bs/remove",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"AccessPoint",
-								"accessToEntity_A",
-								"entity_Bs",
-								"remove"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get relation content",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "98deb873-0950-4c61-a43b-e97f1a395d60",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"There's no entity_B\", function () {",
-									"    pm.expect(pm.response.json().length).to.eql(0);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "__identifier",
-								"type": "text",
-								"value": "{{entity_a}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_A/entity_Bs/get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"_default_transferobjecttypes",
-								"Entity_A",
-								"entity_Bs",
-								"get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Delete Entity_B_1",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "0bdf605e-dc50-4f06-8936-98b65405e9ae",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity_b_1}}\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_B/delete",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"AccessPoint",
-								"accessToEntity_B",
-								"delete"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Delete Entity_B_2",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "21a4f358-ae27-46a2-b174-000db3550b9f",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity_b_2}}\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_B/delete",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"AccessPoint",
-								"accessToEntity_B",
-								"delete"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Delete Entity_A",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"id": "99499bb5-1231-410e-8bdd-244e8bc6faee",
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity_a}}\"\n}\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_A/delete",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_e2eStored",
-								"AccessPoint",
-								"accessToEntity_A",
-								"delete"
+								"deleteAll"
 							]
 						}
 					},
@@ -2153,6 +3098,68 @@
 				}
 			],
 			"protocolProfileBehavior": {}
+		}
+	],
+	"variable": [
+		{
+			"id": "5f523cea-e373-4e6a-8cf7-e283975add86",
+			"key": "testAttribute1",
+			"value": ""
+		},
+		{
+			"id": "25bbddce-1c2b-4179-a06d-26c0da657a87",
+			"key": "entity_b_1",
+			"value": ""
+		},
+		{
+			"id": "0cecbbc5-8159-497a-a7fe-b0021bb8ee60",
+			"key": "testAttribute2",
+			"value": ""
+		},
+		{
+			"id": "6058b9c7-181c-4af7-b6e1-b856605e4375",
+			"key": "entity_base",
+			"value": ""
+		},
+		{
+			"id": "c772e5c4-f128-4efc-be99-5ab77a82246c",
+			"key": "entity_a",
+			"value": ""
+		},
+		{
+			"id": "61676386-8750-4f38-9ea4-b99c156cb413",
+			"key": "entity_a_1",
+			"value": ""
+		},
+		{
+			"id": "99c7a3d2-056c-499b-9190-dcb65f6e90ec",
+			"key": "entity_a_2",
+			"value": ""
+		},
+		{
+			"id": "8108f77f-0494-4fef-8e01-bcb0bf8b09dd",
+			"key": "entity_b_2",
+			"value": ""
+		},
+		{
+			"id": "af77557e-9d84-4104-8f7c-914e47819e97",
+			"key": "testAttribute3",
+			"value": ""
+		},
+		{
+			"id": "e4d8d82f-89fa-4de1-8aed-5959ea3913d3",
+			"key": "entity_c_1",
+			"value": ""
+		},
+		{
+			"id": "efebb55b-0f2b-4b0f-b58c-4cd14933c530",
+			"key": "entity_c_2",
+			"value": ""
+		},
+		{
+			"id": "233512e0-fc00-4749-b639-5c7b05566f71",
+			"key": "entity_c_3",
+			"value": ""
 		}
 	],
 	"protocolProfileBehavior": {}

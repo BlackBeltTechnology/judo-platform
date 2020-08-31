@@ -2,7 +2,10 @@ package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.structure.*;
+import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
+import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
@@ -11,18 +14,17 @@ import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.lang.String;
 import java.util.ArrayList;
 
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
+import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
-
-import java.lang.String;
 
 @Slf4j
 public class CRUD_Object_Relation_e2eStored implements ITest {
@@ -60,6 +62,18 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
+                .withOperations(OperationBuilder.create()
+                        .withName("deleteAll")
+                        .withBinding("")
+                        .withStateful(true)
+                        .withCustomImplementation(false)
+                        .withOperationType(STATIC)
+                        .withBody("" +
+                                "delete " + MODEL_NAME + "::" + entityA.getName() + "\n" +
+                                "delete " + MODEL_NAME + "::" + entityC.getName() + "\n" +
+                                "delete " + MODEL_NAME + "::" + entityBase.getName() + "\n" +
+                                "delete " + MODEL_NAME + "::" + entityB.getName() + "\n")
+                        .build())
                 .withRelations(asList(
                         createAccessTo(MODEL_NAME, entityBase, CREATE, UPDATE),
                         createAccessTo(MODEL_NAME, entityA, CREATE),
