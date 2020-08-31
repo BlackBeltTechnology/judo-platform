@@ -13,11 +13,12 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -27,15 +28,15 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_m2mMappedAggregation")
     public void testCRUDObjectRelationm2mMappedAggregation() {
-        // TODO: [1..1] and [1..*] refactor
+        // TODO refactor with [1..1] relation
         final String MODEL_NAME = "CRUD_Object_Relation_m2mMappedAggregation";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
         final DataMemberBuilder stringAttrBuilder = DataMemberBuilder.create()
                 .withName("stringAttr")
                 .withRequired(true)
-                .withDataType(String);
+                .withDataType(STRING);
 
         final DataMember stringAttr1 = stringAttrBuilder
                 .withMemberType(STORED)
@@ -153,45 +154,9 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityA.getName())
-                                .withTarget(transferEntityA)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityA.getMapping().getTarget().getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityB.getName())
-                                .withTarget(transferEntityB)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityC.getName())
-                                .withTarget(transferEntityC)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityC.getMapping().getTarget().getName())
-                                .build()
+                        createAccessTo(MODEL_NAME, transferEntityA, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, transferEntityC, CREATE, UPDATE, DELETE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);

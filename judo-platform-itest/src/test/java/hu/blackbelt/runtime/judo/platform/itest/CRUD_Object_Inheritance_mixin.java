@@ -2,7 +2,6 @@ package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
@@ -12,13 +11,12 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
-import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 
 @Slf4j
@@ -29,7 +27,7 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
     public void testCRUDObjectInheritanceMixin() {
         final String MODEL_NAME = "CRUD_Object_Inheritance_mixin";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(String, Integer));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(STRING, INTEGER));
 
         /////////////////////////////////////////
         // ENTITY_D /////////////////////////////
@@ -38,7 +36,7 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                 .withAttributes(DataMemberBuilder.create()
                         .withName("number")
                         .withMemberType(STORED)
-                        .withDataType(Integer)
+                        .withDataType(INTEGER)
                         .withRequired(true)
                         .build())
                 .build();
@@ -52,7 +50,7 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                 .withAttributes(DataMemberBuilder.create()
                         .withName("derivedAttribute")
                         .withMemberType(DERIVED)
-                        .withDataType(Integer)
+                        .withDataType(INTEGER)
                         .withGetterExpression("15")
                         .build())
                 .withRelations(OneWayRelationMemberBuilder.create()
@@ -96,39 +94,10 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
-                .withOperations(OperationBuilder.create()
-                        .withName("deleteAll")
-                        .withBinding("")
-                        .withStateful(true)
-                        .withCustomImplementation(false)
-                        .withOperationType(STATIC)
-                        .withBody("" +
-                                "delete " + MODEL_NAME + "::" + entityC.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityB.getName() + "\n")
-                        .build())
+                .withOperations(createDeleteAllOperation(MODEL_NAME, entityC, entityB))
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityB.getName())
-                                .withTarget(transferEntityB)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityC.getName())
-                                .withTarget(entityC)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityC.getName())
-                                .build()
+                        createAccessTo(MODEL_NAME, transferEntityB, CREATE),
+                        createAccessTo(MODEL_NAME, entityC, CREATE, UPDATE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);

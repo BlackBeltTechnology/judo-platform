@@ -2,7 +2,6 @@ package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
 import hu.blackbelt.runtime.judo.platform.itest.CRUD_Object_Relation_bidirectional_e2eStored.Cardinality;
@@ -12,13 +11,12 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
-import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder.create;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -28,9 +26,10 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_bidirectional_m2mMapped")
     public void testCRUDObjectRelationBidirectionalm2mMapped() {
+        // TODO refactor with [1..1] relation
         final String MODEL_NAME = "CRUD_Object_Relation_bidirectional_m2mMapped";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
         /////////////////////////////////////////
         // [0..1] <----> [0..1] /////////////////
@@ -124,99 +123,15 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
         final TransferObjectType accessPoint = create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
-                .withOperations(OperationBuilder.create()
-                        .withName("deleteAll")
-                        .withBinding("")
-                        .withStateful(true)
-                        .withCustomImplementation(false)
-                        .withOperationType(STATIC)
-                        .withBody("" +
-                                "delete " + MODEL_NAME + "::" + entityA.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityB.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityC.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityD.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityE.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityF.getName() + "\n")
-                        .build())
+                .withOperations(
+                        createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityC, entityD, entityE, entityF))
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityA.getName())
-                                .withTarget(transferEntityA)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityA.getMapping().getTarget().getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityB.getName())
-                                .withTarget(transferEntityB)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityC.getName())
-                                .withTarget(transferEntityC)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityC.getMapping().getTarget().getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityD.getName())
-                                .withTarget(transferEntityD)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityD.getMapping().getTarget().getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityE.getName())
-                                .withTarget(transferEntityE)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityE.getMapping().getTarget().getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityF.getName())
-                                .withTarget(transferEntityF)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityF.getMapping().getTarget().getName())
-                                .build()
+                        createAccessTo(MODEL_NAME, transferEntityA, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, transferEntityC, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, transferEntityD, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, transferEntityE, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, transferEntityF, CREATE, UPDATE, DELETE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);
@@ -234,13 +149,13 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
                 .withName("number")
                 .withRequired(true)
                 .withMemberType(STORED)
-                .withDataType(Integer)
+                .withDataType(INTEGER)
                 .build();
         final DataMember entity2number = DataMemberBuilder.create()
                 .withName("number")
                 .withRequired(true)
                 .withMemberType(STORED)
-                .withDataType(Integer)
+                .withDataType(INTEGER)
                 .build();
 
         entity1.getAttributes().add(entity1number);
@@ -280,7 +195,7 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
                 .withBinding(entity1number)
                 .withRequired(true)
                 .withMemberType(MAPPED)
-                .withDataType(Integer)
+                .withDataType(INTEGER)
                 .build());
 
         transferEntity2.getAttributes().add(DataMemberBuilder.create()
@@ -288,7 +203,7 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
                 .withBinding(entity2number)
                 .withRequired(true)
                 .withMemberType(MAPPED)
-                .withDataType(Integer)
+                .withDataType(INTEGER)
                 .build());
 
         final OneWayRelationMember toTransferEntity1 = OneWayRelationMemberBuilder.create()

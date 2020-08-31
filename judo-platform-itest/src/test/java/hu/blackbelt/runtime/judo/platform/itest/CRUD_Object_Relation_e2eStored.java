@@ -2,7 +2,6 @@ package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
@@ -14,10 +13,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.lang.String;
 import java.util.ArrayList;
 
-import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
@@ -34,7 +31,7 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
     public void testCRUDObjectRelatione2eStored() {
         final String MODEL_NAME = "CRUD_Object_Relation_e2eStored";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
         final EntityType entityA = createEntityWithStringAttribute("Entity_A");
         entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
@@ -62,18 +59,7 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
-                .withOperations(OperationBuilder.create()
-                        .withName("deleteAll")
-                        .withBinding("")
-                        .withStateful(true)
-                        .withCustomImplementation(false)
-                        .withOperationType(STATIC)
-                        .withBody("" +
-                                "delete " + MODEL_NAME + "::" + entityA.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityC.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityBase.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityB.getName() + "\n")
-                        .build())
+                .withOperations(createDeleteAllOperation(MODEL_NAME, entityA, entityC, entityBase, entityB))
                 .withRelations(asList(
                         createAccessTo(MODEL_NAME, entityBase, CREATE, UPDATE),
                         createAccessTo(MODEL_NAME, entityA, CREATE),

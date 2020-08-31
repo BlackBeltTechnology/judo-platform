@@ -13,10 +13,12 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.createAccessTo;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -26,14 +28,14 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_m2mMapped")
     public void testCRUDObjectRelationm2mMapped() {
-        // TODO: [1..1] and [1..*] refactor
+        // TODO refactor with [1..1] relation
         final String MODEL_NAME = "CRUD_Object_Relation_m2mMapped";
 
-        ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
+        ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
         final DataMember number = DataMemberBuilder.create()
                 .withName("number")
-                .withDataType(Integer)
+                .withDataType(INTEGER)
                 .withMemberType(STORED)
                 .build();
 
@@ -83,7 +85,7 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                 .withMapping(MappingBuilder.create().withTarget(entityB).build())
                 .withAttributes(DataMemberBuilder.create()
                         .withName("number")
-                        .withDataType(Integer)
+                        .withDataType(INTEGER)
                         .withBinding(number)
                         .withMemberType(MAPPED)
                         .build())
@@ -126,32 +128,8 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityA.getName())
-                                .withTarget(transferEntityA)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityA.getMapping().getTarget().getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityB.getName())
-                                .withTarget(transferEntityB)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName())
-                                .build()
+                        createAccessTo(MODEL_NAME, transferEntityA, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);

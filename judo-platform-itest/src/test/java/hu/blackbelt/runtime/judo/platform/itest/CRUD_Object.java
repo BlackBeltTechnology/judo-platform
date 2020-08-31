@@ -3,12 +3,9 @@ package hu.blackbelt.runtime.judo.platform.itest;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.MemberType;
-import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
@@ -17,7 +14,10 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.DELETE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.createAccessTo;
 
 @Slf4j
 public class CRUD_Object implements ITest {
@@ -51,28 +51,8 @@ public class CRUD_Object implements ITest {
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(Arrays.asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityA.getName())
-                                .withTarget(entityA)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(MemberType.DERIVED)
-                                .withRelationKind(RelationKind.AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityA.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityB.getName())
-                                .withTarget(transferEntityB)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(MemberType.DERIVED)
-                                .withRelationKind(RelationKind.AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName())
-                                .build()
+                        createAccessTo(MODEL_NAME, entityA, CREATE, DELETE),
+                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, DELETE)
                 ))
                 .build();
         namespaceElements.add(AccessPoint);

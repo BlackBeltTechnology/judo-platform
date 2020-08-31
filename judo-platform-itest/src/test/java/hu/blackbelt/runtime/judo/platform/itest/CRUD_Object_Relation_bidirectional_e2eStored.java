@@ -2,12 +2,13 @@ package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.operation.OperationType;
-import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.TwoWayRelationMemberBuilder;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
@@ -15,13 +16,12 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder.create;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -31,11 +31,12 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_bidirectional_e2eStored")
     public void testCRUDObjectRelationBidirectionale2eStored() {
+        // TODO refactor with [1..1] relation
         // TODO test cascade delete
         // TODO replace thorugh -> through in collection
         final String MODEL_NAME = "CRUD_Object_Relation_bidirectional_e2eStored";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
         /////////////////////////////////////////
         // [0..1] <----> [0..1] /////////////////
@@ -90,87 +91,15 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
-                .withOperations(OperationBuilder.create()
-                        .withName("deleteAll")
-                        .withBinding("")
-                        .withStateful(true)
-                        .withCustomImplementation(false)
-                        .withOperationType(OperationType.STATIC)
-                        .withBody("" +
-                                "delete " + MODEL_NAME + "::" + entityA.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityB.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityC.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityD.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityE.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityF.getName() + "\n")
-                        .build())
+                .withOperations(
+                        createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityC, entityD, entityE, entityF))
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityA.getName())
-                                .withTarget(entityA)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityA.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityB.getName())
-                                .withTarget(entityB)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityB.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityC.getName())
-                                .withTarget(entityC)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityC.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityD.getName())
-                                .withTarget(entityD)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityD.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityE.getName())
-                                .withTarget(entityE)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityE.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityF.getName())
-                                .withTarget(entityF)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityF.getName())
-                                .build()
+                        createAccessTo(MODEL_NAME, entityA, CREATE, UPDATE),
+                        createAccessTo(MODEL_NAME, entityB, CREATE, UPDATE),
+                        createAccessTo(MODEL_NAME, entityC, CREATE, UPDATE),
+                        createAccessTo(MODEL_NAME, entityD, CREATE, UPDATE),
+                        createAccessTo(MODEL_NAME, entityE, CREATE, UPDATE),
+                        createAccessTo(MODEL_NAME, entityF, CREATE, UPDATE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);
@@ -192,14 +121,14 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
                 .withName("number")
                 .withRequired(true)
                 .withMemberType(STORED)
-                .withDataType(Integer)
+                .withDataType(INTEGER)
                 .build());
 
         entity2.getAttributes().add(DataMemberBuilder.create()
                 .withName("number")
                 .withRequired(true)
                 .withMemberType(STORED)
-                .withDataType(Integer)
+                .withDataType(INTEGER)
                 .build());
 
         final TwoWayRelationMember toEntity1 = TwoWayRelationMemberBuilder.create()

@@ -11,12 +11,10 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -26,16 +24,16 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_e2eComposition")
     public void testCRUDObjectRelatione2eComposition() {
-        // TODO: [1..1] and [1..*] refactor
+        // TODO refactor with [1..1] relation
         final String MODEL_NAME = "CRUD_Object_Relation_e2eComposition";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
         final EntityType entityB = EntityTypeBuilder.create()
                 .withName("Entity_B")
                 .withAttributes(DataMemberBuilder.create()
                         .withName("stringAttr")
-                        .withDataType(String)
+                        .withDataType(STRING)
                         .withRequired(true)
                         .withMemberType(STORED)
                         .build())
@@ -47,7 +45,7 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
                 .withName("Entity_C")
                 .withAttributes(DataMemberBuilder.create()
                         .withName("stringAttr")
-                        .withDataType(String)
+                        .withDataType(STRING)
                         .withRequired(true)
                         .withMemberType(STORED)
                         .build())
@@ -89,42 +87,9 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityA.getName())
-                                .withTarget(entityA)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityA.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityB.getName())
-                                .withTarget(entityB)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityB.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityC.getName())
-                                .withTarget(entityC)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityC.getName())
-                                .build()
+                        createAccessTo(MODEL_NAME, entityA, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, entityB, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, entityC, CREATE, UPDATE, DELETE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);

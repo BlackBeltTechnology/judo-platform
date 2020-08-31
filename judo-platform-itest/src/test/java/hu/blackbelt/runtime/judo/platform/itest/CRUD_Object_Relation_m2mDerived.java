@@ -13,10 +13,9 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -26,16 +25,16 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_m2mDerived")
     public void testCRUDObjectRelationm2mDerived() {
-        // TODO: [1..1] and [1..*] refactor
+        // TODO refactor with [1..1] relation
         final String MODEL_NAME = "CRUD_Object_Relation_m2mDerived";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
         final DataMember number = DataMemberBuilder.create()
                 .withName("number")
                 .withRequired(true)
                 .withMemberType(STORED)
-                .withDataType(Integer)
+                .withDataType(INTEGER)
                 .build();
 
         final EntityType entityB = EntityTypeBuilder.create()
@@ -51,7 +50,7 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
         entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
         namespaceElements.add(entityA);
 
-        final TransferObjectType transferEntity1 = TransferObjectTypeBuilder.create()
+        final TransferObjectType transferEntityB = TransferObjectTypeBuilder.create()
                 .withName("Transfer" + entityB.getName())
                 .withMapping(MappingBuilder.create().withTarget(entityB).build())
                 .withAttributes(DataMemberBuilder.create()
@@ -59,17 +58,17 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
                         .withRequired(true)
                         .withMemberType(MAPPED)
                         .withBinding(number)
-                        .withDataType(Integer)
+                        .withDataType(INTEGER)
                         .build())
                 .build();
-        namespaceElements.add(transferEntity1);
+        namespaceElements.add(transferEntityB);
 
-        final TransferObjectType transferEntity = TransferObjectTypeBuilder.create()
+        final TransferObjectType transferEntityA = TransferObjectTypeBuilder.create()
                 .withName("Transfer" + entityA.getName())
                 .withMapping(MappingBuilder.create().withTarget(entityA).build())
                 .withRelations(asList(OneWayRelationMemberBuilder.create()
-                                .withName(toLowerFirst(transferEntity1.getName()))
-                                .withTarget(transferEntity1)
+                                .withName(toLowerFirst(transferEntityB.getName()))
+                                .withTarget(transferEntityB)
                                 .withLower(0)
                                 .withUpper(1)
                                 .withCreateable(true)
@@ -78,12 +77,12 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntity1.getMapping().getTarget().getName() +
+                                        MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName() +
                                                 "!filter(e | e.number > 5)!any()")
                                 .build(),
                         OneWayRelationMemberBuilder.create()
-                                .withName(toLowerFirst(transferEntity1.getName()) + "s")
-                                .withTarget(transferEntity1)
+                                .withName(toLowerFirst(transferEntityB.getName()) + "s")
+                                .withTarget(transferEntityB)
                                 .withLower(0)
                                 .withUpper(-1)
                                 .withCreateable(true)
@@ -92,43 +91,19 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntity1.getMapping().getTarget().getName() +
+                                        MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName() +
                                                 "!filter(e | e.number > 5)")
                                 .build()
                 ))
                 .build();
-        namespaceElements.add(transferEntity);
+        namespaceElements.add(transferEntityA);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntity.getName())
-                                .withTarget(transferEntity)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntity.getMapping().getTarget().getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntity1.getName())
-                                .withTarget(transferEntity1)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntity1.getMapping().getTarget().getName())
-                                .build()
+                        createAccessTo(MODEL_NAME, transferEntityA, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);

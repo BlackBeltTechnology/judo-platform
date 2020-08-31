@@ -13,9 +13,10 @@ import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.createAccessTo;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -25,16 +26,16 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_e2eDerived")
     public void testCRUDObjectRelatione2eDerived() {
-        // TODO: [1..1] and [1..*] refactor
+        // TODO refactor with [1..1] relation
         final String MODEL_NAME = "CRUD_Object_Relation_e2eDerived";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
         final EntityType entityB = EntityTypeBuilder.create()
                 .withName("Entity_B")
                 .withAttributes(DataMemberBuilder.create()
                         .withName("number")
-                        .withDataType(Integer)
+                        .withDataType(INTEGER)
                         .withRequired(true)
                         .withMemberType(STORED)
                         .build())
@@ -80,30 +81,8 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityA.getName())
-                                .withTarget(entityA)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityA.getName())
-                                .withLower(0)
-                                .withUpper(-1)
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityB.getName())
-                                .withTarget(entityB)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityB.getName())
-                                .withLower(0)
-                                .withUpper(-1)
-                                .build()
+                        createAccessTo(MODEL_NAME, entityA, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, entityB, CREATE, UPDATE, DELETE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);

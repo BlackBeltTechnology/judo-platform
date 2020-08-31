@@ -2730,109 +2730,6 @@
 							"response": []
 						},
 						{
-							"name": "Remove Entity_C_1 from entity_C relation",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"id": "365c042f-a913-453a-a2f8-0a8954dc1397",
-										"exec": [
-											"pm.test(\"Status code is 200\", function () {",
-											"    pm.response.to.have.status(200);",
-											"});",
-											""
-										],
-										"type": "text/javascript"
-									}
-								}
-							],
-							"request": {
-								"method": "POST",
-								"header": [],
-								"body": {
-									"mode": "raw",
-									"raw": "{\n    \"__identifier\": \"{{entity_base}}\",\n    \"entity_C\": [\n        {\n            \"__identifier\": \"{{entity_c_1}}\"\n        }\n    ]\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
-								"url": {
-									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/AccessPoint/accessToEntity_Base/entity_C/remove",
-									"protocol": "http",
-									"host": [
-										"localhost"
-									],
-									"port": "8181",
-									"path": [
-										"api",
-										"CRUD_Object_Relation_e2eStored",
-										"AccessPoint",
-										"accessToEntity_Base",
-										"entity_C",
-										"remove"
-									]
-								}
-							},
-							"response": []
-						},
-						{
-							"name": "Get entity_C relation content",
-							"event": [
-								{
-									"listen": "test",
-									"script": {
-										"id": "1896408a-842f-4888-abcd-11286b4543df",
-										"exec": [
-											"pm.test(\"Status code is 200\", function () {",
-											"    pm.response.to.have.status(200);",
-											"});",
-											"",
-											"var jsonData = pm.response.json();",
-											"",
-											"pm.test(\"Relation contains valid number of items\", function () {",
-											"    pm.expect(jsonData.length).to.eql(1);",
-											"});",
-											"",
-											"pm.test(\"Entity_C_2 is present\", function () {",
-											"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_c_2\"));",
-											"});",
-											""
-										],
-										"type": "text/javascript"
-									}
-								}
-							],
-							"request": {
-								"method": "GET",
-								"header": [
-									{
-										"key": "__identifier",
-										"type": "text",
-										"value": "{{entity_base}}"
-									}
-								],
-								"url": {
-									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/get",
-									"protocol": "http",
-									"host": [
-										"localhost"
-									],
-									"port": "8181",
-									"path": [
-										"api",
-										"CRUD_Object_Relation_e2eStored",
-										"_default_transferobjecttypes",
-										"Entity_Base",
-										"entity_C",
-										"get"
-									]
-								}
-							},
-							"response": []
-						},
-						{
 							"name": "Add Entity_C_3 to entity_C relation",
 							"event": [
 								{
@@ -2908,8 +2805,13 @@
 											"    pm.expect(jsonData.length).to.eql(expectedLength);",
 											"});",
 											"",
+											"var ec1 = getIndex(pm.collectionVariables.get(\"entity_c_1\"));",
 											"var ec2 = getIndex(pm.collectionVariables.get(\"entity_c_2\"));",
 											"var ec3 = getIndex(pm.collectionVariables.get(\"entity_c_3\"));",
+											"",
+											"pm.test(\"Entity_C_1 is present\", function () {",
+											"    pm.expect(ec1).to.not.eql(-1);",
+											"});",
 											"",
 											"pm.test(\"Entity_C_2 is present\", function () {",
 											"    pm.expect(ec2).to.not.eql(-1);",
@@ -2953,12 +2855,12 @@
 							"response": []
 						},
 						{
-							"name": "Remove Entity_C_2/3 from entity_C relation",
+							"name": "Remove Entity_C_1/2/3 from entity_C relation",
 							"event": [
 								{
 									"listen": "test",
 									"script": {
-										"id": "489643da-bc0c-4697-b0a6-67df1334d0d7",
+										"id": "365c042f-a913-453a-a2f8-0a8954dc1397",
 										"exec": [
 											"pm.test(\"Status code is 200\", function () {",
 											"    pm.response.to.have.status(200);",
@@ -2974,7 +2876,7 @@
 								"header": [],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n    \"__identifier\": \"{{entity_base}}\",\n    \"entity_C\": [\n        {\n            \"__identifier\": \"{{entity_c_2}}\"\n        },\n        {\n            \"__identifier\": \"{{entity_c_3}}\"\n        }\n    ]\n}",
+									"raw": "{\n    \"__identifier\": \"{{entity_base}}\",\n    \"entity_C\": [\n        {\n            \"__identifier\": \"{{entity_c_1}}\"\n        },\n        {\n            \"__identifier\": \"{{entity_c_2}}\"\n        },\n        {\n            \"__identifier\": \"{{entity_c_3}}\"\n        }\n    ]\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -3102,62 +3004,62 @@
 	],
 	"variable": [
 		{
-			"id": "5f523cea-e373-4e6a-8cf7-e283975add86",
+			"id": "3c263982-4b88-4618-8b1b-156db0976ddc",
 			"key": "testAttribute1",
 			"value": ""
 		},
 		{
-			"id": "25bbddce-1c2b-4179-a06d-26c0da657a87",
+			"id": "f239fdca-0ac7-4b6a-8c87-65df716ad3dc",
 			"key": "entity_b_1",
 			"value": ""
 		},
 		{
-			"id": "0cecbbc5-8159-497a-a7fe-b0021bb8ee60",
+			"id": "dcd2817e-85bf-4621-bcb6-15ea7fd973ff",
 			"key": "testAttribute2",
 			"value": ""
 		},
 		{
-			"id": "6058b9c7-181c-4af7-b6e1-b856605e4375",
+			"id": "e5e370e6-ec5d-4546-bf1a-af1e50da09d7",
 			"key": "entity_base",
 			"value": ""
 		},
 		{
-			"id": "c772e5c4-f128-4efc-be99-5ab77a82246c",
+			"id": "6db41a5e-e2e7-4bd2-a11d-b2ce891cff3f",
 			"key": "entity_a",
 			"value": ""
 		},
 		{
-			"id": "61676386-8750-4f38-9ea4-b99c156cb413",
+			"id": "af9be82c-af76-4cd1-baa1-2dae67e4685f",
 			"key": "entity_a_1",
 			"value": ""
 		},
 		{
-			"id": "99c7a3d2-056c-499b-9190-dcb65f6e90ec",
+			"id": "cc09977f-d881-4df5-b08a-27d08454d539",
 			"key": "entity_a_2",
 			"value": ""
 		},
 		{
-			"id": "8108f77f-0494-4fef-8e01-bcb0bf8b09dd",
+			"id": "d4c6f79b-8ae7-4648-8e10-992c5a872c5f",
 			"key": "entity_b_2",
 			"value": ""
 		},
 		{
-			"id": "af77557e-9d84-4104-8f7c-914e47819e97",
+			"id": "dba61fdf-759d-4ae8-adcb-7ac3e28b812d",
 			"key": "testAttribute3",
 			"value": ""
 		},
 		{
-			"id": "e4d8d82f-89fa-4de1-8aed-5959ea3913d3",
+			"id": "653c695f-d910-4cc0-85bd-de78d9a9f3e9",
 			"key": "entity_c_1",
 			"value": ""
 		},
 		{
-			"id": "efebb55b-0f2b-4b0f-b58c-4cd14933c530",
+			"id": "5f1ea904-68d4-4352-8db9-2b3cc6865191",
 			"key": "entity_c_2",
 			"value": ""
 		},
 		{
-			"id": "233512e0-fc00-4749-b639-5c7b05566f71",
+			"id": "095b2cb9-11da-4046-a406-8e6539d6df7c",
 			"key": "entity_c_3",
 			"value": ""
 		}

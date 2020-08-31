@@ -14,13 +14,12 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
-import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -34,7 +33,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
         final String MODEL_NAME = "CRUD_Object_Inheritance_diamond";
         final String MUTUAL_OPERATION_NAME = "emptyAttr";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
         /////////////////////////////////////////
         // ENTITY_E /////////////////////////////
@@ -53,12 +52,12 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                                 .withName("grandParentAttr")
                                 .withRequired(true)
                                 .withMemberType(STORED)
-                                .withDataType(String)
+                                .withDataType(STRING)
                                 .build(),
                         DataMemberBuilder.create()
                                 .withName("derivedGrandParentAttr")
                                 .withMemberType(DERIVED)
-                                .withDataType(String)
+                                .withDataType(STRING)
                                 .withGetterExpression("self.grandParentAttr")
                                 .build()
                 ))
@@ -121,12 +120,12 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                                 .withName("parentBAttr")
                                 .withRequired(true)
                                 .withMemberType(STORED)
-                                .withDataType(String)
+                                .withDataType(STRING)
                                 .build(),
                         DataMemberBuilder.create()
                                 .withName("derivedParentBAttr")
                                 .withMemberType(DERIVED)
-                                .withDataType(String)
+                                .withDataType(STRING)
                                 .withGetterExpression("self.parentBAttr")
                                 .build()
                 ))
@@ -191,12 +190,12 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                                 .withName("parentCAttr")
                                 .withRequired(true)
                                 .withMemberType(STORED)
-                                .withDataType(String)
+                                .withDataType(STRING)
                                 .build(),
                         DataMemberBuilder.create()
                                 .withName("derivedParentCAttr")
                                 .withMemberType(DERIVED)
-                                .withDataType(String)
+                                .withDataType(STRING)
                                 .withGetterExpression("self.parentCAttr")
                                 .build()
                 ))
@@ -271,93 +270,16 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
-                .withOperations(OperationBuilder.create()
-                        .withName("deleteAll")
-                        .withBinding("")
-                        .withStateful(true)
-                        .withCustomImplementation(false)
-                        .withOperationType(STATIC)
-                        .withBody("" +
-                                "delete " + MODEL_NAME + "::" + entityE.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityG.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityF.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityChild.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityParentB.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityParentC.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityGrandParent.getName() + "\n")
-                        .build())
+                .withOperations(createDeleteAllOperation(MODEL_NAME,
+                        entityE, entityG, entityF, entityChild, entityParentB, entityParentC, entityGrandParent))
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityE.getName())
-                                .withTarget(entityE)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityE.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityG.getName())
-                                .withTarget(entityG)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityG.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityF.getName())
-                                .withTarget(entityF)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityF.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityChild.getName())
-                                .withTarget(entityChild)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityChild.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityParentB.getName())
-                                .withTarget(entityParentB)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityParentB.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityParentC.getName())
-                                .withTarget(entityParentC)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityParentC.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityGrandParent.getName())
-                                .withTarget(entityGrandParent)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityGrandParent.getName())
-                                .build()
+                        createAccessTo(MODEL_NAME, entityE, CREATE),
+                        createAccessTo(MODEL_NAME, entityG, CREATE),
+                        createAccessTo(MODEL_NAME, entityF, CREATE),
+                        createAccessTo(MODEL_NAME, entityChild, CREATE, UPDATE),
+                        createAccessTo(MODEL_NAME, entityParentB, CREATE),
+                        createAccessTo(MODEL_NAME, entityParentC, CREATE),
+                        createAccessTo(MODEL_NAME, entityGrandParent, CREATE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);

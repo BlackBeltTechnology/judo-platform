@@ -13,13 +13,14 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
-import static hu.blackbelt.judo.meta.esm.operation.OperationType.*;
+import static hu.blackbelt.judo.meta.esm.operation.OperationType.ABSTRACT;
+import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -31,7 +32,7 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
     public void testCRUDObjectInheritanceAbstract() {
         final String MODEL_NAME = "CRUD_Object_Inheritance_abstract";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(String));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
         /////////////////////////////////////////
         // ENTITY_C /////////////////////////////
@@ -51,12 +52,12 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
                                 .withName("absStoredAttr")
                                 .withRequired(true)
                                 .withMemberType(STORED)
-                                .withDataType(String)
+                                .withDataType(STRING)
                                 .build(),
                         DataMemberBuilder.create()
                                 .withName("absDerivedAttr")
                                 .withMemberType(DERIVED)
-                                .withDataType(String)
+                                .withDataType(STRING)
                                 .withGetterExpression("self.absStoredAttr")
                                 .build()
                 ))
@@ -143,48 +144,11 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
-                .withOperations(OperationBuilder.create()
-                        .withName("deleteAll")
-                        .withBinding("")
-                        .withStateful(true)
-                        .withCustomImplementation(false)
-                        .withOperationType(STATIC)
-                        .withBody("" +
-                                "delete " + MODEL_NAME + "::" + entityC.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityB.getName() + "\n" +
-                                "delete " + MODEL_NAME + "::" + entityA.getName() + "\n")
-                        .build())
+                .withOperations(createDeleteAllOperation(MODEL_NAME, entityC, entityB, entityA))
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityA.getName())
-                                .withTarget(entityA)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityA.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityB.getName())
-                                .withTarget(entityB)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityB.getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + entityC.getName())
-                                .withTarget(entityC)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(MODEL_NAME + "::" + entityC.getName())
-                                .build()
+                        createAccessTo(MODEL_NAME, entityA),
+                        createAccessTo(MODEL_NAME, entityB, CREATE, UPDATE),
+                        createAccessTo(MODEL_NAME, entityC, CREATE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);

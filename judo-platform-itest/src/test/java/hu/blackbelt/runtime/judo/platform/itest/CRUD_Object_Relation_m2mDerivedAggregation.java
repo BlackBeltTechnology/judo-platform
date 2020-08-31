@@ -14,8 +14,8 @@ import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.toLowerFirst;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -25,16 +25,16 @@ public class CRUD_Object_Relation_m2mDerivedAggregation implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_m2mDerivedAggregation")
     public void testCRUDObjectRelationm2mDerivedAggregation() {
-        // TODO: [1..1] and [1..*] refactor
+        // TODO refactor with [1..1] relation
         final String MODEL_NAME = "CRUD_Object_Relation_m2mDerivedAggregation";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(Integer));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
         final DataMember number = DataMemberBuilder.create()
                 .withName("number")
                 .withRequired(true)
                 .withMemberType(STORED)
-                .withDataType(Integer)
+                .withDataType(INTEGER)
                 .build();
 
         final EntityType entityB = EntityTypeBuilder.create()
@@ -58,7 +58,7 @@ public class CRUD_Object_Relation_m2mDerivedAggregation implements ITest {
                         .withRequired(true)
                         .withMemberType(MAPPED)
                         .withBinding(number)
-                        .withDataType(Integer)
+                        .withDataType(INTEGER)
                         .build())
                 .build();
         namespaceElements.add(transferEntityB);
@@ -103,32 +103,8 @@ public class CRUD_Object_Relation_m2mDerivedAggregation implements ITest {
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityA.getName())
-                                .withTarget(transferEntityA)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityA.getMapping().getTarget().getName())
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("accessTo" + transferEntityB.getName())
-                                .withTarget(transferEntityB)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(AGGREGATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName())
-                                .build()
+                        createAccessTo(MODEL_NAME, transferEntityA, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);
