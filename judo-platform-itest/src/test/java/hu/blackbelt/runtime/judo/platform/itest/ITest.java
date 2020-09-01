@@ -41,10 +41,13 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
     // IN PROGRESS TODO test all relations with lower cardinality 1, too
+    // COMING SOON TODO refactor queries in itests (GET -> POST)
     // TODO test target defined relations, too
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
     // TODO rename requests: CRUD sth through [ENTITY_NAME] relation -> CRUD sth through [RELATION NAME] relation
     // TODO test mapping filter
+    // TODO consider refactoring search algorithm (getIndex) used to locate entities in jsonData
+    //      -> get entity variable name as parameter instead of id
     String ACCESS_POINT = "AccessPoint";
     String TARGET_TEST_CLASSES = "target/test-classes";
     StringType STRING = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
@@ -113,7 +116,7 @@ public interface ITest {
 
     @NonNull
     static Operation createDeleteAllOperation(final String MODEL_NAME, final EntityType... entities) {
-        if (entities.length == 0) return null;
+        if (entities.length == 0) throw new RuntimeException("Delete all operations body cannot be empty");
 
         final StringBuilder operationBodyBuilder = new StringBuilder();
         for (EntityType entityType : entities) {

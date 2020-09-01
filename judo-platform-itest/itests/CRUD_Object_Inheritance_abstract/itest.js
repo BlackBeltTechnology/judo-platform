@@ -2,7 +2,7 @@ var newman = require('newman');
 
 var exitCode = 0;
 
-// TODO: JNG-1525, JNG-1573, to be continued...
+// TODO: JNG-1525, JNG-1573
 //newman.run({
 //    collection: require('./CRUD_Object_Inheritance_abstract.postman_collection.json'),
 //    reporters: ['html', 'cli', 'json'],

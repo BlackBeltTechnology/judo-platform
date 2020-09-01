@@ -2,7 +2,7 @@ var newman = require('newman');
 
 var exitCode = 0;
 
-// TODO report bug
+// TODO: JNG-1579
 //newman.run({
 //    collection: require('./CRUD_Object_Relation_e2eStored.postman_collection.json'),
 //    reporters: ['html', 'cli', 'json'],
