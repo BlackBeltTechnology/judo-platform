@@ -77,7 +77,6 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
         entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
 
-        // FIXME This is a workaround -> basically transferObjectA should be unmapped to
         transferObjectA.setMapping(MappingBuilder.create().withTarget(entityB).build());
 
         /////////////////////////////////////////
