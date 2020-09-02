@@ -31,7 +31,6 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_e2eDerived")
     public void testCRUDObjectRelatione2eDerived() {
-        // IN PROGRESS TODO refactor with [1..1] relation
         // TODO rework itest after JNG-1599, JNG-1600
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
@@ -66,7 +65,7 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
                 .withRelations(asList(
                         createAccessTo(MODEL_NAME, entityBase, CREATE),
                         createAccessTo(MODEL_NAME, entityA, UPDATE),
-                        createAccessTo(MODEL_NAME, entityB, UPDATE),
+                        createAccessTo(MODEL_NAME, entityB, CREATE, UPDATE),
                         createAccessTo(MODEL_NAME, entityC, UPDATE)
                 ))
                 .build();
