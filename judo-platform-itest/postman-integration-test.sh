@@ -39,7 +39,7 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
     ./judo-platform-karaf-offline/bin/start clean debug)
 
 ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
-MAX_TRIES=$(($(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 60 / RETRY_INTERVAL))
+MAX_TRIES=$(($(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 45 / RETRY_INTERVAL))
 
 echo "##    ##    ##       ########  ######## ########  ##        #######  ##    ##       ##    ##    ##"
 echo " ##    ##    ##      ##     ## ##       ##     ## ##       ##     ##  ##  ##       ##    ##    ##"
@@ -87,17 +87,16 @@ if [[ $tries -ge $MAX_TRIES ]] && [[ $waiting -ne 0 ]]; then
     rc=1
 fi
 
-echo ""
-echo ""
-echo "##    ##    ##       #### ######## ########  ######  ########       ##    ##    ##"
-echo " ##    ##    ##       ##     ##    ##       ##    ##    ##         ##    ##    ##"
-echo "  ##    ##    ##      ##     ##    ##       ##          ##        ##    ##    ##"
-echo "   ##    ##    ##     ##     ##    ######    ######     ##       ##    ##    ##"
-echo "  ##    ##    ##      ##     ##    ##             ##    ##        ##    ##    ##"
-echo " ##    ##    ##       ##     ##    ##       ##    ##    ##         ##    ##    ##"
-echo "##    ##    ##       ####    ##    ########  ######     ##          ##    ##    ##"
-
 if [[ $rc -eq 0 ]]; then
+    echo ""
+    echo ""
+    echo "##    ##    ##       #### ######## ########  ######  ########       ##    ##    ##"
+    echo " ##    ##    ##       ##     ##    ##       ##    ##    ##         ##    ##    ##"
+    echo "  ##    ##    ##      ##     ##    ##       ##          ##        ##    ##    ##"
+    echo "   ##    ##    ##     ##     ##    ######    ######     ##       ##    ##    ##"
+    echo "  ##    ##    ##      ##     ##    ##             ##    ##        ##    ##    ##"
+    echo " ##    ##    ##       ##     ##    ##       ##    ##    ##         ##    ##    ##"
+    echo "##    ##    ##       ####    ##    ########  ######     ##          ##    ##    ##"
     echo "Start running tests..."
 
     # run tests on model

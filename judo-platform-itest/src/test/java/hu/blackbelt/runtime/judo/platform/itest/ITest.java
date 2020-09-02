@@ -9,12 +9,11 @@ import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
+import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.NumericTypeBuilder;
@@ -31,16 +30,16 @@ import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.calculateEsmValidationScriptURI;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.validateEsm;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveArgumentsBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
-    // IMPORTANT!! TODO refactor queries in itests (GET -> POST)
+    // COMING SOON TODO remove [1..1] cardinality test cases with derived relations
     // PAUSED TODO test all relations with lower cardinality 1, too
     // TODO test target defined relations, too
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
@@ -68,13 +67,14 @@ public interface ITest {
 
         try {
             final File modelFile = new File(TARGET_TEST_CLASSES, esmModel.getName() + "-esm.model");
+            assertTrue(esmModel.isValid(), esmModel.getDiagnosticsAsString());
             validateEsm(new Slf4jLog(log), esmModel, calculateEsmValidationScriptURI());
             esmModel.saveEsmModel(esmSaveArgumentsBuilder()
                     .file(modelFile)
                     .build());
-        } catch (IOException e) {
+        } catch(IOException e) {
             fail("Unable to save model", e);
-        } catch (EsmValidationException | ScriptExecutionException | URISyntaxException e) {
+        } catch(EsmValidationException | ScriptExecutionException | URISyntaxException e) {
             fail("Esm model is not valid", e);
         }
     }
@@ -93,6 +93,22 @@ public interface ITest {
                         .withDataType(STRING)
                         .withRequired(true)
                         .withMemberType(STORED)
+                        .build())
+                .build();
+    }
+
+    @NonNull
+    static TransferObjectType createTransferEntityWithMappedAttribute(
+            final EntityType binding, final DataMember mappedAttribute) {
+        return TransferObjectTypeBuilder.create()
+                .withName("Transfer" + binding.getName())
+                .withMapping(MappingBuilder.create().withTarget(binding))
+                .withAttributes(DataMemberBuilder.create()
+                        .withName(mappedAttribute.getName())
+                        .withBinding(mappedAttribute)
+                        .withRequired(mappedAttribute.isRequired())
+                        .withMemberType(MAPPED)
+                        .withDataType(mappedAttribute.getDataType())
                         .build())
                 .build();
     }
@@ -130,10 +146,10 @@ public interface ITest {
 
     @NonNull
     static Operation createDeleteAllOperation(final String MODEL_NAME, final EntityType... entities) {
-        if (entities.length == 0) throw new RuntimeException("\"deleteAll\" operations body cannot be empty");
+        if(entities.length == 0) throw new RuntimeException("\"deleteAll\" operations body cannot be empty");
 
         final StringBuilder operationBodyBuilder = new StringBuilder();
-        for (EntityType entityType : entities) {
+        for(EntityType entityType: entities) {
             operationBodyBuilder.append(format("delete %s::%s\n", MODEL_NAME, entityType.getName()));
         }
         final String operationBody = operationBodyBuilder.toString();

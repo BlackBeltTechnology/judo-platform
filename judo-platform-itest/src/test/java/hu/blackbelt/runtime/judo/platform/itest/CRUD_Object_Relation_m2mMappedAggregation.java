@@ -2,11 +2,13 @@ package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -17,7 +19,8 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
@@ -33,134 +36,105 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
-        final DataMemberBuilder stringAttrBuilder = DataMemberBuilder.create()
-                .withName("stringAttr")
-                .withRequired(true)
-                .withDataType(STRING);
-
-        final DataMember stringAttr1 = stringAttrBuilder
-                .withMemberType(STORED)
-                .build();
-
-        final DataMember stringAttr2 = stringAttrBuilder
-                .withMemberType(STORED)
-                .build();
-
-        final EntityType entityB = EntityTypeBuilder.create()
-                .withName("Entity_B")
-                .withAttributes(stringAttr1)
-                .build();
-        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
-        namespaceElements.add(entityB);
-
-        final EntityType entityC = EntityTypeBuilder.create()
-                .withName("Entity_C")
-                .withAttributes(stringAttr2)
-                .build();
-        entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
-        namespaceElements.add(entityC);
-
-        final OneWayRelationMember entityBComposition = OneWayRelationMemberBuilder.create()
-                .withName(toLowerFirst(entityB.getName()))
-                .withTarget(entityB)
-                .withLower(0)
-                .withUpper(1)
-                .withCreateable(true)
-                .withUpdateable(true)
-                .withDeleteable(true)
-                .withMemberType(STORED)
-                .withRelationKind(COMPOSITION)
-                .build();
-
-        final OneWayRelationMember entityCComposition = OneWayRelationMemberBuilder.create()
-                .withName(toLowerFirst(entityC.getName()) + "s")
-                .withTarget(entityC)
-                .withLower(0)
-                .withUpper(-1)
-                .withCreateable(true)
-                .withUpdateable(true)
-                .withDeleteable(true)
-                .withMemberType(STORED)
-                .withRelationKind(COMPOSITION)
-                .build();
-
-        final EntityType entityA = EntityTypeBuilder.create()
-                .withName("Entity_A")
-                .withRelations(asList(
-                        entityBComposition,
-                        entityCComposition
-                ))
-                .build();
+        final EntityType entityA = createEntityWithStringAttribute("Entity_A");
         entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
         namespaceElements.add(entityA);
 
-        final TransferObjectType transferEntityB = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entityB.getName())
-                .withMapping(MappingBuilder.create().withTarget(entityB).build())
-                .withAttributes(
-                        stringAttrBuilder
-                                .withMemberType(MAPPED)
-                                .withBinding(stringAttr1)
-                                .build())
-                .build();
-        namespaceElements.add(transferEntityB);
+        final EntityType entityB = createEntityWithStringAttribute("Entity_B");
+        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
+        namespaceElements.add(entityB);
 
-        final TransferObjectType transferEntityC = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entityC.getName())
-                .withMapping(MappingBuilder.create().withTarget(entityC).build())
-                .withAttributes(
-                        stringAttrBuilder
-                                .withMemberType(MAPPED)
-                                .withBinding(stringAttr2)
-                                .build())
-                .build();
-        namespaceElements.add(transferEntityC);
+        final EntityType entityC = createEntityWithStringAttribute("Entity_C");
+        entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
+        namespaceElements.add(entityC);
 
-        final TransferObjectType transferEntityA = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entityA.getName())
-                .withMapping(MappingBuilder.create().withTarget(entityA).build())
+        final OneWayRelationMember compositionToEntityA = createCompositionTo(entityA, 0, 1);
+        final OneWayRelationMember compositionToEntityB = createCompositionTo(entityB, 1, 1);
+        final OneWayRelationMember compositionToEntityC = createCompositionTo(entityC, 0, -1);
+
+        final EntityType entityBase = EntityTypeBuilder.create()
+                .withName("Entity_Base")
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName(toLowerFirst(transferEntityB.getName()))
-                                .withTarget(transferEntityB)
-                                .withBinding(entityBComposition)
-                                .withUpper(entityBComposition.getUpper())
-                                .withLower(0)
-                                .withUpper(1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(MAPPED)
-                                .withRelationKind(AGGREGATION)
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName(toLowerFirst(transferEntityC.getName()) + "s")
-                                .withTarget(transferEntityC)
-                                .withBinding(entityCComposition)
-                                .withUpper(entityCComposition.getUpper())
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(MAPPED)
-                                .withRelationKind(AGGREGATION)
-                                .build()
+                        compositionToEntityA,
+                        compositionToEntityB,
+                        compositionToEntityC
                 ))
                 .build();
+        entityBase.setMapping(MappingBuilder.create().withTarget(entityBase).build());
+        namespaceElements.add(entityBase);
+
+        // ENTITIES
+        /////////////////////////////////////////
+        // TRANSFER ENTITIES
+
+        final TransferObjectType transferEntityA =
+                createTransferEntityWithMappedAttribute(entityA, entityA.getAttributes().stream().findFirst()
+                        .orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
+                        .getMember());
         namespaceElements.add(transferEntityA);
+
+        final TransferObjectType transferEntityB =
+                createTransferEntityWithMappedAttribute(entityB, entityB.getAttributes().stream().findFirst()
+                        .orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
+                        .getMember());
+        namespaceElements.add(transferEntityB);
+
+        final TransferObjectType transferEntityC =
+                createTransferEntityWithMappedAttribute(entityC, entityC.getAttributes().stream().findFirst()
+                        .orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
+                        .getMember());
+        namespaceElements.add(transferEntityC);
+
+        final TransferObjectType transferEntityBase = TransferObjectTypeBuilder.create()
+                .withName("Transfer" + entityBase.getName())
+                .withMapping(MappingBuilder.create().withTarget(entityBase).build())
+                .withRelations(asList(
+                        createMappedAggregationTo(entityA, compositionToEntityA),
+                        createMappedAggregationTo(entityB, compositionToEntityB),
+                        createMappedAggregationTo(entityC, compositionToEntityC)
+                ))
+                .build();
+        namespaceElements.add(transferEntityBase);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
-                .withRelations(asList(
-                        createAccessTo(MODEL_NAME, transferEntityA, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityC, CREATE, UPDATE, DELETE)
-                ))
+                .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase))
+                .withRelations(createAccessTo(MODEL_NAME, transferEntityBase, CREATE, UPDATE))
                 .build();
         namespaceElements.add(accessPoint);
 
         build(MODEL_NAME, namespaceElements, log);
     }
+
+    private static OneWayRelationMember createCompositionTo(final EntityType target, int lower, int upper) {
+        return OneWayRelationMemberBuilder.create()
+                .withName(toLowerFirst(target.getName()))
+                .withTarget(target)
+                .withLower(lower)
+                .withUpper(upper)
+                .withCreateable(true)
+                .withUpdateable(true)
+                .withDeleteable(true)
+                .withMemberType(STORED)
+                .withRelationKind(COMPOSITION)
+                .build();
+    }
+
+    private static OneWayRelationMember createMappedAggregationTo(
+            final EntityType target, final OneWayRelationMember binding) {
+        return OneWayRelationMemberBuilder.create()
+                .withName("transfer" + binding.getName())
+                .withTarget(target)
+                .withBinding(binding)
+                .withLower(binding.getLower())
+                .withUpper(binding.getUpper())
+                .withCreateable(binding.isCreateable())
+                .withUpdateable(binding.isUpdateable())
+                .withDeleteable(binding.isDeleteable())
+                .withMemberType(MAPPED)
+                .withRelationKind(AGGREGATION)
+                .build();
+    }
+
 }
