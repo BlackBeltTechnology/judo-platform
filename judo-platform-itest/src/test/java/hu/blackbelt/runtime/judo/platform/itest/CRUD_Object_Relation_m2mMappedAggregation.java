@@ -31,7 +31,6 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_m2mMappedAggregation")
     public void testCRUDObjectRelationm2mMappedAggregation() {
-        // TODO refactor with [1..1] relation
         final String MODEL_NAME = "CRUD_Object_Relation_m2mMappedAggregation";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));

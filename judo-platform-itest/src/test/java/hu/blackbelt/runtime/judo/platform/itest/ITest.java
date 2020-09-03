@@ -99,10 +99,10 @@ public interface ITest {
 
     @NonNull
     static TransferObjectType createTransferEntityWithMappedAttribute(
-            final EntityType binding, final DataMember mappedAttribute) {
+            final EntityType mapTarget, final DataMember mappedAttribute) {
         return TransferObjectTypeBuilder.create()
-                .withName("Transfer" + binding.getName())
-                .withMapping(MappingBuilder.create().withTarget(binding))
+                .withName("Transfer" + mapTarget.getName())
+                .withMapping(MappingBuilder.create().withTarget(mapTarget))
                 .withAttributes(DataMemberBuilder.create()
                         .withName(mappedAttribute.getName())
                         .withBinding(mappedAttribute)

@@ -15,6 +15,7 @@ import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -33,6 +34,7 @@ import static java.util.Collections.singletonList;
 public class CRUD_Object_Operations_collection implements ITest {
 
     @Test
+    @Disabled // TODO JNG-1607
     @DisplayName("Test CRUD_Object_Operations_collection")
     public void testCRUDObjectOperations() {
         final String MODEL_NAME = "CRUD_Object_Operations_collection";
@@ -76,10 +78,12 @@ public class CRUD_Object_Operations_collection implements ITest {
                                         .withLower(0)
                                         .withUpper(-1)
                                         .build())
+                                // TODO JNG-1607
                                 .withBody("" +
-                                        "input!any().number = input!any().number + 1\n" +
-                                        "\n" +
-                                        "return input\n")
+                                        "if(input!any()!isDefined()) {\n" +
+                                        "    input!any().number = input!any().number + 1\n" +
+                                        "    return input\n" +
+                                        "}\n")
                                 .withOutput(ParameterBuilder.create()
                                         .withName("output")
                                         .withTarget(entityB)
@@ -164,10 +168,12 @@ public class CRUD_Object_Operations_collection implements ITest {
                         .withLower(0)
                         .withUpper(-1)
                         .build())
+                // TODO JNG-1607
                 .withBody("" +
-                        "input!any().number = input!any().number + 1\n" +
-                        "\n" +
-                        "return input\n")
+                        "if(input!any()!isDefined()) {\n" +
+                        "    input!any().number = input!any().number + 1\n" +
+                        "    return input\n" +
+                        "}\n")
                 .withOutput(ParameterBuilder.create()
                         .withName("output")
                         .withTarget(entityD)
@@ -233,10 +239,12 @@ public class CRUD_Object_Operations_collection implements ITest {
                                         .withLower(0)
                                         .withUpper(-1)
                                         .build())
+                                // TODO JNG-1607
                                 .withBody("" +
-                                        "input!any().number = input!any().number + 1\n" +
-                                        "\n" +
-                                        "return input\n")
+                                        "if(input!any()!isDefined()) {\n" +
+                                        "    input!any().number = input!any().number + 1\n" +
+                                        "    return input\n" +
+                                        "}\n")
                                 .withOutput(ParameterBuilder.create()
                                         .withName("output")
                                         .withTarget(transferEntityD.getMapping().getTarget())
@@ -287,10 +295,12 @@ public class CRUD_Object_Operations_collection implements ITest {
                                         .withLower(0)
                                         .withUpper(-1)
                                         .build())
+                                // TODO JNG-1607
                                 .withBody("" +
-                                        "input!any().number = input!any().number + 1\n" +
-                                        "\n" +
-                                        "return input\n")
+                                        "if(input!any()!isDefined()) {\n" +
+                                        "    input!any().number = input!any().number + 1\n" +
+                                        "    return input\n" +
+                                        "}\n")
                                 .withOutput(ParameterBuilder.create()
                                         .withName("output")
                                         .withTarget(transferEntityD)
