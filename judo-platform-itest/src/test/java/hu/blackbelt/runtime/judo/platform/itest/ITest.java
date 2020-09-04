@@ -41,6 +41,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 public interface ITest {
     // COMING SOON TODO remove [1..1] cardinality test cases with derived relations
     // PAUSED TODO test all relations with lower cardinality 1, too
+    // TODO test transferred data on derived aggregations
     // TODO test target defined relations, too
     // TODO test mapping filter
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
