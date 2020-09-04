@@ -15,7 +15,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-import java.util.logging.LoggingPermission;
 
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
@@ -185,7 +184,7 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withInput(ParameterBuilder.create()
                         .withName("input")
                         .withTarget(io.getMapping().getTarget())
-                        .withLower(1) // todo add optional + negative test
+                        .withLower(1)
                         .withUpper(1)
                         .build())
                 .withBody("return input")
