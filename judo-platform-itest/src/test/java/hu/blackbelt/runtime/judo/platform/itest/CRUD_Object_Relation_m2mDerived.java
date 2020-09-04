@@ -2,19 +2,23 @@ package hu.blackbelt.runtime.judo.platform.itest;
 
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
@@ -22,92 +26,94 @@ import static java.util.Collections.singletonList;
 @Slf4j
 public class CRUD_Object_Relation_m2mDerived implements ITest {
 
+    private static final String MODEL_NAME = "CRUD_Object_Relation_m2mDerived";
+
     @Test
     @DisplayName("Test CRUD_Object_Relation_m2mDerived")
     public void testCRUDObjectRelationm2mDerived() {
-        // TODO refactor with [1..1] relation
-        final String MODEL_NAME = "CRUD_Object_Relation_m2mDerived";
-
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
-        final DataMember number = DataMemberBuilder.create()
-                .withName("number")
-                .withRequired(true)
-                .withMemberType(STORED)
-                .withDataType(INTEGER)
-                .build();
-
-        final EntityType entityB = EntityTypeBuilder.create()
-                .withName("Entity_B")
-                .withAttributes(number)
-                .build();
-        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
-        namespaceElements.add(entityB);
-
-        final EntityType entityA = EntityTypeBuilder.create()
-                .withName("Entity_A")
-                .build();
+        final EntityType entityA = createEntityWithIntegerAttribute("Entity_A");
         entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
         namespaceElements.add(entityA);
 
-        final TransferObjectType transferEntityB = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entityB.getName())
-                .withMapping(MappingBuilder.create().withTarget(entityB).build())
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("number")
-                        .withRequired(true)
-                        .withMemberType(MAPPED)
-                        .withBinding(number)
-                        .withDataType(INTEGER)
-                        .build())
-                .build();
+        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B");
+        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
+        namespaceElements.add(entityB);
+
+        final EntityType entityC = createEntityWithIntegerAttribute("Entity_C");
+        entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
+        namespaceElements.add(entityC);
+
+        final EntityType entityBase = EntityTypeBuilder.create().withName("Entity_Base").build();
+        entityBase.setMapping(MappingBuilder.create().withTarget(entityBase).build());
+        namespaceElements.add(entityBase);
+
+        // ENTITIES
+        /////////////////////////////////////////
+        // TRANSFER ENTITIES
+
+        final TransferObjectType transferEntityA = createTransferEntityWithMappedAttribute(entityA,
+                entityA.getAttributes().stream()
+                        .findFirst().orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
+                        .getMember());
+        namespaceElements.add(transferEntityA);
+
+        final TransferObjectType transferEntityB = createTransferEntityWithMappedAttribute(entityB,
+                entityB.getAttributes().stream()
+                        .findFirst().orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
+                        .getMember());
         namespaceElements.add(transferEntityB);
 
-        final TransferObjectType transferEntityA = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entityA.getName())
-                .withMapping(MappingBuilder.create().withTarget(entityA).build())
-                .withRelations(asList(OneWayRelationMemberBuilder.create()
-                                .withName(toLowerFirst(transferEntityB.getName()))
-                                .withTarget(transferEntityB)
-                                .withLower(0)
-                                .withUpper(1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName() +
-                                                "!filter(e | e.number > 5)!any()")
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName(toLowerFirst(transferEntityB.getName()) + "s")
-                                .withTarget(transferEntityB)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .withMemberType(DERIVED)
-                                .withRelationKind(ASSOCIATION)
-                                .withGetterExpression(
-                                        MODEL_NAME + "::" + transferEntityB.getMapping().getTarget().getName() +
-                                                "!filter(e | e.number > 5)")
-                                .build()
+        final TransferObjectType transferEntityC = createTransferEntityWithMappedAttribute(entityC,
+                entityC.getAttributes().stream()
+                        .findFirst().orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
+                        .getMember());
+        namespaceElements.add(transferEntityC);
+
+        final TransferObjectType transferEntityBase = TransferObjectTypeBuilder.create()
+                .withName("Transfer" + entityBase.getName())
+                .withMapping(MappingBuilder.create().withTarget(entityBase).build())
+                .withRelations(asList(
+                        createDerivedAssociationTo(transferEntityA, 0, 1),
+                        createDerivedAssociationTo(transferEntityB, 1, 1),
+                        createDerivedAssociationTo(transferEntityC, 0, -1)
                 ))
                 .build();
-        namespaceElements.add(transferEntityA);
+        namespaceElements.add(transferEntityBase);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
+                .withOperations(createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityC, entityBase))
                 .withRelations(asList(
-                        createAccessTo(MODEL_NAME, transferEntityA, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE)
+                        createAccessTo(MODEL_NAME, transferEntityBase, CREATE),
+                        createAccessTo(MODEL_NAME, transferEntityA, UPDATE),
+                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE),
+                        createAccessTo(MODEL_NAME, transferEntityC, UPDATE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);
 
         build(MODEL_NAME, namespaceElements, log);
     }
+
+    private static OneWayRelationMember createDerivedAssociationTo(final TransferObjectType target, int lower, int upper) {
+        final String narrowResult = upper == 1 ? "!any()" : "";
+        return OneWayRelationMemberBuilder.create()
+                .withName(toLowerFirst(target.getName()))
+                .withTarget(target)
+                .withLower(lower)
+                .withUpper(upper)
+                .withCreateable(true)
+                .withUpdateable(true)
+                .withDeleteable(true)
+                .withMemberType(DERIVED)
+                .withRelationKind(ASSOCIATION)
+                .withGetterExpression(
+                        MODEL_NAME + "::" + target.getMapping().getTarget().getName() +
+                                "!filter(e | e.integerAttr > 5)" + narrowResult)
+                .build();
+    }
+
 }

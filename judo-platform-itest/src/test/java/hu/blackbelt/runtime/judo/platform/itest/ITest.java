@@ -42,12 +42,12 @@ public interface ITest {
     // COMING SOON TODO remove [1..1] cardinality test cases with derived relations
     // PAUSED TODO test all relations with lower cardinality 1, too
     // TODO test target defined relations, too
-    // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
-    // TODO rename requests: CRUD sth through [ENTITY_NAME] relation -> CRUD sth through [RELATION NAME] relation
     // TODO test mapping filter
+    // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
+    // TODO test mixin with unmapped to as parent after JNG-1589 is done
+    // TODO rename requests: CRUD sth through [ENTITY_NAME] relation -> CRUD sth through [RELATION NAME] relation
     // TODO consider refactoring search algorithm (getIndex) used to locate entities in jsonData
     //      -> get entity variable name as parameter instead of id
-    // TODO test mixin with unmapped to as parent after JNG-1589 is done
     String ACCESS_POINT = "AccessPoint";
     String TARGET_TEST_CLASSES = "target/test-classes";
     StringType STRING = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
