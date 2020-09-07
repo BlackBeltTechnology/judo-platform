@@ -42,16 +42,11 @@ public class CRUD_Object_Relation_e2eDerivedAggregation implements ITest {
         entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
 
-        final EntityType entityC = createEntityWithIntegerAttribute("Entity_C");
-        entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
-        namespaceElements.add(entityC);
-
         final EntityType entityBase = EntityTypeBuilder.create()
                 .withName("Entity_Base")
                 .withRelations(asList(
                         createDerivedAggregationTo(entityA, 0, 1),
-                        createDerivedAggregationTo(entityB, 1, 1),
-                        createDerivedAggregationTo(entityC, 0, -1)
+                        createDerivedAggregationTo(entityB, 0, -1)
                 ))
                 .build();
         entityBase.setMapping(MappingBuilder.create().withTarget(entityBase).build());
@@ -60,12 +55,11 @@ public class CRUD_Object_Relation_e2eDerivedAggregation implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
-                .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase, entityA, entityB, entityC))
+                .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase, entityA, entityB))
                 .withRelations(asList(
                         createAccessTo(MODEL_NAME, entityBase, CREATE),
                         createAccessTo(MODEL_NAME, entityA, UPDATE),
-                        createAccessTo(MODEL_NAME, entityB, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, entityC, UPDATE)
+                        createAccessTo(MODEL_NAME, entityB, CREATE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);

@@ -43,16 +43,11 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
         entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
 
-        final EntityType entityC = createEntityWithIntegerAttribute("Entity_C");
-        entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
-        namespaceElements.add(entityC);
-
         final EntityType entityBase = EntityTypeBuilder.create()
                 .withName("Entity_Base")
                 .withRelations(asList(
-                        createDerivedAssociationTo(entityA, 0, 1),
-                        createDerivedAssociationTo(entityB, 1, 1),
-                        createDerivedAssociationTo(entityC, 0, -1)
+                        createDerivedAssociationTo(entityA, 1),
+                        createDerivedAssociationTo(entityB, -1)
                 ))
                 .build();
         entityBase.setMapping(MappingBuilder.create().withTarget(entityBase).build());
@@ -61,12 +56,11 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
-                .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase, entityA, entityB, entityC))
+                .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase, entityA, entityB))
                 .withRelations(asList(
                         createAccessTo(MODEL_NAME, entityBase, CREATE),
                         createAccessTo(MODEL_NAME, entityA, UPDATE),
-                        createAccessTo(MODEL_NAME, entityB, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, entityC, UPDATE)
+                        createAccessTo(MODEL_NAME, entityB, UPDATE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);
@@ -74,7 +68,7 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
         build(MODEL_NAME, namespaceElements, log);
     }
 
-    private static OneWayRelationMember createDerivedAssociationTo(final EntityType target, int lower, int upper) {
+    private static OneWayRelationMember createDerivedAssociationTo(final EntityType target, int upper) {
         final String narrowResult = upper == 1 ? "!any()" : "";
         return OneWayRelationMemberBuilder.create()
                 .withName(toLowerFirst(target.getName()))
@@ -82,7 +76,7 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
                 .withCreateable(true)
                 .withUpdateable(true)
                 .withDeleteable(true)
-                .withLower(lower)
+                .withLower(0)
                 .withUpper(upper)
                 .withMemberType(DERIVED)
                 .withRelationKind(ASSOCIATION)

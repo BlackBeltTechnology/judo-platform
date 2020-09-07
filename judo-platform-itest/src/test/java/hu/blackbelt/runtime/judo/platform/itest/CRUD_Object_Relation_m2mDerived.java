@@ -41,10 +41,6 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
         entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
 
-        final EntityType entityC = createEntityWithIntegerAttribute("Entity_C");
-        entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
-        namespaceElements.add(entityC);
-
         final EntityType entityBase = EntityTypeBuilder.create().withName("Entity_Base").build();
         entityBase.setMapping(MappingBuilder.create().withTarget(entityBase).build());
         namespaceElements.add(entityBase);
@@ -65,19 +61,12 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
                         .getMember());
         namespaceElements.add(transferEntityB);
 
-        final TransferObjectType transferEntityC = createTransferEntityWithMappedAttribute(entityC,
-                entityC.getAttributes().stream()
-                        .findFirst().orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
-                        .getMember());
-        namespaceElements.add(transferEntityC);
-
         final TransferObjectType transferEntityBase = TransferObjectTypeBuilder.create()
                 .withName("Transfer" + entityBase.getName())
                 .withMapping(MappingBuilder.create().withTarget(entityBase).build())
                 .withRelations(asList(
-                        createDerivedAssociationTo(transferEntityA, 0, 1),
-                        createDerivedAssociationTo(transferEntityB, 1, 1),
-                        createDerivedAssociationTo(transferEntityC, 0, -1)
+                        createDerivedAssociationTo(transferEntityA, 1),
+                        createDerivedAssociationTo(transferEntityB, -1)
                 ))
                 .build();
         namespaceElements.add(transferEntityBase);
@@ -85,12 +74,11 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(ActorTypeBuilder.create().build())
-                .withOperations(createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityC, entityBase))
+                .withOperations(createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityBase))
                 .withRelations(asList(
                         createAccessTo(MODEL_NAME, transferEntityBase, CREATE),
                         createAccessTo(MODEL_NAME, transferEntityA, UPDATE),
-                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, transferEntityC, UPDATE)
+                        createAccessTo(MODEL_NAME, transferEntityB, UPDATE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);
@@ -98,12 +86,12 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
         build(MODEL_NAME, namespaceElements, log);
     }
 
-    private static OneWayRelationMember createDerivedAssociationTo(final TransferObjectType target, int lower, int upper) {
+    private static OneWayRelationMember createDerivedAssociationTo(final TransferObjectType target, int upper) {
         final String narrowResult = upper == 1 ? "!any()" : "";
         return OneWayRelationMemberBuilder.create()
                 .withName(toLowerFirst(target.getName()))
                 .withTarget(target)
-                .withLower(lower)
+                .withLower(0)
                 .withUpper(upper)
                 .withCreateable(true)
                 .withUpdateable(true)
