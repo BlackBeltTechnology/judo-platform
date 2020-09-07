@@ -3,23 +3,29 @@
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGEXP="[^-]+-esm\.model$"
 RETRY_INTERVAL=3
+ALLOWED_AVG_DEPLOY_TIME=60
 
 if [[ -z $1 ]]; then
     MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models -P unpack-northwind-esm=model"
     MAVEN_EXECUTION_PARAMETERS="-P prepare-postman-itests -P run-all-postman-itests"
 else
-    if [[ $1 == "northwind" ]] || [[ $1 == "Northwind" ]]; then
+    if [[ $1 == "northwind" ]]; then
         MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -P unpack-northwind-esm=model -D model-name=$1"
     else
         MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
     fi
     MAVEN_EXECUTION_PARAMETERS="-P prepare-postman-itests -P run-specific-postman-itest -D model-name=$1"
+    ALLOWED_AVG_DEPLOY_TIME=100
 fi
 
 if [[ -z "${CI}" ]]; then
-    mvn clean install -f $CURR_DIR/pom.xml $MAVEN_PREPERATION_PARAMETERS
+    mvn clean install -f $CURR_DIR/pom.xml $MAVEN_PREPERATION_PARAMETERS && build_success=1
 else
-    mvn clean install -f $CURR_DIR/pom.xml $MAVEN_PREPERATION_PARAMETERS -s ${WERCKER_ROOT}/.maven.xml
+    mvn clean install -f $CURR_DIR/pom.xml $MAVEN_PREPERATION_PARAMETERS -s ${WERCKER_ROOT}/.maven.xml && build_success=1
+fi
+build_success=$?
+if [[ $build_success -ne 0 ]]; then
+    exit $build_success
 fi
 
 ITEST_MODEL_FILES=$(find ${CURR_DIR}/target | egrep $REGEXP)
@@ -39,7 +45,7 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
     ./judo-platform-karaf-offline/bin/start clean debug)
 
 ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
-MAX_TRIES=$(($(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 45 / RETRY_INTERVAL))
+MAX_TRIES=$(($(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * $ALLOWED_AVG_DEPLOY_TIME / RETRY_INTERVAL))
 
 echo "##    ##    ##       ########  ######## ########  ##        #######  ##    ##       ##    ##    ##"
 echo " ##    ##    ##      ##     ## ##       ##     ## ##       ##     ##  ##  ##       ##    ##    ##"

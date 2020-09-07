@@ -3,15 +3,17 @@
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGEXP="[^-]+-esm\.model$"
 RETRY_INTERVAL=3
+ALLOWED_AVG_DEPLOY_TIME=60
 
 if [[ -z $1 ]]; then
     MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models -P unpack-northwind-esm=model"
 else
-    if  [[ $1 == "northwind" ]] || [[ $1 == "Northwind" ]]; then
+    if [[ $1 == "northwind" ]]; then
         MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -P unpack-northwind-esm=model -D model-name=$1"
     else
         MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
     fi
+    ALLOWED_AVG_DEPLOY_TIME=100
 fi
 
 ./karaf.sh -s
@@ -42,7 +44,7 @@ if [[ $SUCCESS -eq 1 ]] ; then
         ./judo-platform-karaf-offline/bin/start clean debug)
 
     ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
-    MAX_TRIES=$(($(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * 75 / RETRY_INTERVAL))
+    MAX_TRIES=$(($(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * $ALLOWED_AVG_DEPLOY_TIME / RETRY_INTERVAL))
 
     clear
     echo "##    ##    ##       ########  ######## ########  ##        #######  ##    ##       ##    ##    ##"
