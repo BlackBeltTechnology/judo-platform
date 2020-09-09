@@ -2,7 +2,7 @@ var newman = require('newman');
 
 var exitCode = 0;
 
-// TODO report issue
+// TODO JNG-
 //newman.run({
 //    collection: require('./CRUD_Object_Operations_single.postman_collection.json'),
 //    reporters: ['html', 'cli', 'json'],

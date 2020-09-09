@@ -28,7 +28,6 @@ public class CRUD_Object_Attribute implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Attribute")
     public void testCRUDObjectAttribute() {
-        // TODO add enums as attributes, too
         final String MODEL_NAME = "CRUD_Object_Attribute";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));

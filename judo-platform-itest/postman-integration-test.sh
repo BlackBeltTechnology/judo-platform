@@ -19,9 +19,9 @@ else
 fi
 
 if [[ -z "${CI}" ]]; then
-    mvn clean install -f $CURR_DIR/pom.xml $MAVEN_PREPERATION_PARAMETERS && build_success=1
+    mvn clean install -f $CURR_DIR/pom.xml $MAVEN_PREPERATION_PARAMETERS
 else
-    mvn clean install -f $CURR_DIR/pom.xml $MAVEN_PREPERATION_PARAMETERS -s ${WERCKER_ROOT}/.maven.xml && build_success=1
+    mvn clean install -f $CURR_DIR/pom.xml $MAVEN_PREPERATION_PARAMETERS -s ${WERCKER_ROOT}/.maven.xml
 fi
 build_success=$?
 if [[ $build_success -ne 0 ]]; then

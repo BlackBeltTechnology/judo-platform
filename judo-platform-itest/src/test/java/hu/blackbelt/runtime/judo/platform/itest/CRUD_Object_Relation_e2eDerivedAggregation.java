@@ -59,7 +59,7 @@ public class CRUD_Object_Relation_e2eDerivedAggregation implements ITest {
                 .withRelations(asList(
                         createAccessTo(MODEL_NAME, entityBase, CREATE),
                         createAccessTo(MODEL_NAME, entityA, UPDATE),
-                        createAccessTo(MODEL_NAME, entityB, CREATE)
+                        createAccessTo(MODEL_NAME, entityB, UPDATE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);

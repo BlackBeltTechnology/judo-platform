@@ -6,6 +6,7 @@ import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
+import hu.blackbelt.judo.meta.esm.structure.Class;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
@@ -149,15 +150,17 @@ public class CRUD_Object_Operations_single implements ITest {
 
     private static Operation createIncreaseParamNumber(
             final TransferObjectType io, final OperationType operationType) {
+        final boolean isMapped = operationType.equals(MAPPED);
+        final Class ioTarget = isMapped ? io.getMapping().getTarget() : io;
         return OperationBuilder.create()
                 .withName("increaseParamNumber")
-                .withBinding(operationType.equals(MAPPED) ? "increaseParamNumber" : "")
+                .withBinding(isMapped ? "increaseParamNumber" : "")
                 .withStateful(true)
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
                 .withInput(ParameterBuilder.create()
                         .withName("input")
-                        .withTarget(io.getMapping().getTarget())
+                        .withTarget(ioTarget)
                         .withLower(1)
                         .withUpper(1)
                         .build())
@@ -167,7 +170,7 @@ public class CRUD_Object_Operations_single implements ITest {
                         "return input\n")
                 .withOutput(ParameterBuilder.create()
                         .withName("output")
-                        .withTarget(io.getMapping().getTarget())
+                        .withTarget(ioTarget)
                         .withLower(1)
                         .withUpper(1)
                         .build())
@@ -175,22 +178,24 @@ public class CRUD_Object_Operations_single implements ITest {
     }
 
     private static Operation createReturnInput(final TransferObjectType io, final OperationType operationType) {
+        final boolean isMapped = operationType.equals(MAPPED);
+        final Class ioTarget = isMapped ? io.getMapping().getTarget() : io;
         return OperationBuilder.create()
                 .withName("returnInput")
-                .withBinding(operationType.equals(MAPPED) ? "returnInput" : "")
+                .withBinding(isMapped ? "returnInput" : "")
                 .withStateful(false)
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
                 .withInput(ParameterBuilder.create()
                         .withName("input")
-                        .withTarget(io.getMapping().getTarget())
+                        .withTarget(ioTarget)
                         .withLower(1)
                         .withUpper(1)
                         .build())
                 .withBody("return input")
                 .withOutput(ParameterBuilder.create()
                         .withName("output")
-                        .withTarget(io.getMapping().getTarget())
+                        .withTarget(ioTarget)
                         .withLower(1)
                         .withUpper(1)
                         .build())
@@ -198,22 +203,24 @@ public class CRUD_Object_Operations_single implements ITest {
     }
 
     private static Operation createReturnInputOptional(final TransferObjectType io, final OperationType operationType) {
+        final boolean isMapped = operationType.equals(MAPPED);
+        final Class ioTarget = isMapped ? io.getMapping().getTarget() : io;
         return OperationBuilder.create()
                 .withName("returnInputOptional")
-                .withBinding(operationType.equals(MAPPED) ? "returnInputOptional" : "")
+                .withBinding(isMapped ? "returnInputOptional" : "")
                 .withStateful(false)
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
                 .withInput(ParameterBuilder.create()
                         .withName("input")
-                        .withTarget(io.getMapping().getTarget())
+                        .withTarget(ioTarget)
                         .withLower(0)
                         .withUpper(1)
                         .build())
                 .withBody("return input")
                 .withOutput(ParameterBuilder.create()
                         .withName("output")
-                        .withTarget(io.getMapping().getTarget())
+                        .withTarget(ioTarget)
                         .withLower(0)
                         .withUpper(1)
                         .build())

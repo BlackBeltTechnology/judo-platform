@@ -39,8 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
-    // COMING SOON TODO remove [1..1] cardinality test cases with derived relations
-    // PAUSED TODO test all relations with lower cardinality 1, too
+    // IN PROGRESS TODO test all relations with lower cardinality 1, too
     // TODO test transferred data on derived aggregations
     // TODO test target defined relations, too
     // TODO test mapping filter
@@ -49,6 +48,7 @@ public interface ITest {
     // TODO rename requests: CRUD sth through [ENTITY_NAME] relation -> CRUD sth through [RELATION NAME] relation
     // TODO consider refactoring search algorithm (getIndex) used to locate entities in jsonData
     //      -> get entity variable name as parameter instead of id
+    // TODO test enums as attributes, too
     String ACCESS_POINT = "AccessPoint";
     String TARGET_TEST_CLASSES = "target/test-classes";
     StringType STRING = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
