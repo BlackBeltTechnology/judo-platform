@@ -18,8 +18,7 @@ import java.util.ArrayList;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.CRUD_Object_Relation_bidirectional_e2eStored.Cardinality.createCardinality;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
@@ -30,8 +29,7 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_bidirectional_e2eStored")
     public void testCRUDObjectRelationBidirectionale2eStored() {
-        // IN PROGRESS TODO refactor with [1..1] relation
-        // TODO test cascade delete
+        // PAUSED DUE TO BUG TODO refactor with [1..1] relation
         final String MODEL_NAME = "CRUD_Object_Relation_bidirectional_e2eStored";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
@@ -91,16 +89,16 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
                                 entityA, entityB, entityC, entityD, entityE, entityF,
                                 entityG, entityH, entityI))
                 .withRelations(asList(
-                        createAccessTo(MODEL_NAME, entityA, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, entityB, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, entityC, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, entityD, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, entityE, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, entityF, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, entityG, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, entityH, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, entityI, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, entityJ, CREATE, UPDATE)
+                        createAccessTo(MODEL_NAME, entityA, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, entityB, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, entityC, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, entityD, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, entityE, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, entityF, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, entityG, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, entityH, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, entityI, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, entityJ, CREATE, UPDATE, DELETE)
                 ))
                 .build();
         namespaceElements.add(accessPoint);
@@ -146,9 +144,10 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
                 // TODO .withReverseCascadeDelete(cardinality2.upper == 1)
                 .withMemberType(STORED)
                 .withRelationKind(ASSOCIATION)
-                .withPartner(toEntity1)
                 .build();
+
         toEntity1.setPartner(toEntity2);
+        toEntity2.setPartner(toEntity1);
 
         entity1.getRelations().add(toEntity2);
         entity2.getRelations().add(toEntity1);

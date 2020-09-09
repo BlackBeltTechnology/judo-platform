@@ -2,7 +2,7 @@ var newman = require('newman');
 
 var exitCode = 0;
 
-// TODO: JNG-1525, JNG-1573
+// TODO: JNG-1525, JNG-1573, JNG-1620
 //newman.run({
 //    collection: require('./CRUD_Object_Relation_bidirectional_e2eStored.postman_collection.json'),
 //    reporters: ['html', 'cli', 'json'],
