@@ -39,16 +39,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
+    // COMING SOON TODO refactor accesspoints and access relations
     // IN PROGRESS TODO test all relations with lower cardinality 1, too
+    // TODO test mixin with unmapped to as parent
     // TODO test transferred data on derived aggregations
     // TODO test target defined relations, too
     // TODO test mapping filter
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
-    // TODO test mixin with unmapped to as parent after JNG-1589 is done
     // TODO rename requests: CRUD sth through [ENTITY_NAME] relation -> CRUD sth through [RELATION NAME] relation
     // TODO consider refactoring search algorithm (getIndex) used to locate entities in jsonData
     //      -> get entity variable name as parameter instead of id
     // TODO test enums as attributes, too
+
     String ACCESS_POINT = "AccessPoint";
     String TARGET_TEST_CLASSES = "target/test-classes";
     StringType STRING = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
