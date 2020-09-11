@@ -2,7 +2,7 @@
 
 #CURR_DIR=$(pwd)
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
-MAX_TRIES=100
+MAX_TRIES=200
 RETRY_INTERVAL=1
 
 # Unpack model
