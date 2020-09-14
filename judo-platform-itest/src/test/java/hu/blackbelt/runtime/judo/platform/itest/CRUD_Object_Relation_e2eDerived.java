@@ -31,7 +31,6 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
     @DisplayName("Test CRUD_Object_Relation_e2eDerived")
     public void testCRUDObjectRelatione2eDerived() {
         // TODO rework itest after JNG-1599, JNG-1600
-
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
         final EntityType entityA = createEntityWithIntegerAttribute("Entity_A").build();

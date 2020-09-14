@@ -62,7 +62,7 @@ public interface ITest {
     NumericType INTEGER = NumericTypeBuilder.create().withName("Integer").withPrecision(10).withScale(0).build();
 
     @NonNull
-    static void build(final String modelName, final ArrayList<NamespaceElement> namespaceElements, Logger log) {
+    static void build(final String modelName, final ArrayList<NamespaceElement> namespaceElements, final Logger log) {
         final Model model = ModelBuilder.create()
                 .withName(modelName)
                 .withElements(namespaceElements)
@@ -101,6 +101,7 @@ public interface ITest {
     /////////////////////////////////////////
     // ENTITY CREATORS
 
+    @NonNull
     static EntityTypeBuilder createEntity(final String name, final EntityType... parents) {
         final EntityType entityType = EntityTypeBuilder.create()
                 .withName(name)
@@ -111,6 +112,7 @@ public interface ITest {
         return EntityTypeBuilder.use(entityType);
     }
 
+    @NonNull
     static EntityTypeBuilder createEntityWithStringAttribute(final String name, final EntityType... parents) {
         return createEntity(name, parents)
                 .withAttributes(DataMemberBuilder.create()
@@ -121,6 +123,7 @@ public interface ITest {
                         .build());
     }
 
+    @NonNull
     static EntityTypeBuilder createEntityWithIntegerAttribute(final String name, final EntityType... parents) {
         return createEntity(name, parents)
                 .withAttributes(DataMemberBuilder.create()
@@ -135,6 +138,7 @@ public interface ITest {
     /////////////////////////////////////////
     // TRANSFER OBJECT CREATORS
 
+    @NonNull
     static TransferObjectTypeBuilder createMappedTransferObject(final EntityType mapping, final TransferObjectType... parents) {
         return TransferObjectTypeBuilder.create()
                 .withName("Transfer" + mapping.getName())
@@ -143,10 +147,12 @@ public interface ITest {
                 .withMapping(MappingBuilder.create().withTarget(mapping).build());
     }
 
+    @NonNull
     static TransferObjectTypeBuilder createUnmappedTransferObject(final String name) {
         return TransferObjectTypeBuilder.create().withName(name);
     }
 
+    @NonNull
     static TransferObjectTypeBuilder createMappedTransferObjectWithMappedAttribute(
             final EntityType mapTarget, final DataMember mappedAttribute, final TransferObjectType... parents) {
         return createMappedTransferObject(mapTarget, parents)
