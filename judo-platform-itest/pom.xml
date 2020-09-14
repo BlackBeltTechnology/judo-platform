@@ -15,6 +15,9 @@
 
     <properties>
         <model-name>CRUD*</model-name>
+        <esm-model>unknown</esm-model>
+        <model-name>unknown</model-name>
+        <psm-model>unknown</psm-model>
     </properties>
 
     <build>
@@ -143,6 +146,10 @@
             </build>
         </profile>
 
+        <!-->//////////////////////////////////////////////////<-->
+        <!-->/////////////////////// ALL //////////////////////<-->
+        <!-->//////////////////////////////////////////////////<-->
+
         <profile>
             <id>generate-all-itest-models</id>
             <activation>
@@ -189,6 +196,10 @@
             </build>
         </profile>
 
+        <!-->//////////////////////////////////////////////////<-->
+        <!-->/////////////////// SPECIFIC /////////////////////<-->
+        <!-->//////////////////////////////////////////////////<-->
+
         <profile>
             <id>generate-specific-itest-model</id>
             <activation>
@@ -234,6 +245,126 @@
                 </plugins>
             </build>
         </profile>
+
+        <!-->//////////////////////////////////////////////////<-->
+        <!-->//////////////////// TATAMI //////////////////////<-->
+        <!-->//////////////////////////////////////////////////<-->
+
+        <profile>
+            <id>transform-esm2psm</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.0.0</version>
+                        <executions>
+                            <execution>
+                                <id>generate-psm</id>
+                                <phase>generate-sources</phase>
+                                <goals>
+                                    <goal>java</goal>
+                                </goals>
+                                <configuration>
+                                    <mainClass>hu.blackbelt.judo.tatami.esm2psm.Esm2PsmWork</mainClass>
+                                    <arguments>
+                                        <argument>${esm-model}</argument>
+                                        <argument>${model-name}</argument>
+                                        <argument>${basedir}/target/test-classes/${model-name}-psm.model</argument>
+                                    </arguments>
+                                    <includeProjectDependencies>true</includeProjectDependencies>
+                                    <includePluginDependencies>true</includePluginDependencies>
+                                    <cleanupDaemonThreads>false</cleanupDaemonThreads>
+                                </configuration>
+                            </execution>
+                        </executions>
+                        <dependencies>
+                            <dependency>
+                                <groupId>hu.blackbelt.judo.tatami</groupId>
+                                <artifactId>judo-tatami-esm2psm</artifactId>
+                                <version>${judo-tatami-version}</version>
+                            </dependency>
+                        </dependencies>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>run-tatami</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>hu.blackbelt.judo.tatami</groupId>
+                        <artifactId>judo-tatami-workflow-maven-plugin</artifactId>
+                        <version>${judo-tatami-version}</version>
+                        <executions>
+                            <execution>
+                                <id>execute-model-from-file</id>
+                                <phase>compile</phase>
+                                <goals>
+                                    <goal>psm-default-workflow</goal>
+                                </goals>
+                                <configuration>
+                                    <modelName>${model-name}</modelName>
+                                    <destination>${basedir}/target/test-classes</destination>
+                                    <psmModelFile>${basedir}/target/test-classes/${model-name}-psm.model</psmModelFile>
+                                    <dialectList>hsqldb,postgresql,oracle</dialectList>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <plugin>
+                        <groupId>org.apache.felix</groupId>
+                        <artifactId>maven-bundle-plugin</artifactId>
+                        <version>3.5.1</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <instructions>
+                                <Judo-Models>name=${model-name}</Judo-Models>
+                                <Include-Resource>
+                                    {maven-resources},
+                                    target/classes
+                                </Include-Resource>
+                            </instructions>
+                        </configuration>
+                    </plugin>
+
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>build-helper-maven-plugin</artifactId>
+                        <version>3.2.0</version>
+                        <executions>
+                            <execution>
+                                <id>attach-artifacts</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>attach-artifact</goal>
+                                </goals>
+                                <configuration>
+                                    <artifacts>
+                                        <artifact>
+                                            <file>${basedir}/target/test-classes/${model-name}-asm2sdk.jar</file>
+                                            <type>jar</type>
+                                            <classifier>sdk</classifier>
+                                        </artifact>
+                                    </artifacts>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                </plugins>
+            </build>
+        </profile>
+
     </profiles>
 </project>
 

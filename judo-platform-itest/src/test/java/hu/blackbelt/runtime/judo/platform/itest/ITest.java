@@ -76,12 +76,12 @@ public interface ITest {
         try {
             assertTrue(esmModel.isValid(), esmModel.getDiagnosticsAsString());
             validateEsm(new Slf4jLog(log), esmModel, calculateEsmValidationScriptURI());
+
+            // TODO use tatami profiles
             final File modelFile = new File(TARGET_TEST_CLASSES, esmModel.getName() + "-esm.model");
             esmModel.saveEsmModel(esmSaveArgumentsBuilder()
                     .file(modelFile)
                     .build());
-            // tatami transformation
-            // save to ... -> copy to deploy karaf
         } catch(IOException e) {
             fail("Unable to save model", e);
         } catch(EsmValidationException | ScriptExecutionException | URISyntaxException e) {
