@@ -32,20 +32,21 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
-        final EntityType entityA = createEntityWithStringAttribute("Entity_A");
+        final EntityType entityA = createEntityWithStringAttribute("Entity_A").build();
         namespaceElements.add(entityA);
 
-        final EntityType entityB = createEntityWithStringAttribute("Entity_B");
+        final EntityType entityB = createEntityWithStringAttribute("Entity_B").build();
         namespaceElements.add(entityB);
 
-        final EntityType entityC = createEntityWithStringAttribute("Entity_C");
+        final EntityType entityC = createEntityWithStringAttribute("Entity_C").build();
         namespaceElements.add(entityC);
 
-        final EntityType entityBase = createEntity("Entity_Base");
-        entityBase.getRelations().addAll(asList(
-                createStoredAssociationTo(entityA, 0, 1),
-                createStoredAssociationTo(entityB, 1, 1),
-                createStoredAssociationTo(entityC, 0, -1)));
+        final EntityType entityBase = createEntity("Entity_Base")
+                .withRelations(asList(
+                        createStoredAssociationTo(entityA, 0, 1),
+                        createStoredAssociationTo(entityB, 1, 1),
+                        createStoredAssociationTo(entityC, 0, -1)))
+                .build();
         namespaceElements.add(entityBase);
 
         final ActorType actorType = ActorTypeBuilder.create()

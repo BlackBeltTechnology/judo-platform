@@ -34,37 +34,37 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
         // [0..1] <---> [0..1]
-        final EntityType entityA = createEntityWithIntegerAttribute("Entity_A");
+        final EntityType entityA = createEntityWithIntegerAttribute("Entity_A").build();
         namespaceElements.add(entityA);
-        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B");
+        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B").build();
         namespaceElements.add(entityB);
         addBidirectionalVariation(entityA, entityB, createCardinality(0, 1), createCardinality(0, 1));
 
         // [0..1] <---> [1..1]
-        final EntityType entityC = createEntityWithIntegerAttribute("Entity_C");
+        final EntityType entityC = createEntityWithIntegerAttribute("Entity_C").build();
         namespaceElements.add(entityC);
-        final EntityType entityD = createEntityWithIntegerAttribute("Entity_D");
+        final EntityType entityD = createEntityWithIntegerAttribute("Entity_D").build();
         namespaceElements.add(entityD);
         addBidirectionalVariation(entityC, entityD, createCardinality(0, 1), createCardinality(1, 1));
 
         // [0..1] <---> [0..*]
-        final EntityType entityE = createEntityWithIntegerAttribute("Entity_E");
+        final EntityType entityE = createEntityWithIntegerAttribute("Entity_E").build();
         namespaceElements.add(entityE);
-        final EntityType entityF = createEntityWithIntegerAttribute("Entity_F");
+        final EntityType entityF = createEntityWithIntegerAttribute("Entity_F").build();
         namespaceElements.add(entityF);
         addBidirectionalVariation(entityE, entityF, createCardinality(0, 1), createCardinality(0, -1));
 
         // [1..1] <---> [0..*]
-        final EntityType entityG = createEntityWithIntegerAttribute("Entity_G");
+        final EntityType entityG = createEntityWithIntegerAttribute("Entity_G").build();
         namespaceElements.add(entityG);
-        final EntityType entityH = createEntityWithIntegerAttribute("Entity_H");
+        final EntityType entityH = createEntityWithIntegerAttribute("Entity_H").build();
         namespaceElements.add(entityH);
         addBidirectionalVariation(entityG, entityH, createCardinality(1, 1), createCardinality(0, -1));
 
         // [0..*] <---> [0..*]
-        final EntityType entityI = createEntityWithIntegerAttribute("Entity_I");
+        final EntityType entityI = createEntityWithIntegerAttribute("Entity_I").build();
         namespaceElements.add(entityI);
-        final EntityType entityJ = createEntityWithIntegerAttribute("Entity_J");
+        final EntityType entityJ = createEntityWithIntegerAttribute("Entity_J").build();
         namespaceElements.add(entityJ);
         addBidirectionalVariation(entityI, entityJ, createCardinality(0, -1), createCardinality(0, -1));
 

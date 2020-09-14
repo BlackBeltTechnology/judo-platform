@@ -35,16 +35,16 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
 
         /////////////////////////////////////////
         // [0..1] <----> [0..1] /////////////////
-        final EntityType entityA = createEntity("Entity_A");
+        final EntityType entityA = createEntity("Entity_A").build();
         namespaceElements.add(entityA);
 
-        final TransferObjectType transferEntityA = createMappedTransferObject(entityA);
+        final TransferObjectType transferEntityA = createMappedTransferObject(entityA).build();
         namespaceElements.add(transferEntityA);
 
-        final EntityType entityB = createEntity("Entity_B");
+        final EntityType entityB = createEntity("Entity_B").build();
         namespaceElements.add(entityB);
 
-        final TransferObjectType transferEntityB = createMappedTransferObject(entityB);
+        final TransferObjectType transferEntityB = createMappedTransferObject(entityB).build();
         namespaceElements.add(transferEntityB);
 
         addBidirectionalVariation(entityA, transferEntityA, entityB, transferEntityB,
@@ -52,16 +52,16 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
 
         /////////////////////////////////////////
         // [0..*] <----> [0..1] /////////////////
-        final EntityType entityC = createEntity("Entity_C");
+        final EntityType entityC = createEntity("Entity_C").build();
         namespaceElements.add(entityC);
 
-        final TransferObjectType transferEntityC = createMappedTransferObject(entityC);
+        final TransferObjectType transferEntityC = createMappedTransferObject(entityC).build();
         namespaceElements.add(transferEntityC);
 
-        final EntityType entityD = createEntity("Entity_D");
+        final EntityType entityD = createEntity("Entity_D").build();
         namespaceElements.add(entityD);
 
-        final TransferObjectType transferEntityD = createMappedTransferObject(entityD);
+        final TransferObjectType transferEntityD = createMappedTransferObject(entityD).build();
         namespaceElements.add(transferEntityD);
 
         addBidirectionalVariation(entityC, transferEntityC, entityD, transferEntityD,
@@ -69,16 +69,16 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
 
         /////////////////////////////////////////
         // [0..*] <----> [0..*] /////////////////
-        final EntityType entityE = createEntity("Entity_E");
+        final EntityType entityE = createEntity("Entity_E").build();
         namespaceElements.add(entityE);
 
-        final TransferObjectType transferEntityE = createMappedTransferObject(entityE);
+        final TransferObjectType transferEntityE = createMappedTransferObject(entityE).build();
         namespaceElements.add(transferEntityE);
 
-        final EntityType entityF = createEntity("Entity_F");
+        final EntityType entityF = createEntity("Entity_F").build();
         namespaceElements.add(entityF);
 
-        final TransferObjectType transferEntityF = createMappedTransferObject(entityF);
+        final TransferObjectType transferEntityF = createMappedTransferObject(entityF).build();
         namespaceElements.add(transferEntityF);
 
         addBidirectionalVariation(entityE, transferEntityE, entityF, transferEntityF,

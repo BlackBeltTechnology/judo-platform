@@ -31,20 +31,21 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
-        final EntityType entityA = createEntityWithStringAttribute("Entity_A");
+        final EntityType entityA = createEntityWithStringAttribute("Entity_A").build();
         namespaceElements.add(entityA);
 
-        final EntityType entityB = createEntityWithStringAttribute("Entity_B");
+        final EntityType entityB = createEntityWithStringAttribute("Entity_B").build();
         namespaceElements.add(entityB);
 
-        final EntityType entityC = createEntityWithStringAttribute("Entity_C");
+        final EntityType entityC = createEntityWithStringAttribute("Entity_C").build();
         namespaceElements.add(entityC);
 
-        final EntityType entityBase = createEntity("Entity_Base");
-        entityBase.getRelations().addAll(asList(
-                createStoredCompositionTo(entityA, 0, 1),
-                createStoredCompositionTo(entityB, 1, 1),
-                createStoredCompositionTo(entityC, 0, -1)));
+        final EntityType entityBase = createEntity("Entity_Base")
+                .withRelations(asList(
+                        createStoredCompositionTo(entityA, 0, 1),
+                        createStoredCompositionTo(entityB, 1, 1),
+                        createStoredCompositionTo(entityC, 0, -1)))
+                .build();
         namespaceElements.add(entityBase);
 
         final ActorType actorType = ActorTypeBuilder.create()

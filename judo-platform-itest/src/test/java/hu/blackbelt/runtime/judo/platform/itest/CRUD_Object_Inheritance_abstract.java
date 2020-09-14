@@ -39,7 +39,7 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_C /////////////////////////////
-        final EntityType entityC = createEntity("Entity_C");
+        final EntityType entityC = createEntity("Entity_C").build();
         namespaceElements.add(entityC);
 
         /////////////////////////////////////////

@@ -26,13 +26,13 @@ public class CRUD_Object implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>();
 
-        final EntityType entityA = createEntity("Entity_A");
+        final EntityType entityA = createEntity("Entity_A").build();
         namespaceElements.add(entityA);
 
-        final EntityType entityB = createEntity("Entity_B");
+        final EntityType entityB = createEntity("Entity_B").build();
         namespaceElements.add(entityB);
 
-        final TransferObjectType transferEntityB = createMappedTransferObject(entityB);
+        final TransferObjectType transferEntityB = createMappedTransferObject(entityB).build();
         namespaceElements.add(transferEntityB);
 
         final ActorType actorType = ActorTypeBuilder.create()

@@ -34,7 +34,7 @@ public class CRUD_Object_Inheritance_normal implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
-        final EntityType entityB = createEntity("Entity_B");
+        final EntityType entityB = createEntity("Entity_B").build();
         namespaceElements.add(entityB);
 
         final EntityType entityParent = EntityTypeBuilder.create()
@@ -85,7 +85,7 @@ public class CRUD_Object_Inheritance_normal implements ITest {
         entityParent.setMapping(MappingBuilder.create().withTarget(entityParent).build());
         namespaceElements.add(entityParent);
 
-        final EntityType entityDerived = createEntity("Entity_Derived", entityParent);
+        final EntityType entityDerived = createEntity("Entity_Derived", entityParent).build();
         namespaceElements.add(entityDerived);
 
         final ActorType actorType = ActorTypeBuilder.create()

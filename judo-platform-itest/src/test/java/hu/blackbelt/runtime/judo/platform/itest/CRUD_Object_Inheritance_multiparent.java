@@ -41,7 +41,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_D /////////////////////////////
-        final EntityType entityD = createEntity("Entity_D");
+        final EntityType entityD = createEntity("Entity_D").build();
         namespaceElements.add(entityD);
 
 
@@ -72,7 +72,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_E /////////////////////////////
-        final EntityType entityE = createEntity("Entity_E");
+        final EntityType entityE = createEntity("Entity_E").build();
         namespaceElements.add(entityE);
 
         /////////////////////////////////////////
@@ -102,7 +102,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_CHILD /////////////////////////
-        final EntityType entityChild = createEntity("Entity_Child", entityParent1, entityParent2);
+        final EntityType entityChild = createEntity("Entity_Child", entityParent1, entityParent2).build();
         entityChild.getOperations().add(createEmptyOperation("" +
                         "this.parent1Attr = \"ampey1\"\n" +
                         "this.parent2Attr = \"ampey2\"\n",

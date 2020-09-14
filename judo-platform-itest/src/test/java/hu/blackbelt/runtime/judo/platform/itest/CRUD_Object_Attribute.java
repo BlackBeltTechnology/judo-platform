@@ -30,7 +30,7 @@ public class CRUD_Object_Attribute implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
-        final EntityType entityA = createEntity("Entity_A");
+        final EntityType entityA = createEntity("Entity_A").build();
         entityA.getAttributes().addAll(asList(
                 DataMemberBuilder.create()
                         .withName("storedAttribute")
@@ -60,13 +60,13 @@ public class CRUD_Object_Attribute implements ITest {
                 .withDataType(STRING)
                 .build();
 
-        final EntityType entityB = createEntity("Entity_B");
+        final EntityType entityB = createEntity("Entity_B").build();
         entityB.getAttributes().addAll(asList(
                 derivedAttribute,
                 storedAttribute));
         namespaceElements.add(entityB);
 
-        final TransferObjectType transferEntityB = createMappedTransferObject(entityB);
+        final TransferObjectType transferEntityB = createMappedTransferObject(entityB).build();
         transferEntityB.getAttributes().addAll(asList(
                 DataMemberBuilder.create()
                         .withName("mapped_" + derivedAttribute.getName())

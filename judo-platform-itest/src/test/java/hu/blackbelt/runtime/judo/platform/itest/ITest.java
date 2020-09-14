@@ -101,74 +101,62 @@ public interface ITest {
     /////////////////////////////////////////
     // ENTITY CREATORS
 
-    @NonNull
-    static EntityType createEntity(final String name, final EntityType... parents) {
+    static EntityTypeBuilder createEntity(final String name, final EntityType... parents) {
         final EntityType entityType = EntityTypeBuilder.create()
                 .withName(name)
                 .withGeneralizations(
                         stream(parents).map(e -> GeneralizationBuilder.create().withTarget(e).build()).collect(toList()))
                 .build();
         entityType.setMapping(MappingBuilder.create().withTarget(entityType).build());
-        return entityType;
+        return EntityTypeBuilder.use(entityType);
     }
 
-    @NonNull
-    static EntityType createEntityWithStringAttribute(final String name, final EntityType... parents) {
-        final EntityType entityType = createEntity(name, parents);
-        entityType.getAttributes().add(DataMemberBuilder.create()
-                .withName("stringAttr")
-                .withRequired(true)
-                .withMemberType(STORED)
-                .withDataType(STRING)
-                .build());
-        entityType.setMapping(MappingBuilder.create().withTarget(entityType).build());
-        return entityType;
+    static EntityTypeBuilder createEntityWithStringAttribute(final String name, final EntityType... parents) {
+        return createEntity(name, parents)
+                .withAttributes(DataMemberBuilder.create()
+                        .withName("stringAttr")
+                        .withRequired(true)
+                        .withMemberType(STORED)
+                        .withDataType(STRING)
+                        .build());
     }
 
-    @NonNull
-    static EntityType createEntityWithIntegerAttribute(final String name, final EntityType... parents) {
-        final EntityType entityType = createEntity(name, parents);
-        entityType.getAttributes().add(DataMemberBuilder.create()
-                .withName("integerAttr")
-                .withRequired(true)
-                .withMemberType(STORED)
-                .withDataType(INTEGER)
-                .build());
-        entityType.setMapping(MappingBuilder.create().withTarget(entityType).build());
-        return entityType;
+    static EntityTypeBuilder createEntityWithIntegerAttribute(final String name, final EntityType... parents) {
+        return createEntity(name, parents)
+                .withAttributes(DataMemberBuilder.create()
+                        .withName("integerAttr")
+                        .withRequired(true)
+                        .withMemberType(STORED)
+                        .withDataType(INTEGER)
+                        .build());
     }
 
     // ENTITY CREATORS
     /////////////////////////////////////////
     // TRANSFER OBJECT CREATORS
 
-    @NonNull
-    static TransferObjectType createMappedTransferObject(final EntityType mapping, final TransferObjectType... parents) {
+    static TransferObjectTypeBuilder createMappedTransferObject(final EntityType mapping, final TransferObjectType... parents) {
         return TransferObjectTypeBuilder.create()
                 .withName("Transfer" + mapping.getName())
                 .withGeneralizations(
                         stream(parents).map(e -> GeneralizationBuilder.create().withTarget(e).build()).collect(toList()))
-                .withMapping(MappingBuilder.create().withTarget(mapping).build())
-                .build();
+                .withMapping(MappingBuilder.create().withTarget(mapping).build());
     }
 
-    @NonNull
-    static TransferObjectType createUnmappedTransferObject(final String name) {
-        return TransferObjectTypeBuilder.create().withName(name).build();
+    static TransferObjectTypeBuilder createUnmappedTransferObject(final String name) {
+        return TransferObjectTypeBuilder.create().withName(name);
     }
 
-    @NonNull
-    static TransferObjectType createMappedTransferObjectWithMappedAttribute(
+    static TransferObjectTypeBuilder createMappedTransferObjectWithMappedAttribute(
             final EntityType mapTarget, final DataMember mappedAttribute, final TransferObjectType... parents) {
-        final TransferObjectType mappedTransferObject = createMappedTransferObject(mapTarget, parents);
-        mappedTransferObject.getAttributes().add(DataMemberBuilder.create()
-                .withName(mappedAttribute.getName())
-                .withBinding(mappedAttribute)
-                .withRequired(mappedAttribute.isRequired())
-                .withMemberType(MAPPED)
-                .withDataType(mappedAttribute.getDataType())
-                .build());
-        return mappedTransferObject;
+        return createMappedTransferObject(mapTarget, parents)
+                .withAttributes(DataMemberBuilder.create()
+                        .withName(mappedAttribute.getName())
+                        .withBinding(mappedAttribute)
+                        .withRequired(mappedAttribute.isRequired())
+                        .withMemberType(MAPPED)
+                        .withDataType(mappedAttribute.getDataType())
+                        .build());
     }
 
     // TRANSFER OBJECT CREATORS

@@ -33,16 +33,17 @@ public class CRUD_Object_Relation_e2eDerivedAggregation implements ITest {
         // TODO rework itest after JNG-1599, JNG-1600
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
-        final EntityType entityA = createEntityWithIntegerAttribute("Entity_A");
+        final EntityType entityA = createEntityWithIntegerAttribute("Entity_A").build();
         namespaceElements.add(entityA);
 
-        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B");
+        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B").build();
         namespaceElements.add(entityB);
 
-        final EntityType entityBase = createEntity("Entity_Base");
-        entityBase.getRelations().addAll(asList(
-                createDerivedAggregationTo(entityA, 1),
-                createDerivedAggregationTo(entityB, -1)));
+        final EntityType entityBase = createEntity("Entity_Base")
+                .withRelations(asList(
+                        createDerivedAggregationTo(entityA, 1),
+                        createDerivedAggregationTo(entityB, -1)))
+                .build();
         namespaceElements.add(entityBase);
 
         final ActorType actorType = ActorTypeBuilder.create()

@@ -32,13 +32,13 @@ public class CRUD_Object_Relation_m2mDerivedAggregation implements ITest {
     public void testCRUDObjectRelationm2mDerived() {
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
-        final EntityType entityA = createEntityWithIntegerAttribute("Entity_A");
+        final EntityType entityA = createEntityWithIntegerAttribute("Entity_A").build();
         namespaceElements.add(entityA);
 
-        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B");
+        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B").build();
         namespaceElements.add(entityB);
 
-        final EntityType entityBase = createEntity("Entity_Base");
+        final EntityType entityBase = createEntity("Entity_Base").build();
         namespaceElements.add(entityBase);
 
         // ENTITIES
@@ -48,19 +48,20 @@ public class CRUD_Object_Relation_m2mDerivedAggregation implements ITest {
         final TransferObjectType transferEntityA = createMappedTransferObjectWithMappedAttribute(entityA,
                 entityA.getAttributes().stream()
                         .findFirst().orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
-                        .getMember());
+                        .getMember()).build();
         namespaceElements.add(transferEntityA);
 
         final TransferObjectType transferEntityB = createMappedTransferObjectWithMappedAttribute(entityB,
                 entityB.getAttributes().stream()
                         .findFirst().orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
-                        .getMember());
+                        .getMember()).build();
         namespaceElements.add(transferEntityB);
 
-        final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase);
-        transferEntityBase.getRelations().addAll(asList(
-                createDerivedAggregationTo(transferEntityA, 1),
-                createDerivedAggregationTo(transferEntityB, -1)));
+        final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase)
+                .withRelations(asList(
+                        createDerivedAggregationTo(transferEntityA, 1),
+                        createDerivedAggregationTo(transferEntityB, -1)))
+                .build();
         namespaceElements.add(transferEntityBase);
 
         final ActorType actorType = ActorTypeBuilder.create()

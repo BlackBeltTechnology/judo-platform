@@ -34,7 +34,7 @@ public class CRUD_Object_Inheritance_mixin_mapped implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_D /////////////////////////////
-        final EntityType entityC = createEntityWithIntegerAttribute("Entity_C");
+        final EntityType entityC = createEntityWithIntegerAttribute("Entity_C").build();
         namespaceElements.add(entityC);
 
         /////////////////////////////////////////
@@ -65,14 +65,14 @@ public class CRUD_Object_Inheritance_mixin_mapped implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_B /////////////////////////////
-        final EntityType entityB = createEntity("Entity_B");
+        final EntityType entityB = createEntity("Entity_B").build();
         namespaceElements.add(entityB);
 
         transferObjectA.setMapping(MappingBuilder.create().withTarget(entityB).build());
 
         /////////////////////////////////////////
         // TRANSFER_ENTITY_B ////////////////////
-        final TransferObjectType transferEntityB = createMappedTransferObject(entityB, transferObjectA);
+        final TransferObjectType transferEntityB = createMappedTransferObject(entityB, transferObjectA).build();
         namespaceElements.add(transferEntityB);
 
         /////////////////////////////////////////

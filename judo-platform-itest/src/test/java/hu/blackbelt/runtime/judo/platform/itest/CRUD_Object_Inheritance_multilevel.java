@@ -42,7 +42,7 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_D /////////////////////////////
-        final EntityType entityD = createEntity("Entity_D");
+        final EntityType entityD = createEntity("Entity_D").build();
         namespaceElements.add(entityD);
 
         /////////////////////////////////////////
@@ -72,7 +72,7 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_E /////////////////////////////
-        final EntityType entityE = createEntity("Entity_E");
+        final EntityType entityE = createEntity("Entity_E").build();
         namespaceElements.add(entityE);
 
         /////////////////////////////////////////

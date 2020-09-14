@@ -41,7 +41,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_E /////////////////////////////
-        final EntityType entityE = createEntity("Entity_E");
+        final EntityType entityE = createEntity("Entity_E").build();
         namespaceElements.add(entityE);
 
         /////////////////////////////////////////
@@ -71,7 +71,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_F /////////////////////////////
-        final EntityType entityF = createEntity("Entity_F");
+        final EntityType entityF = createEntity("Entity_F").build();
         namespaceElements.add(entityF);
 
         /////////////////////////////////////////
@@ -104,7 +104,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_G /////////////////////////////
-        final EntityType entityG = createEntity("Entity_G");
+        final EntityType entityG = createEntity("Entity_G").build();
         namespaceElements.add(entityG);
 
         /////////////////////////////////////////
@@ -137,7 +137,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_CHILD /////////////////////////
-        final EntityType entityChild = createEntity("Entity_Child", entityParentB, entityParentC);
+        final EntityType entityChild = createEntity("Entity_Child", entityParentB, entityParentC).build();
         entityChild.getOperations().add(createEmptyOperation("" +
                 "this.grandParentAttr = \"ampey\"\n" +
                 "this.parentBAttr = \"ampey\"\n" +

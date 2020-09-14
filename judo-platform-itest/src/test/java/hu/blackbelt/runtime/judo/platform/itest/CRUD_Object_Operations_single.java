@@ -35,12 +35,12 @@ public class CRUD_Object_Operations_single implements ITest {
 
         ///////////////////////////////////////////
         // ENTITY_B ///////////////////////////////
-        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B");
+        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B").build();
         namespaceElements.add(entityB);
 
         ///////////////////////////////////////////
         // ENTITY_A ///////////////////////////////
-        final EntityType entityA = createEntityWithIntegerAttribute("Entity_A");
+        final EntityType entityA = createEntityWithIntegerAttribute("Entity_A").build();
         entityA.getOperations().addAll(asList(
                 createEmptyAssignmentOperation(INSTANCE, entityB),
                 createIncreaseAttribute(INSTANCE),
@@ -51,7 +51,7 @@ public class CRUD_Object_Operations_single implements ITest {
 
         ///////////////////////////////////////////
         // ENTITY_D ///////////////////////////////
-        final EntityType entityD = createEntityWithIntegerAttribute("Entity_D");
+        final EntityType entityD = createEntityWithIntegerAttribute("Entity_D").build();
         namespaceElements.add(entityD);
 
         ///////////////////////////////////////////
@@ -59,7 +59,7 @@ public class CRUD_Object_Operations_single implements ITest {
         final TransferObjectType transferEntityD = createMappedTransferObjectWithMappedAttribute(entityD,
                 entityD.getAttributes().stream()
                         .findFirst().orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
-                        .getMember());
+                        .getMember()).build();
         namespaceElements.add(transferEntityD);
 
         ///////////////////////////////////////////
@@ -70,7 +70,7 @@ public class CRUD_Object_Operations_single implements ITest {
         final Operation entityCReturnInput = createReturnInput(entityD, INSTANCE);
         final Operation entityCReturnInputOptional = createReturnInputOptional(entityD, INSTANCE);
 
-        final EntityType entityC = createEntityWithIntegerAttribute("Entity_C");
+        final EntityType entityC = createEntityWithIntegerAttribute("Entity_C").build();
         entityC.getOperations().addAll(asList(
                 entityCEmptyAssignmentOperation,
                 entityCIncreaseAttribute,
@@ -84,7 +84,7 @@ public class CRUD_Object_Operations_single implements ITest {
         final TransferObjectType transferEntityC = createMappedTransferObjectWithMappedAttribute(entityC,
                 entityC.getAttributes().stream()
                         .findFirst().orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
-                        .getMember());
+                        .getMember()).build();
         transferEntityC.getOperations().addAll(asList(
                 createEmptyAssignmentOperation(MAPPED, transferEntityD),
                 createIncreaseAttribute(MAPPED),

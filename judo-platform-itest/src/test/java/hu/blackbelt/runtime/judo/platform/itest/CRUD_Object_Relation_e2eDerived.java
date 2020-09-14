@@ -34,16 +34,17 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
-        final EntityType entityA = createEntityWithIntegerAttribute("Entity_A");
+        final EntityType entityA = createEntityWithIntegerAttribute("Entity_A").build();
         namespaceElements.add(entityA);
 
-        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B");
+        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B").build();
         namespaceElements.add(entityB);
 
-        final EntityType entityBase = createEntity("Entity_Base");
-        entityBase.getRelations().addAll(asList(
-                createDerivedAssociationTo(entityA, 1),
-                createDerivedAssociationTo(entityB, -1)));
+        final EntityType entityBase = createEntity("Entity_Base")
+                .withRelations(asList(
+                        createDerivedAssociationTo(entityA, 1),
+                        createDerivedAssociationTo(entityB, -1)))
+                .build();
         namespaceElements.add(entityBase);
 
         final ActorType actorType = ActorTypeBuilder.create()

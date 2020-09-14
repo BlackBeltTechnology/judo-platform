@@ -34,24 +34,25 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
-        final EntityType entityA = createEntityWithStringAttribute("Entity_A");
+        final EntityType entityA = createEntityWithStringAttribute("Entity_A").build();
         namespaceElements.add(entityA);
 
-        final EntityType entityB = createEntityWithStringAttribute("Entity_B");
+        final EntityType entityB = createEntityWithStringAttribute("Entity_B").build();
         namespaceElements.add(entityB);
 
-        final EntityType entityC = createEntityWithStringAttribute("Entity_C");
+        final EntityType entityC = createEntityWithStringAttribute("Entity_C").build();
         namespaceElements.add(entityC);
 
         final OneWayRelationMember compositionToEntityA = createCompositionTo(entityA, 0, 1);
         final OneWayRelationMember compositionToEntityB = createCompositionTo(entityB, 1, 1);
         final OneWayRelationMember compositionToEntityC = createCompositionTo(entityC, 0, -1);
 
-        final EntityType entityBase = createEntity("Entity_Base");
-        entityBase.getRelations().addAll(asList(
-                compositionToEntityA,
-                compositionToEntityB,
-                compositionToEntityC));
+        final EntityType entityBase = createEntity("Entity_Base")
+                .withRelations(asList(
+                        compositionToEntityA,
+                        compositionToEntityB,
+                        compositionToEntityC))
+                .build();
         namespaceElements.add(entityBase);
 
         // ENTITIES
@@ -61,26 +62,27 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
         final TransferObjectType transferEntityA =
                 createMappedTransferObjectWithMappedAttribute(entityA, entityA.getAttributes().stream().findFirst()
                         .orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
-                        .getMember());
+                        .getMember()).build();
         namespaceElements.add(transferEntityA);
 
         final TransferObjectType transferEntityB =
                 createMappedTransferObjectWithMappedAttribute(entityB, entityB.getAttributes().stream().findFirst()
                         .orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
-                        .getMember());
+                        .getMember()).build();
         namespaceElements.add(transferEntityB);
 
         final TransferObjectType transferEntityC =
                 createMappedTransferObjectWithMappedAttribute(entityC, entityC.getAttributes().stream().findFirst()
                         .orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
-                        .getMember());
+                        .getMember()).build();
         namespaceElements.add(transferEntityC);
 
-        final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase);
-        transferEntityBase.getRelations().addAll(asList(
-                createMappedAggregationTo(entityA, compositionToEntityA),
-                createMappedAggregationTo(entityB, compositionToEntityB),
-                createMappedAggregationTo(entityC, compositionToEntityC)));
+        final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase)
+                .withRelations(asList(
+                        createMappedAggregationTo(entityA, compositionToEntityA),
+                        createMappedAggregationTo(entityB, compositionToEntityB),
+                        createMappedAggregationTo(entityC, compositionToEntityC)))
+                .build();
         namespaceElements.add(transferEntityBase);
 
         final ActorType actorType = ActorTypeBuilder.create()
