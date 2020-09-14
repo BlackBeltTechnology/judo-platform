@@ -46,7 +46,6 @@ public interface ITest {
     // COMING SOON TODO use __signedIdentifier instead of __identifier during operation calls on entities
     // COMING SOON TODO remove old accessTo relations and use accesses
     // PAUSED TODO test all relations with lower cardinality 1, too
-    // TODO test mixin with unmapped to as parent
     // TODO test enums as attributes, too
     // TODO test transferred data on derived aggregations (on query)
     // TODO test target defined relations, too

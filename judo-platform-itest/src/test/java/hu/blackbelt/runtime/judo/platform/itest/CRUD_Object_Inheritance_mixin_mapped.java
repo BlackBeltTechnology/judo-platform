@@ -23,12 +23,12 @@ import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 
 @Slf4j
-public class CRUD_Object_Inheritance_mixin implements ITest {
+public class CRUD_Object_Inheritance_mixin_mapped implements ITest {
 
     @Test
-    @DisplayName("Test CRUD_Object_Inheritance_mixin")
-    public void testCRUDObjectInheritanceMixin() {
-        final String MODEL_NAME = "CRUD_Object_Inheritance_mixin";
+    @DisplayName("Test CRUD_Object_Inheritance_mixin_mapped")
+    public void testCRUDObjectInheritanceMixinMapped() {
+        final String MODEL_NAME = "CRUD_Object_Inheritance_mixin_mapped";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(STRING, INTEGER));
 
