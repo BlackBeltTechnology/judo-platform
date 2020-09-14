@@ -56,7 +56,7 @@ public interface ITest {
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
-    String TARGET_TEST_CLASSES = "target/test-classes";
+    String MODEL_DESTINATION = "target/test-classes";
 
     StringType STRING = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
     NumericType INTEGER = NumericTypeBuilder.create().withName("Integer").withPrecision(10).withScale(0).build();
@@ -78,7 +78,7 @@ public interface ITest {
             validateEsm(new Slf4jLog(log), esmModel, calculateEsmValidationScriptURI());
 
             // TODO use tatami profiles
-            final File modelFile = new File(TARGET_TEST_CLASSES, esmModel.getName() + "-esm.model");
+            final File modelFile = new File(MODEL_DESTINATION, esmModel.getName() + "-esm.model");
             esmModel.saveEsmModel(esmSaveArgumentsBuilder()
                     .file(modelFile)
                     .build());

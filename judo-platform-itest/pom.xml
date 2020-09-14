@@ -15,9 +15,9 @@
 
     <properties>
         <model-name>CRUD*</model-name>
-        <esm-model>unknown</esm-model>
-        <model-name>unknown</model-name>
-        <psm-model>unknown</psm-model>
+        <package-classes>${basedir}/target/classes</package-classes>
+        <built-model-destination>${basedir}/target/test-classes</built-model-destination>
+        <tatami-models-destination>${package-classes}/${model-name}</tatami-models-destination>
     </properties>
 
     <build>
@@ -251,12 +251,35 @@
         <!-->//////////////////////////////////////////////////<-->
 
         <profile>
-            <id>transform-esm2psm</id>
+            <id>tatami</id>
             <activation>
                 <activeByDefault>false</activeByDefault>
             </activation>
             <build>
                 <plugins>
+                    <plugin>
+                        <artifactId>maven-resources-plugin</artifactId>
+                        <version>3.1.0</version>
+                        <executions>
+                            <execution>
+                                <id>copy-model-resources</id>
+                                <phase>generate-sources</phase>
+                                <goals>
+                                    <goal>copy-resources</goal>
+                                </goals>
+                                <configuration>
+                                    <outputDirectory>${tatami-models-destination}</outputDirectory>
+                                    <resources>
+                                        <resource>
+                                            <directory>${built-model-destination}</directory>
+                                            <filtering>false</filtering>
+                                        </resource>
+                                    </resources>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId>
                         <artifactId>exec-maven-plugin</artifactId>
@@ -271,9 +294,9 @@
                                 <configuration>
                                     <mainClass>hu.blackbelt.judo.tatami.esm2psm.Esm2PsmWork</mainClass>
                                     <arguments>
-                                        <argument>${esm-model}</argument>
+                                        <argument>${tatami-models-destination}/${model-name}-esm.model</argument>
                                         <argument>${model-name}</argument>
-                                        <argument>${basedir}/target/test-classes/${model-name}-psm.model</argument>
+                                        <argument>${tatami-models-destination}/${model-name}-psm.model</argument>
                                     </arguments>
                                     <includeProjectDependencies>true</includeProjectDependencies>
                                     <includePluginDependencies>true</includePluginDependencies>
@@ -289,17 +312,7 @@
                             </dependency>
                         </dependencies>
                     </plugin>
-                </plugins>
-            </build>
-        </profile>
 
-        <profile>
-            <id>run-tatami</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
-            <build>
-                <plugins>
                     <plugin>
                         <groupId>hu.blackbelt.judo.tatami</groupId>
                         <artifactId>judo-tatami-workflow-maven-plugin</artifactId>
@@ -313,8 +326,8 @@
                                 </goals>
                                 <configuration>
                                     <modelName>${model-name}</modelName>
-                                    <destination>${basedir}/target/test-classes</destination>
-                                    <psmModelFile>${basedir}/target/test-classes/${model-name}-psm.model</psmModelFile>
+                                    <destination>${tatami-models-destination}</destination>
+                                    <psmModelFile>${tatami-models-destination}/${model-name}-psm.model</psmModelFile>
                                     <dialectList>hsqldb,postgresql,oracle</dialectList>
                                 </configuration>
                             </execution>
@@ -331,7 +344,7 @@
                                 <Judo-Models>name=${model-name}</Judo-Models>
                                 <Include-Resource>
                                     {maven-resources},
-                                    target/test-classes
+                                    target/classes
                                 </Include-Resource>
                             </instructions>
                         </configuration>
@@ -351,7 +364,7 @@
                                 <configuration>
                                     <artifacts>
                                         <artifact>
-                                            <file>${basedir}/target/test-classes/${model-name}-asm2sdk.jar</file>
+                                            <file>${tatami-models-destination}/${model-name}-asm2sdk.jar</file>
                                             <type>jar</type>
                                             <classifier>sdk</classifier>
                                         </artifact>

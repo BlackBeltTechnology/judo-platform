@@ -35,7 +35,6 @@ import static java.util.Collections.singletonList;
 public class CRUD_Object_Operations_collection implements ITest {
 
     @Test
-    @Disabled // TODO JNG-1607
     @DisplayName("Test CRUD_Object_Operations_collection")
     public void testCRUDObjectOperations() {
         // TODO full refactor
@@ -80,7 +79,6 @@ public class CRUD_Object_Operations_collection implements ITest {
                                         .withLower(0)
                                         .withUpper(-1)
                                         .build())
-                                // TODO JNG-1607
                                 .withBody("" +
                                         "if(input!any()!isDefined()) {\n" +
                                         "    input!any().number = input!any().number + 1\n" +
@@ -169,7 +167,6 @@ public class CRUD_Object_Operations_collection implements ITest {
                         .withLower(0)
                         .withUpper(-1)
                         .build())
-                // TODO JNG-1607
                 .withBody("" +
                         "if(input!any()!isDefined()) {\n" +
                         "    input!any().number = input!any().number + 1\n" +
@@ -239,7 +236,6 @@ public class CRUD_Object_Operations_collection implements ITest {
                                         .withLower(0)
                                         .withUpper(-1)
                                         .build())
-                                // TODO JNG-1607
                                 .withBody("" +
                                         "if(input!any()!isDefined()) {\n" +
                                         "    input!any().number = input!any().number + 1\n" +
@@ -304,7 +300,6 @@ public class CRUD_Object_Operations_collection implements ITest {
                                         .withLower(0)
                                         .withUpper(-1)
                                         .build())
-                                // TODO JNG-1607
                                 .withBody("" +
                                         "if(input!any()!isDefined()) {\n" +
                                         "    input!any().number = input!any().number + 1\n" +
