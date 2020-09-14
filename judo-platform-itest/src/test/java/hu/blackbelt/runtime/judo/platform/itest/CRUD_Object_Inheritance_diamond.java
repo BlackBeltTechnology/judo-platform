@@ -148,7 +148,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
         // ACCESS_POINT /////////////////////////
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
-                .withRealm("")
+                .withAnonymous(true)
                 .withAccesses(
                         createRelationDefinedAccessTo(entityE, CREATE),
                         createRelationDefinedAccessTo(entityG, CREATE),

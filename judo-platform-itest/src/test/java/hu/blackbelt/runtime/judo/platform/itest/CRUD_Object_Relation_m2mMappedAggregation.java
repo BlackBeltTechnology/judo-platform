@@ -85,7 +85,7 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
 
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
-                .withRealm("")
+                .withAnonymous(true)
                 .withAccesses(createRelationDefinedAccessTo(transferEntityBase, CREATE, UPDATE))
                 .build();
         namespaceElements.add(actorType);

@@ -91,7 +91,7 @@ public class CRUD_Object_Attribute implements ITest {
 
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
-                .withRealm("")
+                .withAnonymous(true)
                 .withAccesses(
                         createRelationDefinedAccessTo(entityA, CREATE, UPDATE, DELETE),
                         createRelationDefinedAccessTo(transferEntityB, CREATE, UPDATE, DELETE))

@@ -90,7 +90,7 @@ public class CRUD_Object_Inheritance_normal implements ITest {
 
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
-                .withRealm("")
+                .withAnonymous(true)
                 .withAccesses(
                         createRelationDefinedAccessTo(entityB, CREATE),
                         createRelationDefinedAccessTo(entityParent, CREATE),

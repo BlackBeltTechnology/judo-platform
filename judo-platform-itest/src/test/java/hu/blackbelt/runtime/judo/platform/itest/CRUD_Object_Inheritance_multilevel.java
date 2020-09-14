@@ -119,7 +119,7 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
         // ACCESSPOINT //////////////////////////
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
-                .withRealm("")
+                .withAnonymous(true)
                 .withAccesses(
                         createRelationDefinedAccessTo(entityGrandParent, CREATE),
                         createRelationDefinedAccessTo(entityD, CREATE),

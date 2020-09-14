@@ -92,7 +92,7 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
         // ACCESS_POINT /////////////////////////
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
-                .withRealm("")
+                .withAnonymous(true)
                 .withAccesses(
                         createRelationDefinedAccessTo(entityA),
                         createRelationDefinedAccessTo(entityB, CREATE, UPDATE),

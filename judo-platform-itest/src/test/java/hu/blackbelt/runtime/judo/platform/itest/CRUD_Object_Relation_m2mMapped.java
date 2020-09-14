@@ -124,7 +124,7 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
 
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
-                .withRealm("")
+                .withAnonymous(true)
                 .withAccesses(
                         createRelationDefinedAccessTo(transferEntityA, CREATE, UPDATE, DELETE),
                         createRelationDefinedAccessTo(transferEntityB, CREATE, UPDATE, DELETE))

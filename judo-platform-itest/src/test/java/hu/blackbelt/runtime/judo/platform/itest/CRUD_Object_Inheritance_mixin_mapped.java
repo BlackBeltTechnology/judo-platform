@@ -79,7 +79,7 @@ public class CRUD_Object_Inheritance_mixin_mapped implements ITest {
         // ACCESS_POINT /////////////////////////
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
-                .withRealm("")
+                .withAnonymous(true)
                 .withAccesses(
                         createRelationDefinedAccessTo(transferEntityB, CREATE),
                         createRelationDefinedAccessTo(entityC, CREATE, UPDATE))

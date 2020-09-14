@@ -48,7 +48,7 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
 
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
-                .withRealm("")
+                .withAnonymous(true)
                 .withAccesses(
                         createRelationDefinedAccessTo(entityBase, CREATE),
                         createRelationDefinedAccessTo(entityA, UPDATE),

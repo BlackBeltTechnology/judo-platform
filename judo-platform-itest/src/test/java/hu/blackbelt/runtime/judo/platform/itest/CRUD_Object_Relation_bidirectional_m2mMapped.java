@@ -88,7 +88,7 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
         // ACCESS_POINT /////////////////////////
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
-                .withRealm("")
+                .withAnonymous(true)
                 .withAccesses(
                         createRelationDefinedAccessTo(transferEntityA, CREATE, UPDATE, DELETE),
                         createRelationDefinedAccessTo(transferEntityB, CREATE, UPDATE, DELETE),
