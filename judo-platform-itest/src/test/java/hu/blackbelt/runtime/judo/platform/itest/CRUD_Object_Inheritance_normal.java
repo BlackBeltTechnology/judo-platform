@@ -1,5 +1,6 @@
 package hu.blackbelt.runtime.judo.platform.itest;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
@@ -33,10 +34,7 @@ public class CRUD_Object_Inheritance_normal implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
-        final EntityType entityB = EntityTypeBuilder.create()
-                .withName("Entity_B")
-                .build();
-        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
+        final EntityType entityB = createEntity("Entity_B");
         namespaceElements.add(entityB);
 
         final EntityType entityParent = EntityTypeBuilder.create()
@@ -53,8 +51,7 @@ public class CRUD_Object_Inheritance_normal implements ITest {
                                 .withMemberType(DERIVED)
                                 .withDataType(STRING)
                                 .withGetterExpression("self.stringAttr")
-                                .build()
-                ))
+                                .build()))
                 .withRelations(OneWayRelationMemberBuilder.create()
                         .withName(toLowerFirst(entityB.getName()))
                         .withTarget(entityB)
@@ -88,22 +85,27 @@ public class CRUD_Object_Inheritance_normal implements ITest {
         entityParent.setMapping(MappingBuilder.create().withTarget(entityParent).build());
         namespaceElements.add(entityParent);
 
-        final EntityType entityDerived = EntityTypeBuilder.create()
-                .withName("Entity_Derived")
-                .withGeneralizations(GeneralizationBuilder.create().withTarget(entityParent).build())
-                .build();
-        entityDerived.setMapping(MappingBuilder.create().withTarget(entityDerived).build());
+        final EntityType entityDerived = createEntity("Entity_Derived", entityParent);
         namespaceElements.add(entityDerived);
+
+        final ActorType actorType = ActorTypeBuilder.create()
+                .withName(ACTOR)
+                .withRealm("")
+                .withAccesses(
+                        createRelationDefinedAccessTo(entityB, CREATE),
+                        createRelationDefinedAccessTo(entityParent, CREATE),
+                        createRelationDefinedAccessTo(entityDerived, CREATE, UPDATE))
+                .build();
+        namespaceElements.add(actorType);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withActorType(ActorTypeBuilder.create().build())
                 .withOperations(createDeleteAllOperation(MODEL_NAME, entityB, entityDerived, entityParent))
-                .withRelations(asList(
+                .withActorType(actorType)
+                .withRelations(
                         createAccessTo(MODEL_NAME, entityB, CREATE),
                         createAccessTo(MODEL_NAME, entityParent, CREATE),
-                        createAccessTo(MODEL_NAME, entityDerived, CREATE, UPDATE)
-                ))
+                        createAccessTo(MODEL_NAME, entityDerived, CREATE, UPDATE))
                 .build();
         namespaceElements.add(accessPoint);
 

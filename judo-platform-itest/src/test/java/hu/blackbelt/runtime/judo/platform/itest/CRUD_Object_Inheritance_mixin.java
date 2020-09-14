@@ -1,10 +1,14 @@
 package hu.blackbelt.runtime.judo.platform.itest;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -12,7 +16,6 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
@@ -31,16 +34,7 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_D /////////////////////////////
-        final EntityType entityC = EntityTypeBuilder.create()
-                .withName("Entity_C")
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("number")
-                        .withMemberType(STORED)
-                        .withDataType(INTEGER)
-                        .withRequired(true)
-                        .build())
-                .build();
-        entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
+        final EntityType entityC = createEntityWithIntegerAttribute("Entity_C");
         namespaceElements.add(entityC);
 
         /////////////////////////////////////////
@@ -64,40 +58,41 @@ public class CRUD_Object_Inheritance_mixin implements ITest {
                         .withMemberType(DERIVED)
                         .withRelationKind(ASSOCIATION)
                         .withGetterExpression(
-                                MODEL_NAME + "::" + entityC.getName() + "!filter(e | e.number > 5)")
+                                MODEL_NAME + "::" + entityC.getName() + "!filter(e | e.integerAttr > 5)")
                         .build())
                 .build();
         namespaceElements.add(transferObjectA);
 
         /////////////////////////////////////////
         // ENTITY_B /////////////////////////////
-        final EntityType entityB = EntityTypeBuilder.create()
-                .withName("Entity_B")
-                .build();
-        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
+        final EntityType entityB = createEntity("Entity_B");
         namespaceElements.add(entityB);
 
         transferObjectA.setMapping(MappingBuilder.create().withTarget(entityB).build());
 
         /////////////////////////////////////////
         // TRANSFER_ENTITY_B ////////////////////
-        final TransferObjectType transferEntityB = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entityB.getName())
-                .withMapping(MappingBuilder.create().withTarget(entityB).build())
-                .withGeneralizations(GeneralizationBuilder.create().withTarget(transferObjectA).build())
-                .build();
+        final TransferObjectType transferEntityB = createMappedTransferObject(entityB, transferObjectA);
         namespaceElements.add(transferEntityB);
 
         /////////////////////////////////////////
         // ACCESS_POINT /////////////////////////
+        final ActorType actorType = ActorTypeBuilder.create()
+                .withName(ACTOR)
+                .withRealm("")
+                .withAccesses(
+                        createRelationDefinedAccessTo(transferEntityB, CREATE),
+                        createRelationDefinedAccessTo(entityC, CREATE, UPDATE))
+                .build();
+        namespaceElements.add(actorType);
+
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withActorType(ActorTypeBuilder.create().build())
                 .withOperations(createDeleteAllOperation(MODEL_NAME, entityC, entityB))
-                .withRelations(asList(
+                .withActorType(actorType)
+                .withRelations(
                         createAccessTo(MODEL_NAME, transferEntityB, CREATE),
-                        createAccessTo(MODEL_NAME, entityC, CREATE, UPDATE)
-                ))
+                        createAccessTo(MODEL_NAME, entityC, CREATE, UPDATE))
                 .build();
         namespaceElements.add(accessPoint);
 

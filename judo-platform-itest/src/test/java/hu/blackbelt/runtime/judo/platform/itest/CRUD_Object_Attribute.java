@@ -1,25 +1,23 @@
 package hu.blackbelt.runtime.judo.platform.itest;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.createAccessTo;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
 @Slf4j
@@ -32,24 +30,20 @@ public class CRUD_Object_Attribute implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
-        final EntityType entityA = EntityTypeBuilder.create()
-                .withName("Entity_A")
-                .withAttributes(Arrays.asList(
-                        DataMemberBuilder.create()
-                                .withName("storedAttribute")
-                                .withRequired(true)
-                                .withMemberType(STORED)
-                                .withDataType(STRING)
-                                .build(),
-                        DataMemberBuilder.create()
-                                .withName("derivedAttribute")
-                                .withMemberType(DERIVED)
-                                .withDataType(STRING)
-                                .withGetterExpression("self.storedAttribute")
-                                .build()
-                ))
-                .build();
-        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
+        final EntityType entityA = createEntity("Entity_A");
+        entityA.getAttributes().addAll(asList(
+                DataMemberBuilder.create()
+                        .withName("storedAttribute")
+                        .withRequired(true)
+                        .withMemberType(STORED)
+                        .withDataType(STRING)
+                        .build(),
+                DataMemberBuilder.create()
+                        .withName("derivedAttribute")
+                        .withMemberType(DERIVED)
+                        .withDataType(STRING)
+                        .withGetterExpression("self.storedAttribute")
+                        .build()));
         namespaceElements.add(entityA);
 
         final DataMember derivedAttribute = DataMemberBuilder.create()
@@ -66,50 +60,50 @@ public class CRUD_Object_Attribute implements ITest {
                 .withDataType(STRING)
                 .build();
 
-        final EntityType entityB = EntityTypeBuilder.create()
-                .withName("Entity_B")
-                .withAttributes(Arrays.asList(
-                        derivedAttribute,
-                        storedAttribute
-                ))
-                .build();
-        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
+        final EntityType entityB = createEntity("Entity_B");
+        entityB.getAttributes().addAll(asList(
+                derivedAttribute,
+                storedAttribute));
         namespaceElements.add(entityB);
 
-        final TransferObjectType transferEntity_B = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entityB.getName())
-                .withMapping(MappingBuilder.create().withTarget(entityB).build())
-                .withAttributes(Arrays.asList(
-                        DataMemberBuilder.create()
-                                .withName("mapped_" + derivedAttribute.getName())
-                                .withBinding(derivedAttribute)
-                                .withMemberType(MAPPED)
-                                .withDataType(STRING)
-                                .build(),
-                        DataMemberBuilder.create()
-                                .withName("mapped_" + storedAttribute.getName())
-                                .withBinding(storedAttribute)
-                                .withRequired(true)
-                                .withMemberType(MAPPED)
-                                .withDataType(STRING)
-                                .build(),
-                        DataMemberBuilder.create()
-                                .withName("derivedAttribute")
-                                .withMemberType(DERIVED)
-                                .withDataType(STRING)
-                                .withGetterExpression("self." + storedAttribute.getName())
-                                .build()
-                ))
+        final TransferObjectType transferEntityB = createMappedTransferObject(entityB);
+        transferEntityB.getAttributes().addAll(asList(
+                DataMemberBuilder.create()
+                        .withName("mapped_" + derivedAttribute.getName())
+                        .withBinding(derivedAttribute)
+                        .withMemberType(MAPPED)
+                        .withDataType(STRING)
+                        .build(),
+                DataMemberBuilder.create()
+                        .withName("mapped_" + storedAttribute.getName())
+                        .withBinding(storedAttribute)
+                        .withRequired(true)
+                        .withMemberType(MAPPED)
+                        .withDataType(STRING)
+                        .build(),
+                DataMemberBuilder.create()
+                        .withName("derivedAttribute")
+                        .withMemberType(DERIVED)
+                        .withDataType(STRING)
+                        .withGetterExpression("self." + storedAttribute.getName())
+                        .build()));
+        namespaceElements.add(transferEntityB);
+
+        final ActorType actorType = ActorTypeBuilder.create()
+                .withName(ACTOR)
+                .withRealm("")
+                .withAccesses(
+                        createRelationDefinedAccessTo(entityA, CREATE, UPDATE, DELETE),
+                        createRelationDefinedAccessTo(transferEntityB, CREATE, UPDATE, DELETE))
                 .build();
-        namespaceElements.add(transferEntity_B);
+        namespaceElements.add(actorType);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withActorType(ActorTypeBuilder.create().build())
-                .withRelations(Arrays.asList(
+                .withActorType(actorType)
+                .withRelations(
                         createAccessTo(MODEL_NAME, entityA, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntity_B, CREATE, UPDATE, DELETE)
-                ))
+                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE))
                 .build();
         namespaceElements.add(accessPoint);
 

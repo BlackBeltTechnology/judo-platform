@@ -1,5 +1,6 @@
 package hu.blackbelt.runtime.judo.platform.itest;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
@@ -9,7 +10,6 @@ import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.structure.Class;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
@@ -36,7 +36,6 @@ public class CRUD_Object_Operations_single implements ITest {
         ///////////////////////////////////////////
         // ENTITY_B ///////////////////////////////
         final EntityType entityB = createEntityWithIntegerAttribute("Entity_B");
-        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
 
         ///////////////////////////////////////////
@@ -47,20 +46,17 @@ public class CRUD_Object_Operations_single implements ITest {
                 createIncreaseAttribute(INSTANCE),
                 createIncreaseParamNumber(entityB, INSTANCE),
                 createReturnInput(entityB, INSTANCE),
-                createReturnInputOptional(entityB, INSTANCE)
-        ));
-        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
+                createReturnInputOptional(entityB, INSTANCE)));
         namespaceElements.add(entityA);
 
         ///////////////////////////////////////////
         // ENTITY_D ///////////////////////////////
         final EntityType entityD = createEntityWithIntegerAttribute("Entity_D");
-        entityD.setMapping(MappingBuilder.create().withTarget(entityD).build());
         namespaceElements.add(entityD);
 
         ///////////////////////////////////////////
         // TRANSFER_ENTITY_D //////////////////////
-        final TransferObjectType transferEntityD = createTransferEntityWithMappedAttribute(entityD,
+        final TransferObjectType transferEntityD = createMappedTransferObjectWithMappedAttribute(entityD,
                 entityD.getAttributes().stream()
                         .findFirst().orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
                         .getMember());
@@ -80,14 +76,12 @@ public class CRUD_Object_Operations_single implements ITest {
                 entityCIncreaseAttribute,
                 entityCIncreaseParamNumber,
                 entityCReturnInput,
-                entityCReturnInputOptional
-        ));
-        entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
+                entityCReturnInputOptional));
         namespaceElements.add(entityC);
 
         ///////////////////////////////////////////
         // TRANSFER_ENTITY_C //////////////////////
-        final TransferObjectType transferEntityC = createTransferEntityWithMappedAttribute(entityC,
+        final TransferObjectType transferEntityC = createMappedTransferObjectWithMappedAttribute(entityC,
                 entityC.getAttributes().stream()
                         .findFirst().orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
                         .getMember());
@@ -96,28 +90,36 @@ public class CRUD_Object_Operations_single implements ITest {
                 createIncreaseAttribute(MAPPED),
                 createIncreaseParamNumber(transferEntityD, MAPPED),
                 createReturnInput(transferEntityD, MAPPED),
-                createReturnInputOptional(transferEntityD, MAPPED)
-        ));
+                createReturnInputOptional(transferEntityD, MAPPED)));
         namespaceElements.add(transferEntityC);
 
         ///////////////////////////////////////////
         // ACCESS_POINT ///////////////////////////
+        final ActorType actorType = ActorTypeBuilder.create()
+                .withName(ACTOR)
+                .withRealm("")
+                .withAccesses(
+                        createRelationDefinedAccessTo(entityA, CREATE),
+                        createRelationDefinedAccessTo(entityB, CREATE),
+                        createRelationDefinedAccessTo(transferEntityC, CREATE),
+                        createRelationDefinedAccessTo(transferEntityD, CREATE))
+                .build();
+        namespaceElements.add(actorType);
+
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withActorType(ActorTypeBuilder.create().build())
                 .withOperations(asList(
                         createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityC, entityD),
                         createEmptyAssignmentOperation(STATIC, transferEntityD),
                         createIncreaseParamNumber(transferEntityD, STATIC),
                         createReturnInput(transferEntityD, STATIC),
-                        createReturnInputOptional(transferEntityD, STATIC)
-                ))
-                .withRelations(asList(
+                        createReturnInputOptional(transferEntityD, STATIC)))
+                .withActorType(actorType)
+                .withRelations(
                         createAccessTo(MODEL_NAME, entityA, CREATE),
                         createAccessTo(MODEL_NAME, entityB, CREATE),
                         createAccessTo(MODEL_NAME, transferEntityC, CREATE),
-                        createAccessTo(MODEL_NAME, transferEntityD, CREATE)
-                ))
+                        createAccessTo(MODEL_NAME, transferEntityD, CREATE))
                 .build();
         namespaceElements.add(accessPoint);
 

@@ -1,5 +1,6 @@
 package hu.blackbelt.runtime.judo.platform.itest;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
@@ -37,6 +38,7 @@ public class CRUD_Object_Operations_collection implements ITest {
     @Disabled // TODO JNG-1607
     @DisplayName("Test CRUD_Object_Operations_collection")
     public void testCRUDObjectOperations() {
+        // TODO full refactor
         final String MODEL_NAME = "CRUD_Object_Operations_collection";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
@@ -110,8 +112,7 @@ public class CRUD_Object_Operations_collection implements ITest {
                                         .withLower(0)
                                         .withUpper(-1)
                                         .build())
-                                .build()
-                ))
+                                .build()))
                 .build();
         entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
         namespaceElements.add(entityA);
@@ -208,8 +209,7 @@ public class CRUD_Object_Operations_collection implements ITest {
                 .withAttributes(entityCNumber)
                 .withOperations(asList(
                         entityCIncreaseParamNumber,
-                        entityCReturnInput
-                ))
+                        entityCReturnInput))
                 .build();
         entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
         namespaceElements.add(entityC);
@@ -271,16 +271,25 @@ public class CRUD_Object_Operations_collection implements ITest {
                                         .withLower(0)
                                         .withUpper(-1)
                                         .build())
-                                .build()
-                ))
+                                .build()))
                 .build();
         namespaceElements.add(transferEntityC);
 
         ///////////////////////////////////////////
         // ACCESS_POINT ///////////////////////////
+        final ActorType actorType = ActorTypeBuilder.create()
+                .withName(ACTOR)
+                .withRealm("")
+                .withAccesses(
+                        createRelationDefinedAccessTo(entityA, CREATE),
+                        createRelationDefinedAccessTo(entityB, CREATE),
+                        createRelationDefinedAccessTo(transferEntityC, CREATE),
+                        createRelationDefinedAccessTo(transferEntityD, CREATE))
+                .build();
+        namespaceElements.add(actorType);
+
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withActorType(ActorTypeBuilder.create().build())
                 .withOperations(asList(
                         createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityC, entityD),
                         OperationBuilder.create()
@@ -327,14 +336,13 @@ public class CRUD_Object_Operations_collection implements ITest {
                                         .withLower(0)
                                         .withUpper(-1)
                                         .build())
-                                .build()
-                ))
-                .withRelations(asList(
+                                .build()))
+                .withActorType(actorType)
+                .withRelations(
                         createAccessTo(MODEL_NAME, entityA, CREATE),
                         createAccessTo(MODEL_NAME, entityB, CREATE),
                         createAccessTo(MODEL_NAME, transferEntityC, CREATE),
-                        createAccessTo(MODEL_NAME, transferEntityD, CREATE)
-                ))
+                        createAccessTo(MODEL_NAME, transferEntityD, CREATE))
                 .build();
         namespaceElements.add(accessPoint);
 

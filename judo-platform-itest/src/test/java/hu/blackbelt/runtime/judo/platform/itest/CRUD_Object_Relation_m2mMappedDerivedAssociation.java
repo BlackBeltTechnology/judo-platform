@@ -1,12 +1,11 @@
 package hu.blackbelt.runtime.judo.platform.itest;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
@@ -36,24 +35,18 @@ public class CRUD_Object_Relation_m2mMappedDerivedAssociation implements ITest {
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
         final EntityType entityA = createEntityWithIntegerAttribute("Entity_A");
-        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
         namespaceElements.add(entityA);
 
         final EntityType entityB = createEntityWithIntegerAttribute("Entity_B");
-        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
 
         final OneWayRelationMember derivedAssociationToEntityA = createDerivedAssociationTo(entityA, 1);
         final OneWayRelationMember derivedAssociationToEntityB = createDerivedAssociationTo(entityB, -1);
 
-        final EntityType entityBase = EntityTypeBuilder.create()
-                .withName("Entity_Base")
-                .withRelations(asList(
-                        derivedAssociationToEntityA,
-                        derivedAssociationToEntityB
-                ))
-                .build();
-        entityBase.setMapping(MappingBuilder.create().withTarget(entityBase).build());
+        final EntityType entityBase = createEntity("Entity_Base");
+        entityBase.getRelations().addAll(asList(
+                derivedAssociationToEntityA,
+                derivedAssociationToEntityB));
         namespaceElements.add(entityBase);
 
         // ENTITIES
@@ -61,36 +54,41 @@ public class CRUD_Object_Relation_m2mMappedDerivedAssociation implements ITest {
         // TRANSFER ENTITIES
 
         final TransferObjectType transferEntityA =
-                createTransferEntityWithMappedAttribute(entityA, entityA.getAttributes().stream().findFirst()
+                createMappedTransferObjectWithMappedAttribute(entityA, entityA.getAttributes().stream().findFirst()
                         .orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
                         .getMember());
         namespaceElements.add(transferEntityA);
 
         final TransferObjectType transferEntityB =
-                createTransferEntityWithMappedAttribute(entityB, entityB.getAttributes().stream().findFirst()
+                createMappedTransferObjectWithMappedAttribute(entityB, entityB.getAttributes().stream().findFirst()
                         .orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
                         .getMember());
         namespaceElements.add(transferEntityB);
 
-        final TransferObjectType transferEntityBase = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entityBase.getName())
-                .withMapping(MappingBuilder.create().withTarget(entityBase).build())
-                .withRelations(asList(
-                        createMappedDerivedAssociationTo(derivedAssociationToEntityA),
-                        createMappedDerivedAssociationTo(derivedAssociationToEntityB)
-                ))
-                .build();
+        final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase);
+        transferEntityBase.getRelations().addAll(asList(
+                createMappedDerivedAssociationTo(derivedAssociationToEntityA),
+                createMappedDerivedAssociationTo(derivedAssociationToEntityB)));
         namespaceElements.add(transferEntityBase);
+
+        final ActorType actorType = ActorTypeBuilder.create()
+                .withName(ACTOR)
+                .withRealm("")
+                .withAccesses(
+                        createRelationDefinedAccessTo(transferEntityBase, CREATE),
+                        createRelationDefinedAccessTo(transferEntityA, UPDATE),
+                        createRelationDefinedAccessTo(transferEntityB, UPDATE))
+                .build();
+        namespaceElements.add(actorType);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withActorType(ActorTypeBuilder.create().build())
                 .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase, entityA, entityB))
-                .withRelations(asList(
+                .withActorType(actorType)
+                .withRelations(
                         createAccessTo(MODEL_NAME, transferEntityBase, CREATE),
                         createAccessTo(MODEL_NAME, transferEntityA, UPDATE),
-                        createAccessTo(MODEL_NAME, transferEntityB, UPDATE)
-                ))
+                        createAccessTo(MODEL_NAME, transferEntityB, UPDATE))
                 .build();
         namespaceElements.add(accessPoint);
 

@@ -1,5 +1,6 @@
 package hu.blackbelt.runtime.judo.platform.itest;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.structure.DataMember;
@@ -17,8 +18,7 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.createAccessTo;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -74,8 +74,7 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                 .withName("Entity_A")
                 .withRelations(asList(
                         storedAssociation,
-                        storedAssociations
-                ))
+                        storedAssociations))
                 .build();
         entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
         namespaceElements.add(entityA);
@@ -119,18 +118,25 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                                 .withCreateable(true)
                                 .withUpdateable(true)
                                 .withDeleteable(true)
-                                .build()
-                ))
+                                .build()))
                 .build();
         namespaceElements.add(transferEntityA);
 
+        final ActorType actorType = ActorTypeBuilder.create()
+                .withName(ACTOR)
+                .withRealm("")
+                .withAccesses(
+                        createRelationDefinedAccessTo(transferEntityA, CREATE, UPDATE, DELETE),
+                        createRelationDefinedAccessTo(transferEntityB, CREATE, UPDATE, DELETE))
+                .build();
+        namespaceElements.add(actorType);
+
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withActorType(ActorTypeBuilder.create().build())
-                .withRelations(asList(
+                .withActorType(actorType)
+                .withRelations(
                         createAccessTo(MODEL_NAME, transferEntityA, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE)
-                ))
+                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE))
                 .build();
         namespaceElements.add(accessPoint);
 

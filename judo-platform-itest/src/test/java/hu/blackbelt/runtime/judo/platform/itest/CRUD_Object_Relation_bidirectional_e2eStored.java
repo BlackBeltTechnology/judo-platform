@@ -1,11 +1,11 @@
 package hu.blackbelt.runtime.judo.platform.itest;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.TwoWayRelationMember;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TwoWayRelationMemberBuilder;
 import lombok.AllArgsConstructor;
@@ -20,7 +20,6 @@ import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.CRUD_Object_Relation_bidirectional_e2eStored.Cardinality.createCardinality;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
-import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
 @Slf4j
@@ -36,59 +35,66 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
 
         // [0..1] <---> [0..1]
         final EntityType entityA = createEntityWithIntegerAttribute("Entity_A");
-        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
         namespaceElements.add(entityA);
         final EntityType entityB = createEntityWithIntegerAttribute("Entity_B");
-        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
         addBidirectionalVariation(entityA, entityB, createCardinality(0, 1), createCardinality(0, 1));
 
         // [0..1] <---> [1..1]
         final EntityType entityC = createEntityWithIntegerAttribute("Entity_C");
-        entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
         namespaceElements.add(entityC);
         final EntityType entityD = createEntityWithIntegerAttribute("Entity_D");
-        entityD.setMapping(MappingBuilder.create().withTarget(entityD).build());
         namespaceElements.add(entityD);
         addBidirectionalVariation(entityC, entityD, createCardinality(0, 1), createCardinality(1, 1));
 
         // [0..1] <---> [0..*]
         final EntityType entityE = createEntityWithIntegerAttribute("Entity_E");
-        entityE.setMapping(MappingBuilder.create().withTarget(entityE).build());
         namespaceElements.add(entityE);
         final EntityType entityF = createEntityWithIntegerAttribute("Entity_F");
-        entityF.setMapping(MappingBuilder.create().withTarget(entityF).build());
         namespaceElements.add(entityF);
         addBidirectionalVariation(entityE, entityF, createCardinality(0, 1), createCardinality(0, -1));
 
         // [1..1] <---> [0..*]
         final EntityType entityG = createEntityWithIntegerAttribute("Entity_G");
-        entityG.setMapping(MappingBuilder.create().withTarget(entityG).build());
         namespaceElements.add(entityG);
         final EntityType entityH = createEntityWithIntegerAttribute("Entity_H");
-        entityH.setMapping(MappingBuilder.create().withTarget(entityH).build());
         namespaceElements.add(entityH);
         addBidirectionalVariation(entityG, entityH, createCardinality(1, 1), createCardinality(0, -1));
 
         // [0..*] <---> [0..*]
         final EntityType entityI = createEntityWithIntegerAttribute("Entity_I");
-        entityI.setMapping(MappingBuilder.create().withTarget(entityI).build());
         namespaceElements.add(entityI);
         final EntityType entityJ = createEntityWithIntegerAttribute("Entity_J");
-        entityJ.setMapping(MappingBuilder.create().withTarget(entityJ).build());
         namespaceElements.add(entityJ);
         addBidirectionalVariation(entityI, entityJ, createCardinality(0, -1), createCardinality(0, -1));
 
         /////////////////////////////////////////
         // ACCESS_POINT /////////////////////////
+        final ActorType actorType = ActorTypeBuilder.create()
+                .withName(ACTOR)
+                .withRealm("")
+                .withAccesses(
+                        createRelationDefinedAccessTo(entityA, CREATE, UPDATE, DELETE),
+                        createRelationDefinedAccessTo(entityB, CREATE, UPDATE, DELETE),
+                        createRelationDefinedAccessTo(entityC, CREATE, UPDATE, DELETE),
+                        createRelationDefinedAccessTo(entityD, CREATE, UPDATE, DELETE),
+                        createRelationDefinedAccessTo(entityE, CREATE, UPDATE, DELETE),
+                        createRelationDefinedAccessTo(entityF, CREATE, UPDATE, DELETE),
+                        createRelationDefinedAccessTo(entityG, CREATE, UPDATE, DELETE),
+                        createRelationDefinedAccessTo(entityH, CREATE, UPDATE, DELETE),
+                        createRelationDefinedAccessTo(entityI, CREATE, UPDATE, DELETE),
+                        createRelationDefinedAccessTo(entityJ, CREATE, UPDATE, DELETE))
+                .build();
+        namespaceElements.add(actorType);
+
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withActorType(ActorTypeBuilder.create().build())
                 .withOperations(
                         createDeleteAllOperation(MODEL_NAME,
                                 entityA, entityB, entityC, entityD, entityE, entityF,
                                 entityG, entityH, entityI))
-                .withRelations(asList(
+                .withActorType(actorType)
+                .withRelations(
                         createAccessTo(MODEL_NAME, entityA, CREATE, UPDATE, DELETE),
                         createAccessTo(MODEL_NAME, entityB, CREATE, UPDATE, DELETE),
                         createAccessTo(MODEL_NAME, entityC, CREATE, UPDATE, DELETE),
@@ -98,8 +104,7 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
                         createAccessTo(MODEL_NAME, entityG, CREATE, UPDATE, DELETE),
                         createAccessTo(MODEL_NAME, entityH, CREATE, UPDATE, DELETE),
                         createAccessTo(MODEL_NAME, entityI, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, entityJ, CREATE, UPDATE, DELETE)
-                ))
+                        createAccessTo(MODEL_NAME, entityJ, CREATE, UPDATE, DELETE))
                 .build();
         namespaceElements.add(accessPoint);
 

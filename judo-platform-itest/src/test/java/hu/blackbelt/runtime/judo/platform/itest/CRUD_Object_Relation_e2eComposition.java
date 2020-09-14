@@ -1,12 +1,11 @@
 package hu.blackbelt.runtime.judo.platform.itest;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
@@ -33,32 +32,32 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
         final EntityType entityA = createEntityWithStringAttribute("Entity_A");
-        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
         namespaceElements.add(entityA);
 
         final EntityType entityB = createEntityWithStringAttribute("Entity_B");
-        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
 
         final EntityType entityC = createEntityWithStringAttribute("Entity_C");
-        entityC.setMapping(MappingBuilder.create().withTarget(entityC).build());
         namespaceElements.add(entityC);
 
-        final EntityType entityBase = EntityTypeBuilder.create()
-                .withName("Entity_Base")
-                .withRelations(asList(
-                        createStoredCompositionTo(entityA, 0, 1),
-                        createStoredCompositionTo(entityB, 1, 1),
-                        createStoredCompositionTo(entityC, 0, -1)
-                ))
-                .build();
-        entityBase.setMapping(MappingBuilder.create().withTarget(entityBase).build());
+        final EntityType entityBase = createEntity("Entity_Base");
+        entityBase.getRelations().addAll(asList(
+                createStoredCompositionTo(entityA, 0, 1),
+                createStoredCompositionTo(entityB, 1, 1),
+                createStoredCompositionTo(entityC, 0, -1)));
         namespaceElements.add(entityBase);
+
+        final ActorType actorType = ActorTypeBuilder.create()
+                .withName(ACTOR)
+                .withRealm("")
+                .withAccesses(createRelationDefinedAccessTo(entityBase, CREATE))
+                .build();
+        namespaceElements.add(actorType);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withActorType(ActorTypeBuilder.create().build())
                 .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase, entityA, entityB, entityC))
+                .withActorType(actorType)
                 .withRelations(createAccessTo(MODEL_NAME, entityBase, CREATE))
                 .build();
         namespaceElements.add(accessPoint);

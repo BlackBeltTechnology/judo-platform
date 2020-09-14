@@ -1,23 +1,20 @@
 package hu.blackbelt.runtime.judo.platform.itest;
 
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.DELETE;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.build;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.createAccessTo;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 
 @Slf4j
 public class CRUD_Object implements ITest {
@@ -29,34 +26,35 @@ public class CRUD_Object implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>();
 
-        final EntityType entityA = EntityTypeBuilder.create()
-                .withName("Entity_A")
-                .build();
-        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
+        final EntityType entityA = createEntity("Entity_A");
         namespaceElements.add(entityA);
 
-        final EntityType entityB = EntityTypeBuilder.create()
-                .withName("Entity_B")
-                .build();
-        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
+        final EntityType entityB = createEntity("Entity_B");
         namespaceElements.add(entityB);
 
-        final TransferObjectType transferEntityB = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entityB.getName())
-                .withMapping(MappingBuilder.create().withTarget(entityB).build())
-                .build();
+        final TransferObjectType transferEntityB = createMappedTransferObject(entityB);
         namespaceElements.add(transferEntityB);
 
-        final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
-                .withName(ACCESS_POINT)
-                .withActorType(ActorTypeBuilder.create().build())
-                .withRelations(Arrays.asList(
-                        createAccessTo(MODEL_NAME, entityA, CREATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, DELETE)
-                ))
+        final ActorType actorType = ActorTypeBuilder.create()
+                .withName(ACTOR)
+                .withRealm("")
+                .withAccesses(
+                        createRelationDefinedAccessTo(entityA, CREATE, DELETE),
+                        createRelationDefinedAccessTo(transferEntityB, CREATE, DELETE))
                 .build();
-        namespaceElements.add(AccessPoint);
+        namespaceElements.add(actorType);
+
+        final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
+                .withName(ACCESS_POINT)
+                .withActorType(actorType)
+                .withAttributes()
+                .withRelations(
+                        createAccessTo(MODEL_NAME, entityA, CREATE, DELETE),
+                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, DELETE))
+                .build();
+        namespaceElements.add(accessPoint);
 
         build(MODEL_NAME, namespaceElements, log);
     }
+
 }
