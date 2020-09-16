@@ -2,6 +2,7 @@ var newman = require('newman');
 
 var exitCode = 0;
 
+// TODO refactor for signed id
 // TODO: JNG-1525, JNG-1573
 //newman.run({
 //    collection: require('./CRUD_Object_Inheritance_abstract.postman_collection.json'),
