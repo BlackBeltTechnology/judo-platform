@@ -19,7 +19,7 @@
                 <targetPath>${project.build.directory}/feature</targetPath>
             </resource>
         </resources>
-        
+
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -68,31 +68,31 @@
             </plugin>
             <!-- Patch features config -->
             <!-- ${env:JUDO_STARTUP_FEATURE:-judo-platform-prototype-psm-workflow-inmemory-keycloak} -->
-            <plugin>
-                <groupId>com.google.code.maven-replacer-plugin</groupId>
-                <artifactId>replacer</artifactId>
-                <version>1.5.3</version>
-                <executions>
-                    <execution>
-                        <phase>prepare-package</phase>
-                        <goals>
-                            <goal>replace</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <ignoreMissingFile>false</ignoreMissingFile>
-                    <includes>
-                        <include>${project.build.directory}/assembly/etc/org.apache.karaf.features.cfg</include>
-                    </includes>
-                    <replacements>
-                        <replacement>
-                            <token>judo-platform-prototype-psm-workflow-inmemory-keycloak</token>
-                            <value>\$\{env:JUDO_STARTUP_FEATURE:-judo-platform-prototype-psm-workflow-inmemory-keycloak\}</value>
-                        </replacement>
-                    </replacements>
-                </configuration>
-            </plugin>
+<!--            <plugin>-->
+<!--                <groupId>com.google.code.maven-replacer-plugin</groupId>-->
+<!--                <artifactId>replacer</artifactId>-->
+<!--                <version>1.5.3</version>-->
+<!--                <executions>-->
+<!--                    <execution>-->
+<!--                        <phase>prepare-package</phase>-->
+<!--                        <goals>-->
+<!--                            <goal>replace</goal>-->
+<!--                        </goals>-->
+<!--                    </execution>-->
+<!--                </executions>-->
+<!--                <configuration>-->
+<!--                    <ignoreMissingFile>false</ignoreMissingFile>-->
+<!--                    <includes>-->
+<!--                        <include>${project.build.directory}/assembly/etc/org.apache.karaf.features.cfg</include>-->
+<!--                    </includes>-->
+<!--                    <replacements>-->
+<!--                        <replacement>-->
+<!--                            <token>judo-platform-prototype-psm-workflow-inmemory-keycloak</token>-->
+<!--                            <value>\$\{env:JUDO_STARTUP_FEATURE:-judo-platform-prototype-psm-workflow-inmemory-keycloak\}</value>-->
+<!--                        </replacement>-->
+<!--                    </replacements>-->
+<!--                </configuration>-->
+<!--            </plugin>-->
             <plugin>
                 <groupId>org.apache.karaf.tooling</groupId>
                 <artifactId>karaf-maven-plugin</artifactId>
@@ -134,7 +134,7 @@
             </plugin>
         </plugins>
     </build>
-    
+
     <dependencies>
         <dependency>
             <groupId>org.apache.karaf.features</groupId>

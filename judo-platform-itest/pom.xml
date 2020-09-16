@@ -11,17 +11,23 @@
     </parent>
 
     <artifactId>judo-platform-itest</artifactId>
-    <packaging>jar</packaging>
+    <packaging>bundle</packaging>
 
     <properties>
         <model-name>CRUD*</model-name>
         <package-classes>${basedir}/target/classes</package-classes>
         <built-model-destination>${basedir}/target/test-classes</built-model-destination>
-        <tatami-models-destination>${package-classes}/${model-name}</tatami-models-destination>
+        <tatami-models-destination>${package-classes}/model</tatami-models-destination>
     </properties>
 
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <version>3.5.1</version>
+                <extensions>true</extensions>
+            </plugin>
             <plugin>
                 <groupId>com.github.eirslett</groupId>
                 <artifactId>frontend-maven-plugin</artifactId>
@@ -101,7 +107,7 @@
                                             <groupId>hu.blackbelt.judo.meta</groupId>
                                             <artifactId>hu.blackbelt.judo.meta.esm.model.northwind</artifactId>
                                             <version>${judo-meta-esm-version}</version>
-                                            <outputDirectory>${basedir}/target/northwind-esm</outputDirectory>
+                                            <outputDirectory>${built-model-destination}</outputDirectory>
                                         </artifactItem>
                                     </artifactItems>
                                 </configuration>
