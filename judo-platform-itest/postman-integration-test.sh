@@ -1,5 +1,9 @@
 #!/bin/bash
 
+if [[ $1 == "clean" ]] || [[ $2 == "clean" ]]; then
+    (cd ..; mvn clean install)
+fi
+
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGEXP="[^-]+-esm\.model$"
 RETRY_INTERVAL=3
@@ -8,7 +12,7 @@ ALLOWED_AVG_DEPLOY_TIME=60
 if [[ -z $1 ]]; then
     MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models -P unpack-northwind-esm=model"
     MAVEN_EXECUTION_PARAMETERS="-P prepare-postman-itests -P run-all-postman-itests"
-else
+elif  [[ ! $1 == "clean" ]]; then
     if [[ $1 == "northwind" ]]; then
         MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -P unpack-northwind-esm=model -D model-name=$1"
     else

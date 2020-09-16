@@ -2,10 +2,14 @@
 
 export EXTRA_JAVA_OPTS=-Dfile.encoding=UTF-8
 
+if [[ $1 == "clean" ]] || [[ $2 == "clean" ]]; then
+    (cd ..; mvn clean install)
+fi
+
 CURR_DIR=$(cd $(dirname ${BASH_SOURCE[0]}) && pwd)
 REGEXP="/[^-]+-esm\.model$"
 
-if [[ -z $1 ]]; then
+if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
     MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models -P unpack-northwind-esm=model"
 else
     if [[ $1 == "northwind" ]]; then
