@@ -34,7 +34,7 @@ response=""
 
 # wait until model is deployed
 while [[ $response != "200" ]] && [[ $tries -lt $MAX_TRIES ]]; do
-  response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/northwind/ExternalAP/swagger.json)"
+  response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/northwind/ExternalUser/swagger.json)"
   echo "Try $tries Response: $response"
   sleep $RETRY_INTERVAL
   ((tries=tries+1))
