@@ -203,15 +203,27 @@
         <feature>pax-jdbc-spec</feature>
         <feature>pax-jdbc</feature>
         <feature>pax-jdbc-config</feature>
+
+        <feature>pax-transx-tm-api</feature>
+        <feature>pax-transx-tm-narayana</feature>
+        <feature>pax-transx-tm</feature>
+        <feature>pax-transx-connector</feature>
+        <feature>pax-transx-jdbc</feature>
+        <feature>pax-jdbc-pool-hikaricp</feature>
+        <feature>pax-jdbc-pool-dbcp2</feature>
+        <feature>pax-jdbc-pool-transx</feature>
+
         <feature>judo-framework-rdbms-hsqldb</feature>
         <feature>judo-services-persistence-hsqldb</feature>
 
         <config name="hu.blackbelt.judo.services.persistence.hsqldb.LiquibaseModelToEmbeddedHsqlDatabaseServiceTracker">
             placeholder = true
+            pax-jdbc.xa=false
+            pax-jdbc.pool=hikari
         </config>
 
         <config name="hu.blackbelt.judo.services.persistence.hsqldb.ModelDataSourceHsqldbInitTracker">
-            placeholder = true
+            xa = false
         </config>
     </feature>
 
@@ -230,6 +242,16 @@
         <feature>pax-jdbc-spec</feature>
         <feature>pax-jdbc</feature>
         <feature>pax-jdbc-config</feature>
+
+        <feature>pax-transx-tm-api</feature>
+        <feature>pax-transx-tm-narayana</feature>
+        <feature>pax-transx-tm</feature>
+        <feature>pax-transx-connector</feature>
+        <feature>pax-transx-jdbc</feature>
+        <feature>pax-jdbc-pool-hikaricp</feature>
+        <feature>pax-jdbc-pool-dbcp2</feature>
+        <feature>pax-jdbc-pool-transx</feature>
+
         <feature>jdbc-postgresql</feature>
         <feature>judo-services-persistence-postgresql</feature>
 
@@ -237,10 +259,12 @@
             pax-jdbc.url=jdbc:postgresql://localhost:5432/judo
             pax-jdbc.user=judo
             pax-jdbc.password=judo
+            pax-jdbc.xa=false
+            pax-jdbc.pool=hikari
         </config>
 
         <config name="hu.blackbelt.judo.services.persistence.postgresql.ModelDataSourcePostgresqlInitTracker">
-            placeholder = true
+            xa = false
         </config>
 
         <config name="hu.blackbelt.judo.tatami.workflow.osgi.PsmWorkflowDefaultPsmModelTracker">
