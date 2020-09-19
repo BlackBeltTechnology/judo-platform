@@ -1609,8 +1609,7 @@
 							"        }",
 							"    }",
 							"});",
-							"",
-							"pm.environment.set(\"ALL_PRODUCTS\",jsonData);"
+							""
 						],
 						"type": "text/javascript"
 					}
@@ -1911,8 +1910,6 @@
 							"        }",
 							"    }",
 							"});",
-							"",
-							"pm.environment.set(\"ALL_SHIPPERS\",jsonData);",
 							""
 						],
 						"type": "text/javascript"
@@ -1964,6 +1961,203 @@
 						"InternalUser",
 						"allShippers",
 						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get range of shippers",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "c002e23f-933f-4da1-8a04-d068d73ab08f",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    for (idx = 0; idx < jsonData.length; idx++) {",
+							"        pm.expect(jsonData[idx]).to.include.all.keys(\"__signedIdentifier\", \"companyName\");",
+							"    }",
+							"});",
+							"",
+							"var shippersWithoutId = JSON.parse(JSON.stringify(jsonData));",
+							"var expectedDHL = JSON.parse(JSON.stringify(pm.environment.get(\"DHL Object\")));",
+							"delete expectedDHL[\"__signedIdentifier\"];",
+							"var expectedFedEX = JSON.parse(JSON.stringify(pm.environment.get(\"FedEX Object\")));",
+							"delete expectedFedEX[\"__signedIdentifier\"];",
+							"",
+							"pm.test(\"Test results\", function () {",
+							"    for (idx = 0; idx < shippersWithoutId.length; idx++) {",
+							"        delete shippersWithoutId[idx][\"__signedIdentifier\"];",
+							"        if (shippersWithoutId[idx][\"__identifier\"] == expectedDHL[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(shippersWithoutId[idx])).to.eq(JSON.stringify(expectedDHL));",
+							"        } else if (shippersWithoutId[idx][\"__identifier\"] == expectedFedEX[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(shippersWithoutId[idx])).to.eq(JSON.stringify(expectedFedEX));",
+							"        }",
+							"    }",
+							"});",
+							"",
+							"pm.environment.set(\"ALL_SHIPPERS\",jsonData);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{AuthInternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/services/InternationalOrderInfo/shipper/~range",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"services",
+						"InternationalOrderInfo",
+						"shipper",
+						"~range"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get range of products",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "2aa16eea-8653-4b07-92b1-0b090e206eb3",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    for (idx = 0; idx < jsonData.length; idx++) {",
+							"        pm.expect(jsonData[idx]).to.include.all.keys(\"__signedIdentifier\", \"productName\", \"unitPrice\");",
+							"    }",
+							"});",
+							"",
+							"var productsWithoutId = JSON.parse(JSON.stringify(jsonData));",
+							"var expectedNikonD3300 = JSON.parse(JSON.stringify(pm.environment.get(\"NikonD3300 Object\")));",
+							"delete expectedNikonD3300[\"__signedIdentifier\"];",
+							"var expectedNikonD5300 = JSON.parse(JSON.stringify(pm.environment.get(\"NikonD5300 Object\")));",
+							"delete expectedNikonD5300[\"__signedIdentifier\"];",
+							"var expectedSanDiskPro32 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro32 Object\")));",
+							"delete expectedSanDiskPro32[\"__signedIdentifier\"];",
+							"var expectedSanDiskPro64 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro64 Object\")));",
+							"delete expectedSanDiskPro64[\"__signedIdentifier\"];",
+							"var expectedSanDiskPro128 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro128 Object\")));",
+							"delete expectedSanDiskPro128[\"__signedIdentifier\"];",
+							"",
+							"pm.test(\"Test results\", function () {",
+							"    for (idx = 0; idx < productsWithoutId.length; idx++) {",
+							"        delete productsWithoutId[idx][\"__signedIdentifier\"];",
+							"        if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro32[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx])).to.eq(JSON.stringify(expectedSanDiskPro32));",
+							"        } else if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro64[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx])).to.eq(JSON.stringify(expectedSanDiskPro64));",
+							"        } else if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro128[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx])).to.eq(JSON.stringify(expectedSanDiskPro128));",
+							"        } else if (productsWithoutId[idx][\"__identifier\"] == expectedNikonD3300[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx])).to.eq(JSON.stringify(expectedNikonD3300));",
+							"        } else if (productsWithoutId[idx][\"__identifier\"] == expectedNikonD5300[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx])).to.eq(JSON.stringify(expectedNikonD5300));",
+							"        }",
+							"    }",
+							"});",
+							"",
+							"pm.environment.set(\"ALL_PRODUCTS\",jsonData);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{AuthInternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/services/OrderItem/product/~range",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"services",
+						"OrderItem",
+						"product",
+						"~range"
 					]
 				}
 			},
