@@ -59,22 +59,13 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
         /////////////////////////////////////////
         // TRANSFER ENTITIES
 
-        final TransferObjectType transferEntityA =
-                createMappedTransferObjectWithMappedAttribute(entityA, entityA.getAttributes().stream().findFirst()
-                        .orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
-                        .getMember()).build();
+        final TransferObjectType transferEntityA = createMappedTransferObjectWithMappedAttributes(entityA).build();
         namespaceElements.add(transferEntityA);
 
-        final TransferObjectType transferEntityB =
-                createMappedTransferObjectWithMappedAttribute(entityB, entityB.getAttributes().stream().findFirst()
-                        .orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
-                        .getMember()).build();
+        final TransferObjectType transferEntityB = createMappedTransferObjectWithMappedAttributes(entityB).build();
         namespaceElements.add(transferEntityB);
 
-        final TransferObjectType transferEntityC =
-                createMappedTransferObjectWithMappedAttribute(entityC, entityC.getAttributes().stream().findFirst()
-                        .orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
-                        .getMember()).build();
+        final TransferObjectType transferEntityC = createMappedTransferObjectWithMappedAttributes(entityC).build();
         namespaceElements.add(transferEntityC);
 
         final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase)

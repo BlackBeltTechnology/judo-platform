@@ -52,11 +52,11 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                 .build();
         namespaceElements.add(entityBase);
 
-        final TransferObjectType transferEntityA = createMappedTransferObjectWithMappedAttribute(entityA).build();
+        final TransferObjectType transferEntityA = createMappedTransferObjectWithMappedAttributes(entityA).build();
         namespaceElements.add(transferEntityA);
-        final TransferObjectType transferEntityB = createMappedTransferObjectWithMappedAttribute(entityB).build();
+        final TransferObjectType transferEntityB = createMappedTransferObjectWithMappedAttributes(entityB).build();
         namespaceElements.add(transferEntityB);
-        final TransferObjectType transferEntityC = createMappedTransferObjectWithMappedAttribute(entityC).build();
+        final TransferObjectType transferEntityC = createMappedTransferObjectWithMappedAttributes(entityC).build();
         namespaceElements.add(transferEntityC);
 
         final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase)

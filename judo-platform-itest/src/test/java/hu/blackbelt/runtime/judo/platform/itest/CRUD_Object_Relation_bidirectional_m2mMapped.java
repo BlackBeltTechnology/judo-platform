@@ -28,6 +28,7 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_bidirectional_m2mMapped")
     public void testCRUDObjectRelationBidirectionalm2mMapped() {
+        // TODO full refactor
         // BUG TODO refactor with [1..1] relation
         final String MODEL_NAME = "CRUD_Object_Relation_bidirectional_m2mMapped";
 

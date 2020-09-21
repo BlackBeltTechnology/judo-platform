@@ -11,7 +11,6 @@ import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
-import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
@@ -27,6 +26,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.calculateEsmValidationScriptURI;
@@ -153,16 +153,19 @@ public interface ITest {
     }
 
     @NonNull
-    static TransferObjectTypeBuilder createMappedTransferObjectWithMappedAttribute(
-            final EntityType mapTarget, final DataMember mappedAttribute, final TransferObjectType... parents) {
+    static TransferObjectTypeBuilder createMappedTransferObjectWithMappedAttributes(final EntityType mapTarget,
+                                                                                    final TransferObjectType... parents) {
         return createMappedTransferObject(mapTarget, parents)
-                .withAttributes(DataMemberBuilder.create()
-                        .withName(mappedAttribute.getName())
-                        .withBinding(mappedAttribute)
-                        .withRequired(mappedAttribute.isRequired())
-                        .withMemberType(MAPPED)
-                        .withDataType(mappedAttribute.getDataType())
-                        .build());
+                .withAttributes(mapTarget.getAttributes().stream().map(attribute ->
+                        DataMemberBuilder.create()
+                                .withName(attribute.getName())
+                                .withBinding(attribute)
+                                .withRequired(attribute.isRequired())
+                                .withMemberType(MAPPED)
+                                .withDataType(attribute.getDataType())
+                                .withGetterExpression(attribute.getDefaultExpression())
+                                .build())
+                        .collect(Collectors.toList()));
     }
 
     // TRANSFER OBJECT CREATORS

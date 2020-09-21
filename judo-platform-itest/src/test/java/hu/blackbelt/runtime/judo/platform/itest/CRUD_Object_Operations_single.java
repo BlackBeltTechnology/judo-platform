@@ -56,10 +56,7 @@ public class CRUD_Object_Operations_single implements ITest {
 
         ///////////////////////////////////////////
         // TRANSFER_ENTITY_D //////////////////////
-        final TransferObjectType transferEntityD = createMappedTransferObjectWithMappedAttribute(entityD,
-                entityD.getAttributes().stream()
-                        .findFirst().orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
-                        .getMember()).build();
+        final TransferObjectType transferEntityD = createMappedTransferObjectWithMappedAttributes(entityD).build();
         namespaceElements.add(transferEntityD);
 
         ///////////////////////////////////////////
@@ -81,10 +78,7 @@ public class CRUD_Object_Operations_single implements ITest {
 
         ///////////////////////////////////////////
         // TRANSFER_ENTITY_C //////////////////////
-        final TransferObjectType transferEntityC = createMappedTransferObjectWithMappedAttribute(entityC,
-                entityC.getAttributes().stream()
-                        .findFirst().orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
-                        .getMember()).build();
+        final TransferObjectType transferEntityC = createMappedTransferObjectWithMappedAttributes(entityC).build();
         transferEntityC.getOperations().addAll(asList(
                 createEmptyAssignmentOperation(MAPPED, transferEntityD),
                 createIncreaseAttribute(MAPPED),
