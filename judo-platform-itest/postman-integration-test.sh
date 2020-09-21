@@ -3,6 +3,8 @@
 export JUDO_STARTUP_FEATURE=judo-platform-example-northwind-esm
 export JUDO_PLATFORM_MODEL_PIPELINE=all-in-bundle
 
+export JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET=xu6eM89cZxWh0Uj9c/cxiIS0Gty5FgIeK8DoAKXF3Zf1FCF49q6IyP3Zjhr7DOTI0sVLXzezC32hmXuzOwuKMQ
+
 #CURR_DIR=$(pwd)
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 TEST_DELAY=10
