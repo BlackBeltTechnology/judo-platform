@@ -9,14 +9,12 @@ import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.EntityTypeBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
@@ -30,7 +28,6 @@ public class CRUD_Object_Operations_collection implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Operations_collection")
     public void testCRUDObjectOperations() {
-        // IN PROGRESS TODO full refactor
         final String MODEL_NAME = "CRUD_Object_Operations_collection";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));

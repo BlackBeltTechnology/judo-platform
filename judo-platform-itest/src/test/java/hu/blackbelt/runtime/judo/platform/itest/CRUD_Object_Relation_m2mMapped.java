@@ -3,11 +3,11 @@ package hu.blackbelt.runtime.judo.platform.itest;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -28,106 +28,53 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_m2mMapped")
     public void testCRUDObjectRelationm2mMapped() {
-        // TODO refactor with [1..1] relation
         final String MODEL_NAME = "CRUD_Object_Relation_m2mMapped";
 
         ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
-        final DataMember number = DataMemberBuilder.create()
-                .withName("number")
-                .withDataType(INTEGER)
-                .withMemberType(STORED)
-                .build();
-
-        final EntityType entityB = EntityTypeBuilder.create()
-                .withName("Entity_B")
-                .withAttributes(number)
-                .build();
-        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
-        namespaceElements.add(entityB);
-
-        final OneWayRelationMember storedAssociation = OneWayRelationMemberBuilder.create()
-                .withName("storedAssociation")
-                .withTarget(entityB)
-                .withLower(0)
-                .withUpper(1)
-                .withMemberType(STORED)
-                .withRelationKind(ASSOCIATION)
-                .withCreateable(true)
-                .withUpdateable(true)
-                .withDeleteable(true)
-                .build();
-
-        final OneWayRelationMember storedAssociations = OneWayRelationMemberBuilder.create()
-                .withName("storedAssociations")
-                .withTarget(entityB)
-                .withLower(0)
-                .withUpper(-1)
-                .withMemberType(STORED)
-                .withRelationKind(ASSOCIATION)
-                .withCreateable(true)
-                .withUpdateable(true)
-                .withDeleteable(true)
-                .build();
-
-        final EntityType entityA = EntityTypeBuilder.create()
-                .withName("Entity_A")
-                .withRelations(asList(
-                        storedAssociation,
-                        storedAssociations))
-                .build();
-        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
+        final EntityType entityA = createEntityWithIntegerAttribute("Entity_A").build();
         namespaceElements.add(entityA);
+        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B").build();
+        namespaceElements.add(entityB);
+        final EntityType entityC = createEntityWithIntegerAttribute("Entity_C").build();
+        namespaceElements.add(entityC);
 
-        final TransferObjectType transferEntityB = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entityB.getName())
-                .withMapping(MappingBuilder.create().withTarget(entityB).build())
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("number")
-                        .withDataType(INTEGER)
-                        .withBinding(number)
-                        .withMemberType(MAPPED)
-                        .build())
-                .build();
-        namespaceElements.add(transferEntityB);
 
-        final TransferObjectType transferEntityA = TransferObjectTypeBuilder.create()
-                .withName("Transfer" + entityA.getName())
-                .withMapping(MappingBuilder.create().withTarget(entityA).build())
+        final OneWayRelationMember storedAssociationToEntityA = createStoredAssociationTo(entityA, 0, 1);
+        final OneWayRelationMember storedAssociationToEntityB = createStoredAssociationTo(entityB, 1, 1);
+        final OneWayRelationMember storedAssociationToEntityC = createStoredAssociationTo(entityC, 0, -1);
+
+        final EntityType entityBase = createEntity("Entity_Base")
                 .withRelations(asList(
-                        OneWayRelationMemberBuilder.create()
-                                .withName("mappedAssociation")
-                                .withTarget(transferEntityB)
-                                .withBinding(storedAssociation)
-                                .withLower(0)
-                                .withUpper(1)
-                                .withMemberType(MAPPED)
-                                .withRelationKind(ASSOCIATION)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .build(),
-                        OneWayRelationMemberBuilder.create()
-                                .withName("mappedAssociations")
-                                .withTarget(transferEntityB)
-                                .withBinding(storedAssociations)
-                                .withLower(0)
-                                .withUpper(-1)
-                                .withMemberType(MAPPED)
-                                .withRelationKind(ASSOCIATION)
-                                .withCreateable(true)
-                                .withUpdateable(true)
-                                .withDeleteable(true)
-                                .build()))
+                        storedAssociationToEntityA,
+                        storedAssociationToEntityB,
+                        storedAssociationToEntityC))
                 .build();
+        namespaceElements.add(entityBase);
+
+        final TransferObjectType transferEntityA = createMappedTransferObjectWithMappedAttribute(entityA).build();
         namespaceElements.add(transferEntityA);
+        final TransferObjectType transferEntityB = createMappedTransferObjectWithMappedAttribute(entityB).build();
+        namespaceElements.add(transferEntityB);
+        final TransferObjectType transferEntityC = createMappedTransferObjectWithMappedAttribute(entityC).build();
+        namespaceElements.add(transferEntityC);
+
+        final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase)
+                .withRelations(asList(
+                        createMappedAssociationTo(storedAssociationToEntityA),
+                        createMappedAssociationTo(storedAssociationToEntityB),
+                        createMappedAssociationTo(storedAssociationToEntityC)))
+                .build();
+        namespaceElements.add(transferEntityBase);
 
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withAccesses(
+                        createRelationDefinedAccessTo(transferEntityBase, CREATE, UPDATE, DELETE),
                         createRelationDefinedAccessTo(transferEntityA, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(transferEntityB, CREATE, UPDATE, DELETE))
+                        createRelationDefinedAccessTo(transferEntityB, CREATE, UPDATE, DELETE),
+                        createRelationDefinedAccessTo(transferEntityC, CREATE, UPDATE, DELETE))
                 .build();
         namespaceElements.add(actorType);
 
@@ -135,11 +82,43 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                 .withName(ACCESS_POINT)
                 .withActorType(actorType)
                 .withRelations(
+                        createAccessTo(MODEL_NAME, transferEntityBase, CREATE, UPDATE, DELETE),
                         createAccessTo(MODEL_NAME, transferEntityA, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE))
+                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE),
+                        createAccessTo(MODEL_NAME, transferEntityC, CREATE, UPDATE, DELETE))
                 .build();
         namespaceElements.add(accessPoint);
 
         build(MODEL_NAME, namespaceElements, log);
     }
+
+    private static OneWayRelationMember createStoredAssociationTo(final TransferObjectType ioTarget, int lower, int upper) {
+        return OneWayRelationMemberBuilder.create()
+                .withName(toLowerFirst(ioTarget.getName()))
+                .withTarget(ioTarget)
+                .withLower(lower)
+                .withUpper(upper)
+                .withMemberType(STORED)
+                .withRelationKind(ASSOCIATION)
+                .withCreateable(true)
+                .withUpdateable(true)
+                .withDeleteable(true)
+                .build();
+    }
+
+    private static OneWayRelationMember createMappedAssociationTo(final OneWayRelationMember binding) {
+        return OneWayRelationMemberBuilder.create()
+                .withName("transfer" + binding.getTarget().getName())
+                .withTarget(binding.getTarget())
+                .withBinding(binding)
+                .withLower(binding.getLower())
+                .withUpper(binding.getUpper())
+                .withMemberType(MAPPED)
+                .withRelationKind(ASSOCIATION)
+                .withCreateable(binding.isCreateable())
+                .withUpdateable(binding.isUpdateable())
+                .withDeleteable(binding.isDeleteable())
+                .build();
+    }
+
 }
