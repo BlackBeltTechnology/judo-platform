@@ -5,6 +5,7 @@ export JUDO_PLATFORM_MODEL_PIPELINE=all-in-bundle
 
 #CURR_DIR=$(pwd)
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
+TEST_DELAY=10
 MAX_TRIES=200
 RETRY_INTERVAL=1
 
@@ -47,6 +48,8 @@ if [ $tries -eq $MAX_TRIES ] ; then
   cat ${RUN_DIR}/judo-platform-karaf-offline/data/log/karaf.log
   rc=1
 fi
+
+sleep $TEST_DELAY
 
 if [ $rc -eq 0 ] ; then
   echo "Start running tests ..."
