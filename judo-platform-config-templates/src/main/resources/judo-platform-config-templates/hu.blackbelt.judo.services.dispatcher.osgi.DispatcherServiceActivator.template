@@ -12,12 +12,18 @@
 # - PS256 (RSA PSS USING_SHA256)
 # - PS384 (RSA PSS USING_SHA384)
 # - PS512 (RSA PSS USING_SHA512)
+<#if identifierSignerSecret?has_content>
 algorithm = ${identifierSignerAlgorithm}
+</#if>
 
 // BASE64 coded secret for HMAC key - related to algorithm
 // When HMAC algoritthm is selected
 // Example: c85830cff937442bf5993cb8f6279122cf619685802557db881c8a16825c92b33474697015ae9c50fd441c9d950d2f4c70b2ec01c17e218c93625a456997ce4c
+<#if identifierSignerSecret?has_content>
 secret = ${identifierSignerSecret}
+</#if>
 
 // BASE64 coded JSON of private and public RSA/EC key pair when algorithm are RSA / RSA.
+<#if identifierSignerKeys?has_content>
 keys = ${identifierSignerKeys}
+</#if>
