@@ -82,8 +82,8 @@ public class CRUD_Object_Operations_collection implements ITest {
                         .orElseThrow(() -> new RuntimeException("Attribute cannot be found"))
                         .getMember())
                 .withOperations(asList(
-                        createIncreaseParamNumber((EntityType) transferEntityD.getMapping().getTarget(), MAPPED),
-                        createReturnInput((EntityType) transferEntityD.getMapping().getTarget(), MAPPED)))
+                        createIncreaseParamNumber(transferEntityD, MAPPED),
+                        createReturnInput(transferEntityD, MAPPED)))
                 .build();
         namespaceElements.add(transferEntityC);
 
@@ -119,15 +119,16 @@ public class CRUD_Object_Operations_collection implements ITest {
     }
 
     private static Operation createIncreaseParamNumber(final TransferObjectType ioTarget, final OperationType operationType) {
+        final boolean isMapped = operationType.equals(MAPPED);
         return OperationBuilder.create()
                 .withName("increaseParamNumber")
-                .withBinding(operationType.equals(MAPPED) ? "increaseParamNumber" : "")
+                .withBinding(isMapped ? "increaseParamNumber" : "")
                 .withStateful(true)
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
                 .withInput(ParameterBuilder.create()
                         .withName("input")
-                        .withTarget(ioTarget)
+                        .withTarget(isMapped ? ioTarget.getMapping().getTarget() : ioTarget)
                         .withLower(0)
                         .withUpper(-1)
                         .build())
@@ -138,7 +139,7 @@ public class CRUD_Object_Operations_collection implements ITest {
                         "}\n")
                 .withOutput(ParameterBuilder.create()
                         .withName("output")
-                        .withTarget(ioTarget)
+                        .withTarget(isMapped ? ioTarget.getMapping().getTarget() : ioTarget)
                         .withLower(0)
                         .withUpper(-1)
                         .build())
@@ -146,22 +147,23 @@ public class CRUD_Object_Operations_collection implements ITest {
     }
 
     private static Operation createReturnInput(final TransferObjectType ioTarget, final OperationType operationType) {
+        final boolean isMapped = operationType.equals(MAPPED);
         return OperationBuilder.create()
                 .withName("returnInput")
-                .withBinding(operationType.equals(MAPPED) ? "returnInput" : "")
+                .withBinding(isMapped ? "returnInput" : "")
                 .withStateful(false)
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
                 .withInput(ParameterBuilder.create()
                         .withName("input")
-                        .withTarget(ioTarget)
+                        .withTarget(isMapped ? ioTarget.getMapping().getTarget() : ioTarget)
                         .withLower(0)
                         .withUpper(-1)
                         .build())
                 .withBody("return input")
                 .withOutput(ParameterBuilder.create()
                         .withName("output")
-                        .withTarget(ioTarget)
+                        .withTarget(isMapped ? ioTarget.getMapping().getTarget() : ioTarget)
                         .withLower(0)
                         .withUpper(-1)
                         .build())

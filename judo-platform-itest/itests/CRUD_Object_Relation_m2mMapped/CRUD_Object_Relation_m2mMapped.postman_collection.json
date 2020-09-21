@@ -21,6 +21,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"transferentity_a\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"transferentity_a_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -82,9 +83,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -137,6 +138,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"transferentity_b\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"transferentity_b_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -147,8 +149,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{transferentity_a}}",
+								"key": "__signedIdentifier",
+								"value": "{{transferentity_a_signed}}",
 								"type": "text"
 							}
 						],
@@ -195,6 +197,7 @@
 									"",
 									"pm.test(\"TransferEntity_B is present\", function () {",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b\"));",
+									"    pm.collectionVariables.set(\"transferentity_b_signed\", jsonData.__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"TransferEntity_B's attribute is valid\", function () {",
@@ -210,8 +213,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{transferentity_a}}",
+								"key": "__signedIdentifier",
+								"value": "{{transferentity_a_signed}}",
 								"type": "text"
 							}
 						],
@@ -273,14 +276,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{transferentity_a}}",
+								"key": "__signedIdentifier",
+								"value": "{{transferentity_a_signed}}",
 								"type": "text"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_b}}\",\n    \"number\" : \"{{testAttribute1}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_b_signed}}\",\n    \"number\" : \"{{testAttribute1}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -321,6 +324,7 @@
 									"",
 									"pm.test(\"TransferEntity_B is present\", function () {",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b\"));",
+									"    pm.collectionVariables.set(\"transferentity_b_signed\", jsonData.__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"TransferEntity_B's attribute is updated\", function () {",
@@ -336,9 +340,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -389,14 +393,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{transferentity_a}}",
+								"key": "__signedIdentifier",
+								"value": "{{transferentity_a_signed}}",
 								"type": "text"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_b}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_b_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -446,9 +450,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -501,6 +505,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"transferentity_b_1\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"transferentity_b_1_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -559,7 +564,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"mappedAssociation\" : {\n        \"__identifier\" : \"{{transferentity_b_1}}\"\n    },\n    \"__identifier\" : \"{{transferentity_a}}\"\n}\n",
+							"raw": "{\n    \"mappedAssociation\" : {\n        \"__signedIdentifier\": \"{{transferentity_b_1_signed}}\"\n    },\n    \"__signedIdentifier\": \"{{transferentity_a_signed}}\"\n}\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -601,6 +606,7 @@
 									"",
 									"pm.test(\"TransferEntity_B_1 is present\", function () {",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
+									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"TransferEntity_B's attribute is valid\", function () {",
@@ -616,8 +622,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{transferentity_a}}",
+								"key": "__signedIdentifier",
+								"value": "{{transferentity_a_signed}}",
 								"type": "text"
 							}
 						],
@@ -671,6 +677,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"transferentity_b_2\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"transferentity_b_2_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -729,7 +736,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"mappedAssociation\" : {\n        \"__identifier\" : \"{{transferentity_b_2}}\"\n    },\n    \"__identifier\" : \"{{transferentity_a}}\"\n}\n",
+							"raw": "{\n    \"mappedAssociation\" : {\n        \"__signedIdentifier\": \"{{transferentity_b_2_signed}}\"\n    },\n    \"__signedIdentifier\": \"{{transferentity_a_signed}}\"\n}\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -771,6 +778,7 @@
 									"",
 									"pm.test(\"TransferEntity_B_2 is present\", function () {",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_2\"));",
+									"    pm.collectionVariables.set(\"transferentity_b_2_signed\", jsonData.__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"TransferEntity_B_2's attribute is valid\", function () {",
@@ -786,9 +794,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -840,7 +848,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_a}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_a_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -891,9 +899,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -945,7 +953,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_b_1}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_b_1_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -992,7 +1000,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_b_2}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_b_2_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1048,9 +1056,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -1103,6 +1111,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"transferentity_b_1\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"transferentity_b_1_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -1113,8 +1122,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{transferentity_a}}",
+								"key": "__signedIdentifier",
+								"value": "{{transferentity_a_signed}}",
 								"type": "text"
 							}
 						],
@@ -1168,6 +1177,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"transferentity_b_2\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"transferentity_b_2_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -1178,9 +1188,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -1243,10 +1253,12 @@
 									"",
 									"pm.test(\"Transferentity_b_1 is present\", function () {",
 									"    pm.expect(teb1).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData[teb1].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Transferentity_b_2 is present\", function () {",
 									"    pm.expect(teb2).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_b_2_signed\", jsonData[teb2].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Transferentity_b_1's attribute is valid\", function () {",
@@ -1266,9 +1278,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -1329,14 +1341,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{transferentity_a}}",
+								"key": "__signedIdentifier",
+								"value": "{{transferentity_a_signed}}",
 								"type": "text"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_b_1}}\",\n    \"number\" : {{testAttribute2}}\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_b_1_signed}}\",\n    \"number\" : {{testAttribute2}}\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1394,10 +1406,12 @@
 									"",
 									"pm.test(\"Transferentity_b_1 is present\", function () {",
 									"    pm.expect(teb1).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData[teb1].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Transferentity_b_2 is present\", function () {",
 									"    pm.expect(teb2).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_b_2_signed\", jsonData[teb2].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Transferentity_b_1's attribute is updated\", function () {",
@@ -1417,9 +1431,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -1470,14 +1484,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_b_1}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_b_1_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1522,6 +1536,7 @@
 									"",
 									"pm.test(\"Transferentity_b_2 is present\", function () {",
 									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_2\"));",
+									"    pm.collectionVariables.set(\"transferentity_b_2_signed\", jsonData[0].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Transferentity_b_2's attribute is valid\", function () {",
@@ -1537,9 +1552,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -1590,14 +1605,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_b_2}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_b_2_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1647,9 +1662,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -1702,7 +1717,9 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"pm.collectionVariables.set(\"transferentity_b_1\", pm.response.json().__identifier);"
+									"pm.collectionVariables.set(\"transferentity_b_1\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"transferentity_b_1_signed\", pm.response.json().__signedIdentifier);",
+									""
 								],
 								"type": "text/javascript"
 							}
@@ -1761,7 +1778,9 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"pm.collectionVariables.set(\"transferentity_b_2\", pm.response.json().__identifier);"
+									"pm.collectionVariables.set(\"transferentity_b_2\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"transferentity_b_2_signed\", pm.response.json().__signedIdentifier);",
+									""
 								],
 								"type": "text/javascript"
 							}
@@ -1819,7 +1838,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"mappedAssociations\": [\n    {\n      \"__identifier\": \"{{transferentity_b_1}}\"\n    },\n    {\n      \"__identifier\": \"{{transferentity_b_2}}\"\n    }\n  ],\n  \"__identifier\": \"{{transferentity_a}}\"\n}\n",
+							"raw": "{\n  \"mappedAssociations\": [\n    {\n      \"__signedIdentifier\": \"{{transferentity_b_1_signed}}\"\n    },\n    {\n      \"__signedIdentifier\": \"{{transferentity_b_2_signed}}\"\n    }\n  ],\n  \"__signedIdentifier\": \"{{transferentity_a_signed}}\"\n}\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1878,10 +1897,12 @@
 									"",
 									"pm.test(\"Transferentity_b_1 is present\", function () {",
 									"    pm.expect(teb1).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData[teb1].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Transferentity_b_2 is present\", function () {",
 									"    pm.expect(teb2).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_b_2_signed\", jsonData[teb2].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Transferentity_b_1's attribute is valid\", function () {",
@@ -1901,9 +1922,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -1955,7 +1976,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"mappedAssociations\": [\n    {\n      \"__identifier\": \"{{transferentity_b_1}}\"\n    }\n  ],\n  \"__identifier\": \"{{transferentity_a}}\"\n}\n",
+							"raw": "{\n  \"mappedAssociations\": [\n    {\n      \"__signedIdentifier\": \"{{transferentity_b_1_signed}}\"\n    }\n  ],\n  \"__signedIdentifier\": \"{{transferentity_a_signed}}\"\n}\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2001,6 +2022,7 @@
 									"",
 									"pm.test(\"Transferentity_b_1 is present\", function () {",
 									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
+									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData[0].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Transferentity_b_1's attribute is valid\", function () {",
@@ -2016,9 +2038,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -2070,7 +2092,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"mappedAssociations\": [\n    {\n      \"__identifier\": \"{{transferentity_b_2}}\"\n    }\n  ],\n  \"__identifier\": \"{{transferentity_a}}\"\n}",
+							"raw": "{\n  \"mappedAssociations\": [\n    {\n      \"__signedIdentifier\": \"{{transferentity_b_2_signed}}\"\n    }\n  ],\n  \"__signedIdentifier\": \"{{transferentity_a_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2129,10 +2151,12 @@
 									"",
 									"pm.test(\"Transferentity_b_1 is present\", function () {",
 									"    pm.expect(teb1).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData[teb1].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Transferentity_b_2 is present\", function () {",
 									"    pm.expect(teb2).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_b_2_signed\", jsonData[teb2].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Transferentity_b_1's attribute is valid\", function () {",
@@ -2152,9 +2176,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -2206,7 +2230,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"mappedAssociations\": [\n    {\n      \"__identifier\": \"{{transferentity_b_1}}\"\n    }\n  ],\n  \"__identifier\": \"{{transferentity_a}}\"\n}",
+							"raw": "{\n  \"mappedAssociations\": [\n    {\n      \"__signedIdentifier\": \"{{transferentity_b_1_signed}}\"\n    }\n  ],\n  \"__signedIdentifier\": \"{{transferentity_a_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2252,6 +2276,7 @@
 									"",
 									"pm.test(\"Transferentity_b_2 is present\", function () {",
 									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_2\"));",
+									"    pm.collectionVariables.set(\"transferentity_b_2_signed\", jsonData[0].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Transferentity_b_2's attribute is valid\", function () {",
@@ -2267,9 +2292,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -2321,7 +2346,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"mappedAssociations\": [\n    {\n      \"__identifier\": \"{{transferentity_b_2}}\"\n    }\n  ],\n  \"__identifier\": \"{{transferentity_a}}\"\n}",
+							"raw": "{\n  \"mappedAssociations\": [\n    {\n      \"__signedIdentifier\": \"{{transferentity_b_2_signed}}\"\n    }\n  ],\n  \"__signedIdentifier\": \"{{transferentity_a_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2372,9 +2397,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a}}"
+								"value": "{{transferentity_a_signed}}"
 							}
 						],
 						"body": {
@@ -2426,7 +2451,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_b_1}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_b_1_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2473,7 +2498,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_b_2}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_b_2_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2520,7 +2545,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_a}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_a_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"

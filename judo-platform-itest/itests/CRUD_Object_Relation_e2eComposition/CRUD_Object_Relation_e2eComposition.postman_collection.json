@@ -32,8 +32,10 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_base\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_base_signed\", pm.response.json().__signedIdentifier);",
 									"",
 									"pm.collectionVariables.set(\"entity_b_1\", pm.response.json().entity_B.__identifier);",
+									"pm.collectionVariables.set(\"entity_b_1_signed\", pm.response.json().entity_B.__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -101,9 +103,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -147,6 +149,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_a_1\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_a_1_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -157,8 +160,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{entity_base}}",
+								"key": "__signedIdentifier",
+								"value": "{{entity_base_signed}}",
 								"type": "text"
 							}
 						],
@@ -206,6 +209,7 @@
 									"",
 									"pm.test(\"Entity_A_1 is present\", function () {",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_a_1\"));",
+									"    pm.collectionVariables.set(\"entity_a_1_signed\", jsonData.__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_A_1's stringAttr is valid\", function () {",
@@ -221,8 +225,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{entity_base}}",
+								"key": "__signedIdentifier",
+								"value": "{{entity_base_signed}}",
 								"type": "text"
 							}
 						],
@@ -267,6 +271,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_a_2\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_a_2_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -288,9 +293,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -337,6 +342,7 @@
 									"",
 									"pm.test(\"Entity_A_2 is present\", function () {",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_a_2\"));",
+									"    pm.collectionVariables.set(\"entity_a_2_signed\", jsonData.__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_A_2's stringAttr is valid\", function () {",
@@ -352,9 +358,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -417,14 +423,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\": \"{{entity_a_2}}\",\n    \"stringAttr\": \"{{testAttribute3}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{entity_a_2_signed}}\",\n    \"stringAttr\": \"{{testAttribute3}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -466,6 +472,7 @@
 									"",
 									"pm.test(\"Entity_A_2 is present\", function () {",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_a_2\"));",
+									"    pm.collectionVariables.set(\"entity_a_2_signed\", jsonData.__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_A_2's stringAttr is updated\", function () {",
@@ -481,9 +488,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -545,14 +552,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\": \"{{entity_a_2}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{entity_a_2_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -603,9 +610,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -658,6 +665,7 @@
 									"",
 									"pm.test(\"Entity_B_1 is present\", function () {",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b_1\"));",
+									"    pm.collectionVariables.set(\"entity_b_1_signed\", jsonData.__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_B_1's stringAttr is valid\", function () {",
@@ -673,9 +681,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -737,9 +745,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -786,6 +794,7 @@
 									"",
 									"pm.test(\"Entity_B_1 is present\", function () {",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b_1\"));",
+									"    pm.collectionVariables.set(\"entity_b_1_signed\", jsonData.__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_B_1's stringAttr is valid\", function () {",
@@ -801,9 +810,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -865,14 +874,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\": \"{{entity_b_1}}\",\n    \"stringAttr\": \"{{testAttribute3}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{entity_b_1_signed}}\",\n    \"stringAttr\": \"{{testAttribute3}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -914,6 +923,7 @@
 									"",
 									"pm.test(\"Entity_B_1 is present\", function () {",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b_1\"));",
+									"    pm.collectionVariables.set(\"entity_b_1_signed\", jsonData.__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_B_1's stringAttr is updated\", function () {",
@@ -929,9 +939,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -993,9 +1003,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -1039,6 +1049,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_c_1\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_c_1_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -1049,9 +1060,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -1095,6 +1106,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_c_2\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_c_2_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -1105,9 +1117,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -1171,10 +1183,12 @@
 									"",
 									"pm.test(\"Entity_C_1 is present\", function () {",
 									"    pm.expect(ec1).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_c_1_signed\", jsonData[ec1].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_C_2 is present\", function () {",
 									"    pm.expect(ec2).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_c_2_signed\", jsonData[ec2].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_C_1's stringAttr is valid\", function () {",
@@ -1194,9 +1208,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -1248,14 +1262,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\": \"{{entity_c_1}}\",\n    \"stringAttr\": \"{{testAttribute3}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{entity_c_1_signed}}\",\n    \"stringAttr\": \"{{testAttribute3}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1314,10 +1328,12 @@
 									"",
 									"pm.test(\"Entity_C_1 is present\", function () {",
 									"    pm.expect(ec1).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_c_1_signed\", jsonData[ec1].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_C_2 is present\", function () {",
 									"    pm.expect(ec2).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_c_2_signed\", jsonData[ec2].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_C_1's stringAttr is updated\", function () {",
@@ -1337,9 +1353,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -1391,14 +1407,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\": \"{{entity_c_1}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{entity_c_1_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1444,6 +1460,7 @@
 									"",
 									"pm.test(\"Entity_C_2 is present\", function () {",
 									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_c_2\"));",
+									"    pm.collectionVariables.set(\"entity_c_2_signed\", jsonData[0].__signedIdentifier);",
 									"});",
 									""
 								],
@@ -1455,9 +1472,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
@@ -1509,14 +1526,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\": \"{{entity_c_2}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{entity_c_2_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1567,9 +1584,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_base}}"
+								"value": "{{entity_base_signed}}"
 							}
 						],
 						"body": {

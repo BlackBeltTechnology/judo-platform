@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "b252a6f9-5bd5-4d7c-9766-1e6625eacbad",
+		"_postman_id": "4890db38-973f-43c1-a377-dd19512a1611",
 		"name": "CRUD_Object_Inheritance_multiparent",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -14,7 +14,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "9786b8f8-618d-4228-8c2d-6c4771492fc4",
+								"id": "c5df5c31-57c7-411d-a08e-cd0b5e4d1f23",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute1\", \"cherry\");",
 									""
@@ -25,13 +25,14 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "d97d3eda-15f3-4d2b-8bbe-76ad2aedb3e2",
+								"id": "f3f28a3b-e881-4d0f-8962-f7b576c0f2a4",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_parent1\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_parent1_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -74,7 +75,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "57a43f09-29bd-4214-853e-c3fdca2b58d6",
+								"id": "1be1fb62-e060-472d-8830-0e283c12f7d8",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute2\", \"strawberry\");",
 									""
@@ -85,13 +86,14 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "4cc371ba-ec49-4a7c-8330-51bf5c66877d",
+								"id": "d6d2c4c4-8d28-41ff-be96-b8e594dc04e1",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_parent2\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_parent2_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -134,7 +136,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "3518b49b-c912-499a-8c50-067cfada4f1c",
+								"id": "4e019a47-805b-499a-bbbc-240634626100",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute3\", \"pear\");",
 									"pm.collectionVariables.set(\"testAttribute4\", \"grape\");",
@@ -146,13 +148,14 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "49f075c4-815a-48a8-9660-c3ea51a63f37",
+								"id": "e7f1d058-0ae1-427a-a2f7-8dc327f6c156",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_child\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_child_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -195,7 +198,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "a396c483-ef90-4a7a-b099-a7addbbde5cb",
+								"id": "9558ec6f-3ff0-4403-b835-fb0ea599c516",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -219,11 +222,15 @@
 									"});",
 									"",
 									"pm.test(\"Entity_Parent1 is present\", function () {",
-									"    pm.expect(getIndex(pm.collectionVariables.get(\"entity_parent1\"))).to.not.eql(-1);",
+									"    var i = getIndex(pm.collectionVariables.get(\"entity_parent1\"))",
+									"    pm.expect(i).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_parent1_signed\", jsonData[i].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_Child is present\", function () {",
-									"    pm.expect(getIndex(pm.collectionVariables.get(\"entity_child\"))).to.not.eql(-1);",
+									"    var i = getIndex(pm.collectionVariables.get(\"entity_child\"))",
+									"    pm.expect(i).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_child_signed\", jsonData[i].__signedIdentifier);",
 									"});",
 									""
 								],
@@ -267,7 +274,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "c067f261-bfcb-4fb4-b743-729189fcf901",
+								"id": "5e57b6da-9822-4e75-a413-a7f03917e953",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -291,11 +298,15 @@
 									"});",
 									"",
 									"pm.test(\"Entity_Parent2 is present\", function () {",
-									"    pm.expect(getIndex(pm.collectionVariables.get(\"entity_parent2\"))).to.not.eql(-1);",
+									"    var i = getIndex(pm.collectionVariables.get(\"entity_parent2\"))",
+									"    pm.expect(i).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_parent2_signed\", jsonData[i].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_Child is present\", function () {",
-									"    pm.expect(getIndex(pm.collectionVariables.get(\"entity_child\"))).to.not.eql(-1);",
+									"    var i = getIndex(pm.collectionVariables.get(\"entity_child\"))",
+									"    pm.expect(i).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_child_signed\", jsonData[i].__signedIdentifier);",
 									"});",
 									""
 								],
@@ -339,7 +350,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "a39360e2-dd6c-499d-974d-62240388fa7e",
+								"id": "caf2ddc5-601d-48ee-abbb-92ab9ce4a080",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -353,6 +364,7 @@
 									"",
 									"pm.test(\"Entity_Child is present\", function () {",
 									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_child\"));",
+									"    pm.collectionVariables.set(\"entity_child_signed\", jsonData[0].__signedIdentifier);",
 									"});",
 									""
 								],
@@ -402,7 +414,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "7a1a54ca-a24f-4d8c-9b82-36eb4fef3da8",
+								"id": "65e00e4c-4e38-4ea4-901f-ef13ea2ae469",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -416,6 +428,7 @@
 									"",
 									"pm.test(\"Entity_Child is present\", function () {",
 									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_child\"));",
+									"    pm.collectionVariables.set(\"entity_child_signed\", jsonData[0].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_Child's parent1Attr is valid\", function () {",
@@ -475,7 +488,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "f6a7c163-0fcd-479f-89af-0e77fcf8bd0e",
+								"id": "97dd2642-96eb-47e1-bc11-31b8cf69adb4",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -488,7 +501,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "794f9347-ea5b-4201-9f9f-d6b71d137669",
+								"id": "d55cd821-28de-46da-8031-bb3ecb298f4e",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute5\", \"blueberry\");",
 									"pm.collectionVariables.set(\"testAttribute6\", \"banana\");",
@@ -503,7 +516,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"__identifier\": \"{{entity_child}}\",\n  \"parent1Attr\": \"{{testAttribute5}}\",\n  \"parent2Attr\": \"{{testAttribute6}}\"\n}",
+							"raw": "{\n  \"__signedIdentifier\": \"{{entity_child_signed}}\",\n  \"parent1Attr\": \"{{testAttribute5}}\",\n  \"parent2Attr\": \"{{testAttribute6}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -534,7 +547,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "2d65874d-ef76-4b95-bdaf-9debb4d29676",
+								"id": "0d30ec8a-24e4-49bd-a1ca-0745a225e6c2",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -548,6 +561,7 @@
 									"",
 									"pm.test(\"Entity_Child is present\", function () {",
 									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_child\"));",
+									"    pm.collectionVariables.set(\"entity_child_signed\", jsonData[0].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_Child's parent1Attr is updated\", function () {",
@@ -613,13 +627,14 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "602119bb-1177-4c1c-ba08-8bc66a752a9c",
+								"id": "e8f2f2b0-b793-4341-ab14-de154a1632b9",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_d\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_d_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -630,8 +645,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{entity_child}}",
+								"key": "__signedIdentifier",
+								"value": "{{entity_child_signed}}",
 								"type": "text"
 							}
 						],
@@ -669,7 +684,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "0990caa5-ce61-4554-96f5-f5a48c43c9cb",
+								"id": "c178dd25-89fa-410d-a7e4-ac69cd42d6c5",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -683,6 +698,7 @@
 									"",
 									"pm.test(\"Entity_D is present\", function () {",
 									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_d\"));",
+									"    pm.collectionVariables.set(\"entity_d_signed\", jsonData[0].__signedIdentifier);",
 									"});",
 									""
 								],
@@ -726,13 +742,14 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "69b0cb81-e501-4b08-b8fc-ce724a6febd9",
+								"id": "c11b57dd-d0d0-420f-a834-4ae78db8e824",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_e\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_e_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -743,9 +760,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_child}}"
+								"value": "{{entity_child_signed}}"
 							}
 						],
 						"body": {
@@ -782,7 +799,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "f7efad0f-7413-4c66-b89a-a239ff508887",
+								"id": "74b7ae1a-88e9-48c2-b2d0-b66f4b683062",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -796,6 +813,7 @@
 									"",
 									"pm.test(\"Entity_E is present\", function () {",
 									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_e\"));",
+									"    pm.collectionVariables.set(\"entity_e_signed\", jsonData[0].__signedIdentifier);",
 									"});",
 									""
 								],
@@ -845,7 +863,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "712a0edc-578e-4f9c-9dc5-ba34744a27b2",
+								"id": "b75beb04-4809-4e1d-b0a3-ced0e39eff16",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -854,6 +872,7 @@
 									"pm.test(\"Returned item is valid\", function () {",
 									"    var jsonData = pm.response.json();",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_d\"));",
+									"    pm.collectionVariables.set(\"entity_d_signed\", jsonData.__signedIdentifier);",
 									"});",
 									""
 								],
@@ -865,14 +884,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{entity_child}}",
+								"key": "__signedIdentifier",
+								"value": "{{entity_child_signed}}",
 								"type": "text"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\": \"{{entity_d}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{entity_d_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -903,7 +922,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "7cd8d119-555c-4dfd-ba02-fab489840ba5",
+								"id": "3e0b8596-1083-4e1c-ac17-0822ffc8cd73",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -912,6 +931,7 @@
 									"pm.test(\"Returned item is valid\", function () {",
 									"    var jsonData = pm.response.json();",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_e\"));",
+									"    pm.collectionVariables.set(\"entity_e_signed\", jsonData.__signedIdentifier);",
 									"});",
 									""
 								],
@@ -923,14 +943,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_child}}"
+								"value": "{{entity_child_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\": \"{{entity_e}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{entity_e_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -961,7 +981,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "222f918e-a26d-43ea-a63a-160c38d354df",
+								"id": "ab4ba081-022a-4fee-9ded-aa794cdd7b7c",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -976,8 +996,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{entity_parent1}}",
+								"key": "__signedIdentifier",
+								"value": "{{entity_parent1_signed}}",
 								"type": "text"
 							}
 						],
@@ -1005,7 +1025,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "b5851193-4389-4347-939d-7cce49312f7a",
+								"id": "2befd422-ade6-449b-9e5c-1b14c62f7a92",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1024,8 +1044,19 @@
 									"    return i < expectedLength ? i : -1;",
 									"};",
 									"",
+									"pm.test(\"There is a valid number of items\", function () {",
+									"    pm.expect(jsonData.length).to.eql(expectedLength);",
+									"});",
+									"",
+									"var ep1 = getIndex(pm.collectionVariables.get(\"entity_parent1\"))",
+									"",
+									"pm.test(\"Entity_Parent1 is present\", function () {",
+									"    pm.expect([ep1]).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_parent1\", jsonData[ep1].__signedIdentifier);",
+									"});",
+									"",
 									"pm.test(\"Entity_Parent1's attirbute is \\\"cleared\\\"\", function () {",
-									"    pm.expect(jsonData[getIndex(pm.collectionVariables.get(\"entity_parent1\"))].parent1Attr).to.eql(\"empty\");",
+									"    pm.expect(jsonData[ep1].parent1Attr).to.eql(\"empty\");",
 									"});",
 									""
 								],
@@ -1069,7 +1100,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "4ff9741c-c138-46c6-a1bf-d1e28bac3f52",
+								"id": "a910f463-2e8f-45c3-a583-adb772a51f16",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1084,9 +1115,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_parent2}}"
+								"value": "{{entity_parent2_signed}}"
 							}
 						],
 						"url": {
@@ -1113,7 +1144,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "50881971-1782-4617-949a-b50b5e4ab597",
+								"id": "09dcb73e-9319-4375-8f16-3936563781f2",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1132,8 +1163,19 @@
 									"    return i < expectedLength ? i : -1;",
 									"};",
 									"",
-									"pm.test(\"Entity_Parent1's attirbute is \\\"cleared\\\"\", function () {",
-									"    pm.expect(jsonData[getIndex(pm.collectionVariables.get(\"entity_parent2\"))].parent2Attr).to.eql(\"empty\");",
+									"pm.test(\"There is a valid number of items\", function () {",
+									"    pm.expect(jsonData.length).to.eql(expectedLength);",
+									"});",
+									"",
+									"var ep2 = getIndex(pm.collectionVariables.get(\"entity_parent2\"))",
+									"",
+									"pm.test(\"Entity_Parent2 is present\", function () {",
+									"    pm.expect([ep2]).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_parent2\", jsonData[ep2].__signedIdentifier);",
+									"});",
+									"",
+									"pm.test(\"Entity_Parent2's attirbute is \\\"cleared\\\"\", function () {",
+									"    pm.expect(jsonData[ep2].parent2Attr).to.eql(\"empty\");",
 									"});",
 									""
 								],
@@ -1177,7 +1219,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "48579ccd-1c6a-48dd-acb7-c3f74f8febac",
+								"id": "c1da1c03-7e51-4058-827d-1a7f74ed343e",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1192,9 +1234,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_child}}"
+								"value": "{{entity_child_signed}}"
 							}
 						],
 						"url": {
@@ -1221,7 +1263,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "3d9729e9-5c59-493c-97af-b06c1fc19604",
+								"id": "b9cbe92a-1ae7-4a67-bf13-6f89943eb3e3",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1278,7 +1320,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "6111e9a7-909c-466c-9415-c5b68c52b8f0",
+								"id": "edace791-fc9c-45f9-ac9f-07c46265361d",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1293,9 +1335,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_child}}"
+								"value": "{{entity_child_signed}}"
 							}
 						],
 						"url": {
@@ -1322,7 +1364,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "7daac8a5-fda1-4e16-ae44-152e1156f2a7",
+								"id": "4a7e1a78-db5e-46b4-a16a-55644ed8aeef",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1379,7 +1421,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "4e956a85-608e-4846-af23-b078ba24bb2e",
+								"id": "dff88aa8-859c-4bf7-9d73-926e77b4bff1",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1416,58 +1458,83 @@
 	],
 	"variable": [
 		{
-			"id": "75d888c8-4ec7-4afe-a226-b49c6e604319",
+			"id": "4d503d00-5d69-4497-9b9f-fdb28cdc3601",
 			"key": "testAttribute1",
 			"value": ""
 		},
 		{
-			"id": "c121aa3e-d489-40e2-88c7-2c904cbdab23",
+			"id": "59e0caa1-b45b-4332-a4f8-daef5be5072e",
 			"key": "entity_parent1",
 			"value": ""
 		},
 		{
-			"id": "a0b2dfe5-d9c5-431f-9a0e-3426805479d2",
+			"id": "abab2877-8d05-4a1a-97ed-aa2c03691b7d",
 			"key": "testAttribute2",
 			"value": ""
 		},
 		{
-			"id": "2f90ea43-5503-40da-be86-edd7baac8191",
+			"id": "45fce458-5c7d-4da1-ab21-4b3724259d5b",
 			"key": "entity_parent2",
 			"value": ""
 		},
 		{
-			"id": "113d0074-56fb-4485-bbf6-c5b72277d4ca",
+			"id": "2c898f67-0a8a-4028-bd33-a4fe23866f3b",
 			"key": "testAttribute3",
 			"value": ""
 		},
 		{
-			"id": "6cdbee5a-9bdf-4e2f-bcd2-6e34548c9d5b",
+			"id": "69708a77-2337-4aa8-bfe3-c1222c1f90d6",
 			"key": "testAttribute4",
 			"value": ""
 		},
 		{
-			"id": "0662cb34-f0e6-4516-bfdf-640519b473db",
+			"id": "49661e61-9d52-40a5-b890-bd5d55a3e1a3",
 			"key": "entity_child",
 			"value": ""
 		},
 		{
-			"id": "e41b3c7f-4f16-4b07-8a0d-750924e05cb9",
+			"id": "7a1c7bb2-14b7-4fdd-9e5a-a0831aa53882",
 			"key": "testAttribute5",
 			"value": ""
 		},
 		{
-			"id": "c6208711-0733-474f-b102-f6864bdec131",
+			"id": "3c83238d-6044-40cb-806f-7696c7bde80c",
 			"key": "testAttribute6",
 			"value": ""
 		},
 		{
-			"id": "1f496096-144a-4bb3-8a45-ad88b39525d5",
+			"id": "3291e95a-5aae-44be-9c7d-96187eae5d07",
 			"key": "entity_d",
 			"value": ""
 		},
 		{
-			"id": "47aeb3cb-591d-459e-beda-475496cb5ab6",
+			"id": "e83c17c1-9f98-44d7-9072-6dbaebc7168d",
 			"key": "entity_e",
+			"value": ""
+		},
+		{
+			"id": "9ed9aa1b-d427-4f66-a815-458d3a28239f",
+			"key": "entity_parent1_signed",
+			"value": ""
+		},
+		{
+			"id": "14bca485-50f1-4e2e-ad94-523665fa311f",
+			"key": "entity_parent2_signed",
+			"value": ""
+		},
+		{
+			"id": "bca244c8-0076-495c-a951-bb2173e0b5a5",
+			"key": "entity_child_signed",
+			"value": ""
+		},
+		{
+			"id": "ea208b8f-2216-43bd-879b-0541ebc990a8",
+			"key": "entity_d_signed",
+			"value": ""
+		},
+		{
+			"id": "ec1615f0-21f6-4c02-9808-c8fcb11305a2",
+			"key": "entity_e_signed",
 			"value": ""
 		}
 	],

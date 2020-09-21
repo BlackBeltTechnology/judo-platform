@@ -79,6 +79,7 @@
 							"});",
 							"",
 							"pm.collectionVariables.set(\"entity_a_1\", pm.response.json().__identifier);",
+							"pm.collectionVariables.set(\"entity_a_1_signed\", pm.response.json().__signedIdentifier);",
 							""
 						],
 						"type": "text/javascript"
@@ -128,6 +129,7 @@
 							"});",
 							"",
 							"pm.collectionVariables.set(\"entity_a_2\", pm.response.json().__identifier);",
+							"pm.collectionVariables.set(\"entity_a_2_signed\", pm.response.json().__signedIdentifier);",
 							""
 						],
 						"type": "text/javascript"
@@ -193,11 +195,15 @@
 							"})",
 							"",
 							"pm.test(\"Entity_A_1 is present\", function () {",
-							"    pm.expect(getIndex(pm.collectionVariables.get(\"entity_a_1\"))).to.not.eql(-1);",
+							"    var i = getIndex(pm.collectionVariables.get(\"entity_a_1\"))",
+							"    pm.expect(i).to.not.eql(-1);",
+							"    pm.collectionVariables.set(\"entity_a_1_signed\", jsonData[i].__signedIdentifier);",
 							"});",
 							"",
 							"pm.test(\"Entity_A_2 is present\", function () {",
-							"    pm.expect(getIndex(pm.collectionVariables.get(\"entity_a_2\"))).to.not.eql(-1);",
+							"    var i = getIndex(pm.collectionVariables.get(\"entity_a_2\"))",
+							"    pm.expect(i).to.not.eql(-1);",
+							"    pm.collectionVariables.set(\"entity_a_2_signed\", jsonData[i].__signedIdentifier);",
 							"});"
 						],
 						"type": "text/javascript"
@@ -266,7 +272,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__identifier\" : \"{{entity_a_1}}\"\n}\n",
+					"raw": "{\n    \"__signedIdentifier\": \"{{entity_a_1_signed}}\"\n}\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -311,6 +317,7 @@
 							"",
 							"pm.test(\"Entity_A_2 is present\", function () {",
 							"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_a_2\"));",
+							"    pm.collectionVariables.set(\"entity_a_2_signed\", jsonData[0].__signedIdentifier);",
 							"});"
 						],
 						"type": "text/javascript"
@@ -379,7 +386,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__identifier\" : \"{{entity_a_2}}\"\n}\n",
+					"raw": "{\n    \"__signedIdentifier\": \"{{entity_a_2_signed}}\"\n}\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -529,6 +536,7 @@
 							"});",
 							"",
 							"pm.collectionVariables.set(\"transferentity_b_1\", pm.response.json().__identifier);",
+							"pm.collectionVariables.set(\"transferentity_b_1_signed\", pm.response.json().__signedIdentifier);",
 							""
 						],
 						"type": "text/javascript"
@@ -588,6 +596,7 @@
 							"});",
 							"",
 							"pm.collectionVariables.set(\"transferentity_b_2\", pm.response.json().__identifier);",
+							"pm.collectionVariables.set(\"transferentity_b_2_signed\", pm.response.json().__signedIdentifier);",
 							""
 						],
 						"type": "text/javascript"
@@ -653,11 +662,15 @@
 							"})",
 							"",
 							"pm.test(\"TransferEntity_B_1 is present\", function () {",
-							"    pm.expect(getIndex(pm.collectionVariables.get(\"transferentity_b_1\"))).to.not.eql(-1);",
+							"    var i = getIndex(pm.collectionVariables.get(\"transferentity_b_1\"))",
+							"    pm.expect(i).to.not.eql(-1);",
+							"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData[i].__signedIdentifier);",
 							"});",
 							"",
 							"pm.test(\"TransferEntity_B_2 is present\", function () {",
-							"    pm.expect(getIndex(pm.collectionVariables.get(\"transferentity_b_2\"))).to.not.eql(-1);",
+							"    var i = getIndex(pm.collectionVariables.get(\"transferentity_b_2\"))",
+							"    pm.expect(i).to.not.eql(-1);",
+							"    pm.collectionVariables.set(\"transferentity_b_2_signed\", jsonData[i].__signedIdentifier);",
 							"});"
 						],
 						"type": "text/javascript"
@@ -726,7 +739,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__identifier\" : \"{{transferentity_b_1}}\"\n}\n",
+					"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_b_1_signed}}\"\n}\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -771,6 +784,7 @@
 							"",
 							"pm.test(\"TransferEntity_B_2 is present\", function () {",
 							"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_2\"));",
+							"    pm.collectionVariables.set(\"transferentity_b_2_signed\", jsonData[0].__signedIdentifier);",
 							"});"
 						],
 						"type": "text/javascript"
@@ -839,7 +853,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__identifier\" : \"{{transferentity_b_2}}\"\n}\n",
+					"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_b_2_signed}}\"\n}\n",
 					"options": {
 						"raw": {
 							"language": "json"

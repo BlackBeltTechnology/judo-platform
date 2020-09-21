@@ -32,6 +32,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_a\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_a_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -89,8 +90,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{entity_a}}",
+								"key": "__signedIdentifier",
+								"value": "{{entity_a_signed}}",
 								"type": "text"
 							}
 						],
@@ -124,8 +125,13 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
+									"var jsonData = pm.response.json()",
+									"",
+									"pm.test(\"Entity_A is present\", function () {",
+									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_a\"));",
+									"    pm.collectionVariables.set(\"entity_a_signed\", jsonData[0].__signedIdentifier);",
+									"});",
 									"pm.test(\"increaseAttribute was called and made changes\", function () {",
-									"    var jsonData = pm.response.json();",
 									"    pm.expect(jsonData[0].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
 									"});",
 									""
@@ -187,6 +193,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_b\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_b_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -244,8 +251,8 @@
 						"method": "GET",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{entity_a}}",
+								"key": "__signedIdentifier",
+								"value": "{{entity_a_signed}}",
 								"type": "text"
 							}
 						],
@@ -288,9 +295,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_a}}"
+								"value": "{{entity_a_signed}}"
 							},
 							{
 								"key": "Content-Type",
@@ -339,6 +346,7 @@
 									"",
 									"pm.test(\"Input returned\", function () {",
 									"    pm.expect(pm.response.json().__identifier).to.eql(pm.collectionVariables.get(\"entity_b\"));",
+									"    pm.collectionVariables.set(\"entity_b_signed\", pm.response.json().__signedIdentifier);",
 									"});",
 									""
 								],
@@ -350,14 +358,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_a}}"
+								"value": "{{entity_a_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity_b}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{entity_b_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -407,9 +415,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_a}}"
+								"value": "{{entity_a_signed}}"
 							},
 							{
 								"key": "Content-Type",
@@ -458,6 +466,7 @@
 									"",
 									"pm.test(\"Input returned\", function () {",
 									"    pm.expect(pm.response.json().__identifier).to.eql(pm.collectionVariables.get(\"entity_b\"));",
+									"    pm.collectionVariables.set(\"entity_b_signed\", pm.response.json().__signedIdentifier);",
 									"});",
 									""
 								],
@@ -469,14 +478,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_a}}"
+								"value": "{{entity_a_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity_b}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{entity_b_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -517,6 +526,7 @@
 									"",
 									"pm.test(\"Input returned\", function () {",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b\"));",
+									"    pm.collectionVariables.set(\"entity_b_signed\", jsonData.__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Input changed\", function () {",
@@ -532,14 +542,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{entity_a}}",
+								"key": "__signedIdentifier",
+								"value": "{{entity_a_signed}}",
 								"type": "text"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{entity_b}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{entity_b_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -576,8 +586,14 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
+									"var jsonData = pm.response.json()",
+									"",
+									"pm.test(\"Entity_B is present\", function () {",
+									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_b\"));",
+									"    pm.collectionVariables.set(\"entity_b_signed\", jsonData[0].__signedIdentifier);",
+									"});",
+									"",
 									"pm.test(\"increaseParamNumber was called and made changes\", function () {",
-									"    var jsonData = pm.response.json();",
 									"    pm.expect(jsonData[0].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
 									"});",
 									""
@@ -645,6 +661,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"transferentity_c\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"transferentity_c_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -702,8 +719,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{transferentity_c}}",
+								"key": "__signedIdentifier",
+								"value": "{{transferentity_c_signed}}",
 								"type": "text"
 							}
 						],
@@ -799,6 +816,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"transferentity_d\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"transferentity_d_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -856,8 +874,8 @@
 						"method": "GET",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{transferentity_c}}",
+								"key": "__signedIdentifier",
+								"value": "{{transferentity_c_signed}}",
 								"type": "text"
 							}
 						],
@@ -899,9 +917,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_c}}"
+								"value": "{{transferentity_c_signed}}"
 							},
 							{
 								"key": "Content-Type",
@@ -949,6 +967,7 @@
 									"",
 									"pm.test(\"Input returned\", function () {",
 									"    pm.expect(pm.response.json().__identifier).to.eql(pm.collectionVariables.get(\"transferentity_d\"));",
+									"    pm.collectionVariables.set(\"transferentity_d_signed\", pm.response.json().__signedIdentifier);",
 									"});",
 									""
 								],
@@ -960,14 +979,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_c}}"
+								"value": "{{transferentity_c_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_d}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_d_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1016,9 +1035,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_c}}"
+								"value": "{{transferentity_c_signed}}"
 							},
 							{
 								"key": "Content-Type",
@@ -1066,6 +1085,7 @@
 									"",
 									"pm.test(\"Input returned\", function () {",
 									"    pm.expect(pm.response.json().__identifier).to.eql(pm.collectionVariables.get(\"transferentity_d\"));",
+									"    pm.collectionVariables.set(\"transferentity_d_signed\", pm.response.json().__signedIdentifier);",
 									"});",
 									""
 								],
@@ -1077,14 +1097,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_c}}"
+								"value": "{{transferentity_c_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_d}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_d_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1124,6 +1144,7 @@
 									"",
 									"pm.test(\"Input returned\", function () {",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_d\"));",
+									"    pm.collectionVariables.set(\"transferentity_d_signed\", jsonData.__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Input changed\", function () {",
@@ -1139,14 +1160,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_c}}"
+								"value": "{{transferentity_c_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_d}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_d_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1294,6 +1315,7 @@
 									"",
 									"pm.test(\"Input returned\", function () {",
 									"    pm.expect(pm.response.json().__identifier).to.eql(pm.collectionVariables.get(\"transferentity_d\"));",
+									"    pm.collectionVariables.set(\"transferentity_d_signed\", pm.response.json().__signedIdentifier);",
 									"});",
 									""
 								],
@@ -1306,7 +1328,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_d}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_d_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1400,6 +1422,7 @@
 									"",
 									"pm.test(\"Input returned\", function () {",
 									"    pm.expect(pm.response.json().__identifier).to.eql(pm.collectionVariables.get(\"transferentity_d\"));",
+									"    pm.collectionVariables.set(\"transferentity_d_signed\", pm.response.json().__signedIdentifier);",
 									"});",
 									""
 								],
@@ -1412,7 +1435,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_d}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_d_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1452,6 +1475,7 @@
 									"",
 									"pm.test(\"Input returned\", function () {",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_d\"));",
+									"    pm.collectionVariables.set(\"transferentity_d_signed\", jsonData.__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Input changed\", function () {",
@@ -1468,7 +1492,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\" : \"{{transferentity_d}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_d_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"

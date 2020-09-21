@@ -2,7 +2,7 @@ var newman = require('newman');
 
 var exitCode = 0;
 
-// TODO refactor for signed id
+// TODO report issue
 //newman.run({
 //    collection: require('./CRUD_Object_Operations_collection.postman_collection.json'),
 //    reporters: ['html', 'cli', 'json'],

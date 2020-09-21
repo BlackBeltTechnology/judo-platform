@@ -32,6 +32,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_grandparent\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_grandparent_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -93,6 +94,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_parent_b\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_parent_b_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -154,6 +156,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_parent_c\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_parent_c_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -216,6 +219,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_child\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_child_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -282,19 +286,27 @@
 									"});",
 									"",
 									"pm.test(\"Entity_GrandParent is present\", function () {",
-									"    pm.expect(getIndex(pm.collectionVariables.get(\"entity_grandparent\"))).to.not.eql(-1);",
+									"    var i = getIndex(pm.collectionVariables.get(\"entity_grandparent\"))",
+									"    pm.expect(i).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_grandparent_signed\", jsonData[i].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_Parent_B is present\", function () {",
-									"    pm.expect(getIndex(pm.collectionVariables.get(\"entity_parent_b\"))).to.not.eql(-1);",
+									"    var i = getIndex(pm.collectionVariables.get(\"entity_parent_b\"))",
+									"    pm.expect(i).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_parent_b_signed\", jsonData[i].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_Parent_C is present\", function () {",
-									"    pm.expect(getIndex(pm.collectionVariables.get(\"entity_parent_c\"))).to.not.eql(-1);",
+									"    var i = getIndex(pm.collectionVariables.get(\"entity_parent_c\"))",
+									"    pm.expect(i).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_parent_c_signed\", jsonData[i].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_Child is present\", function () {",
-									"    pm.expect(getIndex(pm.collectionVariables.get(\"entity_child\"))).to.not.eql(-1);",
+									"    var i = getIndex(pm.collectionVariables.get(\"entity_child\"))",
+									"    pm.expect(i).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_child_signed\", jsonData[i].__signedIdentifier);",
 									"});",
 									""
 								],
@@ -362,11 +374,15 @@
 									"});",
 									"",
 									"pm.test(\"Entity_Parent_B is present\", function () {",
-									"    pm.expect(getIndex(pm.collectionVariables.get(\"entity_parent_b\"))).to.not.eql(-1);",
+									"    var i = getIndex(pm.collectionVariables.get(\"entity_parent_b\"))",
+									"    pm.expect(i).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_parent_b_signed\", jsonData[i].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_Child is present\", function () {",
-									"    pm.expect(getIndex(pm.collectionVariables.get(\"entity_child\"))).to.not.eql(-1);",
+									"    var i = getIndex(pm.collectionVariables.get(\"entity_child\"))",
+									"    pm.expect(i).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_child_signed\", jsonData[i].__signedIdentifier);",
 									"});",
 									""
 								],
@@ -434,11 +450,15 @@
 									"});",
 									"",
 									"pm.test(\"Entity_Parent_C is present\", function () {",
-									"    pm.expect(getIndex(pm.collectionVariables.get(\"entity_parent_c\"))).to.not.eql(-1);",
+									"    var i = getIndex(pm.collectionVariables.get(\"entity_parent_c\"))",
+									"    pm.expect(i).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_parent_c_signed\", jsonData[i].__signedIdentifier);",
 									"});",
 									"",
 									"pm.test(\"Entity_Child is present\", function () {",
-									"    pm.expect(getIndex(pm.collectionVariables.get(\"entity_child\"))).to.not.eql(-1);",
+									"    var i = getIndex(pm.collectionVariables.get(\"entity_child\"))",
+									"    pm.expect(i).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_child_signed\", jsonData[i].__signedIdentifier);",
 									"});",
 									""
 								],
@@ -496,6 +516,7 @@
 									"",
 									"pm.test(\"Entity_Child is present\", function () {",
 									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_child\"));",
+									"    pm.collectionVariables.set(\"entity_child_signed\", jsonData[0].__signedIdentifier);",
 									"});",
 									""
 								],
@@ -552,6 +573,11 @@
 									"});",
 									"",
 									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Entity_Child is present\", function () {",
+									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_child\"));",
+									"    pm.collectionVariables.set(\"entity_child_signed\", jsonData[0].__signedIdentifier);",
+									"});",
 									"",
 									"pm.test(\"Entity_Child's grandParentAttr is valid\", function () {",
 									"    pm.expect(jsonData[0].grandParentAttr).to.eql(pm.collectionVariables.get(\"testAttribute6\"));",
@@ -647,7 +673,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"__identifier\": \"{{entity_child}}\",\n  \"grandParentAttr\": \"{{testAttribute9}}\",\n  \"parentBAttr\": \"{{testAttribute10}}\",\n  \"parentCAttr\": \"{{testAttribute11}}\"\n}",
+							"raw": "{\n  \"__signedIdentifier\": \"{{entity_child_signed}}\",\n  \"grandParentAttr\": \"{{testAttribute9}}\",\n  \"parentBAttr\": \"{{testAttribute10}}\",\n  \"parentCAttr\": \"{{testAttribute11}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -685,6 +711,11 @@
 									"});",
 									"",
 									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Entity_Child is present\", function () {",
+									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_child\"));",
+									"    pm.collectionVariables.set(\"entity_child_signed\", jsonData[0].__signedIdentifier);",
+									"});",
 									"",
 									"pm.test(\"Entity_Child's grandParentAttr is updated\", function () {",
 									"    pm.expect(jsonData[0].grandParentAttr).to.eql(pm.collectionVariables.get(\"testAttribute9\"));",
@@ -776,8 +807,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{entity_child}}",
+								"key": "__signedIdentifier",
+								"value": "{{entity_child_signed}}",
 								"type": "text"
 							}
 						],
@@ -834,8 +865,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{entity_child}}",
+								"key": "__signedIdentifier",
+								"value": "{{entity_child_signed}}",
 								"type": "text"
 							}
 						],
@@ -892,9 +923,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_child}}"
+								"value": "{{entity_child_signed}}"
 							}
 						],
 						"body": {
@@ -938,6 +969,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_e\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_e_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -948,8 +980,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{entity_child}}",
+								"key": "__signedIdentifier",
+								"value": "{{entity_child_signed}}",
 								"type": "text"
 							}
 						],
@@ -1001,6 +1033,7 @@
 									"",
 									"pm.test(\"Entity_E is present\", function () {",
 									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_e\"));",
+									"    pm.collectionVariables.set(\"entity_e_signed\", jsonData[0].__signedIdentifier);",
 									"});",
 									""
 								],
@@ -1012,9 +1045,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_child}}"
+								"value": "{{entity_child_signed}}"
 							}
 						],
 						"body": {
@@ -1058,6 +1091,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_f\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_f_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -1068,9 +1102,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_child}}"
+								"value": "{{entity_child_signed}}"
 							}
 						],
 						"body": {
@@ -1121,6 +1155,7 @@
 									"",
 									"pm.test(\"Entity_F is present\", function () {",
 									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_f\"));",
+									"    pm.collectionVariables.set(\"entity_f_signed\", jsonData[0].__signedIdentifier);",
 									"});",
 									""
 								],
@@ -1132,8 +1167,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{entity_child}}",
+								"key": "__signedIdentifier",
+								"value": "{{entity_child_signed}}",
 								"type": "text"
 							}
 						],
@@ -1178,6 +1213,7 @@
 									"});",
 									"",
 									"pm.collectionVariables.set(\"entity_g\", pm.response.json().__identifier);",
+									"pm.collectionVariables.set(\"entity_g_signed\", pm.response.json().__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -1188,9 +1224,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_child}}"
+								"value": "{{entity_child_signed}}"
 							}
 						],
 						"body": {
@@ -1241,6 +1277,7 @@
 									"",
 									"pm.test(\"Entity_G is present\", function () {",
 									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_g\"));",
+									"    pm.collectionVariables.set(\"entity_g_signed\", jsonData[0].__signedIdentifier);",
 									"});",
 									""
 								],
@@ -1252,9 +1289,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_child}}"
+								"value": "{{entity_child_signed}}"
 							}
 						],
 						"body": {
@@ -1306,6 +1343,7 @@
 									"pm.test(\"Returned item is valid\", function () {",
 									"    var jsonData = pm.response.json();",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_e\"));",
+									"    pm.collectionVariables.set(\"entity_e_signed\", jsonData.__signedIdentifier);",
 									"});"
 								],
 								"type": "text/javascript"
@@ -1316,14 +1354,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{entity_child}}",
+								"key": "__signedIdentifier",
+								"value": "{{entity_child_signed}}",
 								"type": "text"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\": \"{{entity_e}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{entity_e_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1363,6 +1401,7 @@
 									"pm.test(\"Returned item is valid\", function () {",
 									"    var jsonData = pm.response.json();",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_f\"));",
+									"    pm.collectionVariables.set(\"entity_f_signed\", jsonData.__signedIdentifier);",
 									"});"
 								],
 								"type": "text/javascript"
@@ -1373,14 +1412,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_child}}"
+								"value": "{{entity_child_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\": \"{{entity_f}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{entity_f_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1420,6 +1459,7 @@
 									"pm.test(\"Returned item is valid\", function () {",
 									"    var jsonData = pm.response.json();",
 									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_g\"));",
+									"    pm.collectionVariables.set(\"entity_g_signed\", jsonData.__signedIdentifier);",
 									"});"
 								],
 								"type": "text/javascript"
@@ -1430,14 +1470,14 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_child}}"
+								"value": "{{entity_child_signed}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__identifier\": \"{{entity_g}}\"\n}",
+							"raw": "{\n    \"__signedIdentifier\": \"{{entity_g_signed}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1483,8 +1523,8 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
-								"value": "{{entity_parent_b}}",
+								"key": "__signedIdentifier",
+								"value": "{{entity_parent_b_signed}}",
 								"type": "text"
 							}
 						],
@@ -1531,12 +1571,23 @@
 									"    return i < expectedLength ? i : -1;",
 									"};",
 									"",
+									"pm.test(\"There is a valid number of items\", function () {",
+									"    pm.expect(jsonData.length).to.eql(expectedLength);",
+									"});",
+									"",
+									"var epb = getIndex(pm.collectionVariables.get(\"entity_parent_b\"))",
+									"",
+									"pm.test(\"Entity_Parent_B is present\", function () {",
+									"    pm.expect(epb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_parent_b_signed\", jsonData[epb].__signedIdentifier);",
+									"});",
+									"",
 									"pm.test(\"Entity_Parent_B's grandParentAttr is \\\"cleared\\\"\", function () {",
-									"    pm.expect(jsonData[getIndex(pm.collectionVariables.get(\"entity_parent_b\"))].grandParentAttr).to.eql(\"emptyParentB\");",
+									"    pm.expect(jsonData[epb].grandParentAttr).to.eql(\"emptyParentB\");",
 									"});",
 									"",
 									"pm.test(\"Entity_Parent_B's parentBAttr is \\\"cleared\\\"\", function () {",
-									"    pm.expect(jsonData[getIndex(pm.collectionVariables.get(\"entity_parent_b\"))].parentBAttr).to.eql(\"emptyParentB\");",
+									"    pm.expect(jsonData[epb].parentBAttr).to.eql(\"emptyParentB\");",
 									"});",
 									""
 								],
@@ -1595,9 +1646,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_parent_c}}"
+								"value": "{{entity_parent_c_signed}}"
 							}
 						],
 						"url": {
@@ -1643,12 +1694,23 @@
 									"    return i < expectedLength ? i : -1;",
 									"};",
 									"",
+									"pm.test(\"There is a valid number of items\", function () {",
+									"    pm.expect(jsonData.length).to.eql(expectedLength);",
+									"});",
+									"",
+									"var epc = getIndex(pm.collectionVariables.get(\"entity_parent_c\"))",
+									"",
+									"pm.test(\"Entity_Parent_C is present\", function () {",
+									"    pm.expect(epc).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_parent_c_signed\", jsonData[epc].__signedIdentifier);",
+									"});",
+									"",
 									"pm.test(\"Entity_Parent_C's grandParentAttr is \\\"cleared\\\"\", function () {",
-									"    pm.expect(jsonData[getIndex(pm.collectionVariables.get(\"entity_parent_c\"))].grandParentAttr).to.eql(\"emptyParentC\");",
+									"    pm.expect(jsonData[epc].grandParentAttr).to.eql(\"emptyParentC\");",
 									"});",
 									"",
 									"pm.test(\"Entity_Parent_C's parentBAttr is \\\"cleared\\\"\", function () {",
-									"    pm.expect(jsonData[getIndex(pm.collectionVariables.get(\"entity_parent_c\"))].parentCAttr).to.eql(\"emptyParentC\");",
+									"    pm.expect(jsonData[epc].parentCAttr).to.eql(\"emptyParentC\");",
 									"});",
 									""
 								],
@@ -1707,9 +1769,9 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "__identifier",
+								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{entity_child}}"
+								"value": "{{entity_child_signed}}"
 							}
 						],
 						"url": {
@@ -1743,6 +1805,11 @@
 									"});",
 									"",
 									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Entity_Child is present\", function () {",
+									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_child\"));",
+									"    pm.collectionVariables.set(\"entity_child_signed\", jsonData[0].__signedIdentifier);",
+									"});",
 									"",
 									"pm.test(\"Entity_Child's grandParentAttr is \\\"cleared\\\"\", function () {",
 									"    pm.expect(jsonData[0].grandParentAttr).to.eql(\"ampey\");",
