@@ -68,40 +68,37 @@
             </plugin>
             <!-- Patch features config -->
             <!-- ${env:JUDO_STARTUP_FEATURE:-judo-platform-prototype-psm-workflow-inmemory-keycloak} -->
-<!--            <plugin>-->
-<!--                <groupId>com.google.code.maven-replacer-plugin</groupId>-->
-<!--                <artifactId>replacer</artifactId>-->
-<!--                <version>1.5.3</version>-->
-<!--                <executions>-->
-<!--                    <execution>-->
-<!--                        <phase>prepare-package</phase>-->
-<!--                        <goals>-->
-<!--                            <goal>replace</goal>-->
-<!--                        </goals>-->
-<!--                    </execution>-->
-<!--                </executions>-->
-<!--                <configuration>-->
-<!--                    <ignoreMissingFile>false</ignoreMissingFile>-->
-<!--                    <includes>-->
-<!--                        <include>${project.build.directory}/assembly/etc/org.apache.karaf.features.cfg</include>-->
-<!--                    </includes>-->
-<!--                    <replacements>-->
-<!--                        <replacement>-->
-<!--                            <token>judo-platform-prototype-psm-workflow-inmemory-keycloak</token>-->
-<!--                            <value>\$\{env:JUDO_STARTUP_FEATURE:-judo-platform-prototype-psm-workflow-inmemory-keycloak\}</value>-->
-<!--                        </replacement>-->
-<!--                    </replacements>-->
-<!--                </configuration>-->
-<!--            </plugin>-->
+            <plugin>
+                <groupId>com.google.code.maven-replacer-plugin</groupId>
+                <artifactId>replacer</artifactId>
+                <version>1.5.3</version>
+                <executions>
+                    <execution>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>replace</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <ignoreMissingFile>false</ignoreMissingFile>
+                    <includes>
+                        <include>${project.build.directory}/assembly/etc/org.apache.karaf.features.cfg</include>
+                    </includes>
+                    <replacements>
+                        <replacement>
+                            <token>judo-platform-all</token>
+                            <value>\$\{env:JUDO_STARTUP_FEATURE:-judo-platform-default\}</value>
+                        </replacement>
+                    </replacements>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.karaf.tooling</groupId>
                 <artifactId>karaf-maven-plugin</artifactId>
                 <extensions>true</extensions>
 
                 <configuration>
-                    <startupFeatures>
-                        <feature>judo-platform-prototype-psm-workflow-inmemory-keycloak</feature>
-                    </startupFeatures>
                     <bootFeatures>
                         <feature>wrap</feature>
                         <feature>shell</feature>
@@ -129,6 +126,22 @@
                         <feature>bouncycastle</feature>
                         <feature>jooq</feature>
                     </bootFeatures>
+                    <startupFeatures>
+                        <feature>judo-platform-all</feature>
+                    </startupFeatures>
+                    <installedFeatures>
+                        <feature>judo-platform-core</feature>
+                        <feature>judo-platform-default</feature>
+                        <feature>judo-platform-example-northwind-esm</feature>
+                        <feature>judo-platform-designer-runtime</feature>
+                        <feature>judo-platform-cxf-jaxrs</feature>
+                        <feature>judo-platform-model-deployer</feature>
+                        <feature>judo-platform-model-workflow</feature>
+                        <feature>judo-platform-persistence-hsqldb</feature>
+                        <feature>judo-platform-persistence-postgresql</feature>
+                        <feature>judo-platform-security-keycloak</feature>
+                        <feature>judo-platform-configset</feature>
+                    </installedFeatures>
                     <javase>1.8</javase>
                 </configuration>
             </plugin>
@@ -173,6 +186,16 @@
             <scope>runtime</scope>
             <version>${cxf-version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>org.keycloak</groupId>
+            <artifactId>keycloak-osgi-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${keycloak-version}</version>
+        </dependency>
+
         <dependency>
             <groupId>org.apache.jclouds.karaf</groupId>
             <artifactId>jclouds-karaf</artifactId>
