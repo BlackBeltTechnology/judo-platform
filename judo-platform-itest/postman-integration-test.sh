@@ -7,19 +7,19 @@ fi
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGEXP="[^-]+-esm\.model$"
 RETRY_INTERVAL=3
-ALLOWED_AVG_DEPLOY_TIME=60
+ALLOWED_AVG_DEPLOY_TIME=90 # sec
 
 if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
-    MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models -P unpack-northwind-esm=model"
+    MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models -P unpack-northwind-esm-model"
     MAVEN_EXECUTION_PARAMETERS="-P prepare-postman-itests -P run-all-postman-itests"
 else
     if [[ $1 == "northwind" ]]; then
-        MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -P unpack-northwind-esm=model -D model-name=$1"
+        MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -P unpack-northwind-esm-model -D model-name=$1"
     else
         MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
     fi
     MAVEN_EXECUTION_PARAMETERS="-P prepare-postman-itests -P run-specific-postman-itest -D model-name=$1"
-    ALLOWED_AVG_DEPLOY_TIME=100
+    ALLOWED_AVG_DEPLOY_TIME=180 # sec
 fi
 
 if [[ -z "${CI}" ]]; then
@@ -76,7 +76,8 @@ while [[ $waiting -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
     waiting=0
     done=0
     for i in $ITEST_MODEL_FILES; do
-        modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
+        # modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
+        modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)
         response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/$modelName/index.html#)"
         echo "  $response | $modelName"
 

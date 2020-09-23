@@ -43,9 +43,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
-    // COMING SOON TODO use __signedIdentifier instead of __identifier during operation calls on entities
-    // COMING SOON TODO remove old accessTo relations and use accesses
-    // PAUSED TODO test all relations with lower cardinality 1, too
+    // IN PROGRESS TODO access refactor
     // TODO test enums as attributes, too
     // TODO test transferred data on derived aggregations (on query)
     // TODO test target defined relations, too
@@ -65,6 +63,7 @@ public interface ITest {
     static void build(final String modelName, final ArrayList<NamespaceElement> namespaceElements, final Logger log) {
         final Model model = ModelBuilder.create()
                 .withName(modelName)
+                .withDemoAccessPoint(false)
                 .withElements(namespaceElements)
                 .build();
 
@@ -145,11 +144,6 @@ public interface ITest {
                 .withGeneralizations(
                         stream(parents).map(e -> GeneralizationBuilder.create().withTarget(e).build()).collect(toList()))
                 .withMapping(MappingBuilder.create().withTarget(mapping).build());
-    }
-
-    @NonNull
-    static TransferObjectTypeBuilder createUnmappedTransferObject(final String name) {
-        return TransferObjectTypeBuilder.create().withName(name);
     }
 
     @NonNull

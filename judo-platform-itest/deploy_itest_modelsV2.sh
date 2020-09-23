@@ -34,21 +34,21 @@ if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
     catchError $?
     MODEL_FILES=$(find $CURR_DIR/target/test-classes | egrep $REGEXP)
     for i in $MODEL_FILES; do
-        modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'.' -f1 | cut -d'-' -f1)
+        modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)
         mvn clean install -P generate-specific-itest-model -D model-name=$modelName
         catchError $?
         mvn install -P tatami -D model-name=$modelName
         catchError $?
         moveToDeploy $modelName
     done
-    mvn clean install -P unpack-northwind-esm=model
+    mvn clean install -P unpack-northwind-esm-model
     catchError $?
     mvn install -P tatami -D model-name=northwind
     catchError $?
     moveToDeploy "northwind"
 else
     if [[ $1 == "northwind" ]]; then
-        mvn clean install -P unpack-northwind-esm=model
+        mvn clean install -P unpack-northwind-esm-model
         catchError $?
         mvn install -P tatami -D model-name=northwind
         catchError $?
