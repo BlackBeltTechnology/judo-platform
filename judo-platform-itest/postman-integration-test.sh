@@ -1,7 +1,13 @@
 #!/bin/bash
 
+export JUDO_STARTUP_FEATURE=judo-platform-example-northwind-esm
+export JUDO_PLATFORM_MODEL_PIPELINE=all-in-bundle
+
+export JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET=xu6eM89cZxWh0Uj9c/cxiIS0Gty5FgIeK8DoAKXF3Zf1FCF49q6IyP3Zjhr7DOTI0sVLXzezC32hmXuzOwuKMQ
+
 #CURR_DIR=$(pwd)
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
+TEST_DELAY=10
 MAX_TRIES=200
 RETRY_INTERVAL=1
 
@@ -25,7 +31,6 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
   cd ${RUN_DIR} && \
   tar xvvzf ${CURR_DIR}/../judo-platform-karaf-offline/target/judo-platform-karaf-offline-*.tar.gz -C ./judo-platform-karaf-offline --strip-components=1 && \
   cp -R ${CURR_DIR}/../judo-platform-karaf-offline/target/assembly/etc/ ./judo-platform-karaf-offline/etc && \
-  cp ${MODEL_FILE} ./judo-platform-karaf-offline/deploy && \
    ./judo-platform-karaf-offline/bin/start clean debug \
 )
 
@@ -34,7 +39,7 @@ response=""
 
 # wait until model is deployed
 while [[ $response != "200" ]] && [[ $tries -lt $MAX_TRIES ]]; do
-  response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/northwind/ExternalAP/swagger.json)"
+  response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/northwind/ExternalUser/swagger.json)"
   echo "Try $tries Response: $response"
   sleep $RETRY_INTERVAL
   ((tries=tries+1))
@@ -45,6 +50,8 @@ if [ $tries -eq $MAX_TRIES ] ; then
   cat ${RUN_DIR}/judo-platform-karaf-offline/data/log/karaf.log
   rc=1
 fi
+
+sleep $TEST_DELAY
 
 if [ $rc -eq 0 ] ; then
   echo "Start running tests ..."
