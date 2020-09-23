@@ -6,7 +6,7 @@
 	},
 	"item": [
 		{
-			"name": "ExternalAP authentication",
+			"name": "ExternalUser authentication",
 			"event": [
 				{
 					"listen": "test",
@@ -15,6 +15,10 @@
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
 							"",
 							"pm.environment.set(\"ExternalAPToken\", jsonData.access_token);",
 							""
@@ -57,7 +61,7 @@
 						},
 						{
 							"key": "client_id",
-							"value": "northwind.ExternalAP",
+							"value": "northwind.ExternalUser",
 							"type": "text"
 						},
 						{
@@ -93,13 +97,19 @@
 			"response": []
 		},
 		{
-			"name": "Get ExternalAP principal",
+			"name": "Get ExternalUser principal",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
 						"id": "fe20d230-f753-4b86-9696-7defb61d6c28",
 						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
 							""
 						],
 						"type": "text/javascript"
@@ -149,7 +159,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/ExternalAP/_principal",
+					"raw": "http://localhost:8181/api/northwind/ExternalUser/~principal",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -158,15 +168,15 @@
 					"path": [
 						"api",
 						"northwind",
-						"ExternalAP",
-						"_principal"
+						"ExternalUser",
+						"~principal"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "InternalAP authentication",
+			"name": "InternalUser authentication",
 			"event": [
 				{
 					"listen": "test",
@@ -175,6 +185,10 @@
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
 							"",
 							"pm.environment.set(\"InternalAPToken\", jsonData.access_token);",
 							""
@@ -206,7 +220,7 @@
 						},
 						{
 							"key": "client_id",
-							"value": "northwind.InternalAP",
+							"value": "northwind.InternalUser",
 							"type": "text"
 						},
 						{
@@ -242,13 +256,19 @@
 			"response": []
 		},
 		{
-			"name": "Get InternalAP principal",
+			"name": "Get InternalUser principal",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
 						"id": "c057e319-a1cd-410d-9b04-8de99e753c5d",
 						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
 							""
 						],
 						"type": "text/javascript"
@@ -298,7 +318,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/_principal",
+					"raw": "http://localhost:8181/api/northwind/InternalUser/~principal",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -307,8 +327,168 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
-						"_principal"
+						"InternalUser",
+						"~principal"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AuthInternalUser authentication",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "aa0bbfe9-8495-47c1-a53a-fb21ffb3fe71",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.environment.set(\"AuthInternalAPToken\", jsonData.access_token);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						},
+						{
+							"key": "client_id",
+							"value": "northwind.AuthInternalUser",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "admin",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "judotest",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://sso.judo.technology/auth/realms/sandbox/protocol/openid-connect/token",
+					"protocol": "https",
+					"host": [
+						"sso",
+						"judo",
+						"technology"
+					],
+					"path": [
+						"auth",
+						"realms",
+						"sandbox",
+						"protocol",
+						"openid-connect",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get AuthInternalUser principal",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "1ac7557e-d0f4-474f-842d-aac9050ad3cf",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test authenticated user's principal\", function () {",
+							"    pm.expect(jsonData.email).to.eql(\"test.admin@example.com\");",
+							"    pm.expect(jsonData.lastName).to.eql(\"Test\");",
+							"    pm.expect(jsonData.firstName).to.eql(\"Admin\");",
+							"    pm.expect(jsonData).to.include.all.keys(\"__signedIdentifier\", \"__identifier\");",
+							"});",
+							"",
+							"pm.environment.set(\"AuthInternalUser ID\", jsonData.__identifier);",
+							"pm.environment.set(\"AuthInternalUser SignedID\", jsonData.__signedIdentifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "c4511121-0e29-410b-8a89-00a25bb0f396",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{AuthInternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/~principal",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"AuthInternalUser",
+						"~principal"
 					]
 				}
 			},
@@ -401,7 +581,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/ExternalAP/allCategories/create",
+					"raw": "http://localhost:8181/api/northwind/ExternalUser/allCategories/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -410,9 +590,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"ExternalAP",
+						"ExternalUser",
 						"allCategories",
-						"create"
+						"~create"
 					]
 				}
 			},
@@ -505,7 +685,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/ExternalAP/allCategories/create",
+					"raw": "http://localhost:8181/api/northwind/ExternalUser/allCategories/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -514,9 +694,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"ExternalAP",
+						"ExternalUser",
 						"allCategories",
-						"create"
+						"~create"
 					]
 				}
 			},
@@ -609,7 +789,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/ExternalAP/allCategories/get",
+					"raw": "http://localhost:8181/api/northwind/ExternalUser/allCategories/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -618,9 +798,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"ExternalAP",
+						"ExternalUser",
 						"allCategories",
-						"get"
+						"~list"
 					]
 				}
 			},
@@ -720,7 +900,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/services/CategoryInfo/products/create",
+					"raw": "http://localhost:8181/api/northwind/services/CategoryInfo/~update/products/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -731,8 +911,9 @@
 						"northwind",
 						"services",
 						"CategoryInfo",
+						"~update",
 						"products",
-						"create"
+						"~create"
 					]
 				}
 			},
@@ -832,7 +1013,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/services/CategoryInfo/products/create",
+					"raw": "http://localhost:8181/api/northwind/services/CategoryInfo/~update/products/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -843,8 +1024,9 @@
 						"northwind",
 						"services",
 						"CategoryInfo",
+						"~update",
 						"products",
-						"create"
+						"~create"
 					]
 				}
 			},
@@ -946,7 +1128,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/services/CategoryInfo/products/create",
+					"raw": "http://localhost:8181/api/northwind/services/CategoryInfo/~update/products/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -957,8 +1139,9 @@
 						"northwind",
 						"services",
 						"CategoryInfo",
+						"~update",
 						"products",
-						"create"
+						"~create"
 					]
 				}
 			},
@@ -1059,7 +1242,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/services/CategoryInfo/products/create",
+					"raw": "http://localhost:8181/api/northwind/services/CategoryInfo/~update/products/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1070,8 +1253,9 @@
 						"northwind",
 						"services",
 						"CategoryInfo",
+						"~update",
 						"products",
-						"create"
+						"~create"
 					]
 				}
 			},
@@ -1171,7 +1355,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/services/CategoryInfo/products/create",
+					"raw": "http://localhost:8181/api/northwind/services/CategoryInfo/~update/products/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1182,8 +1366,9 @@
 						"northwind",
 						"services",
 						"CategoryInfo",
+						"~update",
 						"products",
-						"create"
+						"~create"
 					]
 				}
 			},
@@ -1271,7 +1456,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/services/CategoryInfo/products/get",
+					"raw": "http://localhost:8181/api/northwind/services/CategoryInfo/products/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1283,7 +1468,7 @@
 						"services",
 						"CategoryInfo",
 						"products",
-						"get"
+						"~list"
 					]
 				}
 			},
@@ -1375,7 +1560,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/services/CategoryInfo/products/get",
+					"raw": "http://localhost:8181/api/northwind/services/CategoryInfo/products/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1387,7 +1572,7 @@
 						"services",
 						"CategoryInfo",
 						"products",
-						"get"
+						"~list"
 					]
 				}
 			},
@@ -1442,8 +1627,7 @@
 							"        }",
 							"    }",
 							"});",
-							"",
-							"pm.environment.set(\"ALL_PRODUCTS\",jsonData);"
+							""
 						],
 						"type": "text/javascript"
 					}
@@ -1482,7 +1666,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/ExternalAP/allProducts/get",
+					"raw": "http://localhost:8181/api/northwind/ExternalUser/allProducts/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1491,9 +1675,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"ExternalAP",
+						"ExternalUser",
 						"allProducts",
-						"get"
+						"~list"
 					]
 				}
 			},
@@ -1586,7 +1770,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allShippers/create",
+					"raw": "http://localhost:8181/api/northwind/InternalUser/allShippers/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1595,9 +1779,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
+						"InternalUser",
 						"allShippers",
-						"create"
+						"~create"
 					]
 				}
 			},
@@ -1690,7 +1874,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allShippers/create",
+					"raw": "http://localhost:8181/api/northwind/InternalUser/allShippers/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1699,9 +1883,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
+						"InternalUser",
 						"allShippers",
-						"create"
+						"~create"
 					]
 				}
 			},
@@ -1714,6 +1898,99 @@
 					"listen": "test",
 					"script": {
 						"id": "7f3b4738-2f1c-4030-96d4-92ac2807b43f",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    for (idx = 0; idx < jsonData.length; idx++) {",
+							"        pm.expect(jsonData[idx]).to.include.all.keys(\"__signedIdentifier\", \"companyName\");",
+							"    }",
+							"});",
+							"",
+							"var shippersWithoutId = JSON.parse(JSON.stringify(jsonData));",
+							"var expectedDHL = JSON.parse(JSON.stringify(pm.environment.get(\"DHL Object\")));",
+							"delete expectedDHL[\"__signedIdentifier\"];",
+							"var expectedFedEX = JSON.parse(JSON.stringify(pm.environment.get(\"FedEX Object\")));",
+							"delete expectedFedEX[\"__signedIdentifier\"];",
+							"",
+							"pm.test(\"Test results\", function () {",
+							"    for (idx = 0; idx < shippersWithoutId.length; idx++) {",
+							"        delete shippersWithoutId[idx][\"__signedIdentifier\"];",
+							"        if (shippersWithoutId[idx][\"__identifier\"] == expectedDHL[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(shippersWithoutId[idx])).to.eq(JSON.stringify(expectedDHL));",
+							"        } else if (shippersWithoutId[idx][\"__identifier\"] == expectedFedEX[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(shippersWithoutId[idx])).to.eq(JSON.stringify(expectedFedEX));",
+							"        }",
+							"    }",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/InternalUser/allShippers/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"InternalUser",
+						"allShippers",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get range of shippers",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "c002e23f-933f-4da1-8a04-d068d73ab08f",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1758,7 +2035,7 @@
 					"oauth2": [
 						{
 							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						},
 						{
@@ -1774,18 +2051,15 @@
 					]
 				},
 				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n    \n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
 					}
-				},
+				],
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allShippers/get",
+					"raw": "http://localhost:8181/api/northwind/services/InternationalOrderInfo/shipper/~range",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1794,9 +2068,114 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
-						"allShippers",
-						"get"
+						"services",
+						"InternationalOrderInfo",
+						"shipper",
+						"~range"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get range of products",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "2aa16eea-8653-4b07-92b1-0b090e206eb3",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    for (idx = 0; idx < jsonData.length; idx++) {",
+							"        pm.expect(jsonData[idx]).to.include.all.keys(\"__signedIdentifier\", \"productName\", \"unitPrice\");",
+							"    }",
+							"});",
+							"",
+							"var productsWithoutId = JSON.parse(JSON.stringify(jsonData));",
+							"var expectedNikonD3300 = JSON.parse(JSON.stringify(pm.environment.get(\"NikonD3300 Object\")));",
+							"delete expectedNikonD3300[\"__signedIdentifier\"];",
+							"var expectedNikonD5300 = JSON.parse(JSON.stringify(pm.environment.get(\"NikonD5300 Object\")));",
+							"delete expectedNikonD5300[\"__signedIdentifier\"];",
+							"var expectedSanDiskPro32 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro32 Object\")));",
+							"delete expectedSanDiskPro32[\"__signedIdentifier\"];",
+							"var expectedSanDiskPro64 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro64 Object\")));",
+							"delete expectedSanDiskPro64[\"__signedIdentifier\"];",
+							"var expectedSanDiskPro128 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro128 Object\")));",
+							"delete expectedSanDiskPro128[\"__signedIdentifier\"];",
+							"",
+							"pm.test(\"Test results\", function () {",
+							"    for (idx = 0; idx < productsWithoutId.length; idx++) {",
+							"        delete productsWithoutId[idx][\"__signedIdentifier\"];",
+							"        if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro32[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx])).to.eq(JSON.stringify(expectedSanDiskPro32));",
+							"        } else if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro64[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx])).to.eq(JSON.stringify(expectedSanDiskPro64));",
+							"        } else if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro128[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx])).to.eq(JSON.stringify(expectedSanDiskPro128));",
+							"        } else if (productsWithoutId[idx][\"__identifier\"] == expectedNikonD3300[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx])).to.eq(JSON.stringify(expectedNikonD3300));",
+							"        } else if (productsWithoutId[idx][\"__identifier\"] == expectedNikonD5300[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx])).to.eq(JSON.stringify(expectedNikonD5300));",
+							"        }",
+							"    }",
+							"});",
+							"",
+							"pm.environment.set(\"ALL_PRODUCTS\",jsonData);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{AuthInternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/services/OrderItem/product/~range",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"services",
+						"OrderItem",
+						"product",
+						"~range"
 					]
 				}
 			},
@@ -1979,7 +2358,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/create",
+					"raw": "http://localhost:8181/api/northwind/InternalUser/allInternationalOrders/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1988,9 +2367,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
+						"InternalUser",
 						"allInternationalOrders",
-						"create"
+						"~create"
 					]
 				}
 			},
@@ -2105,7 +2484,7 @@
 					"oauth2": [
 						{
 							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						},
 						{
@@ -2121,7 +2500,13 @@
 					]
 				},
 				"method": "POST",
-				"header": [],
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{AuthInternalUser SignedID}}",
+						"type": "text"
+					}
+				],
 				"body": {
 					"mode": "raw",
 					"raw": "{\n    \n}",
@@ -2132,7 +2517,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/get",
+					"raw": "http://localhost:8181/api/northwind/AuthInternalAP/allInternationalOrders/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2141,9 +2526,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
+						"AuthInternalAP",
 						"allInternationalOrders",
-						"get"
+						"~list"
 					]
 				}
 			},
@@ -2225,7 +2610,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/services/OrderItem/product/get",
+					"raw": "http://localhost:8181/api/northwind/services/OrderItem/product/~get",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2237,7 +2622,7 @@
 						"services",
 						"OrderItem",
 						"product",
-						"get"
+						"~get"
 					]
 				}
 			},
@@ -2375,6 +2760,11 @@
 						"name": "Content-Type",
 						"value": "application/json",
 						"type": "text"
+					},
+					{
+						"key": "__signedIdentifier",
+						"value": "{{Order1 SignedID}}",
+						"type": "text"
 					}
 				],
 				"body": {
@@ -2387,7 +2777,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/update",
+					"raw": "http://localhost:8181/api/northwind/services/InternationalOrderInfo/~update",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2396,9 +2786,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
-						"allInternationalOrders",
-						"update"
+						"services",
+						"InternationalOrderInfo",
+						"~update"
 					]
 				}
 			},
@@ -2471,7 +2861,7 @@
 				"header": [
 					{
 						"key": "__signedIdentifier",
-						"value": "{{Order1 SignedID}}",
+						"value": "{{Order1 Detail2 SignedID}}",
 						"type": "text"
 					},
 					{
@@ -2491,7 +2881,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/services/OrderInfo/items/update",
+					"raw": "http://localhost:8181/api/northwind/services/OrderItem/~update",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2501,9 +2891,8 @@
 						"api",
 						"northwind",
 						"services",
-						"OrderInfo",
-						"items",
-						"update"
+						"OrderItem",
+						"~update"
 					]
 				}
 			},
@@ -2599,7 +2988,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/get",
+					"raw": "http://localhost:8181/api/northwind/InternalUser/allInternationalOrders/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2608,9 +2997,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
+						"InternalUser",
 						"allInternationalOrders",
-						"get"
+						"~list"
 					]
 				}
 			},
@@ -2699,13 +3088,13 @@
 					},
 					{
 						"key": "__signedIdentifier",
-						"value": "{{Order1 SignedID}}",
+						"value": "{{Order1 Detail2 SignedID}}",
 						"type": "text"
 					}
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__signedIdentifier\": \"{{Order1 Detail2 SignedID}}\",\n    \"product\": {\n    \t\"__signedIdentifier\": \"{{new_product}}\"\n    }\n}",
+					"raw": "{\n    \"__signedIdentifier\": \"{{new_product}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -2713,7 +3102,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/services/OrderInfo/items/product/set",
+					"raw": "http://localhost:8181/api/northwind/services/OrderItem/~update/product/~set",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2723,10 +3112,10 @@
 						"api",
 						"northwind",
 						"services",
-						"OrderInfo",
-						"items",
+						"OrderItem",
+						"~update",
 						"product",
-						"set"
+						"~set"
 					]
 				}
 			},
@@ -2819,7 +3208,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/services/OrderItem/product/get",
+					"raw": "http://localhost:8181/api/northwind/services/OrderItem/product/~get",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2831,7 +3220,7 @@
 						"services",
 						"OrderItem",
 						"product",
-						"get"
+						"~get"
 					]
 				}
 			},
@@ -2881,19 +3270,15 @@
 						"name": "Content-Type",
 						"value": "application/json",
 						"type": "text"
+					},
+					{
+						"key": "__signedIdentifier",
+						"value": "{{Order1 SignedID}}",
+						"type": "text"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n    \"__signedIdentifier\": \"{{Order1 SignedID}}\"\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/shipper/unset",
+					"raw": "http://localhost:8181/api/northwind/services/InternationalOrderInfo/~update/shipper/~unset",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2902,10 +3287,11 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
-						"allInternationalOrders",
+						"services",
+						"InternationalOrderInfo",
+						"~update",
 						"shipper",
-						"unset"
+						"~unset"
 					]
 				}
 			},
@@ -2985,7 +3371,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/get",
+					"raw": "http://localhost:8181/api/northwind/InternalUser/allInternationalOrders/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2994,9 +3380,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
+						"InternalUser",
 						"allInternationalOrders",
-						"get"
+						"~list"
 					]
 				}
 			},
@@ -3060,11 +3446,16 @@
 						"name": "Content-Type",
 						"type": "text",
 						"value": "application/json"
+					},
+					{
+						"key": "__signedIdentifier",
+						"value": "{{Order1 SignedID}}",
+						"type": "text"
 					}
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__signedIdentifier\": \"{{Order1 SignedID}}\",\n    \"shipper\": {\n    \"__signedIdentifier\": \"{{new_shipper}}\"\n  }\n}",
+					"raw": "{\n    \"__signedIdentifier\": \"{{new_shipper}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -3072,7 +3463,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/shipper/set",
+					"raw": "http://localhost:8181/api/northwind/services/InternationalOrderInfo/~update/shipper/~set",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3081,10 +3472,11 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
-						"allInternationalOrders",
+						"services",
+						"InternationalOrderInfo",
+						"~update",
 						"shipper",
-						"set"
+						"~set"
 					]
 				}
 			},
@@ -3171,7 +3563,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/get",
+					"raw": "http://localhost:8181/api/northwind/InternalUser/allInternationalOrders/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3180,9 +3572,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
+						"InternalUser",
 						"allInternationalOrders",
-						"get"
+						"~list"
 					]
 				}
 			},
@@ -3249,7 +3641,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/services/OrderInfo/changeShipment",
+					"raw": "http://localhost:8181/api/northwind/services/InternationalOrderInfo/changeShipment",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3259,7 +3651,7 @@
 						"api",
 						"northwind",
 						"services",
-						"OrderInfo",
+						"InternationalOrderInfo",
 						"changeShipment"
 					]
 				}
@@ -3312,19 +3704,15 @@
 						"name": "Content-Type",
 						"value": "application/json",
 						"type": "text"
+					},
+					{
+						"key": "__signedIdentifier",
+						"value": "{{Order1 Detail2 SignedID}}",
+						"type": "text"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n    \"__signedIdentifier\": \"{{Order1 SignedID}}\",\n    \"items\": [\n        {\n            \"__signedIdentifier\": \"{{Order1 Detail2 SignedID}}\"\n        }\n    ]\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/items/remove",
+					"raw": "http://localhost:8181/api/northwind/services/OrderItem/~delete",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3333,10 +3721,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
-						"allInternationalOrders",
-						"items",
-						"remove"
+						"services",
+						"OrderItem",
+						"~delete"
 					]
 				}
 			},
@@ -3424,7 +3811,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/get",
+					"raw": "http://localhost:8181/api/northwind/InternalUser/allInternationalOrders/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3433,9 +3820,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
+						"InternalUser",
 						"allInternationalOrders",
-						"get"
+						"~list"
 					]
 				}
 			},
@@ -3487,7 +3874,7 @@
 					}
 				],
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/services/OrderInfo/ship",
+					"raw": "http://localhost:8181/api/northwind/services/InternationalOrderInfo/ship",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3497,7 +3884,7 @@
 						"api",
 						"northwind",
 						"services",
-						"OrderInfo",
+						"InternationalOrderInfo",
 						"ship"
 					]
 				}
@@ -3662,19 +4049,15 @@
 						"name": "Content-Type",
 						"value": "application/json",
 						"type": "text"
+					},
+					{
+						"key": "__signedIdentifier",
+						"value": "{{Order1 SignedID}}",
+						"type": "text"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n\t\"__signedIdentifier\": \"{{Order1 SignedID}}\"\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/delete",
+					"raw": "http://localhost:8181/api/northwind/services/InternationalOrderInfo/~delete",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3683,9 +4066,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
-						"allInternationalOrders",
-						"delete"
+						"services",
+						"InternationalOrderInfo",
+						"~delete"
 					]
 				}
 			},
@@ -3770,7 +4153,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalAP/allInternationalOrders/get",
+					"raw": "http://localhost:8181/api/northwind/InternalUser/allInternationalOrders/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3779,9 +4162,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalAP",
+						"InternalUser",
 						"allInternationalOrders",
-						"get"
+						"~list"
 					]
 				}
 			},
