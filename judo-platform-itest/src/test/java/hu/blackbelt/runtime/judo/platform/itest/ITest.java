@@ -44,6 +44,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
     // IN PROGRESS TODO access refactor
+    // TODO remove "{}" bodies from postman collections
     // TODO test enums as attributes, too
     // TODO test transferred data on derived aggregations (on query)
     // TODO test target defined relations, too

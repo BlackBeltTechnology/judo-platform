@@ -2,6 +2,7 @@ var newman = require('newman');
 
 var exitCode = 0;
 
+// TODO access refactor
 // TODO: JNG-1597
 //newman.run({
 //    collection: require('./CRUD_Object_Relation_e2eStored.postman_collection.json'),

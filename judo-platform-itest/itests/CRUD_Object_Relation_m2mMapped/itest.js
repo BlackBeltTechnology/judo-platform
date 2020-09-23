@@ -2,6 +2,7 @@ var newman = require('newman');
 
 var exitCode = 0;
 
+// TODO access refactor
 // TODO refactor test based on refactored model
 // TODO: JNG-1525, JNG-1573
 //newman.run({
