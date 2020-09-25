@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "93683b92-63ff-4598-a42a-1c4ff45f8d7c",
+		"_postman_id": "185a6593-7779-453c-941a-8ce2398130e3",
 		"name": "Northwind",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -11,7 +11,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "ee1422aa-f661-4b3c-9344-39ad92588788",
+						"id": "87e1edbf-2ea7-41e1-9ad4-b0f5b5edbc8d",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -29,7 +29,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "2b8487b0-53a0-4651-9753-60c755ed1495",
+						"id": "cfd23665-918c-4ecd-94c9-6368304c1f43",
 						"exec": [
 							"pm.environment.clear();",
 							""
@@ -102,7 +102,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "fe20d230-f753-4b86-9696-7defb61d6c28",
+						"id": "a862aa7b-a6d6-45db-96e9-9debdcb11e87",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -118,7 +118,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "0d3483b1-4ce9-452f-8945-d679d2231c88",
+						"id": "c2e09bcb-8125-4fbb-9a9a-fd18e1f1c25b",
 						"exec": [
 							""
 						],
@@ -181,7 +181,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "97ebe7b7-5025-4165-95de-3e01180c283c",
+						"id": "517fb9fb-2085-4fa3-acb4-93179c151d4a",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -261,7 +261,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c057e319-a1cd-410d-9b04-8de99e753c5d",
+						"id": "cc4bcbe2-49e3-4db1-a38d-d3929778b51a",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -277,7 +277,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "2e1ae97f-e923-4d00-b62a-994d78d604db",
+						"id": "e6d07ff8-84e2-4ba8-b3cb-e3d1faf51895",
 						"exec": [
 							""
 						],
@@ -340,7 +340,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "aa0bbfe9-8495-47c1-a53a-fb21ffb3fe71",
+						"id": "79f84d35-19fa-400d-b836-08dcafbc7c3a",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -420,7 +420,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "1ac7557e-d0f4-474f-842d-aac9050ad3cf",
+						"id": "af933220-ebb9-4223-bb61-8c7a788858c0",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -446,7 +446,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "c4511121-0e29-410b-8a89-00a25bb0f396",
+						"id": "659a1dd3-01e1-4804-a1dd-e1e03fa798fa",
 						"exec": [
 							""
 						],
@@ -495,12 +495,109 @@
 			"response": []
 		},
 		{
+			"name": "Validate Create category: Camera",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "5bddeec6-28a6-452b-bf78-ad6d2e541db8",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"categoryName\");",
+							"    pm.expect(jsonData).to.not.include.any.keys(\"__signedIdentifier\", \"__identifier\");",
+							"});",
+							"",
+							"pm.test(\"Test Category Name\", function () {",
+							"    pm.expect(jsonData.categoryName).to.eql(pm.environment.get(\"catName\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"catName\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "4917fa46-a7de-453e-80da-f5e05728ac4b",
+						"exec": [
+							"pm.environment.set(\"catName\", \"Camera\");"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{ExternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"categoryName\": \"{{catName}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/ExternalUser/allCategories/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"ExternalUser",
+						"allCategories",
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Create category: Camera",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
-						"id": "99702ea5-5afe-4902-a1bb-05884c194d5c",
+						"id": "42690bf7-6606-4175-9f5d-f4ff93f85239",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -533,7 +630,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "d20c1bb9-6280-46eb-9cac-7ac393da23b7",
+						"id": "f30c1a17-f711-48bd-9f8e-de73b48adfc4",
 						"exec": [
 							"pm.environment.set(\"catName\", \"Camera\");"
 						],
@@ -604,7 +701,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "0db70240-a38c-4600-a7d6-8bb83532a574",
+						"id": "287170fd-232b-4929-916a-e41c88b5f1b6",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -637,7 +734,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "a6ec0d97-8090-4153-a79d-054cac038e3a",
+						"id": "66095d9b-51e5-40ee-a489-d189865b037d",
 						"exec": [
 							"pm.environment.set(\"catName\", \"Memory card\");"
 						],
@@ -708,7 +805,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "b24b06af-47d5-42eb-8f3a-e22ce41d7d71",
+						"id": "793c2295-6898-4457-a6e3-938fa7ec3a10",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -748,7 +845,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "3bf17aa0-08e5-41b8-aae4-f9f705e317f9",
+						"id": "4e94ed03-6b56-4ebd-bb56-f7bca1373b09",
 						"exec": [
 							""
 						],
@@ -812,7 +909,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "5e1aac54-b943-480b-b8c4-66fbfb77634c",
+						"id": "abc60ca2-9813-4e01-8f2f-ec78ae2882ab",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -846,7 +943,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "236fc03f-02a6-4099-a90b-190b48bfdbc1",
+						"id": "fbd1e526-bcdd-4414-817d-772e377e154f",
 						"exec": [
 							"pm.environment.set(\"cameraProdName\",\"Nikon D3300 Digital SLR Camera Body Only - Black\");",
 							"pm.environment.set(\"cameraProdPrice\",213.99);"
@@ -925,7 +1022,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c1765efc-32b7-485a-8f02-2e0a6a2f8cb7",
+						"id": "ea6f9b2e-a957-49f8-bfa2-e93f5606bdf5",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -959,7 +1056,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "b3b15b1e-3a5e-4cc4-b565-0d874422aaf0",
+						"id": "77428e09-140d-4e15-8630-07c9dd7cfd70",
 						"exec": [
 							"pm.environment.set(\"cameraProdName\",\"Nikon D5300 Digital SLR Camera Body Only - Black\");",
 							"pm.environment.set(\"cameraProdPrice\",621.95);"
@@ -1038,7 +1135,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "9f02aba0-cdd5-4239-90b0-4a68607b6b22",
+						"id": "f28c9eb8-504c-46b4-a729-ed056570a26e",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1073,7 +1170,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "e416919d-e31c-4357-b64c-aac1c3f50bdf",
+						"id": "1af6c597-df7f-4c4d-947e-3cd6b8e10644",
 						"exec": [
 							"pm.environment.set(\"memCardProdName\",\"SanDisk PRO 64GB\");",
 							"pm.environment.set(\"memCardProdPrice\",20.22);",
@@ -1153,7 +1250,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "1cbd13a4-28a2-4d84-b205-52801768e8b6",
+						"id": "7b67dce7-70b2-4afe-b8e6-a759cba68908",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1187,7 +1284,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "211de043-b3f8-4903-9e93-05f55ea91508",
+						"id": "13fa3dd5-60ec-40ec-bc40-67d1542ff8c3",
 						"exec": [
 							"pm.environment.set(\"memCardProdName\",\"SanDisk PRO 32GB\");",
 							"pm.environment.set(\"memCardProdPrice\",12.99);",
@@ -1267,7 +1364,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "12df2f5c-7a5f-4070-b9ce-2b2954212adc",
+						"id": "36ddf868-3eb9-4844-abb0-384415df6a42",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1301,7 +1398,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "3cbf6c24-21ea-4ddb-914a-aa0251c26f2b",
+						"id": "8b105b3c-0735-4ee6-a0ba-35951fa31b33",
 						"exec": [
 							"pm.environment.set(\"memCardProdName\",\"SanDisk PRO 128GB\");",
 							"pm.environment.set(\"memCardProdPrice\",39.89);"
@@ -1380,7 +1477,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "354dfd94-85e2-46db-8721-ead69ab14873",
+						"id": "c0a73a41-5f13-4e56-a8a0-15ff51cd22ac",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1480,7 +1577,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "57507076-3e20-4e39-8e14-0b074b68557b",
+						"id": "b8cf5406-afc4-442d-ab00-b75fdd5fdbfd",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1584,7 +1681,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "51825d3e-ac6a-419a-b2d7-caa04dac164d",
+						"id": "7154608e-81bd-4522-a7ba-d318d01e1fdc",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1689,7 +1786,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "5e9bdee0-81ec-476d-9e6c-b30083c88561",
+						"id": "dc652932-48ec-416f-88fa-4178f2e0803a",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1722,7 +1819,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "0af9c162-c3a5-4f66-8559-6a4ce05703ce",
+						"id": "b3b53bb9-2867-4a22-9d26-845e69b5724f",
 						"exec": [
 							"pm.environment.set(\"companyName\", \"DHL\");"
 						],
@@ -1793,7 +1890,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "4e4a4a38-e4fd-4ebc-acb0-e5d701479af3",
+						"id": "774a4e44-86a2-4be9-8f8f-495933f73809",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1826,7 +1923,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "5914f5dc-64a7-491d-95db-01b1307808ba",
+						"id": "cf6b10d7-5c15-41a8-a462-52b663f3fb3b",
 						"exec": [
 							"pm.environment.set(\"companyName\", \"FedEX\");"
 						],
@@ -1897,7 +1994,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "7f3b4738-2f1c-4030-96d4-92ac2807b43f",
+						"id": "9b1b7f54-6b63-4439-bc23-377693d67052",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1990,7 +2087,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c002e23f-933f-4da1-8a04-d068d73ab08f",
+						"id": "d1af1a67-cdf1-47fe-9aed-8e0500b87a03",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -2083,7 +2180,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "2aa16eea-8653-4b07-92b1-0b090e206eb3",
+						"id": "64ce3358-9c9f-4517-9d3d-72c2af8753ff",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -2182,12 +2279,196 @@
 			"response": []
 		},
 		{
+			"name": "Validate Create order #1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "709c2ea0-0133-4b9e-82ee-e373b38b4c3a",
+						"exec": [
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys of Order\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"shipperName\", \"totalPrice\", \"orderDate\", \"customsDescription\", \"exciseTax\", \"items\");",
+							"    pm.expect(jsonData).to.not.include.any.keys(\"__signedIdentifier\", \"__identifier\");",
+							"});",
+							"",
+							"pm.test(\"Test Shipper Name\", function () {",
+							"    pm.expect(jsonData.shipperName).to.eql(pm.environment.get(\"shipper_name_for_test\"));",
+							"});",
+							"",
+							"pm.test(\"Test Order Date\", function () {",
+							"    pm.expect(jsonData.orderDate).to.eql(pm.environment.get(\"order1_date\"));",
+							"});",
+							"",
+							"pm.test(\"Test Custom Description\", function () {",
+							"    pm.expect(jsonData.customsDescription).to.eql(pm.environment.get(\"order1_description\"));",
+							"});",
+							"",
+							"pm.test(\"Test Excise Tax\", function () {",
+							"    pm.expect(jsonData.exciseTax).to.eql(pm.environment.get(\"order1_tax\"));",
+							"});",
+							"",
+							"pm.test(\"Test length of Items\", function () {",
+							"    pm.expect(jsonData.items.length).to.eql(2);",
+							"});",
+							"",
+							"pm.test(\"Test keys of Items\", function () {",
+							"    pm.expect(jsonData.items[0]).to.include.all.keys(\"productName\", \"categoryName\", \"unitPrice\", \"quantity\", \"discount\", \"price\")",
+							"    && pm.expect(jsonData.items[0]).to.not.include.any.keys(\"__signedIdentifier\", \"__identifier\")",
+							"    && pm.expect(jsonData.items[1]).to.include.all.keys(\"productName\", \"categoryName\", \"unitPrice\", \"quantity\", \"discount\", \"price\")",
+							"    && pm.expect(jsonData.items[1]).to.not.include.any.keys(\"__signedIdentifier\", \"__identifier\")",
+							"});",
+							"",
+							"pm.test(\"Test item #1\", function () {",
+							"    var found = false;",
+							"    for (var i = 0; i < jsonData.items.length && !found; ++i ) {",
+							"        if (jsonData.items[i].productName == (pm.environment.get(\"item_1_for_test\").productName)) {",
+							"            found = true;",
+							"        }",
+							"    }",
+							"    return found;",
+							"});",
+							"",
+							"pm.test(\"Test item #2\", function () {",
+							"    var found = false;",
+							"    for (var i = 0; i < jsonData.items.length && !found; ++i ) {",
+							"        if (jsonData.items[i].productName == (pm.environment.get(\"item_2_for_test\").productName)) {",
+							"            found = true;",
+							"        }",
+							"    }",
+							"    return found;",
+							"});",
+							"",
+							"pm.environment.unset(\"order1_tax\");",
+							"pm.environment.unset(\"order1_description\");",
+							"pm.environment.unset(\"order1_date\");",
+							"pm.environment.unset(\"order1_shipper\");",
+							"pm.environment.unset(\"orderItem1_price\");",
+							"pm.environment.unset(\"orderItem1_product\");",
+							"pm.environment.unset(\"orderItem1_quantity\");",
+							"pm.environment.unset(\"orderItem1_discount\");",
+							"pm.environment.unset(\"orderItem2_price\");",
+							"pm.environment.unset(\"orderItem2_product\");",
+							"pm.environment.unset(\"orderItem2_quantity\");",
+							"pm.environment.unset(\"orderItem2_discount\");",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "3f600386-fbd2-4877-a25c-791108fa704d",
+						"exec": [
+							"pm.environment.set(\"order1_tax\",0);",
+							"pm.environment.set(\"order1_description\",\"Photo & assoc.\");",
+							"pm.environment.set(\"order1_date\", \"2020-02-03T12:48:39.359Z\");",
+							"pm.environment.set(\"order1_shipper\", pm.environment.get(\"DHL SignedID\"));",
+							"",
+							"pm.environment.set(\"orderItem1_price\",203.29);",
+							"pm.environment.set(\"orderItem1_product\",pm.environment.get(\"NikonD3300 SignedID\"));",
+							"pm.environment.set(\"orderItem1_quantity\",1);",
+							"pm.environment.set(\"orderItem1_discount\", 0.05);",
+							"",
+							"pm.environment.set(\"orderItem2_price\",20.22);",
+							"pm.environment.set(\"orderItem2_product\",pm.environment.get(\"SanDiskPro64 SignedID\"));",
+							"pm.environment.set(\"orderItem2_quantity\",1);",
+							"pm.environment.set(\"orderItem2_discount\", 0);",
+							"",
+							"var allShippers = pm.environment.get(\"ALL_SHIPPERS\");",
+							"for (var i = 0; i < allShippers.length; ++i ) {",
+							"    if (allShippers[i][\"__identifier\"] == pm.environment.get(\"DHL ID\")) {",
+							"        pm.environment.set(\"shipper_name_for_test\", allShippers[i].companyName);",
+							"    }",
+							"}",
+							"",
+							"var allProducts = pm.environment.get(\"ALL_PRODUCTS\");",
+							"for (var i = 0; i < allProducts.length; ++i ) {",
+							"    if (allProducts[i][\"__identifier\"] == pm.environment.get(\"NikonD3300 ID\")) {",
+							"        pm.environment.set(\"item_1_for_test\", allProducts[i]);",
+							"    }",
+							"}",
+							"for (var i = 0; i < allProducts.length; ++i ) {",
+							"    if (allProducts[i][\"__identifier\"] == pm.environment.get(\"SanDiskPro64 ID\")) {",
+							"        pm.environment.set(\"item_2_for_test\", allProducts[i]);",
+							"    }",
+							"}",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"exciseTax\": \"{{order1_tax}}\",\n  \"customsDescription\": \"{{order1_description}}\",\n  \"priority\": \"URGENT\",\n  \"items\": [\n    {\n      \"unitPrice\": \"{{orderItem1_price}}\",\n      \"product\": {\n        \"__signedIdentifier\": \"{{orderItem1_product}}\"\n      },\n      \"quantity\": \"{{orderItem1_quantity}}\",\n      \"discount\": \"{{orderItem1_discount}}\"\n    },\n    {\n      \"unitPrice\": \"{{orderItem2_price}}\",\n      \"product\": {\n        \"__signedIdentifier\": \"{{orderItem2_product}}\"\n      },\n      \"quantity\": \"{{orderItem2_quantity}}\",\n      \"discount\": \"{{orderItem2_discount}}\"\n    }\n  ],\n  \"orderDate\": \"{{order1_date}}\",\n  \"shipper\": {\n    \"__signedIdentifier\": \"{{order1_shipper}}\"\n  }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/InternalUser/allInternationalOrders/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"InternalUser",
+						"allInternationalOrders",
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Create order #1",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
-						"id": "fbc90dbe-1b53-4e9e-a4a3-012b3342dbb4",
+						"id": "4b783cf3-fadf-483a-a825-69ecd514db53",
 						"exec": [
 							"var jsonData = pm.response.json();",
 							"",
@@ -2277,7 +2558,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "86d7c2c2-c68c-49b5-8068-a647cb276ba2",
+						"id": "dc4e6e07-d6c9-4d3f-a329-41e301819a1f",
 						"exec": [
 							"pm.environment.set(\"order1_tax\",0);",
 							"pm.environment.set(\"order1_description\",\"Photo & assoc.\");",
@@ -2381,7 +2662,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "d107a146-ac02-41d4-9d39-be254175048e",
+						"id": "33213446-6192-4fdd-9fc0-f1cf06d9b16d",
 						"exec": [
 							"var jsonData = pm.response.json();",
 							"",
@@ -2470,7 +2751,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "35eafb06-41d4-4467-b362-08997778e011",
+						"id": "1852fc52-b753-446f-9077-c609577dd3c8",
 						"exec": [
 							""
 						],
@@ -2540,7 +2821,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "ebf17425-bfe9-4e54-a4bb-02f8e8e89f46",
+						"id": "6e2d1aa5-89e2-4617-977c-d9a954899ec2",
 						"exec": [
 							""
 						],
@@ -2550,7 +2831,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "0a535b09-e101-4174-ae6d-b59f0fc0881a",
+						"id": "3fd42f75-641a-4201-b1e5-e2295e4c6388",
 						"exec": [
 							"var jsonData = pm.response.json();",
 							"",
@@ -2629,12 +2910,150 @@
 			"response": []
 		},
 		{
+			"name": "Validate Update order #1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "b3ea4fb9-b14f-4f97-939e-19b5cb868a00",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var order = pm.response.json();",
+							"",
+							"pm.environment.set(\"Order1 Object\", order);",
+							"",
+							"for (var i = 0; i < order.items.length; ++i) {",
+							"    if (order.items[i].__identifier == pm.environment.get(\"Order1 Detail1 ID\")) {",
+							"        pm.environment.set(\"Order1 Detail1 Object\", order.items[i]);",
+							"    } else if (order.items[i].__identifier == pm.environment.get(\"Order1 Detail2 ID\")) {",
+							"        pm.environment.set(\"Order1 Detail2 Object\", order.items[i]);",
+							"    }",
+							"}",
+							"",
+							"pm.test(\"Test updated price\", function () {",
+							"    pm.expect(pm.environment.get(\"Order1 Detail1 Object\").unitPrice).to.equal(pm.environment.get(\"new_data1\"));",
+							"});",
+							"",
+							"pm.environment.unset(\"order1_tax\");",
+							"pm.environment.unset(\"order1_description\");",
+							"pm.environment.unset(\"order1_date\");",
+							"",
+							"pm.environment.unset(\"orderItem1_quantity\");",
+							"pm.environment.unset(\"orderItem1_discount\");",
+							"",
+							"pm.environment.unset(\"orderItem2_price\");",
+							"pm.environment.unset(\"orderItem2_quantity\");",
+							"pm.environment.unset(\"orderItem2_discount\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "8a4d4bfa-2f45-4072-8246-0b3e2571ae62",
+						"exec": [
+							"var orderDate = pm.environment.get(\"Order1 Object\").orderDate;",
+							"pm.environment.set(\"order1_date\", orderDate);",
+							"",
+							"var orderDesc = pm.environment.get(\"Order1 Object\").customsDescription;",
+							"pm.environment.set(\"order1_description\", orderDesc);",
+							" ",
+							"var orderTax = pm.environment.get(\"Order1 Object\").exciseTax;",
+							"pm.environment.set(\"order1_tax\",orderTax);",
+							"",
+							"pm.environment.set(\"new_data1\",213.99);",
+							"",
+							"var detail1_q = pm.environment.get(\"Order1 Detail1 Object\").quantity;",
+							"pm.environment.set(\"orderItem1_quantity\",detail1_q);",
+							"",
+							"var detail1_d = pm.environment.get(\"Order1 Detail1 Object\").discount;",
+							"pm.environment.set(\"orderItem1_discount\", detail1_d);",
+							"",
+							"var detail2_p = pm.environment.get(\"Order1 Detail2 Object\").unitPrice;",
+							"pm.environment.set(\"orderItem2_price\",detail2_p);",
+							"var detail2_q = pm.environment.get(\"Order1 Detail2 Object\").quantity;",
+							"pm.environment.set(\"orderItem2_quantity\",detail2_q);",
+							"var detail2_d = pm.environment.get(\"Order1 Detail2 Object\").discount;",
+							"pm.environment.set(\"orderItem2_discount\", detail2_d);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{InternalAPToken}}",
+							"type": "string"
+						},
+						{
+							"key": "tokenType",
+							"value": "bearer",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					},
+					{
+						"key": "__signedIdentifier",
+						"type": "text",
+						"value": "{{Order1 SignedID}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"orderDate\": \"{{order1_date}}\",\n    \"customsDescription\": \"{{order1_description}}\",\n    \"exciseTax\": \"{{order1_tax}}\",\n    \"items\": [\n        {\n            \"__signedIdentifier\": \"{{Order1 Detail1 SignedID}}\",\n            \"unitPrice\": \"{{new_data1}}\",\n            \"quantity\": \"{{orderItem1_quantity}}\",\n            \"discount\": \"{{orderItem1_discount}}\"\n        },\n        {\n            \"__signedIdentifier\": \"{{Order1 Detail2 SignedID}}\",\n            \"unitPrice\": \"{{orderItem2_price}}\",\n            \"quantity\": \"{{orderItem2_quantity}}\",\n            \"discount\": \"{{orderItem2_discount}}\"\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/services/InternationalOrderInfo/~update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"services",
+						"InternationalOrderInfo",
+						"~update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Update order #1",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
-						"id": "b00d16ad-23d5-4d03-8cd6-01dc48aa29d4",
+						"id": "a17b1170-b743-4779-8474-9787f4bfc1d1",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -2701,7 +3120,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "f3a30951-61f8-46fc-b108-d93ff4a9eaf7",
+						"id": "1735e3ab-90c0-4f23-bf1b-ea1e711b6993",
 						"exec": [
 							"var orderDate = pm.environment.get(\"Order1 Object\").orderDate;",
 							"pm.environment.set(\"order1_date\", orderDate);",
@@ -2769,7 +3188,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__signedIdentifier\": \"{{Order1 SignedID}}\",\n    \"orderDate\": \"{{order1_date}}\",\n    \"customsDescription\": \"{{order1_description}}\",\n    \"exciseTax\": \"{{order1_tax}}\",\n    \"items\": [\n        {\n            \"__signedIdentifier\": \"{{Order1 Detail1 SignedID}}\",\n            \"unitPrice\": \"{{new_data1}}\",\n            \"quantity\": \"{{orderItem1_quantity}}\",\n            \"discount\": \"{{orderItem1_discount}}\"\n        },\n        {\n            \"__signedIdentifier\": \"{{Order1 Detail2 SignedID}}\",\n            \"unitPrice\": \"{{orderItem2_price}}\",\n            \"quantity\": \"{{orderItem2_quantity}}\",\n            \"discount\": \"{{orderItem2_discount}}\"\n        }\n    ]\n}",
+					"raw": "{\n    \"orderDate\": \"{{order1_date}}\",\n    \"customsDescription\": \"{{order1_description}}\",\n    \"exciseTax\": \"{{order1_tax}}\",\n    \"items\": [\n        {\n            \"__signedIdentifier\": \"{{Order1 Detail1 SignedID}}\",\n            \"unitPrice\": \"{{new_data1}}\",\n            \"quantity\": \"{{orderItem1_quantity}}\",\n            \"discount\": \"{{orderItem1_discount}}\"\n        },\n        {\n            \"__signedIdentifier\": \"{{Order1 Detail2 SignedID}}\",\n            \"unitPrice\": \"{{orderItem2_price}}\",\n            \"quantity\": \"{{orderItem2_quantity}}\",\n            \"discount\": \"{{orderItem2_discount}}\"\n        }\n    ]\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -2800,7 +3219,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "8125f12f-a18f-4ecc-8ff4-333d5db391fa",
+						"id": "e51f4906-103f-4d7f-9caa-5181f61dc892",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -2824,7 +3243,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "5624febb-8d59-4eea-b090-5b8bedbeedbe",
+						"id": "a617a359-33c4-458f-b3f7-7c4bf647e8a7",
 						"exec": [
 							"pm.environment.set(\"new_data2\",13.99);",
 							"var detail2_q = pm.environment.get(\"Order1 Detail2 Object\").quantity;",
@@ -2904,21 +3323,17 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "cc975e8f-3368-46e4-a232-a936d1db32d8",
+						"id": "0f3b37f2-d1b4-400e-bbc5-891cbd567655",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
 							"});",
 							"",
-							"var orders = pm.response.json();",
+							"var order = pm.response.json();",
 							"",
-							"for (var i = 0; i < orders.length; ++i ) {",
-							"    if (orders[i].__identifier == pm.environment.get(\"Order1 ID\")) {",
-							"        pm.environment.set(\"Order1 Test\", orders[i]);",
-							"    }",
-							"}",
-							"",
-							"var order = pm.environment.get(\"Order1 Test\");",
+							"pm.test(\"Test refreshed response ID\", function () {",
+							"    pm.expect(order.__identifier).to.equal(pm.environment.get(\"Order1 ID\"));",
+							"});",
 							"",
 							"pm.test(\"Test updated item 1\", function () {",
 							"    for (var i = 0; i < order.items.length; ++i) {",
@@ -2936,7 +3351,6 @@
 							"    }",
 							"});",
 							"",
-							"pm.environment.unset(\"Order1 Test\");",
 							"pm.environment.unset(\"new_data1\");",
 							"pm.environment.unset(\"new_data2\");",
 							""
@@ -2947,7 +3361,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "c40d03ab-a77d-4516-a308-1f4553d40df0",
+						"id": "26691e13-9fe8-45c0-b154-fdbed5f5c311",
 						"exec": [
 							""
 						],
@@ -2977,7 +3391,13 @@
 					]
 				},
 				"method": "POST",
-				"header": [],
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{Order1 SignedID}}",
+						"type": "text"
+					}
+				],
 				"body": {
 					"mode": "raw",
 					"raw": "{\n    \n}",
@@ -2988,7 +3408,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalUser/allInternationalOrders/~list",
+					"raw": "http://localhost:8181/api/northwind/services/InternationalOrderInfo/~get",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2997,9 +3417,9 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalUser",
-						"allInternationalOrders",
-						"~list"
+						"services",
+						"InternationalOrderInfo",
+						"~get"
 					]
 				}
 			},
@@ -3011,7 +3431,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c555821c-d73b-4056-aa61-d30fcd2c472b",
+						"id": "246ab489-5970-4c77-bc1c-7bd075afdb50",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3048,7 +3468,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "c8e469f2-2630-4a4f-91b9-bb248383186f",
+						"id": "db46a65a-1d46-4744-82fa-43cb7a202c19",
 						"exec": [
 							"pm.environment.set(\"new_product\",pm.environment.get(\"SanDiskPro32 SignedID\"));",
 							"pm.environment.set(\"new_product_id\",pm.environment.get(\"SanDiskPro32 ID\"));"
@@ -3127,7 +3547,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "bc64379f-c184-4022-8351-de9b70583767",
+						"id": "15253209-3625-4263-9825-1c30cb9fcd59",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3149,7 +3569,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "4657f6eb-6bbb-4d2f-b2a5-46df59e64bc6",
+						"id": "ec8ff408-8bcd-4431-84e3-6aef6aaadf8b",
 						"exec": [
 							"var allInternationalOrders = pm.environment.get(\"ALL_ORDERS\");",
 							"var found = false;",
@@ -3232,7 +3652,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "b9e79bf5-d70f-4b1a-a787-ab917831d5ee",
+						"id": "ff0f5817-3fbc-4999-8206-331271b9f5bb",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3303,7 +3723,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "6ad048bc-f6b6-46d7-a77d-d336451ea38e",
+						"id": "495f2d6c-c44c-4b03-b516-7c95d65e614e",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3330,7 +3750,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "5867cc42-ea80-4bde-8677-fb9b9dd3b0a3",
+						"id": "1bd0a927-e376-4d52-ac79-7ac20e8d9412",
 						"exec": [
 							""
 						],
@@ -3394,7 +3814,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "f1229ce1-e6a9-4f92-86f4-b811f0c09a6f",
+						"id": "9147689d-28d9-4389-acb7-7c1140abfd17",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3407,7 +3827,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "71a43738-7114-4c7c-b192-d06c576a3927",
+						"id": "717638c0-1b59-42cb-bc7a-ab23d17baa9c",
 						"exec": [
 							"pm.environment.set(\"new_shipper\",pm.environment.get(\"FedEX SignedID\"));",
 							"pm.environment.set(\"new_shipper_id\",pm.environment.get(\"FedEX ID\"));",
@@ -3488,7 +3908,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "1cc9c244-afcd-4012-9ece-afd19674bbf7",
+						"id": "c6d803f5-a3c6-47fc-b18a-db58669112db",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3522,7 +3942,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "7e3c5ef6-68b4-4571-b6bd-7e8d77110cb6",
+						"id": "31f10638-5f3a-4370-9cfb-3cde36f52dfb",
 						"exec": [
 							""
 						],
@@ -3586,7 +4006,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "da646b9f-64f7-4c18-9949-336c1d3d7c77",
+						"id": "974d70b7-17a2-4f98-91e5-ea90e6c9da5b",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3664,7 +4084,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "9ffaf3e6-309c-4cb3-9ce2-be929313a2f0",
+						"id": "ba464cd4-6494-439e-b054-97c419f77984",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3735,7 +4155,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "bfa1ef19-7035-4a13-9081-f1774479e6f5",
+						"id": "c1ca6623-580e-4baf-aaaa-9a6eff80be44",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3770,7 +4190,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "539cf1bf-4ac6-4f9d-b2e6-20d4e89a6878",
+						"id": "b039bede-33c0-428b-a406-f19ace52b88b",
 						"exec": [
 							""
 						],
@@ -3834,7 +4254,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c8be7be8-ec70-46e8-8f39-19cde7843a6a",
+						"id": "5f87fc85-9b1c-4e5a-8411-2d0c1328a578",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3897,7 +4317,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "5b473aa1-c0d0-4584-bbb0-d1fc092aa285",
+						"id": "65535fd4-b1bf-4b88-8b5e-5d51898c6491",
 						"exec": [
 							"pm.test(\"Status code is 500\", function () {",
 							"    pm.response.to.have.status(500);",
@@ -3954,7 +4374,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "ad0361fc-8109-4f22-9206-32220779a1b9",
+						"id": "cefa6e09-4284-426d-a007-a6dca51d56f8",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -4011,7 +4431,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "2e996c87-23f5-4ba3-b97a-20a6f04f218c",
+						"id": "03ff4169-4c5b-4b19-92dd-c62ffc972e8d",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -4080,7 +4500,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "77058835-d5bd-4c95-81e0-46d20e24d4ab",
+						"id": "c49ffef0-d8a3-4f39-8320-236aba89edfe",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -4112,7 +4532,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "8b0ae110-aab9-430a-b8d6-b2c658766c50",
+						"id": "c64e0e31-8509-4142-92f0-14da9e50771e",
 						"exec": [
 							""
 						],
