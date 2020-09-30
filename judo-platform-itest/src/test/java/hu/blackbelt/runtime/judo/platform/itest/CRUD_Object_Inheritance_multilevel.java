@@ -6,7 +6,6 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
-import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
@@ -153,25 +152,16 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
     }
 
     private static Operation createReturnInput(final EntityType target) {
+        final IOParameter ioParameter = createIOParameter(target, 1, 1);
         return OperationBuilder.create()
                 .withName(toLowerFirst(target.getName()) + "_function")
                 .withBinding("")
                 .withStateful(false)
                 .withCustomImplementation(false)
                 .withOperationType(OperationType.INSTANCE)
-                .withInput(ParameterBuilder.create()
-                        .withName("input")
-                        .withTarget(target)
-                        .withLower(1)
-                        .withUpper(1)
-                        .build())
+                .withInput(ioParameter.input)
                 .withBody("return input")
-                .withOutput(ParameterBuilder.create()
-                        .withName("output")
-                        .withTarget(target)
-                        .withLower(1)
-                        .withUpper(1)
-                        .build())
+                .withOutput(ioParameter.output)
                 .build();
     }
 

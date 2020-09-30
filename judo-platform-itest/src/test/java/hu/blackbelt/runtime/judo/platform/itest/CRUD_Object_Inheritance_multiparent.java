@@ -5,11 +5,12 @@ import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
-import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -47,8 +48,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_PARENT1 ///////////////////////
-        final EntityType entityParent1 = EntityTypeBuilder.create()
-                .withName("Entity_Parent1")
+        final EntityType entityParent1 = createEntity("Entity_Parent1")
                 .withAttributes(asList(
                         DataMemberBuilder.create()
                                 .withName("parent1Attr")
@@ -67,7 +67,6 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
                         createEmptyOperation("this.parent1Attr = \"empty\"", false),
                         createReturnInput(entityD)))
                 .build();
-        entityParent1.setMapping(MappingBuilder.create().withTarget(entityParent1).build());
         namespaceElements.add(entityParent1);
 
         /////////////////////////////////////////
@@ -77,8 +76,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_PARENT2 ///////////////////////
-        final EntityType entityParent2 = EntityTypeBuilder.create()
-                .withName("Entity_Parent2")
+        final EntityType entityParent2 = createEntity("Entity_Parent2")
                 .withAttributes(asList(
                         DataMemberBuilder.create()
                                 .withName("parent2Attr")
@@ -97,16 +95,16 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
                         createEmptyOperation("this.parent2Attr = \"empty\"", false),
                         createReturnInput(entityE)))
                 .build();
-        entityParent2.setMapping(MappingBuilder.create().withTarget(entityParent2).build());
         namespaceElements.add(entityParent2);
 
         /////////////////////////////////////////
         // ENTITY_CHILD /////////////////////////
-        final EntityType entityChild = createEntity("Entity_Child", entityParent1, entityParent2).build();
-        entityChild.getOperations().add(createEmptyOperation("" +
-                        "this.parent1Attr = \"ampey1\"\n" +
-                        "this.parent2Attr = \"ampey2\"\n",
-                true));
+        final EntityType entityChild = createEntity("Entity_Child", entityParent1, entityParent2)
+                .withOperations(createEmptyOperation("" +
+                                "this.parent1Attr = \"ampey1\"\n" +
+                                "this.parent2Attr = \"ampey2\"\n",
+                        true))
+                .build();
         namespaceElements.add(entityChild);
 
         /////////////////////////////////////////
@@ -158,25 +156,16 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
     }
 
     private static Operation createReturnInput(final EntityType target) {
+        final IOParameter ioParameter = createIOParameter(target, 1, 1);
         return OperationBuilder.create()
                 .withName(toLowerFirst(target.getName()) + "_function")
                 .withBinding("")
                 .withStateful(true)
                 .withCustomImplementation(false)
                 .withOperationType(INSTANCE)
-                .withInput(ParameterBuilder.create()
-                        .withName("input")
-                        .withTarget(target)
-                        .withLower(1)
-                        .withUpper(1)
-                        .build())
+                .withInput(ioParameter.input)
                 .withBody("return input")
-                .withOutput(ParameterBuilder.create()
-                        .withName("output")
-                        .withTarget(target)
-                        .withLower(1)
-                        .withUpper(1)
-                        .build())
+                .withOutput(ioParameter.output)
                 .build();
     }
 

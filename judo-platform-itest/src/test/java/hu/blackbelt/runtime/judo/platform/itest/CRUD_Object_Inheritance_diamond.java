@@ -5,11 +5,12 @@ import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
-import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -46,8 +47,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_GRANDPARENT ///////////////////
-        final EntityType entityGrandParent = EntityTypeBuilder.create()
-                .withName("Entity_GrandParent")
+        final EntityType entityGrandParent = createEntity("Entity_GrandParent")
                 .withAttributes(asList(
                         DataMemberBuilder.create()
                                 .withName("grandParentAttr")
@@ -66,7 +66,6 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                         createEmptyOperation("this.grandParentAttr = \"emptyGrandParent\"", false),
                         createReturnInput(entityE)))
                 .build();
-        entityGrandParent.setMapping(MappingBuilder.create().withTarget(entityGrandParent).build());
         namespaceElements.add(entityGrandParent);
 
         /////////////////////////////////////////
@@ -76,9 +75,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_PARENT_B //////////////////////
-        final EntityType entityParentB = EntityTypeBuilder.create()
-                .withName("Entity_Parent_B")
-                .withGeneralizations(GeneralizationBuilder.create().withTarget(entityGrandParent).build())
+        final EntityType entityParentB = createEntity("Entity_Parent_B", entityGrandParent)
                 .withAttributes(asList(
                         DataMemberBuilder.create()
                                 .withName("parentBAttr")
@@ -99,7 +96,6 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                                 "this.parentBAttr = \"emptyParentB\"", true),
                         createReturnInput(entityF)))
                 .build();
-        entityParentB.setMapping(MappingBuilder.create().withTarget(entityParentB).build());
         namespaceElements.add(entityParentB);
 
         /////////////////////////////////////////
@@ -109,9 +105,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_PARENT_C //////////////////////
-        final EntityType entityParentC = EntityTypeBuilder.create()
-                .withName("Entity_Parent_C")
-                .withGeneralizations(GeneralizationBuilder.create().withTarget(entityGrandParent).build())
+        final EntityType entityParentC = createEntity("Entity_Parent_C", entityGrandParent)
                 .withAttributes(asList(
                         DataMemberBuilder.create()
                                 .withName("parentCAttr")
@@ -132,16 +126,17 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                                 "this.parentCAttr = \"emptyParentC\"", true),
                         createReturnInput(entityG)))
                 .build();
-        entityParentC.setMapping(MappingBuilder.create().withTarget(entityParentC).build());
         namespaceElements.add(entityParentC);
 
         /////////////////////////////////////////
         // ENTITY_CHILD /////////////////////////
-        final EntityType entityChild = createEntity("Entity_Child", entityParentB, entityParentC).build();
-        entityChild.getOperations().add(createEmptyOperation("" +
-                "this.grandParentAttr = \"ampey\"\n" +
-                "this.parentBAttr = \"ampey\"\n" +
-                "this.parentCAttr = \"ampey\"\n", true));
+        final EntityType entityChild = createEntity("Entity_Child", entityParentB, entityParentC)
+                .withOperations(createEmptyOperation("" +
+                                "this.grandParentAttr = \"ampey\"\n" +
+                                "this.parentBAttr = \"ampey\"\n" +
+                                "this.parentCAttr = \"ampey\"\n",
+                        true))
+                .build();
         namespaceElements.add(entityChild);
 
         /////////////////////////////////////////
@@ -196,24 +191,15 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
     }
 
     private static Operation createReturnInput(final EntityType target) {
+        final IOParameter ioParameter = createIOParameter(target, 1, 1);
         return OperationBuilder.create()
                 .withName(toLowerFirst(target.getName()) + "_function")
                 .withBinding("")
                 .withStateful(false)
                 .withCustomImplementation(false)
-                .withInput(ParameterBuilder.create()
-                        .withName("input")
-                        .withTarget(target)
-                        .withLower(1)
-                        .withUpper(1)
-                        .build())
+                .withInput(ioParameter.input)
                 .withBody("return input")
-                .withOutput(ParameterBuilder.create()
-                        .withName("output")
-                        .withTarget(target)
-                        .withLower(1)
-                        .withUpper(1)
-                        .build())
+                .withOutput(ioParameter.output)
                 .build();
     }
 

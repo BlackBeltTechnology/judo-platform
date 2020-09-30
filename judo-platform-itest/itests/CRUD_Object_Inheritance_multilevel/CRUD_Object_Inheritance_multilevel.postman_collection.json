@@ -52,7 +52,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/AccessPoint/accessToEntity_GrandParent/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/Actor/accessToEntity_GrandParent/~create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -61,9 +61,9 @@
 							"path": [
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
-								"AccessPoint",
+								"Actor",
 								"accessToEntity_GrandParent",
-								"create"
+								"~create"
 							]
 						}
 					},
@@ -114,7 +114,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/AccessPoint/accessToEntity_Parent/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/Actor/accessToEntity_Parent/~create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -123,9 +123,9 @@
 							"path": [
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
-								"AccessPoint",
+								"Actor",
 								"accessToEntity_Parent",
-								"create"
+								"~create"
 							]
 						}
 					},
@@ -176,7 +176,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/AccessPoint/accessToEntity_Child/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/Actor/accessToEntity_Child/~create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -185,16 +185,16 @@
 							"path": [
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
-								"AccessPoint",
+								"Actor",
 								"accessToEntity_Child",
-								"create"
+								"~create"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "Get Entity_GrandParents",
+					"name": "List Entity_GrandParents",
 					"event": [
 						{
 							"listen": "test",
@@ -261,7 +261,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/AccessPoint/accessToEntity_GrandParent/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/Actor/accessToEntity_GrandParent/~list",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -270,16 +270,16 @@
 							"path": [
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
-								"AccessPoint",
+								"Actor",
 								"accessToEntity_GrandParent",
-								"get"
+								"~list"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "Get Entity_Parents",
+					"name": "List Entity_Parents",
 					"event": [
 						{
 							"listen": "test",
@@ -340,7 +340,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/AccessPoint/accessToEntity_Parent/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/Actor/accessToEntity_Parent/~list",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -349,16 +349,16 @@
 							"path": [
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
-								"AccessPoint",
+								"Actor",
 								"accessToEntity_Parent",
-								"get"
+								"~list"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "Get Entity_Childs",
+					"name": "List Entity_Childs",
 					"event": [
 						{
 							"listen": "test",
@@ -398,7 +398,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/AccessPoint/accessToEntity_Child/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/Actor/accessToEntity_Child/~list",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -407,9 +407,9 @@
 							"path": [
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
-								"AccessPoint",
+								"Actor",
 								"accessToEntity_Child",
-								"get"
+								"~list"
 							]
 						}
 					},
@@ -422,7 +422,7 @@
 			"name": "Attribute",
 			"item": [
 				{
-					"name": "Get Entity_Childs",
+					"name": "List Entity_Childs",
 					"event": [
 						{
 							"listen": "test",
@@ -473,7 +473,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/AccessPoint/accessToEntity_Child/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/Actor/accessToEntity_Child/~list",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -482,9 +482,9 @@
 							"path": [
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
-								"AccessPoint",
+								"Actor",
 								"accessToEntity_Child",
-								"get"
+								"~list"
 							]
 						}
 					},
@@ -521,10 +521,16 @@
 					],
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"value": "{{entity_child_signed}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"__signedIdentifier\": \"{{entity_child_signed}}\",\n    \"grandParentAttr\": \"{{testAttribute6}}\",\n    \"parentAttr\": \"{{testAttribute7}}\"\n}\n",
+							"raw": "{\n    \"grandParentAttr\": \"{{testAttribute6}}\",\n    \"parentAttr\": \"{{testAttribute7}}\"\n}\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -532,7 +538,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/AccessPoint/accessToEntity_Child/update",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_Child/~update",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -541,16 +547,16 @@
 							"path": [
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
-								"AccessPoint",
-								"accessToEntity_Child",
-								"update"
+								"_default_transferobjecttypes",
+								"Entity_Child",
+								"~update"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "Get Entity_Childs",
+					"name": "List Entity_Childs",
 					"event": [
 						{
 							"listen": "test",
@@ -602,7 +608,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/AccessPoint/accessToEntity_Child/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/Actor/accessToEntity_Child/~list",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -611,9 +617,9 @@
 							"path": [
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
-								"AccessPoint",
+								"Actor",
 								"accessToEntity_Child",
-								"get"
+								"~list"
 							]
 						}
 					},
@@ -664,7 +670,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_GrandParent/entity_D/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_Child/~update/entity_D/~create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -674,16 +680,17 @@
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
 								"_default_transferobjecttypes",
-								"Entity_GrandParent",
+								"Entity_Child",
+								"~update",
 								"entity_D",
-								"create"
+								"~create"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "Get Entity_Ds through Entity_Child relation",
+					"name": "List Entity_Ds through Entity_Child relation",
 					"event": [
 						{
 							"listen": "test",
@@ -717,19 +724,15 @@
 								"key": "__signedIdentifier",
 								"type": "text",
 								"value": "{{entity_child_signed}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_GrandParent/entity_D/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_Child/entity_D/~list",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -739,9 +742,9 @@
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
 								"_default_transferobjecttypes",
-								"Entity_GrandParent",
+								"Entity_Child",
 								"entity_D",
-								"get"
+								"~list"
 							]
 						}
 					},
@@ -786,7 +789,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_Parent/entity_E/create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_Child/~update/entity_E/~create",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -796,16 +799,17 @@
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
 								"_default_transferobjecttypes",
-								"Entity_Parent",
+								"Entity_Child",
+								"~update",
 								"entity_E",
-								"create"
+								"~create"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "Get Entity_Es through Entity_Child relation",
+					"name": "List Entity_Es through Entity_Child relation",
 					"event": [
 						{
 							"listen": "test",
@@ -839,19 +843,15 @@
 								"key": "__signedIdentifier",
 								"type": "text",
 								"value": "{{entity_child_signed}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_Parent/entity_E/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_Child/entity_E/~list",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -861,9 +861,9 @@
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
 								"_default_transferobjecttypes",
-								"Entity_Parent",
+								"Entity_Child",
 								"entity_E",
-								"get"
+								"~list"
 							]
 						}
 					},
@@ -916,7 +916,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_GrandParent/entity_D_function",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_Child/entity_D_function",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -926,7 +926,7 @@
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
 								"_default_transferobjecttypes",
-								"Entity_GrandParent",
+								"Entity_Child",
 								"entity_D_function"
 							]
 						}
@@ -974,7 +974,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_Parent/entity_E_function",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_Child/entity_E_function",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -984,7 +984,7 @@
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
 								"_default_transferobjecttypes",
-								"Entity_Parent",
+								"Entity_Child",
 								"entity_E_function"
 							]
 						}
@@ -1036,7 +1036,7 @@
 					"response": []
 				},
 				{
-					"name": "Get Entity_GrandParents",
+					"name": "List Entity_GrandParents",
 					"event": [
 						{
 							"listen": "test",
@@ -1081,18 +1081,15 @@
 					],
 					"request": {
 						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
 							}
-						},
+						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/AccessPoint/accessToEntity_GrandParent/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/Actor/accessToEntity_GrandParent/~list",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1101,9 +1098,9 @@
 							"path": [
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
-								"AccessPoint",
+								"Actor",
 								"accessToEntity_GrandParent",
-								"get"
+								"~list"
 							]
 						}
 					},
@@ -1136,7 +1133,7 @@
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_GrandParent/emptyAttr",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_Parent/emptyAttr",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1146,7 +1143,7 @@
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
 								"_default_transferobjecttypes",
-								"Entity_GrandParent",
+								"Entity_Parent",
 								"emptyAttr"
 							]
 						}
@@ -1154,7 +1151,7 @@
 					"response": []
 				},
 				{
-					"name": "Get Entity_Parents",
+					"name": "List Entity_Parents",
 					"event": [
 						{
 							"listen": "test",
@@ -1203,18 +1200,15 @@
 					],
 					"request": {
 						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
 							}
-						},
+						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/AccessPoint/accessToEntity_Parent/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/Actor/accessToEntity_Parent/~list",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1223,9 +1217,9 @@
 							"path": [
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
-								"AccessPoint",
+								"Actor",
 								"accessToEntity_Parent",
-								"get"
+								"~list"
 							]
 						}
 					},
@@ -1258,7 +1252,7 @@
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_GrandParent/emptyAttr",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/_default_transferobjecttypes/Entity_Child/emptyAttr",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1268,7 +1262,7 @@
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
 								"_default_transferobjecttypes",
-								"Entity_GrandParent",
+								"Entity_Child",
 								"emptyAttr"
 							]
 						}
@@ -1276,7 +1270,7 @@
 					"response": []
 				},
 				{
-					"name": "Get Entity_Childs",
+					"name": "List Entity_Childs",
 					"event": [
 						{
 							"listen": "test",
@@ -1309,18 +1303,15 @@
 					],
 					"request": {
 						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
 							}
-						},
+						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/AccessPoint/accessToEntity_Child/get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_multilevel/Actor/accessToEntity_Child/~list",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -1329,9 +1320,9 @@
 							"path": [
 								"api",
 								"CRUD_Object_Inheritance_multilevel",
-								"AccessPoint",
+								"Actor",
 								"accessToEntity_Child",
-								"get"
+								"~list"
 							]
 						}
 					},

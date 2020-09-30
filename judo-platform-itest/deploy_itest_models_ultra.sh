@@ -105,10 +105,12 @@ if [[ $rc -eq 0 ]]; then
         echo "Opening swagger..."
         for i in $ITEST_MODEL_FILES; do
             modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)
+            modelUrl="http://localhost:8181/api-spec/$modelName/index.html#"
+            echo "Model link: $modelUrl"
             if which xdg-open > /dev/null; then
-              xdg-open "http://localhost:8181/api-spec/$modelName/index.html#"
+              xdg-open $modelUrl
             elif which gnome-open > /dev/null; then
-              gnome-open "http://localhost:8181/api-spec/$modelName/index.html#"
+              gnome-open $modelUrl
             fi
         done
         sleep 1

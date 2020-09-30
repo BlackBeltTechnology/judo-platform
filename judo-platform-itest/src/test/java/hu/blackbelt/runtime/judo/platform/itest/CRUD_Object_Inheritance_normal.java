@@ -4,10 +4,12 @@ import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
-import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -21,7 +23,6 @@ import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
-import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
 @Slf4j
@@ -37,21 +38,14 @@ public class CRUD_Object_Inheritance_normal implements ITest {
         final EntityType entityB = createEntity("Entity_B").build();
         namespaceElements.add(entityB);
 
-        final EntityType entityParent = EntityTypeBuilder.create()
-                .withName("Entity_Parent")
-                .withAttributes(asList(
-                        DataMemberBuilder.create()
-                                .withName("stringAttr")
-                                .withRequired(true)
-                                .withMemberType(STORED)
-                                .withDataType(STRING)
-                                .build(),
-                        DataMemberBuilder.create()
-                                .withName("derivedAttr")
-                                .withMemberType(DERIVED)
-                                .withDataType(STRING)
-                                .withGetterExpression("self.stringAttr")
-                                .build()))
+        final IOParameter ioParameter = createIOParameter(entityB, 1, 1);
+        final EntityType entityParent = createEntityWithStringAttribute("Entity_Parent")
+                .withAttributes(DataMemberBuilder.create()
+                        .withName("derivedAttr")
+                        .withMemberType(DERIVED)
+                        .withDataType(STRING)
+                        .withGetterExpression("self.stringAttr")
+                        .build())
                 .withRelations(OneWayRelationMemberBuilder.create()
                         .withName(toLowerFirst(entityB.getName()))
                         .withTarget(entityB)
@@ -67,19 +61,9 @@ public class CRUD_Object_Inheritance_normal implements ITest {
                         .withStateful(false)
                         .withCustomImplementation(false)
                         .withOperationType(INSTANCE)
-                        .withInput(ParameterBuilder.create()
-                                .withTarget(entityB)
-                                .withLower(1)
-                                .withUpper(1)
-                                .withName("input")
-                                .build())
+                        .withInput(ioParameter.input)
                         .withBody("return input")
-                        .withOutput(ParameterBuilder.create()
-                                .withTarget(entityB)
-                                .withLower(1)
-                                .withUpper(1)
-                                .withName("output")
-                                .build())
+                        .withOutput(ioParameter.output)
                         .build())
                 .build();
         entityParent.setMapping(MappingBuilder.create().withTarget(entityParent).build());

@@ -6,10 +6,11 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
-import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -24,6 +25,7 @@ import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -44,8 +46,7 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
 
         /////////////////////////////////////////
         // ENTITY_A /////////////////////////////
-        final EntityType entityA = EntityTypeBuilder.create()
-                .withName("Entity_A")
+        final EntityType entityA = createEntity("Entity_A")
                 .withAbstract_(true)
                 .withAttributes(asList(
                         DataMemberBuilder.create()
@@ -73,19 +74,15 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
                         createAbsOperation(null, ABSTRACT),
                         createAbsReturnInput(entityC, ABSTRACT)))
                 .build();
-        entityA.setMapping(MappingBuilder.create().withTarget(entityA).build());
         namespaceElements.add(entityA);
 
         /////////////////////////////////////////
         // ENTITY_B /////////////////////////////
-        final EntityType entityB = EntityTypeBuilder.create()
-                .withName("Entity_B")
-                .withGeneralizations(GeneralizationBuilder.create().withTarget(entityA).build())
+        final EntityType entityB = createEntity("Entity_B", entityA)
                 .withOperations(asList(
                         createAbsOperation(entityC, INSTANCE),
                         createAbsReturnInput(entityC, INSTANCE)))
                 .build();
-        entityB.setMapping(MappingBuilder.create().withTarget(entityB).build());
         namespaceElements.add(entityB);
 
         /////////////////////////////////////////
@@ -117,32 +114,22 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
                 .withBinding(isInstance ? "absOperation" : "")
                 .withStateful(false)
                 .withCustomImplementation(false)
+                .withBody("")
                 .withOperationType(operationType)
                 .build();
-        if(isInstance) operation.setBody("" +
-                "var " + MODEL_NAME + "::" + target.getName() + "[] c = " +
-                "" + MODEL_NAME + "::" + target.getName());
+        if(isInstance) operation.setBody(format("var %1$s::%2$s[] c = %1$s::%2$s", MODEL_NAME, target.getName()));
         return operation;
     }
 
     private static Operation createAbsReturnInput(final EntityType target, final OperationType operationType) {
         final boolean isInstance = operationType.equals(INSTANCE);
+        final IOParameter ioParameter = createIOParameter(target, 1, 1);
         final Operation operation = OperationBuilder.create()
                 .withName("absReturnInput")
                 .withBinding(isInstance ? "absReturnInput" : "")
                 .withOperationType(operationType)
-                .withInput(ParameterBuilder.create()
-                        .withName("input")
-                        .withTarget(target)
-                        .withLower(1)
-                        .withUpper(1)
-                        .build())
-                .withOutput(ParameterBuilder.create()
-                        .withName("output")
-                        .withTarget(target)
-                        .withLower(1)
-                        .withUpper(1)
-                        .build())
+                .withInput(ioParameter.input)
+                .withOutput(ioParameter.output)
                 .build();
         if(isInstance) operation.setBody("return input");
         return operation;
