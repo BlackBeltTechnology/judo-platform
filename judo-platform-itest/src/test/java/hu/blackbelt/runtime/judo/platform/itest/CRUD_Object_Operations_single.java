@@ -109,11 +109,6 @@ public class CRUD_Object_Operations_single implements ITest {
                         createReturnInput(transferEntityD, STATIC),
                         createReturnInputOptional(transferEntityD, STATIC)))
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, entityA, CREATE),
-                        createAccessTo(MODEL_NAME, entityB, CREATE),
-                        createAccessTo(MODEL_NAME, transferEntityC, CREATE),
-                        createAccessTo(MODEL_NAME, transferEntityD, CREATE))
                 .build();
         namespaceElements.add(accessPoint);
 

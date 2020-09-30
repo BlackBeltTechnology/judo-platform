@@ -12,7 +12,6 @@ import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
@@ -32,8 +31,8 @@ import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.calculateEsmValidationScriptURI;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.validateEsm;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveArgumentsBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
@@ -44,12 +43,14 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
     // IN PROGRESS TODO access refactor
-    // TODO remove "{}" bodies from postman collections
+    // TODO test validate operations
+    // TODO remove "{}" bodies from postman collections (where possible)
     // TODO test enums as attributes, too
     // TODO test transferred data on derived aggregations (on query)
     // TODO test target defined relations, too
     // TODO test mapping filter
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
+    // T O D O ignore mixin itest
     // T O D O consider refactoring search algorithm (getIndex) used to locate entities in jsonData
     //      -> get entity variable name as parameter instead of id
 
@@ -191,23 +192,6 @@ public interface ITest {
                 .withLower(0)
                 .withUpper(-1)
                 .withTargetDefinedCRUD(true)
-                .build();
-    }
-
-    @NonNull
-    @Deprecated
-    static OneWayRelationMember createAccessTo(final String MODEL_NAME, final TransferObjectType target, final Crud... crud) {
-        return OneWayRelationMemberBuilder.create()
-                .withName("accessTo" + target.getName())
-                .withTarget(target)
-                .withLower(0)
-                .withUpper(-1)
-                .withCreateable(asList(crud).contains(CREATE))
-                .withUpdateable(asList(crud).contains(UPDATE))
-                .withDeleteable(asList(crud).contains(DELETE))
-                .withMemberType(DERIVED)
-                .withRelationKind(AGGREGATION)
-                .withGetterExpression(MODEL_NAME + "::" + target.getMapping().getTarget().getName())
                 .build();
     }
 

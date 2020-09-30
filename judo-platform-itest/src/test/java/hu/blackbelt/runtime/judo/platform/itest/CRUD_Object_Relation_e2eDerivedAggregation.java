@@ -51,8 +51,8 @@ public class CRUD_Object_Relation_e2eDerivedAggregation implements ITest {
                 .withAnonymous(true)
                 .withAccesses(
                         createRelationDefinedAccessTo(entityBase, CREATE),
-                        createRelationDefinedAccessTo(entityA, UPDATE),
-                        createRelationDefinedAccessTo(entityB, UPDATE))
+                        createRelationDefinedAccessTo(entityA, CREATE, UPDATE),
+                        createRelationDefinedAccessTo(entityB, CREATE, UPDATE))
                 .build();
         namespaceElements.add(actorType);
 
@@ -60,10 +60,6 @@ public class CRUD_Object_Relation_e2eDerivedAggregation implements ITest {
                 .withName(ACCESS_POINT)
                 .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase, entityA, entityB))
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, entityBase, CREATE),
-                        createAccessTo(MODEL_NAME, entityA, UPDATE),
-                        createAccessTo(MODEL_NAME, entityB, UPDATE))
                 .build();
         namespaceElements.add(accessPoint);
 
@@ -75,7 +71,6 @@ public class CRUD_Object_Relation_e2eDerivedAggregation implements ITest {
         return OneWayRelationMemberBuilder.create()
                 .withName(toLowerFirst(target.getName()))
                 .withTarget(target)
-                .withCreateable(true)
                 .withUpdateable(true)
                 .withDeleteable(true)
                 .withLower(0)

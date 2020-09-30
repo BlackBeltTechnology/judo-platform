@@ -90,9 +90,6 @@ public class CRUD_Object_Inheritance_mixin_mapped implements ITest {
                 .withName(ACCESS_POINT)
                 .withOperations(createDeleteAllOperation(MODEL_NAME, entityC, entityB))
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, transferEntityB, CREATE),
-                        createAccessTo(MODEL_NAME, entityC, CREATE, UPDATE))
                 .build();
         namespaceElements.add(accessPoint);
 

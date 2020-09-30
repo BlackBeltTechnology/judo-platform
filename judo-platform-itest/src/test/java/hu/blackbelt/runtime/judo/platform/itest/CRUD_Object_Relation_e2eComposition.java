@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
@@ -51,7 +52,7 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
                 .withAnonymous(true)
-                .withAccesses(createRelationDefinedAccessTo(entityBase, CREATE))
+                .withAccesses(createRelationDefinedAccessTo(entityBase, CREATE, UPDATE))
                 .build();
         namespaceElements.add(actorType);
 
@@ -59,7 +60,6 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
                 .withName(ACCESS_POINT)
                 .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase, entityA, entityB, entityC))
                 .withActorType(actorType)
-                .withRelations(createAccessTo(MODEL_NAME, entityBase, CREATE))
                 .build();
         namespaceElements.add(accessPoint);
 

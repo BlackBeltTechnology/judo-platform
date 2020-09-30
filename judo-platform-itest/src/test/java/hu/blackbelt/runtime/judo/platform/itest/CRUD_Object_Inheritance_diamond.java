@@ -165,14 +165,6 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                 .withOperations(createDeleteAllOperation(MODEL_NAME,
                         entityE, entityG, entityF, entityChild, entityParentB, entityParentC, entityGrandParent))
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, entityE, CREATE),
-                        createAccessTo(MODEL_NAME, entityG, CREATE),
-                        createAccessTo(MODEL_NAME, entityF, CREATE),
-                        createAccessTo(MODEL_NAME, entityChild, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, entityParentB, CREATE),
-                        createAccessTo(MODEL_NAME, entityParentC, CREATE),
-                        createAccessTo(MODEL_NAME, entityGrandParent, CREATE))
                 .build();
         namespaceElements.add(accessPoint);
 

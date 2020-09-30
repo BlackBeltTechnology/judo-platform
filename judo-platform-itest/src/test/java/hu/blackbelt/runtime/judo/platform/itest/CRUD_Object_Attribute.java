@@ -61,10 +61,9 @@ public class CRUD_Object_Attribute implements ITest {
                 .withDataType(STRING)
                 .build();
 
-        final EntityType entityB = createEntity("Entity_B").build();
-        entityB.getAttributes().addAll(asList(
-                derivedAttribute,
-                storedAttribute));
+        final EntityType entityB = createEntity("Entity_B")
+                .withAttributes(asList(derivedAttribute, storedAttribute))
+                .build();
         namespaceElements.add(entityB);
 
         final TransferObjectType transferEntityB = createMappedTransferObject(entityB)
@@ -103,9 +102,6 @@ public class CRUD_Object_Attribute implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, entityA, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE))
                 .build();
         namespaceElements.add(accessPoint);
 

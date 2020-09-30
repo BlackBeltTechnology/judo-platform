@@ -128,12 +128,6 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
                 .withOperations(createDeleteAllOperation(MODEL_NAME,
                         entityE, entityD, entityChild, entityParent1, entityParent2))
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, entityD, CREATE),
-                        createAccessTo(MODEL_NAME, entityE, CREATE),
-                        createAccessTo(MODEL_NAME, entityParent1, CREATE),
-                        createAccessTo(MODEL_NAME, entityParent2, CREATE),
-                        createAccessTo(MODEL_NAME, entityChild, CREATE, UPDATE))
                 .build();
         namespaceElements.add(accessPoint);
 

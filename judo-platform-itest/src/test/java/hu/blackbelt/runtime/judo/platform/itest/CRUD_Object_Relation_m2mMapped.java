@@ -17,7 +17,8 @@ import java.util.ArrayList;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
@@ -38,7 +39,6 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
         namespaceElements.add(entityB);
         final EntityType entityC = createEntityWithIntegerAttribute("Entity_C").build();
         namespaceElements.add(entityC);
-
 
         final OneWayRelationMember storedAssociationToEntityA = createStoredAssociationTo(entityA, 0, 1);
         final OneWayRelationMember storedAssociationToEntityB = createStoredAssociationTo(entityB, 1, 1);
@@ -61,9 +61,9 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
 
         final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase)
                 .withRelations(asList(
-                        createMappedAssociationTo(storedAssociationToEntityA),
-                        createMappedAssociationTo(storedAssociationToEntityB),
-                        createMappedAssociationTo(storedAssociationToEntityC)))
+                        createMappedAssociationTo(storedAssociationToEntityA, transferEntityA),
+                        createMappedAssociationTo(storedAssociationToEntityB, transferEntityB),
+                        createMappedAssociationTo(storedAssociationToEntityC, transferEntityC)))
                 .build();
         namespaceElements.add(transferEntityBase);
 
@@ -71,21 +71,17 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withAccesses(
-                        createRelationDefinedAccessTo(transferEntityBase, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(transferEntityA, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(transferEntityB, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(transferEntityC, CREATE, UPDATE, DELETE))
+                        createRelationDefinedAccessTo(transferEntityBase, CREATE, UPDATE),
+                        createRelationDefinedAccessTo(transferEntityA, CREATE),
+                        createRelationDefinedAccessTo(transferEntityB, CREATE),
+                        createRelationDefinedAccessTo(transferEntityC, CREATE))
                 .build();
         namespaceElements.add(actorType);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, transferEntityBase, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityA, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityC, CREATE, UPDATE, DELETE))
+                .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase, entityA, entityB, entityC))
                 .build();
         namespaceElements.add(accessPoint);
 
@@ -106,10 +102,10 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                 .build();
     }
 
-    private static OneWayRelationMember createMappedAssociationTo(final OneWayRelationMember binding) {
+    private static OneWayRelationMember createMappedAssociationTo(final OneWayRelationMember binding, final TransferObjectType target) {
         return OneWayRelationMemberBuilder.create()
                 .withName("transfer" + binding.getTarget().getName())
-                .withTarget(binding.getTarget())
+                .withTarget(target)
                 .withBinding(binding)
                 .withLower(binding.getLower())
                 .withUpper(binding.getUpper())

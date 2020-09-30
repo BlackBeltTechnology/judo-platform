@@ -105,13 +105,6 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
                 .withOperations(
                         createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityC, entityD, entityE, entityF))
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, transferEntityA, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityC, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityD, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityE, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityF, CREATE, UPDATE, DELETE))
                 .build();
         namespaceElements.add(accessPoint);
 

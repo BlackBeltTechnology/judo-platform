@@ -47,10 +47,6 @@ public class CRUD_Object implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(actorType)
-                .withAttributes()
-                .withRelations(
-                        createAccessTo(MODEL_NAME, entityA, CREATE, DELETE),
-                        createAccessTo(MODEL_NAME, transferEntityB, CREATE, DELETE))
                 .build();
         namespaceElements.add(accessPoint);
 

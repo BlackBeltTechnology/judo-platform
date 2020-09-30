@@ -70,9 +70,9 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
 
         final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase)
                 .withRelations(asList(
-                        createMappedAggregationTo(entityA, compositionToEntityA),
-                        createMappedAggregationTo(entityB, compositionToEntityB),
-                        createMappedAggregationTo(entityC, compositionToEntityC)))
+                        createMappedAggregationTo(compositionToEntityA, transferEntityA),
+                        createMappedAggregationTo(compositionToEntityB, transferEntityB),
+                        createMappedAggregationTo(compositionToEntityC, transferEntityC)))
                 .build();
         namespaceElements.add(transferEntityBase);
 
@@ -87,7 +87,6 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                 .withName(ACCESS_POINT)
                 .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase))
                 .withActorType(actorType)
-                .withRelations(createAccessTo(MODEL_NAME, transferEntityBase, CREATE, UPDATE))
                 .build();
         namespaceElements.add(accessPoint);
 
@@ -108,10 +107,9 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                 .build();
     }
 
-    private static OneWayRelationMember createMappedAggregationTo(
-            final EntityType target, final OneWayRelationMember binding) {
+    private static OneWayRelationMember createMappedAggregationTo(final OneWayRelationMember binding, final TransferObjectType target) {
         return OneWayRelationMemberBuilder.create()
-                .withName("transfer" + binding.getName())
+                .withName(toLowerFirst(target.getName()))
                 .withTarget(target)
                 .withBinding(binding)
                 .withLower(binding.getLower())

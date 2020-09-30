@@ -7,14 +7,16 @@ fi
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGEXP="[^-]+-esm\.model$"
 RETRY_INTERVAL=3
-ALLOWED_AVG_DEPLOY_TIME=90 # sec
+ALLOWED_AVG_DEPLOY_TIME=45 # sec
 
 if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
-    MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models -P unpack-northwind-esm-model"
+    MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models"
+    # MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models -P unpack-northwind-esm-model" TODO re-enable once it's working (package.json, too)
     MAVEN_EXECUTION_PARAMETERS="-P prepare-postman-itests -P run-all-postman-itests"
 else
     if [[ $1 == "northwind" ]]; then
         MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -P unpack-northwind-esm-model -D model-name=$1"
+        exit -1 # TODO re-enable once it's working (package.json, too)
     else
         MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
     fi

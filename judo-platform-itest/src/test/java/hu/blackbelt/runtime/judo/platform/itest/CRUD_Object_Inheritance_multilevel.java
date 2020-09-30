@@ -134,12 +134,6 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
                 .withOperations(createDeleteAllOperation(MODEL_NAME,
                         entityChild, entityE, entityParent, entityD, entityGrandParent))
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, entityGrandParent, CREATE),
-                        createAccessTo(MODEL_NAME, entityD, CREATE),
-                        createAccessTo(MODEL_NAME, entityParent, CREATE),
-                        createAccessTo(MODEL_NAME, entityE, CREATE),
-                        createAccessTo(MODEL_NAME, entityChild, CREATE, UPDATE))
                 .build();
         namespaceElements.add(accessPoint);
 

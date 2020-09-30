@@ -64,11 +64,6 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
                 .withName(ACCESS_POINT)
                 .withOperations(createDeleteAllOperation(MODEL_NAME, entityA, entityC, entityBase, entityB))
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, entityBase, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, entityA, CREATE),
-                        createAccessTo(MODEL_NAME, entityB, CREATE),
-                        createAccessTo(MODEL_NAME, entityC, CREATE))
                 .build();
         namespaceElements.add(accessPoint);
 

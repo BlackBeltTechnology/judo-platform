@@ -62,8 +62,8 @@ public class CRUD_Object_Relation_m2mMappedDerivedAggregation implements ITest {
 
         final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase)
                 .withRelations(asList(
-                        createMappedDerivedAggregationTo(derivedAssociationToEntityA),
-                        createMappedDerivedAggregationTo(derivedAssociationToEntityB)))
+                        createMappedDerivedAggregationTo(derivedAssociationToEntityA, transferEntityA),
+                        createMappedDerivedAggregationTo(derivedAssociationToEntityB, transferEntityB)))
                 .build();
         namespaceElements.add(transferEntityBase);
 
@@ -71,9 +71,9 @@ public class CRUD_Object_Relation_m2mMappedDerivedAggregation implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withAccesses(
-                        createRelationDefinedAccessTo(transferEntityBase, CREATE),
-                        createRelationDefinedAccessTo(transferEntityA, UPDATE),
-                        createRelationDefinedAccessTo(transferEntityB, UPDATE))
+                        createRelationDefinedAccessTo(transferEntityBase, CREATE, UPDATE),
+                        createRelationDefinedAccessTo(transferEntityA, CREATE, UPDATE),
+                        createRelationDefinedAccessTo(transferEntityB, CREATE, UPDATE))
                 .build();
         namespaceElements.add(actorType);
 
@@ -81,10 +81,6 @@ public class CRUD_Object_Relation_m2mMappedDerivedAggregation implements ITest {
                 .withName(ACCESS_POINT)
                 .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase, entityA, entityB))
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, transferEntityBase, CREATE),
-                        createAccessTo(MODEL_NAME, transferEntityA, UPDATE),
-                        createAccessTo(MODEL_NAME, transferEntityB, UPDATE))
                 .build();
         namespaceElements.add(accessPoint);
 
@@ -99,7 +95,6 @@ public class CRUD_Object_Relation_m2mMappedDerivedAggregation implements ITest {
                 .withTarget(target)
                 .withLower(0)
                 .withUpper(upper)
-                .withCreateable(true)
                 .withUpdateable(true)
                 .withDeleteable(true)
                 .withMemberType(DERIVED)
@@ -109,10 +104,10 @@ public class CRUD_Object_Relation_m2mMappedDerivedAggregation implements ITest {
                 .build();
     }
 
-    private static OneWayRelationMember createMappedDerivedAggregationTo(final OneWayRelationMember binding) {
+    private static OneWayRelationMember createMappedDerivedAggregationTo(final OneWayRelationMember binding, final TransferObjectType target) {
         return OneWayRelationMemberBuilder.create()
-                .withName("transfer" + binding.getName())
-                .withTarget(binding.getTarget())
+                .withName(toLowerFirst(target.getName()))
+                .withTarget(target)
                 .withBinding(binding)
                 .withLower(binding.getLower())
                 .withUpper(binding.getUpper())

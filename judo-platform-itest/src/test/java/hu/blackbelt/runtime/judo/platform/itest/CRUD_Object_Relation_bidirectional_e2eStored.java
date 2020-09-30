@@ -94,17 +94,6 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
                                 entityA, entityB, entityC, entityD, entityE, entityF,
                                 entityG, entityH, entityI))
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, entityA, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, entityB, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, entityC, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, entityD, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, entityE, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, entityF, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, entityG, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, entityH, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, entityI, CREATE, UPDATE, DELETE),
-                        createAccessTo(MODEL_NAME, entityJ, CREATE, UPDATE, DELETE))
                 .build();
         namespaceElements.add(accessPoint);
 

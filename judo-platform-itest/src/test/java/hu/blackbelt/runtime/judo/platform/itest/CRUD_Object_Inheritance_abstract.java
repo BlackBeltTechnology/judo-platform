@@ -104,10 +104,6 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
                 .withName(ACCESS_POINT)
                 .withOperations(createDeleteAllOperation(MODEL_NAME, entityC, entityB, entityA))
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, entityA),
-                        createAccessTo(MODEL_NAME, entityB, CREATE, UPDATE),
-                        createAccessTo(MODEL_NAME, entityC, CREATE))
                 .build();
         namespaceElements.add(accessPoint);
 

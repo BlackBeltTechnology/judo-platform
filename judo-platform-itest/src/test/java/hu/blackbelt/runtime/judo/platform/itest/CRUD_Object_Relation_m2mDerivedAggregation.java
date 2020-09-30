@@ -63,8 +63,8 @@ public class CRUD_Object_Relation_m2mDerivedAggregation implements ITest {
                 .withAnonymous(true)
                 .withAccesses(
                         createRelationDefinedAccessTo(transferEntityBase, CREATE),
-                        createRelationDefinedAccessTo(transferEntityA, UPDATE),
-                        createRelationDefinedAccessTo(transferEntityB, UPDATE))
+                        createRelationDefinedAccessTo(transferEntityA, CREATE, UPDATE),
+                        createRelationDefinedAccessTo(transferEntityB, CREATE, UPDATE))
                 .build();
         namespaceElements.add(actorType);
 
@@ -72,10 +72,6 @@ public class CRUD_Object_Relation_m2mDerivedAggregation implements ITest {
                 .withName(ACCESS_POINT)
                 .withOperations(createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityBase))
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, transferEntityBase, CREATE),
-                        createAccessTo(MODEL_NAME, transferEntityA, UPDATE),
-                        createAccessTo(MODEL_NAME, transferEntityB, UPDATE))
                 .build();
         namespaceElements.add(accessPoint);
 
@@ -89,7 +85,6 @@ public class CRUD_Object_Relation_m2mDerivedAggregation implements ITest {
                 .withTarget(target)
                 .withLower(0)
                 .withUpper(upper)
-                .withCreateable(true)
                 .withUpdateable(true)
                 .withDeleteable(true)
                 .withMemberType(DERIVED)

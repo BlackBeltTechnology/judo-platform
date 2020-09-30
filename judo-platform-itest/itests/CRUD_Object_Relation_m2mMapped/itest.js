@@ -2,8 +2,7 @@ var newman = require('newman');
 
 var exitCode = 0;
 
-// TODO access refactor
-// TODO refactor test based on refactored model
+// TODO test [1..1] relation
 // TODO: JNG-1525, JNG-1573
 //newman.run({
 //    collection: require('./CRUD_Object_Relation_m2mMapped.postman_collection.json'),

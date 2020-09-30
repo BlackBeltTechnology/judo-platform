@@ -28,6 +28,7 @@ public class CRUD_Object_Operations_collection implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Operations_collection")
     public void testCRUDObjectOperations() {
+        // TODO check JNG-1607
         final String MODEL_NAME = "CRUD_Object_Operations_collection";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
@@ -97,11 +98,6 @@ public class CRUD_Object_Operations_collection implements ITest {
                         createIncreaseParamNumber(transferEntityD, STATIC),
                         createReturnInput(transferEntityD, STATIC)))
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, entityA, CREATE),
-                        createAccessTo(MODEL_NAME, entityB, CREATE),
-                        createAccessTo(MODEL_NAME, transferEntityC, CREATE),
-                        createAccessTo(MODEL_NAME, transferEntityD, CREATE))
                 .build();
         namespaceElements.add(accessPoint);
 

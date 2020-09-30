@@ -62,8 +62,8 @@ public class CRUD_Object_Relation_m2mMappedDerivedAssociation implements ITest {
 
         final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase)
                 .withRelations(asList(
-                        createMappedDerivedAssociationTo(derivedAssociationToEntityA),
-                        createMappedDerivedAssociationTo(derivedAssociationToEntityB)))
+                        createMappedDerivedAssociationTo(derivedAssociationToEntityA, transferEntityA),
+                        createMappedDerivedAssociationTo(derivedAssociationToEntityB, transferEntityB)))
                 .build();
         namespaceElements.add(transferEntityBase);
 
@@ -71,9 +71,9 @@ public class CRUD_Object_Relation_m2mMappedDerivedAssociation implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withAccesses(
-                        createRelationDefinedAccessTo(transferEntityBase, CREATE),
-                        createRelationDefinedAccessTo(transferEntityA, UPDATE),
-                        createRelationDefinedAccessTo(transferEntityB, UPDATE))
+                        createRelationDefinedAccessTo(transferEntityBase, CREATE, UPDATE),
+                        createRelationDefinedAccessTo(transferEntityA, CREATE, UPDATE),
+                        createRelationDefinedAccessTo(transferEntityB, CREATE, UPDATE))
                 .build();
         namespaceElements.add(actorType);
 
@@ -81,10 +81,6 @@ public class CRUD_Object_Relation_m2mMappedDerivedAssociation implements ITest {
                 .withName(ACCESS_POINT)
                 .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase, entityA, entityB))
                 .withActorType(actorType)
-                .withRelations(
-                        createAccessTo(MODEL_NAME, transferEntityBase, CREATE),
-                        createAccessTo(MODEL_NAME, transferEntityA, UPDATE),
-                        createAccessTo(MODEL_NAME, transferEntityB, UPDATE))
                 .build();
         namespaceElements.add(accessPoint);
 
@@ -109,10 +105,10 @@ public class CRUD_Object_Relation_m2mMappedDerivedAssociation implements ITest {
                 .build();
     }
 
-    private static OneWayRelationMember createMappedDerivedAssociationTo(final OneWayRelationMember binding) {
+    private static OneWayRelationMember createMappedDerivedAssociationTo(final OneWayRelationMember binding, final TransferObjectType target) {
         return OneWayRelationMemberBuilder.create()
-                .withName("transfer" + binding.getName())
-                .withTarget(binding.getTarget())
+                .withName(toLowerFirst(target.getName()))
+                .withTarget(target)
                 .withBinding(binding)
                 .withLower(binding.getLower())
                 .withUpper(binding.getUpper())
