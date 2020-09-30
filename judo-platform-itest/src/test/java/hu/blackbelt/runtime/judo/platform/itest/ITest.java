@@ -8,7 +8,9 @@ import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.Parameter;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
+import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
@@ -18,6 +20,7 @@ import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.NumericTypeBuilder;
 import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
+import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import org.slf4j.Logger;
 
@@ -34,6 +37,8 @@ import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveA
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.INPUT;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.OUTPUT;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
@@ -198,6 +203,32 @@ public interface ITest {
     // RELATION CREATORS
     /////////////////////////////////////////
     // OPERATION CREATORS
+
+    @AllArgsConstructor
+    class IOParameter {
+        static String INPUT = "input";
+        static String OUTPUT = "output";
+
+        final Parameter input;
+        final Parameter output;
+    }
+
+    @NonNull // !!! special case -> input and output is the same
+    static IOParameter createIOParameter(TransferObjectType ioTarget, int lower, int upper) {
+        return new IOParameter(
+                ParameterBuilder.create()
+                        .withName(INPUT)
+                        .withTarget(ioTarget)
+                        .withLower(lower)
+                        .withUpper(upper)
+                        .build(),
+                ParameterBuilder.create()
+                        .withName(OUTPUT)
+                        .withTarget(ioTarget)
+                        .withLower(lower)
+                        .withUpper(upper)
+                        .build());
+    }
 
     @NonNull
     static Operation createDeleteAllOperation(final String MODEL_NAME, final EntityType... entities) {

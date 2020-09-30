@@ -6,8 +6,6 @@ import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
-import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
-import hu.blackbelt.judo.meta.esm.structure.Class;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
@@ -20,6 +18,7 @@ import java.util.ArrayList;
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -95,6 +94,7 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withAccesses(
                         createRelationDefinedAccessTo(entityA, CREATE),
                         createRelationDefinedAccessTo(entityB, CREATE),
+                        createRelationDefinedAccessTo(entityD, CREATE),
                         createRelationDefinedAccessTo(transferEntityC, CREATE),
                         createRelationDefinedAccessTo(transferEntityD, CREATE))
                 .build();
@@ -123,8 +123,7 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withStateful(false)
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
-                .withBody("var " + MODEL_NAME + "::" + bodyTarget.getName() + "[] e = " +
-                        MODEL_NAME + "::" + bodyTarget.getName() + "\n")
+                .withBody(format("var %1$s::%2$s[] e = %1$s::%2$s\n", MODEL_NAME, bodyTarget.getName()))
                 .build();
     }
 
@@ -142,79 +141,52 @@ public class CRUD_Object_Operations_single implements ITest {
     private static Operation createIncreaseParamNumber(
             final TransferObjectType io, final OperationType operationType) {
         final boolean isMapped = operationType.equals(MAPPED);
-        final Class ioTarget = isMapped ? io.getMapping().getTarget() : io;
+        final IOParameter ioParameter = createIOParameter(
+                isMapped ? (TransferObjectType) io.getMapping().getTarget() : io, 1, 1);
         return OperationBuilder.create()
                 .withName("increaseParamNumber")
                 .withBinding(isMapped ? "increaseParamNumber" : "")
                 .withStateful(true)
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
-                .withInput(ParameterBuilder.create()
-                        .withName("input")
-                        .withTarget(ioTarget)
-                        .withLower(1)
-                        .withUpper(1)
-                        .build())
+                .withInput(ioParameter.input)
                 .withBody("" +
                         "input.integerAttr = input.integerAttr + 1\n" +
                         "\n" +
                         "return input\n")
-                .withOutput(ParameterBuilder.create()
-                        .withName("output")
-                        .withTarget(ioTarget)
-                        .withLower(1)
-                        .withUpper(1)
-                        .build())
+                .withOutput(ioParameter.output)
                 .build();
     }
 
     private static Operation createReturnInput(final TransferObjectType io, final OperationType operationType) {
         final boolean isMapped = operationType.equals(MAPPED);
-        final Class ioTarget = isMapped ? io.getMapping().getTarget() : io;
+        final IOParameter ioParameter = createIOParameter(
+                isMapped ? (TransferObjectType) io.getMapping().getTarget() : io, 1, 1);
         return OperationBuilder.create()
                 .withName("returnInput")
                 .withBinding(isMapped ? "returnInput" : "")
                 .withStateful(false)
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
-                .withInput(ParameterBuilder.create()
-                        .withName("input")
-                        .withTarget(ioTarget)
-                        .withLower(1)
-                        .withUpper(1)
-                        .build())
+                .withInput(ioParameter.input)
                 .withBody("return input")
-                .withOutput(ParameterBuilder.create()
-                        .withName("output")
-                        .withTarget(ioTarget)
-                        .withLower(1)
-                        .withUpper(1)
-                        .build())
+                .withOutput(ioParameter.output)
                 .build();
     }
 
     private static Operation createReturnInputOptional(final TransferObjectType io, final OperationType operationType) {
         final boolean isMapped = operationType.equals(MAPPED);
-        final Class ioTarget = isMapped ? io.getMapping().getTarget() : io;
+        final IOParameter ioParameter = createIOParameter(
+                isMapped ? (TransferObjectType) io.getMapping().getTarget() : io, 0, 1);
         return OperationBuilder.create()
                 .withName("returnInputOptional")
                 .withBinding(isMapped ? "returnInputOptional" : "")
                 .withStateful(false)
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
-                .withInput(ParameterBuilder.create()
-                        .withName("input")
-                        .withTarget(ioTarget)
-                        .withLower(0)
-                        .withUpper(1)
-                        .build())
+                .withInput(ioParameter.input)
                 .withBody("return input")
-                .withOutput(ParameterBuilder.create()
-                        .withName("output")
-                        .withTarget(ioTarget)
-                        .withLower(0)
-                        .withUpper(1)
-                        .build())
+                .withOutput(ioParameter.output)
                 .build();
     }
 
