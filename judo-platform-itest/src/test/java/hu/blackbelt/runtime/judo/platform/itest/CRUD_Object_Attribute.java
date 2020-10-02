@@ -8,85 +8,57 @@ import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
+import hu.blackbelt.judo.meta.esm.type.EnumerationMember;
+import hu.blackbelt.judo.meta.esm.type.EnumerationType;
+import hu.blackbelt.judo.meta.esm.type.util.builder.EnumerationMemberBuilder;
+import hu.blackbelt.judo.meta.esm.type.util.builder.EnumerationTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
-import static java.util.Collections.singletonList;
 
 @Slf4j
 public class CRUD_Object_Attribute implements ITest {
+
+    private static final String TRANSFER_ATTRIBUTE_PREFIX = "transfer_";
+    private static final String ENUM_TYPE_NAME = "EnumType";
+    private static final String ENUM_ATTRIBUTE_NAME = "storedEnum";
+    private static final String DERIVED_ENUM_ATTRIBUTE_NAME = "derivedEnum";
+
+    private static final EnumerationType ENUM_TYPE = initEnumerationType();
 
     @Test
     @DisplayName("Test CRUD_Object_Attribute")
     public void testCRUDObjectAttribute() {
         final String MODEL_NAME = "CRUD_Object_Attribute";
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(STRING, ENUM_TYPE));
 
-        final EntityType entityA = createEntity("Entity_A")
-                .withAttributes(asList(
-                        DataMemberBuilder.create()
-                                .withName("storedAttribute")
-                                .withRequired(true)
-                                .withMemberType(STORED)
-                                .withDataType(STRING)
-                                .build(),
-                        DataMemberBuilder.create()
-                                .withName("derivedAttribute")
-                                .withMemberType(DERIVED)
-                                .withDataType(STRING)
-                                .withGetterExpression("self.storedAttribute")
-                                .build()))
+        final EntityType entityA = createEntityWithStringAttribute("Entity_A")
+                .withAttributes(
+                        createDerivedAttribute(),
+                        createEnumAttribute(),
+                        createDerivedEnumAttribute())
                 .build();
         namespaceElements.add(entityA);
 
-        final DataMember derivedAttribute = DataMemberBuilder.create()
-                .withName("derivedAttribute")
-                .withMemberType(DERIVED)
-                .withDataType(STRING)
-                .withGetterExpression("self.storedAttribute")
-                .build();
-
-        final DataMember storedAttribute = DataMemberBuilder.create()
-                .withName("storedAttribute")
-                .withRequired(true)
-                .withMemberType(STORED)
-                .withDataType(STRING)
-                .build();
-
-        final EntityType entityB = createEntity("Entity_B")
-                .withAttributes(asList(derivedAttribute, storedAttribute))
+        final EntityType entityB = createEntityWithStringAttribute("Entity_B")
+                .withAttributes(
+                        createDerivedAttribute(),
+                        createEnumAttribute(),
+                        createDerivedEnumAttribute())
                 .build();
         namespaceElements.add(entityB);
 
-        final TransferObjectType transferEntityB = createMappedTransferObject(entityB)
-                .withAttributes(asList(
-                        DataMemberBuilder.create()
-                                .withName("mapped_" + derivedAttribute.getName())
-                                .withBinding(derivedAttribute)
-                                .withMemberType(MAPPED)
-                                .withDataType(STRING)
-                                .build(),
-                        DataMemberBuilder.create()
-                                .withName("mapped_" + storedAttribute.getName())
-                                .withBinding(storedAttribute)
-                                .withRequired(true)
-                                .withMemberType(MAPPED)
-                                .withDataType(STRING)
-                                .build(),
-                        DataMemberBuilder.create()
-                                .withName("derivedAttribute")
-                                .withMemberType(DERIVED)
-                                .withDataType(STRING)
-                                .withGetterExpression("self." + storedAttribute.getName())
-                                .build()))
+        final TransferObjectType transferEntityB = createMappedTransferObjectWithMappedAttributes(entityB)
+                .withAttributes(createDerivedAttribute(true), createDerivedEnumAttribute(true))
                 .build();
         namespaceElements.add(transferEntityB);
 
@@ -102,9 +74,60 @@ public class CRUD_Object_Attribute implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(actorType)
+                .withOperations(createDeleteAllOperation(MODEL_NAME, entityA, entityB))
                 .build();
         namespaceElements.add(accessPoint);
 
         build(MODEL_NAME, namespaceElements, log);
     }
+
+    private static EnumerationType initEnumerationType() {
+        return EnumerationTypeBuilder.create()
+                .withName(ENUM_TYPE_NAME)
+                .withMembers(createEnumerationMember(1), createEnumerationMember(2))
+                .build();
+    }
+
+    private static DataMember createDerivedAttribute() {
+        return createDerivedAttribute(false);
+    }
+
+    private static DataMember createDerivedAttribute(boolean isTransfer) {
+        return DataMemberBuilder.create()
+                .withName((isTransfer ? TRANSFER_ATTRIBUTE_PREFIX : "") + "derivedAttribute")
+                .withMemberType(DERIVED)
+                .withDataType(STRING)
+                .withGetterExpression("self." + STRING_ATTRIBUTE_NAME)
+                .build();
+    }
+
+    private static EnumerationMember createEnumerationMember(int ordinal) {
+        return EnumerationMemberBuilder.create()
+                .withName("ENUM_" + ordinal)
+                .withOrdinal(ordinal)
+                .build();
+    }
+
+    private static DataMember createEnumAttribute() {
+        return DataMemberBuilder.create()
+                .withName(ENUM_ATTRIBUTE_NAME)
+                .withRequired(true)
+                .withMemberType(STORED)
+                .withDataType(ENUM_TYPE)
+                .build();
+    }
+
+    private static DataMember createDerivedEnumAttribute() {
+        return createDerivedEnumAttribute(false);
+    }
+
+    private static DataMember createDerivedEnumAttribute(boolean isTransfer) {
+        return DataMemberBuilder.create()
+                .withName((isTransfer ? TRANSFER_ATTRIBUTE_PREFIX : "") + DERIVED_ENUM_ATTRIBUTE_NAME)
+                .withMemberType(DERIVED)
+                .withDataType(ENUM_TYPE)
+                .withGetterExpression("self." + ENUM_ATTRIBUTE_NAME)
+                .build();
+    }
+
 }

@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "279e014a-1a79-4aa5-918f-86f958f8d36a",
+		"_postman_id": "79209324-d0ce-4628-923d-48e3b884bbb3",
 		"name": "CRUD_Object_Attribute",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -11,7 +11,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "ff4aee37-e0b4-45b2-bf38-9e2d675f2f67",
+						"id": "dbdc43f1-adc8-40e5-a612-b2c775dcc020",
 						"exec": [
 							"pm.test(\"Status code is 500\", function () {",
 							"    pm.response.to.have.status(500);",
@@ -24,7 +24,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "978bf5f1-2edb-4cc5-b81f-bfe5085a8bba",
+						"id": "d930fdb7-ef33-4431-aedc-3025ccb90ab4",
 						"exec": [
 							""
 						],
@@ -63,12 +63,69 @@
 			"response": []
 		},
 		{
+			"name": "Create Entity_A with wrong enum",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "2395dad5-234d-4a9e-b663-81e5bb1e1118",
+						"exec": [
+							"pm.test(\"Status code is 500\", function () {",
+							"    pm.response.to.have.status(500);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "2d6d9d81-22d5-468b-8af3-3679655aa984",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"apple\",\n    \"storedEnum\": \"anum_alma\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToEntity_A/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToEntity_A",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Create Entity_A",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
-						"id": "c45adb2b-8ec7-40ad-a235-70225f6c1ab4",
+						"id": "045d872f-0045-4dd9-9db5-9b5e54cba829",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -84,9 +141,10 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "25e3345b-1bac-45c2-b216-61e4a5e86678",
+						"id": "d75c98c5-19c7-421d-abe2-ae8468b7c692",
 						"exec": [
-							"pm.collectionVariables.set(\"testAttribute\", \"apple\");"
+							"pm.collectionVariables.set(\"testAttribute\", \"apple\");",
+							"pm.collectionVariables.set(\"testAttribute1_enum\", \"ENUM_1\");"
 						],
 						"type": "text/javascript"
 					}
@@ -97,7 +155,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"storedAttribute\": \"{{testAttribute}}\"\n}\n",
+					"raw": "{\n    \"stringAttr\": \"{{testAttribute}}\",\n    \"storedEnum\": \"{{testAttribute1_enum}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -128,7 +186,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "982dee95-6a27-46cf-a4f8-6cefc516e6dd",
+						"id": "a3550bea-8f66-40f7-a4f7-e3b0664ba7f9",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -145,12 +203,20 @@
 							"    pm.collectionVariables.set(\"entity_a_signed\", jsonData[0].__signedIdentifier);",
 							"});",
 							"",
-							"pm.test(\"Test entity_A's storedAttribute are valid\", function () {",
-							"    pm.expect(jsonData[0].storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+							"pm.test(\"Test entity_A's stringAttr is valid\", function () {",
+							"    pm.expect(jsonData[0].stringAttr).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
 							"});",
 							"",
-							"pm.test(\"Test entity_A's derivedAttribute are valid\", function () {",
+							"pm.test(\"Test entity_A's derivedAttribute is valid\", function () {",
 							"    pm.expect(jsonData[0].derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test entity_A's storedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].storedEnum).to.equal(pm.collectionVariables.get(\"testAttribute1_enum\"));",
+							"});",
+							"",
+							"pm.test(\"Test entity_A's derivedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].derivedEnum).to.equal(pm.collectionVariables.get(\"testAttribute1_enum\"));",
 							"});",
 							""
 						],
@@ -191,7 +257,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "f3599b8f-efaf-482c-b1bd-9717472037a3",
+						"id": "39445afe-3f5c-42c5-94ed-6125cdc325bf",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -204,9 +270,10 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "4fe8f635-bb02-46e0-af18-63a6d8c724ba",
+						"id": "7845b17e-5577-458b-9f8e-234bd37d8974",
 						"exec": [
-							"pm.collectionVariables.set(\"testAttribute1\", \"pear\");"
+							"pm.collectionVariables.set(\"testAttribute1\", \"pear\");",
+							"pm.collectionVariables.set(\"testAttribute2_enum\", \"ENUM_2\");"
 						],
 						"type": "text/javascript"
 					}
@@ -223,7 +290,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__signedIdentifier\": \"{{entity_a_signed}}\",\n    \"storedAttribute\" : \"{{testAttribute1}}\"\n}\n",
+					"raw": "{\n    \"stringAttr\" : \"{{testAttribute1}}\",\n    \"storedEnum\": \"{{testAttribute2_enum}}\"\n}\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -254,7 +321,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "1c57938f-6c29-47d4-9a08-e186e25ed91b",
+						"id": "f32bdc72-4b30-4a3d-a98f-ecc6b6890082",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -271,12 +338,20 @@
 							"    pm.collectionVariables.set(\"entity_a_signed\", jsonData[0].__signedIdentifier);",
 							"});",
 							"",
-							"pm.test(\"Test entity_A's storedAttribute is updated\", function () {",
-							"    pm.expect(jsonData[0].storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
+							"pm.test(\"Test entity_A's stringAttr is updated\", function () {",
+							"    pm.expect(jsonData[0].stringAttr).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
 							"});",
 							"",
 							"pm.test(\"Test entity_A's derivedAttribute is valid\", function () {",
-							"    pm.expect(jsonData[0].derivedAttribute).to.equal(jsonData[0].storedAttribute);",
+							"    pm.expect(jsonData[0].derivedAttribute).to.equal(jsonData[0].stringAttr);",
+							"});",
+							"",
+							"pm.test(\"Test entity_A's storedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].storedEnum).to.equal(pm.collectionVariables.get(\"testAttribute2_enum\"));",
+							"});",
+							"",
+							"pm.test(\"Test entity_A's derivedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].derivedEnum).to.equal(pm.collectionVariables.get(\"testAttribute2_enum\"));",
 							"});",
 							""
 						],
@@ -317,7 +392,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "ddc96cab-54e4-4c68-bbb6-8b34e102140d",
+						"id": "4bcfd91c-e084-4886-8251-8c8e02ebe2e5",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -330,7 +405,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "edbfdb41-3071-4e5d-9d62-194b95f36ce6",
+						"id": "e200ba99-fc81-418d-a92c-38488528e441",
 						"exec": [
 							""
 						],
@@ -385,7 +460,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "85192bd2-3a3d-43ab-8167-bfb35a14e8b3",
+						"id": "6c38e88e-e0d8-484a-ad9f-d633afeb8993",
 						"exec": [
 							"pm.test(\"Status code is 500\", function () {",
 							"    pm.response.to.have.status(500);",
@@ -398,7 +473,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "f5b0e463-e015-4f5c-b81f-8d4c70c4daaa",
+						"id": "30b533ae-52f6-456c-a473-c414187209c3",
 						"exec": [
 							""
 						],
@@ -437,12 +512,69 @@
 			"response": []
 		},
 		{
+			"name": "Create TransferEntity_B with wrong enum",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "5ad02866-c2e2-42b3-bec4-abb3b49f438e",
+						"exec": [
+							"pm.test(\"Status code is 500\", function () {",
+							"    pm.response.to.have.status(500);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "696a2140-85a7-42c2-83a7-dda824ef60db",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"apple\",\n    \"storedEnum\": \"enum_apple\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToTransferEntity_B/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToTransferEntity_B",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Create TransferEntity_B",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
-						"id": "b1eb8d9c-3f75-4892-a4ad-b0df7f409b39",
+						"id": "cbd6f520-45e9-4fa8-b3d0-45edf2dcb438",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -458,7 +590,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "d37684e0-5787-4ede-b3c3-e0f81ebdde2e",
+						"id": "70c77faf-778e-4d65-8723-e2a2da6ff1f3",
 						"exec": [
 							""
 						],
@@ -471,7 +603,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"mapped_storedAttribute\": \"{{testAttribute}}\"\n}\n",
+					"raw": "{\n    \"stringAttr\": \"{{testAttribute}}\",\n    \"storedEnum\": \"{{testAttribute1_enum}}\"\n}\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -502,7 +634,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "a84841fe-c201-4be0-8240-b4f56f401245",
+						"id": "d1c0f5c8-37fc-4993-bee2-02b79035da23",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -519,16 +651,28 @@
 							"    pm.collectionVariables.set(\"transferentity_b_signed\", jsonData[0].__signedIdentifier);",
 							"});",
 							"",
-							"pm.test(\"Test TransferEntity_B's mapped_storedAttribute is valid\", function () {",
-							"    pm.expect(jsonData[0].mapped_storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
-							"});",
-							"",
-							"pm.test(\"Test TransferEntity_B's mapped_derivedAttribute is valid\", function () {",
-							"    pm.expect(jsonData[0].mapped_derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+							"pm.test(\"Test TransferEntity_B's stringAttr is valid\", function () {",
+							"    pm.expect(jsonData[0].stringAttr).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
 							"});",
 							"",
 							"pm.test(\"Test TransferEntity_B's derivedAttribute is valid\", function () {",
 							"    pm.expect(jsonData[0].derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's transfer_derivedAttribute is valid\", function () {",
+							"    pm.expect(jsonData[0].transfer_derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's storedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].storedEnum).to.equal(pm.collectionVariables.get(\"testAttribute1_enum\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's derivedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].derivedEnum).to.equal(pm.collectionVariables.get(\"testAttribute1_enum\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's transfer_derivedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].transfer_derivedEnum).to.equal(pm.collectionVariables.get(\"testAttribute1_enum\"));",
 							"});",
 							""
 						],
@@ -569,7 +713,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "5c9c406a-8ec1-46bf-aacd-232599628b56",
+						"id": "4d4581b2-9f11-4593-a4fa-58f1f652ac4e",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -582,7 +726,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "6cfc3077-65b7-4c5f-914a-7f0587bde0b5",
+						"id": "e8063532-e997-4b09-92c5-035489f2d3ae",
 						"exec": [
 							""
 						],
@@ -601,7 +745,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_b_signed}}\",\n    \"mapped_storedAttribute\" : \"{{testAttribute1}}\"\n}\n",
+					"raw": "{\n    \"stringAttr\" : \"{{testAttribute1}}\",\n    \"storedEnum\": \"{{testAttribute2_enum}}\"\n}\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -631,7 +775,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c2ff1c5b-aafc-44a5-a63f-daea14cfbc8a",
+						"id": "66eb06a0-24da-4aa0-ba0d-bdc23bfbd461",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -648,16 +792,28 @@
 							"    pm.collectionVariables.set(\"transferentity_b_signed\", jsonData[0].__signedIdentifier);",
 							"});",
 							"",
-							"pm.test(\"Test TransferEntity_B's mapped_storedAttribute is valid\", function () {",
-							"    pm.expect(jsonData[0].mapped_storedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
-							"});",
-							"",
-							"pm.test(\"Test TransferEntity_B's mapped_derivedAttribute is valid\", function () {",
-							"    pm.expect(jsonData[0].mapped_derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
+							"pm.test(\"Test TransferEntity_B's stringAttr is valid\", function () {",
+							"    pm.expect(jsonData[0].stringAttr).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
 							"});",
 							"",
 							"pm.test(\"Test TransferEntity_B's derivedAttribute is valid\", function () {",
 							"    pm.expect(jsonData[0].derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's transfer_derivedAttribute is valid\", function () {",
+							"    pm.expect(jsonData[0].transfer_derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's storedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].storedEnum).to.equal(pm.collectionVariables.get(\"testAttribute2_enum\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's derivedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].derivedEnum).to.equal(pm.collectionVariables.get(\"testAttribute2_enum\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's transfer_derivedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].transfer_derivedEnum).to.equal(pm.collectionVariables.get(\"testAttribute2_enum\"));",
 							"});",
 							""
 						],
@@ -698,7 +854,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "967b0efb-1cad-40cf-a7c6-5395d80f8640",
+						"id": "6354c601-ff6a-4e35-bee0-28e035861875",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -711,7 +867,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "ea69e216-fab5-4594-933d-08d12da64f14",
+						"id": "8ee71045-2434-4a08-8921-8303d85f2319",
 						"exec": [
 							""
 						],
@@ -762,118 +918,138 @@
 	],
 	"variable": [
 		{
-			"id": "1150b272-2b14-4252-84bb-bc942c415c59",
+			"id": "26bdb817-4be8-4754-ae1b-2e5a73952bb2",
 			"key": "entity_a",
 			"value": ""
 		},
 		{
-			"id": "a277e525-584f-4014-80fb-f2e65c47668b",
+			"id": "c09657db-64cc-4a15-8f44-9f19c5c223f4",
 			"key": "entity_a",
 			"value": ""
 		},
 		{
-			"id": "522177a2-7873-42f5-9f1b-d084a457c5d3",
+			"id": "2d6a1f80-ee0c-4048-b3b0-a4246b4325b4",
 			"key": "transferentity_b",
 			"value": ""
 		},
 		{
-			"id": "e2c51c77-2976-47f9-b5d7-7f39306fc330",
+			"id": "9f020136-e5d1-45fc-98a1-cf5eca9dce09",
 			"key": "transferentity_b",
 			"value": ""
 		},
 		{
-			"id": "bb8db328-44b8-4f15-8f9d-f918f35c0639",
+			"id": "3b3df19a-c7bb-459f-818f-6f1ab35708d5",
 			"key": "testAttribute",
 			"value": ""
 		},
 		{
-			"id": "e5489cbd-2e4f-4509-b910-2912037b2ff6",
+			"id": "fc423a9e-7544-48c5-b425-581f7ae6fd3c",
 			"key": "testAttribute1",
 			"value": ""
 		},
 		{
-			"id": "2407bbe9-f311-4066-9c1e-4aa2aaf0c0bd",
+			"id": "57fd61ab-67cc-4600-b25a-9220df3304b0",
 			"key": "entity2",
 			"value": ""
 		},
 		{
-			"id": "67350b18-cfce-4a6f-9c56-e9a4c7eb6e7f",
+			"id": "4f5bf448-d25a-4416-844d-c56fbab292d2",
 			"key": "testAttribute3",
 			"value": ""
 		},
 		{
-			"id": "5bf17090-e6bf-4672-b97f-400ddc121927",
+			"id": "d0bee28b-139c-43e7-ae25-628defeac433",
 			"key": "transferentity1_1",
 			"value": ""
 		},
 		{
-			"id": "dcdc0dc0-28ad-483e-a17d-e98a97710ed4",
+			"id": "dec5fe91-75aa-49e0-a4d0-5e1b1bb48df4",
 			"key": "transferentity1_2",
 			"value": ""
 		},
 		{
-			"id": "a14ecd4b-7251-44ea-aa0d-37a805d8ae33",
+			"id": "b1c0d290-4a3f-4e7c-9eab-38c4fc8cea23",
 			"key": "testAttribute2",
 			"value": ""
 		},
 		{
-			"id": "b168c2a5-fb1e-401d-a0cd-38c95b6a6401",
+			"id": "cf63403b-f6b1-4b85-9de0-897488c51ad0",
 			"key": "entity2_1",
 			"value": ""
 		},
 		{
-			"id": "0258fe04-d17a-4bd1-a096-c0e287fa6699",
+			"id": "6125aaf9-4e5b-4454-8b71-bb9e882640aa",
 			"key": "entity2_2",
 			"value": ""
 		},
 		{
-			"id": "479cb0be-4115-4c2b-adbe-7ec4c37d1296",
+			"id": "84ead790-0bf9-4b48-aa13-fbea5a0a491a",
 			"key": "entity_1",
 			"value": ""
 		},
 		{
-			"id": "3c4f42e8-1cb0-4f8a-9509-edd4b2272e07",
+			"id": "7d03bfd4-363a-49e1-ab67-ae69e4d069e2",
 			"key": "entity_2",
 			"value": ""
 		},
 		{
-			"id": "262beddd-2352-4761-8274-44efd8c8836e",
+			"id": "6e763b56-f161-4eea-94e4-63e484c399dd",
 			"key": "transferentity_1",
 			"value": ""
 		},
 		{
-			"id": "e615f04d-307c-4ca1-92d9-a6418da52267",
+			"id": "0728a06f-4826-4825-8d8a-8464d87a8a9b",
 			"key": "transferentity_2",
 			"value": ""
 		},
 		{
-			"id": "9c0533b0-e0c3-4072-9ff7-6f02e1854b0f",
+			"id": "a8527c0f-5296-4154-b3df-853628f713f6",
 			"key": "testAttribute0",
 			"value": ""
 		},
 		{
-			"id": "0bf2c726-5ebe-4ee4-9e16-71b4b402f807",
+			"id": "45c62589-d721-4641-b99c-d8843fa8ce25",
 			"key": "entity1_1",
 			"value": ""
 		},
 		{
-			"id": "ab2c1044-1b78-41e9-9672-34efc36b945f",
+			"id": "ed41d1a9-5cc7-400f-b87c-756a519818a7",
 			"key": "entity1_2",
 			"value": ""
 		},
 		{
-			"id": "1865a15f-3ae9-4ade-af64-dcfa5498dfd4",
+			"id": "b548287b-1590-4ffe-be2f-e54ce000414a",
 			"key": "transferentity2_1",
 			"value": ""
 		},
 		{
-			"id": "6194236a-e3d8-4e71-a5a4-03ce960f616f",
+			"id": "2a6f3260-fc2f-4096-8d9d-f4dcc6aced39",
 			"key": "transferentity2_2",
 			"value": ""
 		},
 		{
-			"id": "4b27504e-4675-457e-90df-b9dfaf2927e6",
+			"id": "899d084c-36ad-4e86-87a3-b3a3612831d2",
 			"key": "transferentity2_3",
+			"value": ""
+		},
+		{
+			"id": "4d410ef3-f80c-4284-af39-00aeb58ec842",
+			"key": "testAttribute1_enum",
+			"value": ""
+		},
+		{
+			"id": "6d2ee91a-9326-4dac-ad2a-8d40a9a505f6",
+			"key": "entity_a_signed",
+			"value": ""
+		},
+		{
+			"id": "619523c2-5272-4c7b-b410-d5c37a2b0d42",
+			"key": "testAttribute2_enum",
+			"value": ""
+		},
+		{
+			"id": "8a02c3b9-f4fd-409f-a6a2-28f63764e1af",
+			"key": "transferentity_b_signed",
 			"value": ""
 		}
 	],

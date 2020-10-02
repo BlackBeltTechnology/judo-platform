@@ -39,7 +39,6 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.INPUT;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.OUTPUT;
-import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toList;
@@ -47,24 +46,24 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
-    // IN PROGRESS TODO access refactor
     // TODO test validate operations
-    // TODO remove "{}" bodies from postman collections (where possible)
-    // TODO test enums as attributes, too
     // TODO test transferred data on derived aggregations (on query)
     // TODO test target defined relations, too
     // TODO test mapping filter
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
-    // T O D O ignore mixin itest
-    // T O D O consider refactoring search algorithm (getIndex) used to locate entities in jsonData
-    //      -> get entity variable name as parameter instead of id
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
     String MODEL_DESTINATION = "target/test-classes";
+    String STRING_TYPE_NAME = "String";
+    String INTEGER_TYPE_NAME = "Integer";
+    String STRING_ATTRIBUTE_NAME = "stringAttr";
+    String INTEGER_ATTRIBUTE_NAME = "integerAttr";
+    String ACCESS_PREFIX = "accessTo";
+    String DELETE_ALL_OPERATION_NAME = "deleteAll";
 
-    StringType STRING = StringTypeBuilder.create().withName("String").withMaxLength(255).build();
-    NumericType INTEGER = NumericTypeBuilder.create().withName("Integer").withPrecision(10).withScale(0).build();
+    StringType STRING = StringTypeBuilder.create().withName(STRING_TYPE_NAME).withMaxLength(255).build();
+    NumericType INTEGER = NumericTypeBuilder.create().withName(INTEGER_TYPE_NAME).withPrecision(10).withScale(0).build();
 
     @NonNull
     static void build(final String modelName, final ArrayList<NamespaceElement> namespaceElements, final Logger log) {
@@ -122,7 +121,7 @@ public interface ITest {
     static EntityTypeBuilder createEntityWithStringAttribute(final String name, final EntityType... parents) {
         return createEntity(name, parents)
                 .withAttributes(DataMemberBuilder.create()
-                        .withName("stringAttr")
+                        .withName(STRING_ATTRIBUTE_NAME)
                         .withRequired(true)
                         .withMemberType(STORED)
                         .withDataType(STRING)
@@ -133,7 +132,7 @@ public interface ITest {
     static EntityTypeBuilder createEntityWithIntegerAttribute(final String name, final EntityType... parents) {
         return createEntity(name, parents)
                 .withAttributes(DataMemberBuilder.create()
-                        .withName("integerAttr")
+                        .withName(INTEGER_ATTRIBUTE_NAME)
                         .withRequired(true)
                         .withMemberType(STORED)
                         .withDataType(INTEGER)
@@ -178,7 +177,7 @@ public interface ITest {
     @NonNull
     static Access createRelationDefinedAccessTo(final TransferObjectType target, final Crud... crud) {
         return AccessBuilder.create()
-                .withName("accessTo" + target.getName())
+                .withName(ACCESS_PREFIX + target.getName())
                 .withTarget(target)
                 .withLower(0)
                 .withUpper(-1)
@@ -192,7 +191,7 @@ public interface ITest {
     @NonNull
     static Access createTargetDefinedAccessTo(final TransferObjectType target) {
         return AccessBuilder.create()
-                .withName("accessTo" + target.getName())
+                .withName(ACCESS_PREFIX + target.getName())
                 .withTarget(target)
                 .withLower(0)
                 .withUpper(-1)
@@ -232,13 +231,13 @@ public interface ITest {
 
     @NonNull
     static Operation createDeleteAllOperation(final String MODEL_NAME, final EntityType... entities) {
-        if(entities.length == 0) throw new RuntimeException("\"deleteAll\" operation's body cannot be empty");
+        assert !asList(entities).isEmpty() : DELETE_ALL_OPERATION_NAME + " operation's body cannot be empty";
 
         final StringBuilder operationBodyBuilder = new StringBuilder();
-        stream(entities).forEach(e -> operationBodyBuilder.append(format("delete %s::%s\n", MODEL_NAME, e.getName())));
+        stream(entities).forEach(e -> operationBodyBuilder.append("delete " + MODEL_NAME + "::" + e.getName() + "\n"));
 
         return OperationBuilder.create()
-                .withName("deleteAll")
+                .withName(DELETE_ALL_OPERATION_NAME)
                 .withBinding("")
                 .withOperationType(STATIC)
                 .withStateful(true)
