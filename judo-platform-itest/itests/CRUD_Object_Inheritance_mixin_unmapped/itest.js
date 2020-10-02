@@ -2,7 +2,7 @@ var newman = require('newman');
 
 var exitCode = 0;
 
-// TODO access refactor
+// TODO refactor itest -> operation for derived association from mixin parent does not exist anymore
 //newman.run({
 //    collection: require('./CRUD_Object_Inheritance_mixin_unmapped.postman_collection.json'),
 //    reporters: ['html', 'cli', 'json'],

@@ -38,7 +38,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/AccessPoint/accessToTransferEntity_B/create",
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/Actor/accessToTransferEntity_B/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -47,16 +47,16 @@
 					"path": [
 						"api",
 						"CRUD_Object_Inheritance_mixin_mapped",
-						"AccessPoint",
+						"Actor",
 						"accessToTransferEntity_B",
-						"create"
+						"~create"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "Get TransferEntity_Bs",
+			"name": "List TransferEntity_Bs",
 			"event": [
 				{
 					"listen": "test",
@@ -89,18 +89,15 @@
 			],
 			"request": {
 				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
 					}
-				},
+				],
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/AccessPoint/accessToTransferEntity_B/get",
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/Actor/accessToTransferEntity_B/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -109,16 +106,16 @@
 					"path": [
 						"api",
 						"CRUD_Object_Inheritance_mixin_mapped",
-						"AccessPoint",
+						"Actor",
 						"accessToTransferEntity_B",
-						"get"
+						"~list"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "Get entity_C relation content",
+			"name": "List entity_C relation content",
 			"event": [
 				{
 					"listen": "test",
@@ -145,19 +142,15 @@
 						"key": "__signedIdentifier",
 						"type": "text",
 						"value": "{{transferentity_b_signed}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": "{}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferObject_A/entity_C/get",
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferEntity_B/entity_C/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -166,16 +159,16 @@
 					"path": [
 						"api",
 						"CRUD_Object_Inheritance_mixin_mapped",
-						"TransferObject_A",
+						"TransferEntity_B",
 						"entity_C",
-						"get"
+						"~list"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "Create Entity_C_1 through entity_C relation",
+			"name": "Create Entity_C_1",
 			"event": [
 				{
 					"listen": "test",
@@ -224,7 +217,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferObject_A/entity_C/create",
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/Actor/accessToEntity_C/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -233,16 +226,16 @@
 					"path": [
 						"api",
 						"CRUD_Object_Inheritance_mixin_mapped",
-						"TransferObject_A",
-						"entity_C",
-						"create"
+						"Actor",
+						"accessToEntity_C",
+						"~create"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "Create Entity_C_2 through entity_C relation",
+			"name": "Create Entity_C_2",
 			"event": [
 				{
 					"listen": "test",
@@ -291,7 +284,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferObject_A/entity_C/create",
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/Actor/accessToEntity_C/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -300,16 +293,16 @@
 					"path": [
 						"api",
 						"CRUD_Object_Inheritance_mixin_mapped",
-						"TransferObject_A",
-						"entity_C",
-						"create"
+						"Actor",
+						"accessToEntity_C",
+						"~create"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "Get entity_C relation content",
+			"name": "List entity_C relation content",
 			"event": [
 				{
 					"listen": "test",
@@ -326,10 +319,10 @@
 							"// returns -1 if objectID not exists",
 							"function getIndex(objectID) {",
 							"    var i = 0;",
-							"    while(i < expectedLength && jsonData[i].__identifier != objectID) {",
+							"    while(i < jsonData.length && jsonData[i].__identifier != objectID) {",
 							"        i++;",
 							"    }",
-							"    return i < expectedLength ? i : -1;",
+							"    return i < jsonData.length ? i : -1;",
 							"};",
 							"",
 							"pm.test(\"Relation contains valid number of items\", function () {",
@@ -369,19 +362,15 @@
 						"key": "__signedIdentifier",
 						"value": "{{transferentity_b_signed}}",
 						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": "{}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferObject_A/entity_C/get",
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferEntity_B/entity_C/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -390,9 +379,9 @@
 					"path": [
 						"api",
 						"CRUD_Object_Inheritance_mixin_mapped",
-						"TransferObject_A",
+						"TransferEntity_B",
 						"entity_C",
-						"get"
+						"~list"
 					]
 				}
 			},
@@ -431,13 +420,13 @@
 				"header": [
 					{
 						"key": "__signedIdentifier",
-						"value": "{{transferentity_b_signed}}",
+						"value": "{{entity_c_1_signed}}",
 						"type": "text"
 					}
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"__signedIdentifier\": \"{{entity_c_1_signed}}\",\n    \"integerAttr\": {{testAttribute3}}\n}",
+					"raw": "{\n    \"integerAttr\": {{testAttribute3}}\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -445,7 +434,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferObject_A/entity_C/update",
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/_default_transferobjecttypes/Entity_C/~update",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -454,16 +443,16 @@
 					"path": [
 						"api",
 						"CRUD_Object_Inheritance_mixin_mapped",
-						"TransferObject_A",
-						"entity_C",
-						"update"
+						"_default_transferobjecttypes",
+						"Entity_C",
+						"~update"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "Get entity_C relation content",
+			"name": "List entity_C relation content",
 			"event": [
 				{
 					"listen": "test",
@@ -501,19 +490,15 @@
 						"key": "__signedIdentifier",
 						"type": "text",
 						"value": "{{transferentity_b_signed}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": "{}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferObject_A/entity_C/get",
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferEntity_B/entity_C/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -522,9 +507,9 @@
 					"path": [
 						"api",
 						"CRUD_Object_Inheritance_mixin_mapped",
-						"TransferObject_A",
+						"TransferEntity_B",
 						"entity_C",
-						"get"
+						"~list"
 					]
 				}
 			},
@@ -560,10 +545,16 @@
 			],
 			"request": {
 				"method": "POST",
-				"header": [],
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{entity_c_1_signed}}",
+						"type": "text"
+					}
+				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"integerAttr\": {{testAttribute4}},\n    \"__signedIdentifier\": \"{{entity_c_1_signed}}\"\n}",
+					"raw": "{\n    \"integerAttr\": {{testAttribute4}}\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -571,7 +562,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/AccessPoint/accessToEntity_C/update",
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/_default_transferobjecttypes/Entity_C/~update",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -580,16 +571,16 @@
 					"path": [
 						"api",
 						"CRUD_Object_Inheritance_mixin_mapped",
-						"AccessPoint",
-						"accessToEntity_C",
-						"update"
+						"_default_transferobjecttypes",
+						"Entity_C",
+						"~update"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "Get entity_C relation content",
+			"name": "List entity_C relation content",
 			"event": [
 				{
 					"listen": "test",
@@ -606,10 +597,10 @@
 							"// returns -1 if objectID not exists",
 							"function getIndex(objectID) {",
 							"    var i = 0;",
-							"    while(i < expectedLength && jsonData[i].__identifier != objectID) {",
+							"    while(i < jsonData.length && jsonData[i].__identifier != objectID) {",
 							"        i++;",
 							"    }",
-							"    return i < expectedLength ? i : -1;",
+							"    return i < jsonData.length ? i : -1;",
 							"};",
 							"",
 							"pm.test(\"Relation contains valid number of items\", function () {",
@@ -649,19 +640,15 @@
 						"key": "__signedIdentifier",
 						"type": "text",
 						"value": "{{transferentity_b_signed}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": "{}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferObject_A/entity_C/get",
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferEntity_B/entity_C/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -670,9 +657,9 @@
 					"path": [
 						"api",
 						"CRUD_Object_Inheritance_mixin_mapped",
-						"TransferObject_A",
+						"TransferEntity_B",
 						"entity_C",
-						"get"
+						"~list"
 					]
 				}
 			},
@@ -700,21 +687,12 @@
 				"header": [
 					{
 						"key": "__signedIdentifier",
-						"value": "{{transferentity_b_signed}}",
+						"value": "{{entity_c_1_signed}}",
 						"type": "text"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n    \"__signedIdentifier\": \"{{entity_c_1_signed}}\"\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferObject_A/entity_C/delete",
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/_default_transferobjecttypes/Entity_C/~delete",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -723,16 +701,16 @@
 					"path": [
 						"api",
 						"CRUD_Object_Inheritance_mixin_mapped",
-						"TransferObject_A",
-						"entity_C",
-						"delete"
+						"_default_transferobjecttypes",
+						"Entity_C",
+						"~delete"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "Get entity_C relation content",
+			"name": "List entity_C relation content",
 			"event": [
 				{
 					"listen": "test",
@@ -766,19 +744,15 @@
 						"key": "__signedIdentifier",
 						"type": "text",
 						"value": "{{transferentity_b_signed}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": "{}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferObject_A/entity_C/get",
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferEntity_B/entity_C/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -787,9 +761,9 @@
 					"path": [
 						"api",
 						"CRUD_Object_Inheritance_mixin_mapped",
-						"TransferObject_A",
+						"TransferEntity_B",
 						"entity_C",
-						"get"
+						"~list"
 					]
 				}
 			},
@@ -818,20 +792,11 @@
 					{
 						"key": "__signedIdentifier",
 						"type": "text",
-						"value": "{{transferentity_b_signed}}"
+						"value": "{{entity_c_2_signed}}"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n    \"__signedIdentifier\": \"{{entity_c_2_signed}}\"\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferObject_A/entity_C/delete",
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/_default_transferobjecttypes/Entity_C/~delete",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -840,16 +805,16 @@
 					"path": [
 						"api",
 						"CRUD_Object_Inheritance_mixin_mapped",
-						"TransferObject_A",
-						"entity_C",
-						"delete"
+						"_default_transferobjecttypes",
+						"Entity_C",
+						"~delete"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "Get entity_C relation content",
+			"name": "List entity_C relation content",
 			"event": [
 				{
 					"listen": "test",
@@ -876,19 +841,15 @@
 						"key": "__signedIdentifier",
 						"type": "text",
 						"value": "{{transferentity_b_signed}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
 					}
 				],
-				"body": {
-					"mode": "raw",
-					"raw": "{}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferObject_A/entity_C/get",
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferEntity_B/entity_C/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -897,9 +858,9 @@
 					"path": [
 						"api",
 						"CRUD_Object_Inheritance_mixin_mapped",
-						"TransferObject_A",
+						"TransferEntity_B",
 						"entity_C",
-						"get"
+						"~list"
 					]
 				}
 			},

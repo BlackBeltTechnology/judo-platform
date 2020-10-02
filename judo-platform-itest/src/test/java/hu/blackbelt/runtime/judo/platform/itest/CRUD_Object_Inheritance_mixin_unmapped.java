@@ -51,13 +51,11 @@ public class CRUD_Object_Inheritance_mixin_unmapped implements ITest {
                         .withTarget(entityC)
                         .withLower(0)
                         .withUpper(-1)
-                        .withCreateable(true)
                         .withUpdateable(true)
                         .withDeleteable(true)
                         .withMemberType(DERIVED)
                         .withRelationKind(ASSOCIATION)
-                        .withGetterExpression(
-                                MODEL_NAME + "::" + entityC.getName() + "!filter(e | e.integerAttr > 5)")
+                        .withGetterExpression(MODEL_NAME + "::" + entityC.getName() + "!filter(e | e.integerAttr > 5)")
                         .build())
                 .build();
         namespaceElements.add(transferObjectA);
