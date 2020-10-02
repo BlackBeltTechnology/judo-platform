@@ -27,7 +27,6 @@ public class CRUD_Object_Operations_collection implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Operations_collection")
     public void testCRUDObjectOperations() {
-        // TODO check JNG-1607
         final String MODEL_NAME = "CRUD_Object_Operations_collection";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));

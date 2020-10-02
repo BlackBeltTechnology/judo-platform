@@ -214,7 +214,7 @@ public interface ITest {
     }
 
     @NonNull // !!! special case -> input and output is the same
-    static IOParameter createIOParameter(TransferObjectType ioTarget, int lower, int upper) {
+    static IOParameter createIOParameter(final TransferObjectType ioTarget, int lower, int upper) {
         return new IOParameter(
                 ParameterBuilder.create()
                         .withName(INPUT)
