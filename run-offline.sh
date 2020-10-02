@@ -4,13 +4,19 @@
 # export JUDO_PLATFORM_RDBMS_DIALECT=postgresql
 
 # RDBMS Db Host
-# export JUDO_PLATFORM_RDBMS_DIALECT=localhost
+# export JUDO_PLATFORM_RDBMS_DB_HOST=localhost
 
 # RDBMS Db Port
 # export JUDO_PLATFORM_RDBMS_DB_PORT=
 
 # RDBMS Database name
-# export JUDO_RDBMS_DB_DATABASE=judo
+# export JUDO_PLATFORM_RDBMS_DB_DATABASE=judo
+
+# RDBMS user
+# export JUDO_PLATFORM_RDBMS_DB_USER=judo
+
+# RDBMS password
+# export JUDO_PLATFORM_RDBMS_DB_PASSWORD=judo
 
 # RDBMS XA supported  - true, false)
 # export JUDO_PLATFORM_RDBMS_DB_XA=false
