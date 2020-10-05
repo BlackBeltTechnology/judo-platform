@@ -131,7 +131,7 @@
         <feature dependency="true">scr</feature>
         <bundle>mvn:hu.blackbelt.judo.platform/judo-platform-config-templates/${project.version}</bundle>
         <bundle>mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.freemarker/2.3.30_1</bundle>
-        <bundle>mvn:hu.blackbelt/osgi-configuration-mapper/1.0.0</bundle>
+        <bundle>mvn:hu.blackbelt/osgi-configuration-mapper/${osgi-configuration-mapper-version}</bundle>
         <feature>guava-21</feature>
 
         <config name="configset-judo-platform">
@@ -139,8 +139,23 @@
             envPrefix=JUDO_PLATFORM_
             variableScopePreference=osgi,environment,system
 
-            # SQL Dialects - hsqldb, postgresql
+            # RDBMS SQL Dialects - hsqldb, postgresql
             rdbmsDialect = hsqldb
+
+            # RDBMS Db Host
+            # rdbmsDbHost = localhost
+
+            # RDBMS Db Port
+            # rdbmsDbPort =
+
+            # RDBMS Database name
+            # rdbmsDbDatabase = judo
+
+            # RDBMS XA supported  - true, false)
+            rdbmsDbXa = false
+
+            # RDBMS Connection pooler - hikari, dbcp2, transx
+            rdbmsDbPool = hikari
 
             # Model pipeline
             # Supported values:
@@ -223,6 +238,7 @@
         <feature>judo-platform-configset</feature>
         <feature>judo-platform-security-keycloak</feature>
         <feature>judo-platform-persistence-hsqldb</feature>
+        <feature>judo-platform-persistence-postgresql</feature>
         <feature>judo-platform-model-workflow</feature>
         <feature>judo-platform-model-deployer</feature>
     </feature>
@@ -233,6 +249,7 @@
         <feature>judo-platform-configset</feature>
         <feature>judo-platform-security-keycloak</feature>
         <feature>judo-platform-persistence-hsqldb</feature>
+        <feature>judo-platform-persistence-postgresql</feature>
         <feature>judo-platform-model-workflow</feature>
         <feature>judo-tatami-example-northwind-esm</feature>
         <feature>judo-platform-model-deployer</feature>
@@ -247,6 +264,7 @@
         <feature>judo-platform-configset</feature>
         <feature>judo-platform-security-keycloak</feature>
         <feature>judo-platform-persistence-hsqldb</feature>
+        <feature>judo-platform-persistence-postgresql</feature>
 
         <feature>judo-tatami-example-northwind-esm</feature>
         <feature>judo-platform-model-deployer</feature>

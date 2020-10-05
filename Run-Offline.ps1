@@ -1,3 +1,19 @@
+# RDBMS Db Host
+# $env:JUDO_RDBMS_DIALECT=localhost
+
+# RDBMS Db Port
+# $env:JUDO_PLATFORM_RDBMS_DB_PORT=
+
+# RDBMS Database name
+# $env:JUDO_PLATFORM_RDBMS_DB_DATABASE=judo
+
+# RDBMS XA supported  - true, false)
+# $env:JUDO_PLATFORM_RDBMS_DB_XA=false
+
+# RDBMS Connection pooler - hikari, dbcp2, transx
+# $env:JUDO_PLATFORM_RDBMS_DB_POOL=hikari
+
+
 $VERSION_NUMBER="2.0.1-SNAPSHOT"
 $CURR_DIR=Get-Location
 
