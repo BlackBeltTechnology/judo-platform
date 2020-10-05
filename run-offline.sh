@@ -1,4 +1,30 @@
 #!/bin/bash
+
+# RDBMS SQL Dialects - hsqldb, postgresql
+# export JUDO_PLATFORM_RDBMS_DIALECT=postgresql
+
+# RDBMS Db Host
+# export JUDO_PLATFORM_RDBMS_DB_HOST=localhost
+
+# RDBMS Db Port
+# export JUDO_PLATFORM_RDBMS_DB_PORT=
+
+# RDBMS Database name
+# export JUDO_PLATFORM_RDBMS_DB_DATABASE=judo
+
+# RDBMS user
+# export JUDO_PLATFORM_RDBMS_DB_USER=judo
+
+# RDBMS password
+# export JUDO_PLATFORM_RDBMS_DB_PASSWORD=judo
+
+# RDBMS XA supported  - true, false)
+# export JUDO_PLATFORM_RDBMS_DB_XA=false
+
+# RDBMS Connection pooler - hikari, dbcp2, transx
+# export JUDO_PLATFORM_RDBMS_DB_POOL=hikari
+
+
 export EXTRA_JAVA_OPTS=-Dfile.encoding=UTF-8
 
 VERSION_NUMBER=2.0.1-SNAPSHOT
