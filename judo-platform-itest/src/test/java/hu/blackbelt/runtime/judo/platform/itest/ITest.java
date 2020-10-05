@@ -49,10 +49,13 @@ public interface ITest {
     // TODO test validate operations
     // TODO test transferred data on derived aggregations (on query)
     // TODO test target defined relations, too
-    // IN PROGRESS TODO test mapping filter
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
     // TODO remove expected length assertions in itests where the actual length can change with more "users"
     // TODO add missing itests (mapped relations)
+    // TODO m2mMappedComposition (association, mapped to composition)
+    // TODO m2mMappedAggregation (aggregation, mapped to association)
+    // TODO m2mMappedDerivedAggregation (association, mapped to derived aggregation)
+    // TODO m2mMappedAggregateDerivedAssociation (aggregation, mapped to derived association)
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";

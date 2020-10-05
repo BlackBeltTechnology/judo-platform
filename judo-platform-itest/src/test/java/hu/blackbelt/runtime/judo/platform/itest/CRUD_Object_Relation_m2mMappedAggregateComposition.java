@@ -25,12 +25,12 @@ import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
 @Slf4j
-public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
+public class CRUD_Object_Relation_m2mMappedAggregateComposition implements ITest {
 
     @Test
-    @DisplayName("Test CRUD_Object_Relation_m2mMappedAggregation")
+    @DisplayName("Test CRUD_Object_Relation_m2mMappedAggregateComposition")
     public void testCRUDObjectRelationm2mMappedAggregation() {
-        final String MODEL_NAME = "CRUD_Object_Relation_m2mMappedAggregation";
+        final String MODEL_NAME = "CRUD_Object_Relation_m2mMappedAggregateComposition";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 

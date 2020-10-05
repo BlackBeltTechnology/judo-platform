@@ -14,9 +14,8 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.Collections;
 
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.DELETE;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 
 @Slf4j
 public class CRUD_Object_MappingFilter implements ITest {

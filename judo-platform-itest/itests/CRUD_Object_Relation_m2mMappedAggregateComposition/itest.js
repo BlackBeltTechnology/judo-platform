@@ -1,6 +1,6 @@
 const
   newman = require('newman'); // require newman in your project
-  collectionPath = './CRUD_Object_Relation_m2mMappedDerivedAggregation.postman_collection.json',
+  collectionPath = './CRUD_Object_Relation_m2mMappedAggregateComposition.postman_collection.json',
   iterationCount = 1,
   threadCount = 1,
   after = require('lodash').after;

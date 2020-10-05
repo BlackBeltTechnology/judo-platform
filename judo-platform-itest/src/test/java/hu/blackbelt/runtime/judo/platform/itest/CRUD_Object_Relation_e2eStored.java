@@ -79,8 +79,8 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
                 .withCreateable(true)
                 .withUpdateable(true)
                 .withDeleteable(true)
-                .withRelationKind(ASSOCIATION)
                 .withMemberType(STORED)
+                .withRelationKind(ASSOCIATION)
                 .build();
     }
 
