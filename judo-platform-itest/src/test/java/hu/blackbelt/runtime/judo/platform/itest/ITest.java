@@ -49,8 +49,10 @@ public interface ITest {
     // TODO test validate operations
     // TODO test transferred data on derived aggregations (on query)
     // TODO test target defined relations, too
-    // TODO test mapping filter
+    // IN PROGRESS TODO test mapping filter
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
+    // TODO remove expected length assertions in itests where the actual length can change with more "users"
+    // TODO add missing itests (mapped relations)
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
@@ -82,7 +84,7 @@ public interface ITest {
             assertTrue(esmModel.isValid(), esmModel.getDiagnosticsAsString());
             validateEsm(new Slf4jLog(log), esmModel, calculateEsmValidationScriptURI());
 
-            // TODO use tatami profiles
+            // TODO use tatami profiles if it can be paralleled
             final File modelFile = new File(MODEL_DESTINATION, esmModel.getName() + "-esm.model");
             esmModel.saveEsmModel(esmSaveArgumentsBuilder()
                     .file(modelFile)
@@ -230,6 +232,7 @@ public interface ITest {
     }
 
     @NonNull
+    // TODO recreate as a parameterized operation that deletes all the given objects
     static Operation createDeleteAllOperation(final String MODEL_NAME, final EntityType... entities) {
         assert !asList(entities).isEmpty() : DELETE_ALL_OPERATION_NAME + " operation's body cannot be empty";
 
