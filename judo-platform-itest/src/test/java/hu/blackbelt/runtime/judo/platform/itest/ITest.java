@@ -49,9 +49,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
     // TODO test validate operations
-    // TODO test transferred data on derived aggregations (on query)
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
-    // TODO remove expected lengths
+    // TODO remove expected lengths (where necessary)
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
@@ -201,7 +200,6 @@ public interface ITest {
     }
 
     @NonNull
-    // TODO simplify code with this
     static OneWayRelationMember createMappedRelation(final OneWayRelationMember binding,
                                                      final TransferObjectType target,
                                                      RelationKind relationKind) {
