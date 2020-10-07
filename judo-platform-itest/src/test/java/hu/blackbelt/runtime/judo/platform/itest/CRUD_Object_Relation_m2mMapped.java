@@ -61,9 +61,9 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
 
         final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase)
                 .withRelations(asList(
-                        createMappedAssociationTo(storedAssociationToEntityA, transferEntityA),
-                        createMappedAssociationTo(storedAssociationToEntityB, transferEntityB),
-                        createMappedAssociationTo(storedAssociationToEntityC, transferEntityC)))
+                        createMappedRelation(storedAssociationToEntityA, transferEntityA, ASSOCIATION),
+                        createMappedRelation(storedAssociationToEntityB, transferEntityB, ASSOCIATION),
+                        createMappedRelation(storedAssociationToEntityC, transferEntityC, ASSOCIATION)))
                 .build();
         namespaceElements.add(transferEntityBase);
 
@@ -99,21 +99,6 @@ public class CRUD_Object_Relation_m2mMapped implements ITest {
                 .withCreateable(true)
                 .withUpdateable(true)
                 .withDeleteable(true)
-                .build();
-    }
-
-    private static OneWayRelationMember createMappedAssociationTo(final OneWayRelationMember binding, final TransferObjectType target) {
-        return OneWayRelationMemberBuilder.create()
-                .withName("transfer" + binding.getTarget().getName())
-                .withTarget(target)
-                .withBinding(binding)
-                .withLower(binding.getLower())
-                .withUpper(binding.getUpper())
-                .withMemberType(MAPPED)
-                .withRelationKind(ASSOCIATION)
-                .withCreateable(binding.isCreateable())
-                .withUpdateable(binding.isUpdateable())
-                .withDeleteable(binding.isDeleteable())
                 .build();
     }
 

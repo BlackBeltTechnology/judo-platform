@@ -62,8 +62,8 @@ public class CRUD_Object_Relation_m2mMappedAggregateDerivedAggregation implement
 
         final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase)
                 .withRelations(asList(
-                        createMappedDerivedAggregationTo(derivedAssociationToEntityA, transferEntityA),
-                        createMappedDerivedAggregationTo(derivedAssociationToEntityB, transferEntityB)))
+                        createMappedRelation(derivedAssociationToEntityA, transferEntityA, AGGREGATION),
+                        createMappedRelation(derivedAssociationToEntityB, transferEntityB, AGGREGATION)))
                 .build();
         namespaceElements.add(transferEntityBase);
 
@@ -101,22 +101,6 @@ public class CRUD_Object_Relation_m2mMappedAggregateDerivedAggregation implement
                 .withRelationKind(AGGREGATION)
                 .withGetterExpression(
                         MODEL_NAME + "::" + target.getName() + "!filter(e | e." + INTEGER_ATTRIBUTE_NAME + " > 5)" + narrowResult)
-                .build();
-    }
-
-    private static OneWayRelationMember createMappedDerivedAggregationTo(final OneWayRelationMember binding, final TransferObjectType target) {
-        return OneWayRelationMemberBuilder.create()
-                .withName(toLowerFirst(target.getName()))
-                .withTarget(target)
-                .withBinding(binding)
-                .withLower(binding.getLower())
-                .withUpper(binding.getUpper())
-                .withCreateable(binding.isCreateable())
-                .withUpdateable(binding.isUpdateable())
-                .withDeleteable(binding.isDeleteable())
-                .withMemberType(MAPPED)
-                .withRelationKind(AGGREGATION)
-                .withGetterExpression(binding.getGetterExpression())
                 .build();
     }
 

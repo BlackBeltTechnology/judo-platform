@@ -70,9 +70,9 @@ public class CRUD_Object_Relation_m2mMappedAggregateComposition implements ITest
 
         final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase)
                 .withRelations(asList(
-                        createMappedAggregationTo(compositionToEntityA, transferEntityA),
-                        createMappedAggregationTo(compositionToEntityB, transferEntityB),
-                        createMappedAggregationTo(compositionToEntityC, transferEntityC)))
+                        createMappedRelation(compositionToEntityA, transferEntityA, AGGREGATION),
+                        createMappedRelation(compositionToEntityB, transferEntityB, AGGREGATION),
+                        createMappedRelation(compositionToEntityC, transferEntityC, AGGREGATION)))
                 .build();
         namespaceElements.add(transferEntityBase);
 
@@ -104,21 +104,6 @@ public class CRUD_Object_Relation_m2mMappedAggregateComposition implements ITest
                 .withDeleteable(true)
                 .withMemberType(STORED)
                 .withRelationKind(COMPOSITION)
-                .build();
-    }
-
-    private static OneWayRelationMember createMappedAggregationTo(final OneWayRelationMember binding, final TransferObjectType target) {
-        return OneWayRelationMemberBuilder.create()
-                .withName(toLowerFirst(target.getName()))
-                .withTarget(target)
-                .withBinding(binding)
-                .withLower(binding.getLower())
-                .withUpper(binding.getUpper())
-                .withCreateable(binding.isCreateable())
-                .withUpdateable(binding.isUpdateable())
-                .withDeleteable(binding.isDeleteable())
-                .withMemberType(MAPPED)
-                .withRelationKind(AGGREGATION)
                 .build();
     }
 

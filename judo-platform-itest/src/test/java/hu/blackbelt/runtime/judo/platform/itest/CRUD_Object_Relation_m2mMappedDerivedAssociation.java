@@ -62,8 +62,8 @@ public class CRUD_Object_Relation_m2mMappedDerivedAssociation implements ITest {
 
         final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase)
                 .withRelations(asList(
-                        createMappedDerivedAssociationTo(derivedAssociationToEntityA, transferEntityA),
-                        createMappedDerivedAssociationTo(derivedAssociationToEntityB, transferEntityB)))
+                        createMappedRelation(derivedAssociationToEntityA, transferEntityA, ASSOCIATION),
+                        createMappedRelation(derivedAssociationToEntityB, transferEntityB, ASSOCIATION)))
                 .build();
         namespaceElements.add(transferEntityBase);
 
@@ -102,22 +102,6 @@ public class CRUD_Object_Relation_m2mMappedDerivedAssociation implements ITest {
                 .withRelationKind(ASSOCIATION)
                 .withGetterExpression(
                         MODEL_NAME + "::" + target.getName() + "!filter(e | e." + INTEGER_ATTRIBUTE_NAME + " > 5)" + narrowResult)
-                .build();
-    }
-
-    private static OneWayRelationMember createMappedDerivedAssociationTo(final OneWayRelationMember binding, final TransferObjectType target) {
-        return OneWayRelationMemberBuilder.create()
-                .withName(toLowerFirst(target.getName()))
-                .withTarget(target)
-                .withBinding(binding)
-                .withLower(binding.getLower())
-                .withUpper(binding.getUpper())
-                .withCreateable(binding.isCreateable())
-                .withUpdateable(binding.isUpdateable())
-                .withDeleteable(binding.isDeleteable())
-                .withMemberType(MAPPED)
-                .withRelationKind(ASSOCIATION)
-                .withGetterExpression(binding.getGetterExpression())
                 .build();
     }
 

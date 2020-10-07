@@ -50,13 +50,13 @@ import static org.junit.jupiter.api.Assertions.fail;
 public interface ITest {
     // TODO test validate operations
     // TODO test transferred data on derived aggregations (on query)
-    // IN PROGRESS... TODO test target defined relations, too
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
     // TODO add missing itests (mapped relations)
     // TODO m2mMappedComposition (association, mapped to composition)
     // TODO m2mMappedAggregation (aggregation, mapped to association)
     // TODO m2mMappedDerivedAggregation (association, mapped to derived aggregation)
     // TODO m2mMappedAggregateDerivedAssociation (aggregation, mapped to derived association)
+    // TODO remove expected lengths
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
