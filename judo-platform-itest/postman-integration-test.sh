@@ -86,7 +86,7 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
 
     echo -ne "\r["
     for i in $(seq $done); do
-        echo -n "\\"
+        echo -n "#"
     done
     for i in $(seq $waiting); do
         echo -n " "

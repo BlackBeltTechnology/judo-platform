@@ -14,6 +14,8 @@ import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
@@ -48,7 +50,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 public interface ITest {
     // TODO test validate operations
     // TODO test transferred data on derived aggregations (on query)
-    // TODO test target defined relations, too
+    // IN PROGRESS... TODO test target defined relations, too
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
     // TODO add missing itests (mapped relations)
     // TODO m2mMappedComposition (association, mapped to composition)
@@ -200,6 +202,28 @@ public interface ITest {
                 .withLower(0)
                 .withUpper(-1)
                 .withTargetDefinedCRUD(true)
+                .build();
+    }
+
+    @NonNull
+    // TODO simplify code with this
+    static OneWayRelationMember createMappedRelation(final OneWayRelationMember binding,
+                                                     final TransferObjectType target,
+                                                     RelationKind relationKind) {
+        return OneWayRelationMemberBuilder.create()
+                .withName(toLowerFirst(target.getName()))
+                .withTarget(target)
+                .withBinding(binding)
+                .withMemberType(MAPPED)
+                .withRelationKind(relationKind)
+                .withLower(binding.getLower())
+                .withUpper(binding.getUpper())
+                .withReverseCascadeDelete(binding.isReverseCascadeDelete())
+                .withTargetDefinedCRUD(binding.isTargetDefinedCRUD())
+                .withDeleteable(binding.isDeleteable())
+                .withUpdateable(binding.isUpdateable())
+                .withCreateable(binding.isCreateable())
+                .withGetterExpression(binding.getGetterExpression())
                 .build();
     }
 
