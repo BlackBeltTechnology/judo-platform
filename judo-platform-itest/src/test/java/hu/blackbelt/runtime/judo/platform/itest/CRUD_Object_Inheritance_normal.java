@@ -44,7 +44,7 @@ public class CRUD_Object_Inheritance_normal implements ITest {
                         .withName("derivedAttr")
                         .withMemberType(DERIVED)
                         .withDataType(STRING)
-                        .withGetterExpression("self.stringAttr")
+                        .withGetterExpression("self." + STRING_ATTRIBUTE_NAME)
                         .build())
                 .withRelations(OneWayRelationMemberBuilder.create()
                         .withName(toLowerFirst(entityB.getName()))

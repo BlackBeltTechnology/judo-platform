@@ -91,7 +91,7 @@ public class CRUD_Object_Relation_m2mDerived implements ITest {
                 .withRelationKind(ASSOCIATION)
                 .withGetterExpression(
                         MODEL_NAME + "::" + target.getMapping().getTarget().getName() +
-                                "!filter(e | e.integerAttr > 5)" + narrowResult)
+                                "!filter(e | e." + INTEGER_ATTRIBUTE_NAME + " > 5)" + narrowResult)
                 .build();
     }
 

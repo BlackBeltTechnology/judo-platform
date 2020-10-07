@@ -78,7 +78,7 @@ public class CRUD_Object_Relation_e2eDerived implements ITest {
                 .withMemberType(DERIVED)
                 .withRelationKind(ASSOCIATION)
                 .withGetterExpression(
-                        MODEL_NAME + "::" + target.getName() + "!filter(e | e.integerAttr > 5)" + narrowResult)
+                        MODEL_NAME + "::" + target.getName() + "!filter(e | e." + INTEGER_ATTRIBUTE_NAME + " > 5)" + narrowResult)
                 .build();
     }
 

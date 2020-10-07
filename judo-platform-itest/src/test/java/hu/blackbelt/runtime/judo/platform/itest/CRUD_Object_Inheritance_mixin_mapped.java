@@ -56,7 +56,8 @@ public class CRUD_Object_Inheritance_mixin_mapped implements ITest {
                         .withDeleteable(true)
                         .withMemberType(DERIVED)
                         .withRelationKind(ASSOCIATION)
-                        .withGetterExpression(MODEL_NAME + "::" + entityC.getName() + "!filter(e | e.integerAttr > 5)")
+                        .withGetterExpression(
+                                MODEL_NAME + "::" + entityC.getName() + "!filter(e | e." + INTEGER_ATTRIBUTE_NAME + " > 5)")
                         .build())
                 .build();
         namespaceElements.add(transferObjectA);

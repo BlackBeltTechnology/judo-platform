@@ -7,7 +7,7 @@ fi
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGEXP="[^-]+-esm\.model$"
 RETRY_INTERVAL=3
-ALLOWED_AVG_DEPLOY_TIME=90 # sec
+ALLOWED_AVG_DEPLOY_TIME=45 # sec
 
 if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
     MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models -P unpack-northwind-esm-model"
@@ -50,7 +50,8 @@ cp ${ITEST_MODEL_FILES} ./judo-platform-karaf-offline/deploy && \
 ./judo-platform-karaf-offline/bin/start clean debug)
 
 ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
-MAX_TRIES=$(($(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c) * $ALLOWED_AVG_DEPLOY_TIME / RETRY_INTERVAL))
+MODEL_NUMBER=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c)
+MAX_TRIES=$((MODEL_NUMBER * ALLOWED_AVG_DEPLOY_TIME / RETRY_INTERVAL))
 
 clear
 echo "##    ##    ##       ########  ######## ########  ##        #######  ##    ##       ##    ##    ##"
@@ -61,27 +62,21 @@ echo "  ##    ##    ##     ##     ## ##       ##        ##       ##     ##    ##
 echo " ##    ##    ##      ##     ## ##       ##        ##       ##     ##    ##         ##    ##    ##"
 echo -n "##    ##    ##       ########  ######## ##        ########  #######     ##          ##    ##    ##"
 
-tries=0
+tries=1
 done=0
 waiting=1
-while [[ $waiting -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
-    for i in $(seq $RETRY_INTERVAL); do
-        echo -n "."
-        sleep 1
-    done
-    echo ""
-
-    ((tries=tries+1))
-    echo ""
-    echo "Try #$tries:    ($((MAX_TRIES - tries)) left)"
+for i in $ITEST_MODEL_FILES; do
+    echo $(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)
+done
+echo -n ""
+while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
+    sleep $RETRY_INTERVAL
 
     waiting=0
     done=0
     for i in $ITEST_MODEL_FILES; do
         modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)
         response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/$modelName/index.html#)"
-        echo "  $response | $modelName"
-
         if [[ $response == "200" ]]; then
             ((done=done+1))
         else
@@ -89,12 +84,21 @@ while [[ $waiting -ne 0 ]] && [[ $tries -lt $MAX_TRIES ]]; do
         fi
     done
 
-    echo -n "$done done, $waiting waiting"
+    echo -ne "\r["
+    for i in $(seq $done); do
+        echo -n "\\"
+    done
+    for i in $(seq $waiting); do
+        echo -n " "
+    done
+    echo -n "] $(python -c "print(\"{:.2f}\".format($done./$MODEL_NUMBER*100))")%, $(($MAX_TRIES - $tries)) tries left   "
+
+    ((tries=tries+1))
 done
 echo ""
 
 rc=0
-if [[ $tries -ge $MAX_TRIES ]] && [[ $waiting -ne 0 ]]; then
+if [[ $waiting -ne 0 ]]; then
     ./karaf.sh -l
     rc=1
 fi

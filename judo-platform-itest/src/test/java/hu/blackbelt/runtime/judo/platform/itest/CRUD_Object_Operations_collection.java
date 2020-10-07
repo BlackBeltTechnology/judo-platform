@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
@@ -114,11 +115,11 @@ public class CRUD_Object_Operations_collection implements ITest {
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
                 .withInput(ioParameter.input)
-                .withBody("" +
+                .withBody(format("" +
                         "if(input!any()!isDefined()) {\n" +
-                        "    input!any().integerAttr = input!any().integerAttr + 1\n" +
+                        "    input!any().%1$s = input!any().%1$s + 1\n" +
                         "    return input\n" +
-                        "}\n")
+                        "}\n", INTEGER_ATTRIBUTE_NAME))
                 .withOutput(ioParameter.output)
                 .build();
     }

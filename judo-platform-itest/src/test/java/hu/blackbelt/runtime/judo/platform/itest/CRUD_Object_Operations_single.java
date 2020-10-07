@@ -134,7 +134,7 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withStateful(true)
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
-                .withBody("this.integerAttr = this.integerAttr + 1")
+                .withBody(format("this.%1$s = this.%1$s + 1", INTEGER_ATTRIBUTE_NAME))
                 .build();
     }
 
@@ -150,10 +150,10 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
                 .withInput(ioParameter.input)
-                .withBody("" +
-                        "input.integerAttr = input.integerAttr + 1\n" +
+                .withBody(format("" +
+                        "input.%1$s = input.%1$s + 1\n" +
                         "\n" +
-                        "return input\n")
+                        "return input\n", INTEGER_ATTRIBUTE_NAME))
                 .withOutput(ioParameter.output)
                 .build();
     }

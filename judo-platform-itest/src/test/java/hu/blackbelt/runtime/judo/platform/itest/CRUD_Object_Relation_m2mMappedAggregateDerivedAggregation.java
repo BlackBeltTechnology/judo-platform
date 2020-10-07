@@ -100,7 +100,7 @@ public class CRUD_Object_Relation_m2mMappedAggregateDerivedAggregation implement
                 .withMemberType(DERIVED)
                 .withRelationKind(AGGREGATION)
                 .withGetterExpression(
-                        MODEL_NAME + "::" + target.getName() + "!filter(e | e.integerAttr > 5)" + narrowResult)
+                        MODEL_NAME + "::" + target.getName() + "!filter(e | e." + INTEGER_ATTRIBUTE_NAME + " > 5)" + narrowResult)
                 .build();
     }
 
