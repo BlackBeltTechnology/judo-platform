@@ -56,5 +56,4 @@ function testThread(summaries, callback, collectionPath, index) {
     });
 }
 
-// TODO refactor itest
-// test();
+test();

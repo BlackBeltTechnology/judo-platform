@@ -68,7 +68,7 @@ waiting=1
 for i in $ITEST_MODEL_FILES; do
     echo $(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)
 done
-echo -n ""
+echo -n "loading..."
 while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
     sleep $RETRY_INTERVAL
 
@@ -119,6 +119,9 @@ if [[ $rc -eq 0 ]]; then
         done
         sleep 1
     else
+        for i in $ITEST_MODEL_FILES; do
+            echo $(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)
+        done
         echo "Example swagger link for deployed model: http://localhost:8181/api-spec/[MODEL_NAME]/index.html#"
     fi
     rc=$?
