@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "39108f0b-c774-4959-b415-ce29102be45f",
+		"_postman_id": "ac6e990e-78d9-4538-8528-4725dfdb5070",
 		"name": "CRUD_Object_Relation_e2eComposition",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -9,12 +9,12 @@
 			"name": "Preparation",
 			"item": [
 				{
-					"name": "Create Entity_Base with Entity_B_1",
+					"name": "Create Entity_Base (negative)",
 					"event": [
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "a209c1c1-d418-462f-bf06-6b020f5157b0",
+								"id": "3f9230ff-99ce-4946-8e83-679e6f84cacd",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute1\", \"cherry\");",
 									""
@@ -25,7 +25,121 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "d565a748-29ba-4c07-9bfa-af5905d8dc76",
+								"id": "7b2946a1-2a98-477e-95dd-4bfbb1dc8d4c",
+								"exec": [
+									"pm.test(\"Status code is 500\", function () {",
+									"    pm.response.to.have.status(500);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eComposition/Actor/accessToEntity_Base/~validate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_e2eComposition",
+								"Actor",
+								"accessToEntity_Base",
+								"~validate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Entity_Base with Entity_B_1 (validate)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "ca557a0d-186d-4dc3-877a-9065995099fe",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "9f3a2f86-b2bd-4e36-967f-4e65430cfbe5",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"entity_B\": {\n        \"stringAttr\": \"{{testAttribute1}}\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eComposition/Actor/accessToEntity_Base/~validate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_e2eComposition",
+								"Actor",
+								"accessToEntity_Base",
+								"~validate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Entity_Base with Entity_B_1",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "458e900f-4e0f-4377-9fe5-d5680bf5e9ad",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "6049d768-43a7-4f44-bd17-8376939f36e5",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -84,7 +198,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "31a7b96c-782c-482c-b6f6-8ae1e4f60bf0",
+								"id": "03e29453-dd0f-456b-89a7-c997a5712c9e",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -138,7 +252,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "aa847e56-49bb-4494-a733-ad8a442163bf",
+								"id": "47977ece-1522-4c70-b778-bb274b2da124",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -196,7 +310,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "b53873cf-de34-4aaf-bb03-c36ac345c222",
+								"id": "901544aa-6b67-42d4-9871-b45f44f4d9d3",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -257,7 +371,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "50f41d70-ff5c-414d-bbb9-94df8fccd9bd",
+								"id": "5ad86f8e-72bd-49d6-bac7-911d1d9e15af",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -273,7 +387,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "fb71cb9b-7a43-428d-98d5-8ce8513c8536",
+								"id": "d7fdb332-5e2c-4e2a-8d0c-50c0eee25d7e",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute2\", \"pie\");",
 									""
@@ -326,7 +440,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "2506c21c-41cf-4021-8bad-b6857f66fbbe",
+								"id": "164dedfe-a09b-41bd-aeb9-c8b51d970aa9",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -387,7 +501,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "88d6aa83-d1ab-4121-bc4b-963405e2edc0",
+								"id": "2b1ba4c8-7da5-47e1-b171-03147bc90d0e",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -400,7 +514,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "8c8b0017-bd27-48d8-8135-6e4e89a972da",
+								"id": "e8a69f0d-a66f-468d-b59c-8e98d11c25f6",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute3\", \"peach\");",
 									""
@@ -451,7 +565,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "f9586480-69b4-4eab-b718-11e6acb9fbbe",
+								"id": "fd2bd512-0c88-4222-9a8c-62f48902954b",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -512,7 +626,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "9b09f0a3-df8b-482c-97d0-6261a9dc81a7",
+								"id": "2b4936bf-917b-4aa8-89ca-85a8efeeb0cb",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -525,7 +639,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "ce368dab-093d-49be-b1cb-47b7acdd2ec1",
+								"id": "364cec14-435b-403f-bc1e-7e0eef7ad0da",
 								"exec": [
 									""
 								],
@@ -566,7 +680,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "0e83f621-69a3-40cb-9907-1864fc656192",
+								"id": "7c15bafd-0436-4fa5-965d-769336f3f075",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -626,7 +740,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "5cbb2e86-403f-40c4-81ee-960a5bb86db9",
+								"id": "2e028507-1678-42b9-bd7d-2f018d3f1b4e",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -687,7 +801,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "c125da0d-7e35-45c7-81fd-181a9badcdd0",
+								"id": "636c309f-1259-43fd-bdba-88f0bca21272",
 								"exec": [
 									"pm.test(\"Status code is 500\", function () {",
 									"    pm.response.to.have.status(500);",
@@ -700,7 +814,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "f3d4c85c-8983-4243-b7bc-8eb0460fa5ff",
+								"id": "f617f9d7-ba2b-4f24-8a19-43d9af2318f9",
 								"exec": [
 									""
 								],
@@ -727,7 +841,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eComposition/_default_transferobjecttypes/Entity_Base/~update/entity_B/~create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eComposition/_default_transferobjecttypes/Entity_Base/~update/entity_B/~validate",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -740,7 +854,7 @@
 								"Entity_Base",
 								"~update",
 								"entity_B",
-								"~create"
+								"~validate"
 							]
 						}
 					},
@@ -752,7 +866,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "3dff2a39-3169-4c92-af59-8560a0772cdd",
+								"id": "2a08b399-6248-4db0-a92c-6e91f4716ee2",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -813,7 +927,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "7509e510-eca6-45c9-bee8-cbb51080b465",
+								"id": "46cefc58-676f-4445-baf4-97a676bc74eb",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -826,7 +940,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "ad351a56-fc16-44ef-96bb-5aa4968ff6a9",
+								"id": "35bcd388-2e43-4b4f-b25c-9ca5649d9cdd",
 								"exec": [
 									""
 								],
@@ -876,7 +990,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "17fd5ba5-462f-4bae-8be0-052f30731025",
+								"id": "300468f6-3f5d-4e4e-b155-0d9f8a214eca",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -943,7 +1057,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "85f2eed8-1b37-4f98-a137-a8bf3f7049b2",
+								"id": "5410692d-deae-4af5-afad-80d895e4456f",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -997,7 +1111,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "5699b6f4-3165-4ab6-85e6-07502bb39c0c",
+								"id": "5482187a-ad02-4cf7-ac21-65410e6552d6",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1055,7 +1169,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "d9c21d15-dca8-4f29-a368-a16017af0b51",
+								"id": "d8575011-8274-4049-af63-b10744b391d1",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1113,7 +1227,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "6d1cc147-a459-41fd-92c5-8b59a0f76764",
+								"id": "d66a5aeb-b54b-4f02-bfd1-7c9f36f79dcc",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1196,7 +1310,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "a6023db2-46ca-42b8-a910-5f305cfea382",
+								"id": "ee2e8dce-27b1-4307-9531-71bbf701ae35",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1249,7 +1363,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "e26b4266-cd2e-42a4-985d-74a3996ce2c8",
+								"id": "2411dcf6-a262-4f11-9c1a-7c71b97a702f",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1332,7 +1446,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "a3485751-c039-4421-9fee-bade5624108a",
+								"id": "92f433cb-d467-4907-981e-01214be3cb47",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1376,7 +1490,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "67359c64-789a-4002-a29c-2953ba51fd3b",
+								"id": "16e432e3-29fc-4905-acbf-daec19b47c26",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1437,7 +1551,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "82a20b8e-e88c-4b07-89eb-4db8890bdb3f",
+								"id": "1a172487-8ac3-48d6-9098-5ca1e4c65350",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1481,7 +1595,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "34d3047b-a03d-4556-8733-28392355bb94",
+								"id": "e127502a-5766-4383-989d-b5e0e124c9c0",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1541,7 +1655,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "3e0cdd2f-6eb6-42e0-bfb7-be1adeef18e3",
+								"id": "c13acc65-2023-4f37-8f6f-c1e4bb37fe13",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1578,53 +1692,83 @@
 	],
 	"variable": [
 		{
-			"id": "23a67d6d-d535-43dc-b907-3d2925cd250f",
+			"id": "d067b5ea-af1e-4b16-b42b-1bf9b7cb691a",
 			"key": "testAttribute",
 			"value": ""
 		},
 		{
-			"id": "49d7c36b-16b8-481e-a11a-40d9d91e272d",
+			"id": "601fd269-d419-4290-bad9-0646f43b3ae0",
 			"key": "entity_b_1",
 			"value": ""
 		},
 		{
-			"id": "f2498905-b623-4bc6-a889-7283a1641553",
+			"id": "dbe42c70-1175-4f5f-a0df-c868f43d6472",
 			"key": "entity_base",
 			"value": ""
 		},
 		{
-			"id": "85149b1e-561a-4fa3-9518-17d930ab36b3",
+			"id": "b04b8581-5b06-4de5-a505-38af065e89db",
 			"key": "testAttribute1",
 			"value": ""
 		},
 		{
-			"id": "76212e8e-31f3-4e08-b51e-7cf3ea36ddd9",
+			"id": "d08ee721-1d5f-4129-a045-9ec127968bdf",
 			"key": "entity_a_1",
 			"value": ""
 		},
 		{
-			"id": "0f7ee9df-5e06-446c-9079-cccf43a74c11",
+			"id": "8868a8bd-18ba-4019-a741-855982f0227e",
 			"key": "testAttribute2",
 			"value": ""
 		},
 		{
-			"id": "9935c81b-f41c-4c95-86fd-3813373c60ad",
+			"id": "16842fb2-0ecd-4d84-9fb2-2524174db5f1",
 			"key": "entity_a_2",
 			"value": ""
 		},
 		{
-			"id": "2e5090ba-a3f5-45ea-8c2f-ba5156cdbd6b",
+			"id": "01f0b76c-2b08-4ce4-b80b-a5e0b9f725c6",
 			"key": "testAttribute3",
 			"value": ""
 		},
 		{
-			"id": "19312693-3fee-4b6a-88b5-2c2becd5527d",
+			"id": "445ec462-32c8-4e26-98fc-51c91c06d84f",
 			"key": "entity_c_1",
 			"value": ""
 		},
 		{
-			"id": "92a4614d-1e49-4283-84cf-b3e05b066926",
+			"id": "72ea00da-c591-47b4-9429-ce654bbf97a2",
 			"key": "entity_c_2",
+			"value": ""
+		},
+		{
+			"id": "db413038-1dde-4078-b88e-0e1f12389666",
+			"key": "entity_b_1_signed",
+			"value": ""
+		},
+		{
+			"id": "1f34d84a-ced2-4cfb-8581-4bc444f31366",
+			"key": "entity_base_signed",
+			"value": ""
+		},
+		{
+			"id": "67e28985-ae9f-4bcf-b6eb-c7af0cbc96e5",
+			"key": "entity_a_1_signed",
+			"value": ""
+		},
+		{
+			"id": "3266ed0b-eee3-44d7-8053-8efcc3021ef5",
+			"key": "entity_a_2_signed",
+			"value": ""
+		},
+		{
+			"id": "a60238bf-a4d6-422b-b912-715b6d763f76",
+			"key": "entity_c_1_signed",
+			"value": ""
+		},
+		{
+			"id": "950fa658-c328-41ce-9be2-1d4358db710d",
+			"key": "entity_c_2_signed",
 			"value": ""
 		}
 	],

@@ -57,5 +57,5 @@ function testThread(summaries, callback, collectionPath, index) {
     });
 }
 
-// TODO report bug
+// TODO JNG-1702
 // test();

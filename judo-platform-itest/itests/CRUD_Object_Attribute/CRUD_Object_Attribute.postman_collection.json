@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "79209324-d0ce-4628-923d-48e3b884bbb3",
+		"_postman_id": "9fdd63e2-8bf2-4a9b-b842-d44e8d8774b1",
 		"name": "CRUD_Object_Attribute",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -11,7 +11,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "dbdc43f1-adc8-40e5-a612-b2c775dcc020",
+						"id": "c44c2f33-afee-46ae-bec2-bfa688c14ce7",
 						"exec": [
 							"pm.test(\"Status code is 500\", function () {",
 							"    pm.response.to.have.status(500);",
@@ -24,7 +24,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "d930fdb7-ef33-4431-aedc-3025ccb90ab4",
+						"id": "67b34e72-876d-4066-ad61-7261d4753eec",
 						"exec": [
 							""
 						],
@@ -45,7 +45,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToEntity_A/~create",
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToEntity_A/~validate",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -56,7 +56,7 @@
 						"CRUD_Object_Attribute",
 						"Actor",
 						"accessToEntity_A",
-						"~create"
+						"~validate"
 					]
 				}
 			},
@@ -68,7 +68,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "2395dad5-234d-4a9e-b663-81e5bb1e1118",
+						"id": "6bcffb0e-5d68-4412-a054-41b1804547f9",
 						"exec": [
 							"pm.test(\"Status code is 500\", function () {",
 							"    pm.response.to.have.status(500);",
@@ -81,7 +81,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "2d6d9d81-22d5-468b-8af3-3679655aa984",
+						"id": "50152624-2f00-4e3c-8810-e701e5bd7969",
 						"exec": [
 							""
 						],
@@ -102,7 +102,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToEntity_A/~create",
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToEntity_A/~validate",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -113,7 +113,65 @@
 						"CRUD_Object_Attribute",
 						"Actor",
 						"accessToEntity_A",
-						"~create"
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Entity_A (validate)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "f74a7fe7-7fa5-4f21-a14c-b7721fb93a7e",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "3b1b9c4a-73dd-48f0-aafe-94df6d27934a",
+						"exec": [
+							"pm.collectionVariables.set(\"testAttribute\", \"apple\");",
+							"pm.collectionVariables.set(\"testAttribute1_enum\", \"ENUM_1\");"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"{{testAttribute}}\",\n    \"storedEnum\": \"{{testAttribute1_enum}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToEntity_A/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToEntity_A",
+						"~validate"
 					]
 				}
 			},
@@ -125,7 +183,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "045d872f-0045-4dd9-9db5-9b5e54cba829",
+						"id": "70e5eaf1-ec5c-4eb9-bab1-c477da546953",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -141,10 +199,9 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "d75c98c5-19c7-421d-abe2-ae8468b7c692",
+						"id": "546e8cb9-8844-469d-9d74-f2d94ed7a89e",
 						"exec": [
-							"pm.collectionVariables.set(\"testAttribute\", \"apple\");",
-							"pm.collectionVariables.set(\"testAttribute1_enum\", \"ENUM_1\");"
+							""
 						],
 						"type": "text/javascript"
 					}
@@ -186,7 +243,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "a3550bea-8f66-40f7-a4f7-e3b0664ba7f9",
+						"id": "53935e96-cd97-4341-a5a5-8b010f79f5ed",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -257,7 +314,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "39445afe-3f5c-42c5-94ed-6125cdc325bf",
+						"id": "e8d76270-0a50-4ab0-818e-c50bd6c44639",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -270,7 +327,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "7845b17e-5577-458b-9f8e-234bd37d8974",
+						"id": "015605d2-4df2-426b-a6ed-65c17fbd3cd3",
 						"exec": [
 							"pm.collectionVariables.set(\"testAttribute1\", \"pear\");",
 							"pm.collectionVariables.set(\"testAttribute2_enum\", \"ENUM_2\");"
@@ -321,7 +378,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "f32bdc72-4b30-4a3d-a98f-ecc6b6890082",
+						"id": "bdf31bd2-be41-48eb-9319-924ead75a812",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -392,7 +449,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "4bcfd91c-e084-4886-8251-8c8e02ebe2e5",
+						"id": "ee1bf869-8f23-450b-b2a7-bcd0cd825f01",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -405,7 +462,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "e200ba99-fc81-418d-a92c-38488528e441",
+						"id": "eb346e5c-6296-4233-976b-055091ffd375",
 						"exec": [
 							""
 						],
@@ -460,7 +517,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "6c38e88e-e0d8-484a-ad9f-d633afeb8993",
+						"id": "9c17b564-5f13-4ed3-8295-706e8edd3062",
 						"exec": [
 							"pm.test(\"Status code is 500\", function () {",
 							"    pm.response.to.have.status(500);",
@@ -473,7 +530,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "30b533ae-52f6-456c-a473-c414187209c3",
+						"id": "a1ab9e4d-8c8f-4145-b5e1-9591e8d8fa23",
 						"exec": [
 							""
 						],
@@ -494,7 +551,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToTransferEntity_B/~create",
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToTransferEntity_B/~validate",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -505,7 +562,7 @@
 						"CRUD_Object_Attribute",
 						"Actor",
 						"accessToTransferEntity_B",
-						"~create"
+						"~validate"
 					]
 				}
 			},
@@ -517,7 +574,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "5ad02866-c2e2-42b3-bec4-abb3b49f438e",
+						"id": "cf653d14-247f-40b3-b839-0beb646a4fa1",
 						"exec": [
 							"pm.test(\"Status code is 500\", function () {",
 							"    pm.response.to.have.status(500);",
@@ -530,7 +587,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "696a2140-85a7-42c2-83a7-dda824ef60db",
+						"id": "490d7fab-b1a2-4092-87f1-a2071e6c8350",
 						"exec": [
 							""
 						],
@@ -551,7 +608,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToTransferEntity_B/~create",
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToTransferEntity_B/~validate",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -562,7 +619,64 @@
 						"CRUD_Object_Attribute",
 						"Actor",
 						"accessToTransferEntity_B",
-						"~create"
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create TransferEntity_B (validate)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "aa1f0901-733a-47a8-aafc-f2eb57ee551f",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "b3e83173-cafe-40da-830e-3154cd0c2ce5",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"{{testAttribute}}\",\n    \"storedEnum\": \"{{testAttribute1_enum}}\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToTransferEntity_B/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToTransferEntity_B",
+						"~validate"
 					]
 				}
 			},
@@ -574,7 +688,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "cbd6f520-45e9-4fa8-b3d0-45edf2dcb438",
+						"id": "89c5fa0b-97fb-4a27-9f3d-ee7c540705f9",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -590,7 +704,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "70c77faf-778e-4d65-8723-e2a2da6ff1f3",
+						"id": "29a12522-d5eb-4117-893b-f49a7a601e37",
 						"exec": [
 							""
 						],
@@ -634,7 +748,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "d1c0f5c8-37fc-4993-bee2-02b79035da23",
+						"id": "e725043b-48a9-4ead-8869-07ba61414cdb",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -713,7 +827,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "4d4581b2-9f11-4593-a4fa-58f1f652ac4e",
+						"id": "31540a3f-a30c-4a7e-9433-1751cf5423ce",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -726,7 +840,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "e8063532-e997-4b09-92c5-035489f2d3ae",
+						"id": "c0b69a77-f31b-4d16-8f47-34329b16585c",
 						"exec": [
 							""
 						],
@@ -775,7 +889,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "66eb06a0-24da-4aa0-ba0d-bdc23bfbd461",
+						"id": "1b2e7ca7-ebc0-48fc-bc86-09effb838930",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -854,7 +968,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "6354c601-ff6a-4e35-bee0-28e035861875",
+						"id": "bf759a75-b8a6-4543-b935-57c84ca65e0a",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -867,7 +981,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "8ee71045-2434-4a08-8921-8303d85f2319",
+						"id": "f9810b23-defb-403e-b4f1-4b9b63fc7aeb",
 						"exec": [
 							""
 						],
@@ -918,137 +1032,137 @@
 	],
 	"variable": [
 		{
-			"id": "26bdb817-4be8-4754-ae1b-2e5a73952bb2",
+			"id": "932faf13-6272-42fc-884c-2a9da26a1e1a",
 			"key": "entity_a",
 			"value": ""
 		},
 		{
-			"id": "c09657db-64cc-4a15-8f44-9f19c5c223f4",
+			"id": "8be56144-39d5-4c9b-a200-e5794d78fc6e",
 			"key": "entity_a",
 			"value": ""
 		},
 		{
-			"id": "2d6a1f80-ee0c-4048-b3b0-a4246b4325b4",
+			"id": "df62086c-48ad-4d30-a7f4-ab7b35b6ad3b",
 			"key": "transferentity_b",
 			"value": ""
 		},
 		{
-			"id": "9f020136-e5d1-45fc-98a1-cf5eca9dce09",
+			"id": "bd1961db-ccf1-43e6-88a4-a82569b0e8ef",
 			"key": "transferentity_b",
 			"value": ""
 		},
 		{
-			"id": "3b3df19a-c7bb-459f-818f-6f1ab35708d5",
+			"id": "242c1c61-9954-4a75-bd84-6eeaf421e3a9",
 			"key": "testAttribute",
 			"value": ""
 		},
 		{
-			"id": "fc423a9e-7544-48c5-b425-581f7ae6fd3c",
+			"id": "f7205226-f273-4a05-a2ff-edf162f87a8c",
 			"key": "testAttribute1",
 			"value": ""
 		},
 		{
-			"id": "57fd61ab-67cc-4600-b25a-9220df3304b0",
+			"id": "837e2e48-fabd-452c-a672-001c8c52c4d3",
 			"key": "entity2",
 			"value": ""
 		},
 		{
-			"id": "4f5bf448-d25a-4416-844d-c56fbab292d2",
+			"id": "d6a4abac-31d3-4191-b4a3-5044090ebe77",
 			"key": "testAttribute3",
 			"value": ""
 		},
 		{
-			"id": "d0bee28b-139c-43e7-ae25-628defeac433",
+			"id": "645f1c41-d4c0-4f68-84eb-497129d032ec",
 			"key": "transferentity1_1",
 			"value": ""
 		},
 		{
-			"id": "dec5fe91-75aa-49e0-a4d0-5e1b1bb48df4",
+			"id": "a6b8f1c4-363f-4ac7-b2b2-b9a9f62d0f84",
 			"key": "transferentity1_2",
 			"value": ""
 		},
 		{
-			"id": "b1c0d290-4a3f-4e7c-9eab-38c4fc8cea23",
+			"id": "a3355d7f-23a3-4502-8d43-3c0f2a58ea02",
 			"key": "testAttribute2",
 			"value": ""
 		},
 		{
-			"id": "cf63403b-f6b1-4b85-9de0-897488c51ad0",
+			"id": "6ee44b7b-b17c-4257-899e-c4f14d25f335",
 			"key": "entity2_1",
 			"value": ""
 		},
 		{
-			"id": "6125aaf9-4e5b-4454-8b71-bb9e882640aa",
+			"id": "a0a62177-ccf9-4c0e-8acb-86472c670ce3",
 			"key": "entity2_2",
 			"value": ""
 		},
 		{
-			"id": "84ead790-0bf9-4b48-aa13-fbea5a0a491a",
+			"id": "07df9452-fc79-4ceb-85c9-86664ab485d9",
 			"key": "entity_1",
 			"value": ""
 		},
 		{
-			"id": "7d03bfd4-363a-49e1-ab67-ae69e4d069e2",
+			"id": "9ebc9a04-59be-49d1-86b6-5d07c95e419d",
 			"key": "entity_2",
 			"value": ""
 		},
 		{
-			"id": "6e763b56-f161-4eea-94e4-63e484c399dd",
+			"id": "8fb128b9-8688-4494-a879-60940e6e6748",
 			"key": "transferentity_1",
 			"value": ""
 		},
 		{
-			"id": "0728a06f-4826-4825-8d8a-8464d87a8a9b",
+			"id": "431e2373-7160-49c4-9ed4-db754899915b",
 			"key": "transferentity_2",
 			"value": ""
 		},
 		{
-			"id": "a8527c0f-5296-4154-b3df-853628f713f6",
+			"id": "91c6f4c0-173a-458d-af89-f0f08010b4c0",
 			"key": "testAttribute0",
 			"value": ""
 		},
 		{
-			"id": "45c62589-d721-4641-b99c-d8843fa8ce25",
+			"id": "a21e6ee3-6449-460e-b8bd-dbfba9c4c024",
 			"key": "entity1_1",
 			"value": ""
 		},
 		{
-			"id": "ed41d1a9-5cc7-400f-b87c-756a519818a7",
+			"id": "75c56668-9bc2-41d1-b677-f532612b7e65",
 			"key": "entity1_2",
 			"value": ""
 		},
 		{
-			"id": "b548287b-1590-4ffe-be2f-e54ce000414a",
+			"id": "51c005a3-692e-44e5-ab22-10951d841dc3",
 			"key": "transferentity2_1",
 			"value": ""
 		},
 		{
-			"id": "2a6f3260-fc2f-4096-8d9d-f4dcc6aced39",
+			"id": "05e12b44-26ea-4a86-86e7-563418f3a237",
 			"key": "transferentity2_2",
 			"value": ""
 		},
 		{
-			"id": "899d084c-36ad-4e86-87a3-b3a3612831d2",
+			"id": "b2d2ba23-09f4-4e2c-9c22-a4d0a48c4f13",
 			"key": "transferentity2_3",
 			"value": ""
 		},
 		{
-			"id": "4d410ef3-f80c-4284-af39-00aeb58ec842",
+			"id": "fee01468-0897-44dd-8fd8-45cc441c3123",
 			"key": "testAttribute1_enum",
 			"value": ""
 		},
 		{
-			"id": "6d2ee91a-9326-4dac-ad2a-8d40a9a505f6",
+			"id": "218d210b-230a-4a67-b017-865b2f45f98f",
 			"key": "entity_a_signed",
 			"value": ""
 		},
 		{
-			"id": "619523c2-5272-4c7b-b410-d5c37a2b0d42",
+			"id": "104edab3-3df4-4c1c-a14a-21569dabbac7",
 			"key": "testAttribute2_enum",
 			"value": ""
 		},
 		{
-			"id": "8a02c3b9-f4fd-409f-a6a2-28f63764e1af",
+			"id": "06a44de6-f435-46d7-baa2-cc8ac7c5315b",
 			"key": "transferentity_b_signed",
 			"value": ""
 		}

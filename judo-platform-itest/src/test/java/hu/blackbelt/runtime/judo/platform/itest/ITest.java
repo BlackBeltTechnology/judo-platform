@@ -38,6 +38,8 @@ import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.validateEsm
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveArgumentsBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.INPUT;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.OUTPUT;
@@ -48,9 +50,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
-    // TODO test validate operations
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
     // TODO remove expected lengths (where necessary)
+    // TODO use ~validate in m2mMappedComposition itest + test delete on [1..1]
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";

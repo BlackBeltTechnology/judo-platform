@@ -32,7 +32,7 @@ public class CRUD_Object_Attribute implements ITest {
     private static final String ENUM_ATTRIBUTE_NAME = "storedEnum";
     private static final String DERIVED_ENUM_ATTRIBUTE_NAME = "derivedEnum";
 
-    private static final EnumerationType ENUM_TYPE = initEnumerationType();
+    private static final EnumerationType ENUM_TYPE = initEnumerationType(2);
 
     @Test
     @DisplayName("Test CRUD_Object_Attribute")
@@ -81,11 +81,15 @@ public class CRUD_Object_Attribute implements ITest {
         build(MODEL_NAME, namespaceElements, log);
     }
 
-    private static EnumerationType initEnumerationType() {
-        return EnumerationTypeBuilder.create()
+    private static EnumerationType initEnumerationType(int numberOfEnumMember) {
+
+        final EnumerationType enumerationType = EnumerationTypeBuilder.create()
                 .withName(ENUM_TYPE_NAME)
-                .withMembers(createEnumerationMember(1), createEnumerationMember(2))
                 .build();
+        for(int i = 1; i <= numberOfEnumMember; i++) {
+            enumerationType.getMembers().add(createEnumerationMember(i));
+        }
+        return enumerationType;
     }
 
     private static DataMember createDerivedAttribute() {
