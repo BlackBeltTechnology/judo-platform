@@ -51,8 +51,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
-    // TODO remove expected lengths (where necessary)
     // TODO use ~validate in m2mMappedComposition itest + test delete on [1..1]
+    // TODO refactor mixin_unmapped itest (+model)
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";

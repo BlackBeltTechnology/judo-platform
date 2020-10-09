@@ -36,7 +36,6 @@ function testThread(summaries, callback, collectionPath, index) {
     // call newman.run to pass `options` object and wait for callback
     newman.run({
         collection: require(collectionPath),
-        // environment: require('./PostmanEnvironment/Test.postman_environment.json'),
         reporters: ['html','cli','json'],
         reporter : { html : { export : './report/html/htmlReport' + index + '.html'}, json: { export: './report/json/jsonReport' + index + '.json'}},
         iterationCount : iterationCount,

@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "e77395e5-2b41-420f-8bf6-ce8a7650a387",
+		"_postman_id": "d10fe48f-1e80-4d0d-a6b4-409024700847",
 		"name": "CRUD_Object_Inheritance_mixin_mapped",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -11,7 +11,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "64407b1f-178f-47c8-a3f2-7bf76cff534a",
+						"id": "00d3efa5-9e7c-469a-87c5-7bc4caab8625",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -61,7 +61,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "2c6cc2a1-6aa2-4815-8099-c64626bbe775",
+						"id": "e32bd2a2-bd89-4c4f-862c-26fb52dd905d",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -69,17 +69,25 @@
 							"",
 							"var jsonData = pm.response.json();",
 							"",
-							"pm.test(\"Only one TransferEntity_B is created\", function () {    ",
-							"    pm.expect(jsonData.length).to.eql(1);",
-							"});",
+							"// returns -1 if object not exists",
+							"function getIndex(collectionVariable) {",
+							"    var objectID = pm.collectionVariables.get(collectionVariable);",
+							"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+							"    var l = jsonData.length;",
+							"    var i = 0;",
+							"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+							"    return i < l ? i : -1;",
+							"};",
 							"",
-							"pm.test(\"TransferEntity_B is present\", function () {    ",
-							"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b\"));",
-							"    pm.collectionVariables.set(\"transferentity_b_signed\", jsonData[0].__signedIdentifier);",
+							"var teb = getIndex(\"transferentity_b\");",
+							"",
+							"pm.test(\"transferentity_b is present\", function () {",
+							"    pm.expect(teb).to.not.eql(-1);",
+							"    pm.collectionVariables.set(\"transferentity_b_signed\", jsonData[teb].__signedIdentifier)",
 							"});",
 							"    ",
 							"pm.test(\"TransferEntity_B's \\\"inherited\\\" derivedAttribute is valid\", function () {",
-							"    pm.expect(jsonData[0].derivedAttribute).to.eql(15);",
+							"    pm.expect(jsonData[teb].derivedAttribute).to.eql(15);",
 							"});",
 							""
 						],
@@ -120,7 +128,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "7c326416-e3f4-4045-923b-13405ab78083",
+						"id": "588d29e4-3654-4ae0-967c-f09fce9bdd3d",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -173,7 +181,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c71937e3-5ba6-4a88-94b1-332c6c87c317",
+						"id": "c43c9bfc-aa38-4f40-bbaa-50d73ff575c7",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -189,7 +197,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "fa35c14d-d688-4658-bba8-39290118ed09",
+						"id": "b80d0316-99ea-41e1-8950-58698369e4c2",
 						"exec": [
 							"pm.collectionVariables.set(\"testAttribute1\", 20);",
 							""
@@ -240,7 +248,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "207d47f0-dc68-4fab-85a1-1ed6cfb1ec75",
+						"id": "02af29bb-1d0a-47f4-a9eb-3f106bba64cd",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -256,7 +264,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "e9fa89cc-3153-4926-aad4-7abb802825f7",
+						"id": "2d6f43ad-6606-4fa5-ac9c-dc496e856a36",
 						"exec": [
 							"pm.collectionVariables.set(\"testAttribute2\", 66);",
 							""
@@ -307,7 +315,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "867830cb-788a-4081-9e01-8746d43193b1",
+						"id": "39501537-6f95-45bf-845d-ee59133d9536",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -389,7 +397,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "ccb56692-84de-444b-b192-097813d60f02",
+						"id": "500989e0-9de8-4530-8909-9452895f15f0",
 						"exec": [
 							"pm.collectionVariables.set(\"testAttribute3\", 2);",
 							""
@@ -400,7 +408,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c030a00b-9171-4c77-8179-367bcbf468c6",
+						"id": "06ce9a58-7553-4313-9a2d-0d1bd6e0bd10",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -453,7 +461,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "88410cef-b517-4ecf-afbe-ad0b8c0a7021",
+						"id": "9bde15f1-81a4-4c9d-9049-7b81b74edbf8",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -517,7 +525,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "5a89fc31-8e8b-4c31-9a25-72152fc526c0",
+						"id": "2085e2e1-10bc-425c-a3b1-8cee515c9a02",
 						"exec": [
 							"pm.collectionVariables.set(\"testAttribute4\", 45);",
 							""
@@ -528,7 +536,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "049ab07b-8687-4e28-b089-4608f54e9f20",
+						"id": "19122793-d15a-4e5b-b9d7-f773ab07702d",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -581,7 +589,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "7b6903e6-8904-4ba1-8bf5-b84d973aa9bb",
+						"id": "b9104611-d504-40ec-a468-5ed9a8c892dc",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -663,7 +671,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "ba1e9e98-e8af-4aa8-9a14-4e1dc4788156",
+						"id": "18d9ed56-dea3-4082-85f2-84e048fcda3b",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -707,7 +715,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "fb8b88b8-1b49-44ab-bff2-9f5249c85b61",
+						"id": "e320d906-fe37-49f8-a573-144729feaee0",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -767,7 +775,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "f5764774-3dfc-4443-b127-fc051cd2e8ca",
+						"id": "07a72912-2eb8-4870-8837-118f7e778063",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -811,7 +819,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "1dc3488a-07c1-4449-81ea-e4b612607372",
+						"id": "7122e7b7-d65f-4f69-8bed-72ed1c14ff50",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -864,7 +872,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "4c9922fa-6cb3-401d-bc3e-1413adfc0b71",
+						"id": "91188f89-164e-4696-a725-4e36a236ca62",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
