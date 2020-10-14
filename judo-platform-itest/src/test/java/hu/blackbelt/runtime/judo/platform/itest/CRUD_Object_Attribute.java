@@ -67,9 +67,7 @@ public class CRUD_Object_Attribute implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(SYSTEM)
-                .withAccesses(
-                        createRelationDefinedAccessTo(entityA, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(transferEntityB, CREATE, UPDATE, DELETE))
+                .withAccesses(createRelationDefinedAccessTo(asList(entityA, transferEntityB), CREATE, UPDATE, DELETE))
                 .build();
         namespaceElements.add(actorType);
 

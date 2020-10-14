@@ -102,9 +102,8 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
         // ENTITY_CHILD /////////////////////////
         final EntityType entityChild = createEntity("Entity_Child", entityParent1, entityParent2)
                 .withOperations(createEmptyOperation("" +
-                                "this.parent1Attr = \"ampey1\"\n" +
-                                "this.parent2Attr = \"ampey2\"\n",
-                        true))
+                                                             "this.parent1Attr = \"ampey1\"\n" +
+                                                             "this.parent2Attr = \"ampey2\"\n", true))
                 .build();
         namespaceElements.add(entityChild);
 
@@ -114,19 +113,14 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(SYSTEM)
-                .withAccesses(
-                        createRelationDefinedAccessTo(entityD, CREATE),
-                        createRelationDefinedAccessTo(entityE, CREATE),
-                        createRelationDefinedAccessTo(entityParent1, CREATE),
-                        createRelationDefinedAccessTo(entityParent2, CREATE),
-                        createRelationDefinedAccessTo(entityChild, CREATE, UPDATE))
+                .withAccesses(createRelationDefinedAccessTo(asList(entityD, entityE, entityParent1, entityParent2), CREATE))
+                .withAccesses(createRelationDefinedAccessTo(entityChild, CREATE, UPDATE))
                 .build();
         namespaceElements.add(actorType);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(MODEL_NAME,
-                        entityE, entityD, entityChild, entityParent1, entityParent2))
+                .withOperations(createDeleteAllOperation(MODEL_NAME, entityE, entityD, entityChild, entityParent1, entityParent2))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);

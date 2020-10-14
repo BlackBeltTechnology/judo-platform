@@ -97,8 +97,8 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
                 .withOperations(asList(
                         createReturnInput(entityE),
                         createEmptyOperation("" +
-                                "this.grandParentAttr = \"emptyParent\"\n" +
-                                "this.parentAttr = \"emptyParent\"\n", true)))
+                                                     "this.grandParentAttr = \"emptyParent\"\n" +
+                                                     "this.parentAttr = \"emptyParent\"\n", true)))
                 .build();
         entityParent.setMapping(MappingBuilder.create().withTarget(entityParent).build());
         namespaceElements.add(entityParent);
@@ -109,8 +109,8 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
                 .withName("Entity_Child")
                 .withGeneralizations(GeneralizationBuilder.create().withTarget(entityParent).build())
                 .withOperations(createEmptyOperation("" +
-                        "this.grandParentAttr = \"ampey\"\n" +
-                        "this.parentAttr = \"ampey\"\n", true))
+                                                             "this.grandParentAttr = \"ampey\"\n" +
+                                                             "this.parentAttr = \"ampey\"\n", true))
                 .build();
         entityChild.setMapping(MappingBuilder.create().withTarget(entityChild).build());
         namespaceElements.add(entityChild);
@@ -121,18 +121,15 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(SYSTEM)
-                .withAccesses(
-                        createRelationDefinedAccessTo(entityGrandParent, CREATE),
-                        createRelationDefinedAccessTo(entityD, CREATE),
-                        createRelationDefinedAccessTo(entityParent, CREATE),
-                        createRelationDefinedAccessTo(entityE, CREATE),
-                        createRelationDefinedAccessTo(entityChild, CREATE, UPDATE))
+                .withAccesses(createRelationDefinedAccessTo(asList(entityGrandParent, entityD, entityParent, entityE), CREATE))
+                .withAccesses(createRelationDefinedAccessTo(entityChild, CREATE, UPDATE))
                 .build();
         namespaceElements.add(actorType);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(MODEL_NAME,
+                .withOperations(createDeleteAllOperation(
+                        MODEL_NAME,
                         entityChild, entityE, entityParent, entityD, entityGrandParent))
                 .withActorType(actorType)
                 .build();

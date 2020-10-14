@@ -17,6 +17,7 @@ import java.util.Collections;
 import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static java.util.Arrays.asList;
 
 @Slf4j
 public class CRUD_Object_MappingFilter implements ITest {
@@ -33,9 +34,9 @@ public class CRUD_Object_MappingFilter implements ITest {
 
         final TransferObjectType transferEntityA = createMappedTransferObjectWithMappedAttributes(entityA)
                 .withMapping(MappingBuilder.create()
-                        .withTarget(entityA)
-                        .withFilter("self." + INTEGER_ATTRIBUTE_NAME + " > 5")
-                        .build())
+                                     .withTarget(entityA)
+                                     .withFilter("self." + INTEGER_ATTRIBUTE_NAME + " > 5")
+                                     .build())
                 .build();
         namespaceElements.add(transferEntityA);
 
@@ -43,9 +44,7 @@ public class CRUD_Object_MappingFilter implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(SYSTEM)
-                .withAccesses(
-                        createRelationDefinedAccessTo(entityA, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(transferEntityA, CREATE, UPDATE, DELETE))
+                .withAccesses(createRelationDefinedAccessTo(asList(entityA, transferEntityA), CREATE, UPDATE, DELETE))
                 .build();
         namespaceElements.add(actorType);
 

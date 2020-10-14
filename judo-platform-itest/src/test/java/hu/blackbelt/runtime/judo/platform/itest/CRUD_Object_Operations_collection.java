@@ -84,12 +84,8 @@ public class CRUD_Object_Operations_collection implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(SYSTEM)
-                .withAccesses(
-                        createRelationDefinedAccessTo(entityA, CREATE),
-                        createRelationDefinedAccessTo(entityB, CREATE),
-                        createRelationDefinedAccessTo(entityD, CREATE),
-                        createRelationDefinedAccessTo(transferEntityC, CREATE),
-                        createRelationDefinedAccessTo(transferEntityD, CREATE))
+                .withAccesses(createRelationDefinedAccessTo(
+                        asList(entityA, entityB, entityD, transferEntityC, transferEntityD), CREATE))
                 .build();
         namespaceElements.add(actorType);
 
@@ -118,10 +114,10 @@ public class CRUD_Object_Operations_collection implements ITest {
                 .withOperationType(operationType)
                 .withInput(ioParameter.input)
                 .withBody(format("" +
-                        "if(input!any()!isDefined()) {\n" +
-                        "    input!any().%1$s = input!any().%1$s + 1\n" +
-                        "    return input\n" +
-                        "}\n", INTEGER_ATTRIBUTE_NAME))
+                                         "if(input!any()!isDefined()) {\n" +
+                                         "    input!any().%1$s = input!any().%1$s + 1\n" +
+                                         "    return input\n" +
+                                         "}\n", INTEGER_ATTRIBUTE_NAME))
                 .withOutput(ioParameter.output)
                 .build();
     }

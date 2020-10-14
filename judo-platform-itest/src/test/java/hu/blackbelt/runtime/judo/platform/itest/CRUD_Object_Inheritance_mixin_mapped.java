@@ -43,23 +43,23 @@ public class CRUD_Object_Inheritance_mixin_mapped implements ITest {
         final TransferObjectType transferObjectA = TransferObjectTypeBuilder.create()
                 .withName("TransferObject_A")
                 .withAttributes(DataMemberBuilder.create()
-                        .withName("derivedAttribute")
-                        .withMemberType(DERIVED)
-                        .withDataType(INTEGER)
-                        .withGetterExpression("15")
-                        .build())
+                                        .withName("derivedAttribute")
+                                        .withMemberType(DERIVED)
+                                        .withDataType(INTEGER)
+                                        .withGetterExpression("15")
+                                        .build())
                 .withRelations(OneWayRelationMemberBuilder.create()
-                        .withName(toLowerFirst(entityC.getName()))
-                        .withTarget(entityC)
-                        .withLower(0)
-                        .withUpper(-1)
-                        .withUpdateable(true)
-                        .withDeleteable(true)
-                        .withMemberType(DERIVED)
-                        .withRelationKind(ASSOCIATION)
-                        .withGetterExpression(
-                                MODEL_NAME + "::" + entityC.getName() + "!filter(e | e." + INTEGER_ATTRIBUTE_NAME + " > 5)")
-                        .build())
+                                       .withName(toLowerFirst(entityC.getName()))
+                                       .withTarget(entityC)
+                                       .withLower(0)
+                                       .withUpper(-1)
+                                       .withUpdateable(true)
+                                       .withDeleteable(true)
+                                       .withMemberType(DERIVED)
+                                       .withRelationKind(ASSOCIATION)
+                                       .withGetterExpression(
+                                               MODEL_NAME + "::" + entityC.getName() + "!filter(e | e." + INTEGER_ATTRIBUTE_NAME + " > 5)")
+                                       .build())
                 .build();
         namespaceElements.add(transferObjectA);
 
@@ -81,9 +81,8 @@ public class CRUD_Object_Inheritance_mixin_mapped implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(SYSTEM)
-                .withAccesses(
-                        createRelationDefinedAccessTo(transferEntityB, CREATE),
-                        createRelationDefinedAccessTo(entityC, CREATE, UPDATE))
+                .withAccesses(createRelationDefinedAccessTo(transferEntityB, CREATE))
+                .withAccesses(createRelationDefinedAccessTo(entityC, CREATE, UPDATE))
                 .build();
         namespaceElements.add(actorType);
 

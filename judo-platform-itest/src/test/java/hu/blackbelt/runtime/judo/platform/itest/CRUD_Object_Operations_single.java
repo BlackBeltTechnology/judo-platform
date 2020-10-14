@@ -25,6 +25,7 @@ import static java.util.Collections.singletonList;
 
 @Slf4j
 public class CRUD_Object_Operations_single implements ITest {
+    // TODO add non-required attribute
 
     private static final String MODEL_NAME = "CRUD_Object_Operations_single";
 
@@ -93,12 +94,8 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(SYSTEM)
-                .withAccesses(
-                        createRelationDefinedAccessTo(entityA, CREATE),
-                        createRelationDefinedAccessTo(entityB, CREATE),
-                        createRelationDefinedAccessTo(entityD, CREATE),
-                        createRelationDefinedAccessTo(transferEntityC, CREATE),
-                        createRelationDefinedAccessTo(transferEntityD, CREATE))
+                .withAccesses(createRelationDefinedAccessTo(
+                        asList(entityA, entityA, entityB, entityD, transferEntityC, transferEntityD), CREATE))
                 .build();
         namespaceElements.add(actorType);
 
@@ -153,9 +150,9 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withOperationType(operationType)
                 .withInput(ioParameter.input)
                 .withBody(format("" +
-                        "input.%1$s = input.%1$s + 1\n" +
-                        "\n" +
-                        "return input\n", INTEGER_ATTRIBUTE_NAME))
+                                         "input.%1$s = input.%1$s + 1\n" +
+                                         "\n" +
+                                         "return input\n", INTEGER_ATTRIBUTE_NAME))
                 .withOutput(ioParameter.output)
                 .build();
     }

@@ -82,9 +82,10 @@ public interface ITest {
 
             // TODO use tatami profiles if it can be paralleled
             final File modelFile = new File(MODEL_DESTINATION, esmModel.getName() + "-esm.model");
-            esmModel.saveEsmModel(esmSaveArgumentsBuilder()
-                    .file(modelFile)
-                    .build());
+            esmModel.saveEsmModel(
+                    esmSaveArgumentsBuilder()
+                            .file(modelFile)
+                            .build());
         } catch(IOException e) {
             fail("Unable to save model", e);
         } catch(EsmValidationException | ScriptExecutionException | URISyntaxException e) {
@@ -118,23 +119,25 @@ public interface ITest {
     @NonNull
     static EntityTypeBuilder createEntityWithStringAttribute(final String name, final EntityType... parents) {
         return createEntity(name, parents)
-                .withAttributes(DataMemberBuilder.create()
-                        .withName(STRING_ATTRIBUTE_NAME)
-                        .withRequired(true)
-                        .withMemberType(STORED)
-                        .withDataType(STRING)
-                        .build());
+                .withAttributes(
+                        DataMemberBuilder.create()
+                                .withName(STRING_ATTRIBUTE_NAME)
+                                .withRequired(true)
+                                .withMemberType(STORED)
+                                .withDataType(STRING)
+                                .build());
     }
 
     @NonNull
     static EntityTypeBuilder createEntityWithIntegerAttribute(final String name, final EntityType... parents) {
         return createEntity(name, parents)
-                .withAttributes(DataMemberBuilder.create()
-                        .withName(INTEGER_ATTRIBUTE_NAME)
-                        .withRequired(true)
-                        .withMemberType(STORED)
-                        .withDataType(INTEGER)
-                        .build());
+                .withAttributes(
+                        DataMemberBuilder.create()
+                                .withName(INTEGER_ATTRIBUTE_NAME)
+                                .withRequired(true)
+                                .withMemberType(STORED)
+                                .withDataType(INTEGER)
+                                .build());
     }
 
     // ENTITY CREATORS
@@ -154,16 +157,17 @@ public interface ITest {
     static TransferObjectTypeBuilder createMappedTransferObjectWithMappedAttributes(final EntityType mapTarget,
                                                                                     final TransferObjectType... parents) {
         return createMappedTransferObject(mapTarget, parents)
-                .withAttributes(mapTarget.getAttributes().stream().map(attribute ->
-                        DataMemberBuilder.create()
-                                .withName(attribute.getName())
-                                .withBinding(attribute)
-                                .withRequired(attribute.isRequired())
-                                .withMemberType(MAPPED)
-                                .withDataType(attribute.getDataType())
-                                .withGetterExpression(attribute.getDefaultExpression())
-                                .build())
-                        .collect(toList()));
+                .withAttributes(
+                        mapTarget.getAttributes().stream()
+                                .map(attribute -> DataMemberBuilder.create()
+                                        .withName(attribute.getName())
+                                        .withBinding(attribute)
+                                        .withRequired(attribute.isRequired())
+                                        .withMemberType(MAPPED)
+                                        .withDataType(attribute.getDataType())
+                                        .withGetterExpression(attribute.getDefaultExpression())
+                                        .build())
+                                .collect(toList()));
     }
 
     // TRANSFER OBJECT CREATORS
@@ -196,14 +200,16 @@ public interface ITest {
     }
 
     @NonNull
-    static Access createTargetDefinedAccessTo(final TransferObjectType target) {
-        return AccessBuilder.create()
-                .withName(ACCESS_PREFIX + target.getName())
-                .withTarget(target)
-                .withLower(0)
-                .withUpper(-1)
-                .withTargetDefinedCRUD(true)
-                .build();
+    static List<Access> createTargetDefinedAccessTo(final List<TransferObjectType> target) {
+        return target.stream()
+                .map(t -> AccessBuilder.create()
+                        .withName(ACCESS_PREFIX + t.getName())
+                        .withTarget(t)
+                        .withLower(0)
+                        .withUpper(-1)
+                        .withTargetDefinedCRUD(true)
+                        .build())
+                .collect(toList());
     }
 
     @NonNull

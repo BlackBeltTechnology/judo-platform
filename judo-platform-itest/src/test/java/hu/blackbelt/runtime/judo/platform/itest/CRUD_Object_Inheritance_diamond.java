@@ -93,8 +93,8 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                 .withRelations(createStoredAssociationTo(entityF))
                 .withOperations(asList(
                         createEmptyOperation("" +
-                                "this.grandParentAttr = \"emptyParentB\"\n" +
-                                "this.parentBAttr = \"emptyParentB\"", true),
+                                                     "this.grandParentAttr = \"emptyParentB\"\n" +
+                                                     "this.parentBAttr = \"emptyParentB\"", true),
                         createReturnInput(entityF)))
                 .build();
         namespaceElements.add(entityParentB);
@@ -123,8 +123,8 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                 .withRelations(createStoredAssociationTo(entityG))
                 .withOperations(asList(
                         createEmptyOperation("" +
-                                "this.grandParentAttr = \"emptyParentC\"\n" +
-                                "this.parentCAttr = \"emptyParentC\"", true),
+                                                     "this.grandParentAttr = \"emptyParentC\"\n" +
+                                                     "this.parentCAttr = \"emptyParentC\"", true),
                         createReturnInput(entityG)))
                 .build();
         namespaceElements.add(entityParentC);
@@ -133,10 +133,9 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
         // ENTITY_CHILD /////////////////////////
         final EntityType entityChild = createEntity("Entity_Child", entityParentB, entityParentC)
                 .withOperations(createEmptyOperation("" +
-                                "this.grandParentAttr = \"ampey\"\n" +
-                                "this.parentBAttr = \"ampey\"\n" +
-                                "this.parentCAttr = \"ampey\"\n",
-                        true))
+                                                             "this.grandParentAttr = \"ampey\"\n" +
+                                                             "this.parentBAttr = \"ampey\"\n" +
+                                                             "this.parentCAttr = \"ampey\"\n", true))
                 .build();
         namespaceElements.add(entityChild);
 
@@ -146,20 +145,16 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(SYSTEM)
-                .withAccesses(
-                        createRelationDefinedAccessTo(entityE, CREATE),
-                        createRelationDefinedAccessTo(entityG, CREATE),
-                        createRelationDefinedAccessTo(entityF, CREATE),
-                        createRelationDefinedAccessTo(entityChild, CREATE, UPDATE),
-                        createRelationDefinedAccessTo(entityParentB, CREATE),
-                        createRelationDefinedAccessTo(entityParentC, CREATE),
-                        createRelationDefinedAccessTo(entityGrandParent, CREATE))
+                .withAccesses(createRelationDefinedAccessTo(
+                        asList(entityE, entityG, entityF, entityParentB, entityParentC, entityGrandParent), CREATE))
+                .withAccesses(createRelationDefinedAccessTo(entityChild, CREATE, UPDATE))
                 .build();
         namespaceElements.add(actorType);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(MODEL_NAME,
+                .withOperations(createDeleteAllOperation(
+                        MODEL_NAME,
                         entityE, entityG, entityF, entityChild, entityParentB, entityParentC, entityGrandParent))
                 .withActorType(actorType)
                 .build();

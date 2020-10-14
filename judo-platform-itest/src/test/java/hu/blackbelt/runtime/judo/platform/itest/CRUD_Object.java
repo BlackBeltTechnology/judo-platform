@@ -16,6 +16,7 @@ import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.DELETE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static java.util.Arrays.asList;
 
 @Slf4j
 public class CRUD_Object implements ITest {
@@ -40,9 +41,7 @@ public class CRUD_Object implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(SYSTEM)
-                .withAccesses(
-                        createRelationDefinedAccessTo(entityA, CREATE, DELETE),
-                        createRelationDefinedAccessTo(transferEntityB, CREATE, DELETE))
+                .withAccesses(createRelationDefinedAccessTo(asList(entityA, transferEntityB), CREATE, DELETE))
                 .build();
         namespaceElements.add(actorType);
 

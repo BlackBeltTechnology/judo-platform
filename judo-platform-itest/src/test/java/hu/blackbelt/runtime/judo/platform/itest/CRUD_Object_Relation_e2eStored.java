@@ -54,11 +54,8 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(SYSTEM)
-                .withAccesses(
-                        createRelationDefinedAccessTo(entityBase, CREATE, UPDATE),
-                        createRelationDefinedAccessTo(entityA, CREATE),
-                        createRelationDefinedAccessTo(entityB, CREATE),
-                        createRelationDefinedAccessTo(entityC, CREATE))
+                .withAccesses(createRelationDefinedAccessTo(entityBase, CREATE, UPDATE))
+                .withAccesses(createRelationDefinedAccessTo(asList(entityA, entityB, entityC), CREATE))
                 .build();
         namespaceElements.add(actorType);
 

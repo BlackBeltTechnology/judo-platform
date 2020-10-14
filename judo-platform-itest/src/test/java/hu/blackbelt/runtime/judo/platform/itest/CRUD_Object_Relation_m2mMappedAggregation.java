@@ -72,11 +72,8 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(SYSTEM)
-                .withAccesses(
-                        createRelationDefinedAccessTo(transferEntityBase, CREATE, UPDATE),
-                        createRelationDefinedAccessTo(transferEntityA, CREATE),
-                        createRelationDefinedAccessTo(transferEntityB, CREATE),
-                        createRelationDefinedAccessTo(transferEntityC, CREATE))
+                .withAccesses(createRelationDefinedAccessTo(transferEntityBase, CREATE, UPDATE))
+                .withAccesses(createRelationDefinedAccessTo(asList(transferEntityA, transferEntityB, transferEntityC), CREATE))
                 .build();
         namespaceElements.add(actorType);
 

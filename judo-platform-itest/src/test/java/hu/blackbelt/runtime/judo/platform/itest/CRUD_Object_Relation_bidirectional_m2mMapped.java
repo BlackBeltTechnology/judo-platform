@@ -21,6 +21,7 @@ import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder.create;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
 @Slf4j
@@ -50,7 +51,7 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
         namespaceElements.add(transferEntityB);
 
         addBidirectionalVariation(entityA, transferEntityA, entityB, transferEntityB,
-                new Cardinality(0, 1), new Cardinality(0, 1));
+                                  new Cardinality(0, 1), new Cardinality(0, 1));
 
         /////////////////////////////////////////
         // [0..*] <----> [0..1] /////////////////
@@ -67,7 +68,7 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
         namespaceElements.add(transferEntityD);
 
         addBidirectionalVariation(entityC, transferEntityC, entityD, transferEntityD,
-                new Cardinality(0, -1), new Cardinality(0, 1));
+                                  new Cardinality(0, -1), new Cardinality(0, 1));
 
         /////////////////////////////////////////
         // [0..*] <----> [0..*] /////////////////
@@ -84,7 +85,7 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
         namespaceElements.add(transferEntityF);
 
         addBidirectionalVariation(entityE, transferEntityE, entityF, transferEntityF,
-                new Cardinality(0, -1), new Cardinality(0, -1));
+                                  new Cardinality(0, -1), new Cardinality(0, -1));
 
         /////////////////////////////////////////
         // ACCESS_POINT /////////////////////////
@@ -92,13 +93,14 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(SYSTEM)
-                .withAccesses(
-                        createRelationDefinedAccessTo(transferEntityA, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(transferEntityB, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(transferEntityC, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(transferEntityD, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(transferEntityE, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(transferEntityF, CREATE, UPDATE, DELETE))
+                .withAccesses(createRelationDefinedAccessTo(asList(
+                        transferEntityA,
+                        transferEntityB,
+                        transferEntityC,
+                        transferEntityD,
+                        transferEntityE,
+                        transferEntityF
+                ), CREATE, UPDATE, DELETE))
                 .build();
         namespaceElements.add(actorType);
 
@@ -165,21 +167,23 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
         entity1.getRelations().add(toEntity2);
         entity2.getRelations().add(toEntity1);
 
-        transferEntity1.getAttributes().add(DataMemberBuilder.create()
-                .withName("number")
-                .withBinding(entity1number)
-                .withRequired(true)
-                .withMemberType(MAPPED)
-                .withDataType(INTEGER)
-                .build());
+        transferEntity1.getAttributes()
+                .add(DataMemberBuilder.create()
+                             .withName("number")
+                             .withBinding(entity1number)
+                             .withRequired(true)
+                             .withMemberType(MAPPED)
+                             .withDataType(INTEGER)
+                             .build());
 
-        transferEntity2.getAttributes().add(DataMemberBuilder.create()
-                .withName("number")
-                .withBinding(entity2number)
-                .withRequired(true)
-                .withMemberType(MAPPED)
-                .withDataType(INTEGER)
-                .build());
+        transferEntity2.getAttributes()
+                .add(DataMemberBuilder.create()
+                             .withName("number")
+                             .withBinding(entity2number)
+                             .withRequired(true)
+                             .withMemberType(MAPPED)
+                             .withDataType(INTEGER)
+                             .build());
 
         final OneWayRelationMember toTransferEntity1 = OneWayRelationMemberBuilder.create()
                 .withName(toLowerFirst(transferEntity1.getName()))

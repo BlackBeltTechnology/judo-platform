@@ -21,6 +21,7 @@ import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.CRUD_Object_Relation_bidirectional_e2eStored.Cardinality.createCardinality;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
 @Slf4j
@@ -75,26 +76,17 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(SYSTEM)
-                .withAccesses(
-                        createRelationDefinedAccessTo(entityA, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(entityB, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(entityC, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(entityD, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(entityE, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(entityF, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(entityG, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(entityH, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(entityI, CREATE, UPDATE, DELETE),
-                        createRelationDefinedAccessTo(entityJ, CREATE, UPDATE, DELETE))
+                .withAccesses(createRelationDefinedAccessTo(asList(
+                        entityA, entityB, entityC, entityD, entityE, entityF, entityG, entityH, entityI, entityJ
+                ), CREATE, UPDATE, DELETE))
                 .build();
         namespaceElements.add(actorType);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(
-                        createDeleteAllOperation(MODEL_NAME,
-                                entityA, entityB, entityC, entityD, entityE, entityF,
-                                entityG, entityH, entityI))
+                .withOperations(createDeleteAllOperation(
+                        MODEL_NAME,
+                        entityA, entityB, entityC, entityD, entityE, entityF, entityG, entityH, entityI))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);

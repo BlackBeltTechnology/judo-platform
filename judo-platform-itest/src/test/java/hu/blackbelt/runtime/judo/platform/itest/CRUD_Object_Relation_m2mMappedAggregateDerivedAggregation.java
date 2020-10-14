@@ -71,10 +71,8 @@ public class CRUD_Object_Relation_m2mMappedAggregateDerivedAggregation implement
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(SYSTEM)
-                .withAccesses(
-                        createRelationDefinedAccessTo(transferEntityBase, CREATE, UPDATE),
-                        createRelationDefinedAccessTo(transferEntityA, CREATE, UPDATE),
-                        createRelationDefinedAccessTo(transferEntityB, CREATE, UPDATE))
+                .withAccesses(createRelationDefinedAccessTo(
+                        asList(transferEntityBase, transferEntityA, transferEntityB), CREATE, UPDATE))
                 .build();
         namespaceElements.add(actorType);
 
