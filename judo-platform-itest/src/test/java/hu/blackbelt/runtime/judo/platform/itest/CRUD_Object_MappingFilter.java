@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.Collections;
 
+import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 
@@ -40,6 +41,8 @@ public class CRUD_Object_MappingFilter implements ITest {
 
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
+                .withAnonymous(true)
+                .withKind(SYSTEM)
                 .withAccesses(
                         createRelationDefinedAccessTo(entityA, CREATE, UPDATE, DELETE),
                         createRelationDefinedAccessTo(transferEntityA, CREATE, UPDATE, DELETE))

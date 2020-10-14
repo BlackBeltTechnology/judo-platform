@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
+import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
@@ -75,6 +76,7 @@ public class CRUD_Object_Inheritance_normal implements ITest {
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
                 .withAnonymous(true)
+                .withKind(SYSTEM)
                 .withAccesses(
                         createRelationDefinedAccessTo(entityB, CREATE),
                         createRelationDefinedAccessTo(entityParent, CREATE),

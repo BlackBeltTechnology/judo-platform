@@ -96,6 +96,7 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
     ((tries=tries+1))
 done
 echo ""
+sleep 2
 
 rc=0
 if [[ $waiting -ne 0 ]]; then

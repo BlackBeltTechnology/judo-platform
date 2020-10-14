@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
+import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
@@ -82,6 +83,8 @@ public class CRUD_Object_TargetDefined implements ITest {
 
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
+                .withAnonymous(true)
+                .withKind(SYSTEM)
                 .withAccesses(
                         createTargetDefinedAccessTo(entityA),
                         createTargetDefinedAccessTo(entityC),

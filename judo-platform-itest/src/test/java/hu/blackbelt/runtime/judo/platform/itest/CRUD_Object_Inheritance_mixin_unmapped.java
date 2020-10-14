@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
+import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
@@ -69,6 +70,7 @@ public class CRUD_Object_Inheritance_mixin_unmapped implements ITest {
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
                 .withAnonymous(true)
+                .withKind(SYSTEM)
                 .withAccesses(
                         createRelationDefinedAccessTo(transferEntityB, CREATE),
                         createRelationDefinedAccessTo(entityC, CREATE))

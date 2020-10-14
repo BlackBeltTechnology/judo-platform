@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
+import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
 import static hu.blackbelt.runtime.judo.platform.itest.CRUD_Object_Relation_bidirectional_e2eStored.Cardinality.createCardinality;
@@ -73,6 +74,7 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
                 .withAnonymous(true)
+                .withKind(SYSTEM)
                 .withAccesses(
                         createRelationDefinedAccessTo(entityA, CREATE, UPDATE, DELETE),
                         createRelationDefinedAccessTo(entityB, CREATE, UPDATE, DELETE),

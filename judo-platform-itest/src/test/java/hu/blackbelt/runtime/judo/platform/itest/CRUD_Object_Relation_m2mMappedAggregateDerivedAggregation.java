@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
+import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
@@ -69,6 +70,7 @@ public class CRUD_Object_Relation_m2mMappedAggregateDerivedAggregation implement
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
                 .withAnonymous(true)
+                .withKind(SYSTEM)
                 .withAccesses(
                         createRelationDefinedAccessTo(transferEntityBase, CREATE, UPDATE),
                         createRelationDefinedAccessTo(transferEntityA, CREATE, UPDATE),
