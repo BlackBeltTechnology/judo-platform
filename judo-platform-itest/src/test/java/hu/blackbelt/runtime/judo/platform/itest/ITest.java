@@ -30,7 +30,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
-import java.util.stream.Collectors;
+import java.util.List;
 
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.calculateEsmValidationScriptURI;
@@ -48,9 +48,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
-    // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
-    // TODO finish all itests that stopped due to bugs
-    // TODO test if mandatory attribute is empty - when created in operation parameter - it causes error
+    // TODO improve collection relations' operations testing + finish all itests that stopped due to bugs
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
@@ -165,7 +163,7 @@ public interface ITest {
                                 .withDataType(attribute.getDataType())
                                 .withGetterExpression(attribute.getDefaultExpression())
                                 .build())
-                        .collect(Collectors.toList()));
+                        .collect(toList()));
     }
 
     // TRANSFER OBJECT CREATORS
@@ -186,6 +184,15 @@ public interface ITest {
                 .withDeleteable(asList(crud).contains(DELETE))
                 .withTargetDefinedCRUD(false)
                 .build();
+    }
+
+    // TODO use this...
+    @NonNull
+    static List<Access> createRelationDefinedAccessTo(final List<TransferObjectType> target, final Crud... crud) {
+        assert !target.isEmpty() : "target array cannot be empty";
+        return target.stream()
+                .map(t -> createRelationDefinedAccessTo(t, crud))
+                .collect(toList());
     }
 
     @NonNull

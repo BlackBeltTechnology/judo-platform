@@ -6,7 +6,7 @@ fi
 
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGEXP="[^-]+-esm\.model$"
-RETRY_INTERVAL=3
+RETRY_INTERVAL=1
 ALLOWED_AVG_DEPLOY_TIME=45 # sec
 
 if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
