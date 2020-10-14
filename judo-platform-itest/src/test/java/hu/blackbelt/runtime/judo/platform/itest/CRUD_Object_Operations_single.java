@@ -8,6 +8,7 @@ import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
@@ -17,6 +18,7 @@ import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.*;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.lang.String.format;
@@ -25,18 +27,26 @@ import static java.util.Collections.singletonList;
 
 @Slf4j
 public class CRUD_Object_Operations_single implements ITest {
-    // TODO add non-required attribute
 
     private static final String MODEL_NAME = "CRUD_Object_Operations_single";
+    private static final String NON_REQUIRED_ATTR_NAME = "non_required";
 
     @Test
     @DisplayName("Test CRUD_Object_Operations_single")
     public void testCRUDObjectOperations() {
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
+
         ///////////////////////////////////////////
         // ENTITY_B ///////////////////////////////
-        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B").build();
+        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B")
+                .withAttributes(DataMemberBuilder.create()
+                                        .withName(NON_REQUIRED_ATTR_NAME)
+                                        .withDataType(INTEGER)
+                                        .withMemberType(STORED)
+                                        .withRequired(false)
+                                        .build())
+                .build();
         namespaceElements.add(entityB);
 
         ///////////////////////////////////////////
@@ -45,14 +55,22 @@ public class CRUD_Object_Operations_single implements ITest {
         entityA.getOperations().addAll(asList(
                 createEmptyAssignmentOperation(INSTANCE, entityB),
                 createIncreaseAttribute(INSTANCE),
-                createIncreaseParamNumber(entityB, INSTANCE),
+                createIncreaseParamNumber(entityB, INSTANCE, true),
+                createIncreaseParamNumber(entityB, INSTANCE, false),
                 createReturnInput(entityB, INSTANCE),
                 createReturnInputOptional(entityB, INSTANCE)));
         namespaceElements.add(entityA);
 
         ///////////////////////////////////////////
         // ENTITY_D ///////////////////////////////
-        final EntityType entityD = createEntityWithIntegerAttribute("Entity_D").build();
+        final EntityType entityD = createEntityWithIntegerAttribute("Entity_D")
+                .withAttributes(DataMemberBuilder.create()
+                                        .withName(NON_REQUIRED_ATTR_NAME)
+                                        .withDataType(INTEGER)
+                                        .withMemberType(STORED)
+                                        .withRequired(false)
+                                        .build())
+                .build();
         namespaceElements.add(entityD);
 
         ///////////////////////////////////////////
@@ -64,7 +82,8 @@ public class CRUD_Object_Operations_single implements ITest {
         // ENTITY_C ///////////////////////////////
         final Operation entityCEmptyAssignmentOperation = createEmptyAssignmentOperation(INSTANCE, entityB);
         final Operation entityCIncreaseAttribute = createIncreaseAttribute(INSTANCE);
-        final Operation entityCIncreaseParamNumber = createIncreaseParamNumber(entityD, INSTANCE);
+        final Operation entityCIncreaseParamNumber = createIncreaseParamNumber(entityD, INSTANCE, true);
+        final Operation entityCIncreaseNonRequiredParamNumber = createIncreaseParamNumber(entityD, INSTANCE, false);
         final Operation entityCReturnInput = createReturnInput(entityD, INSTANCE);
         final Operation entityCReturnInputOptional = createReturnInputOptional(entityD, INSTANCE);
 
@@ -73,6 +92,7 @@ public class CRUD_Object_Operations_single implements ITest {
                 entityCEmptyAssignmentOperation,
                 entityCIncreaseAttribute,
                 entityCIncreaseParamNumber,
+                entityCIncreaseNonRequiredParamNumber,
                 entityCReturnInput,
                 entityCReturnInputOptional));
         namespaceElements.add(entityC);
@@ -83,7 +103,8 @@ public class CRUD_Object_Operations_single implements ITest {
         transferEntityC.getOperations().addAll(asList(
                 createEmptyAssignmentOperation(MAPPED, transferEntityD),
                 createIncreaseAttribute(MAPPED),
-                createIncreaseParamNumber(transferEntityD, MAPPED),
+                createIncreaseParamNumber(transferEntityD, MAPPED, true),
+                createIncreaseParamNumber(transferEntityD, MAPPED, false),
                 createReturnInput(transferEntityD, MAPPED),
                 createReturnInputOptional(transferEntityD, MAPPED)));
         namespaceElements.add(transferEntityC);
@@ -104,7 +125,8 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withOperations(asList(
                         createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityC, entityD),
                         createEmptyAssignmentOperation(STATIC, transferEntityD),
-                        createIncreaseParamNumber(transferEntityD, STATIC),
+                        createIncreaseParamNumber(transferEntityD, STATIC, true),
+                        createIncreaseParamNumber(transferEntityD, STATIC, false),
                         createReturnInput(transferEntityD, STATIC),
                         createReturnInputOptional(transferEntityD, STATIC)))
                 .withActorType(actorType)
@@ -138,13 +160,14 @@ public class CRUD_Object_Operations_single implements ITest {
     }
 
     private static Operation createIncreaseParamNumber(
-            final TransferObjectType io, final OperationType operationType) {
+            final TransferObjectType io, final OperationType operationType, boolean isRequired) {
         final boolean isMapped = operationType.equals(MAPPED);
         final IOParameter ioParameter = createIOParameter(
                 isMapped ? (TransferObjectType) io.getMapping().getTarget() : io, 1, 1);
+        final String operationName = "increase" + (isRequired ? "" : "NonRequired") + "ParamNumber";
         return OperationBuilder.create()
-                .withName("increaseParamNumber")
-                .withBinding(isMapped ? "increaseParamNumber" : "")
+                .withName(operationName)
+                .withBinding(isMapped ? operationName : "")
                 .withStateful(true)
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
@@ -152,7 +175,8 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withBody(format("" +
                                          "input.%1$s = input.%1$s + 1\n" +
                                          "\n" +
-                                         "return input\n", INTEGER_ATTRIBUTE_NAME))
+                                         "return input\n",
+                                 isRequired ? INTEGER_ATTRIBUTE_NAME : NON_REQUIRED_ATTR_NAME))
                 .withOutput(ioParameter.output)
                 .build();
     }

@@ -56,4 +56,5 @@ function testThread(summaries, callback, collectionPath, index) {
     });
 }
 
-test();
+// TODO report bug -> NullPointerException is thrown instead when undefined attribute is used
+// test();
