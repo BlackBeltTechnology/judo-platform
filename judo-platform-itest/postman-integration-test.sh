@@ -91,7 +91,7 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
     for i in $(seq $waiting); do
         echo -n " "
     done
-    echo -n "] $(python -c "print(\"{:.2f}\".format($done./$MODEL_NUMBER*100))")%, $(($MAX_TRIES - $tries)) tries left   "
+    echo -n "] $(python -c "print(\"{:.2f}\".format($done./$MODEL_NUMBER*100))")%, $(($MAX_TRIES - $tries)) tries left "
 
     ((tries=tries+1))
 done
