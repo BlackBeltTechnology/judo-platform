@@ -49,8 +49,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
     // TODO improve collection relations' operations testing (ex.: bidirectional association), especially set operation
-    // TODO use ~validate in m2mMappedComposition itest + test delete on [1..1]
-    // TODO refactor mixin_unmapped itest (+model)
+    // TODO finish all itests that stopped due to bugs
+    // TODO test if mandatory attribute is empty - when created in operation parameter - it causes error
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";

@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "39108f0b-c774-4959-b415-ce29102be45f",
+		"_postman_id": "c0825def-81db-42c5-baa9-3083c461e100",
 		"name": "CRUD_Object_Relation_m2mMappedComposition",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -9,12 +9,12 @@
 			"name": "Preparation",
 			"item": [
 				{
-					"name": "Create TransferEntity_Base with TransferEntity_B_1",
+					"name": "Create TransferEntity_Base (negative)",
 					"event": [
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "a209c1c1-d418-462f-bf06-6b020f5157b0",
+								"id": "e5d50538-b0a5-43b9-a7bb-6801c8bf7843",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute1\", \"cherry\");",
 									""
@@ -25,7 +25,121 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "d565a748-29ba-4c07-9bfa-af5905d8dc76",
+								"id": "9bbbb232-5ecb-449d-ad33-3983e13fcac8",
+								"exec": [
+									"pm.test(\"Status code is 500\", function () {",
+									"    pm.response.to.have.status(500);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~validate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~validate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create TransferEntity_Base with TransferEntity_B_1 (validate)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "08bf5f5d-5696-4c21-bf1a-1f9ae62181e8",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "d6f2ef13-48b4-43e5-a42a-290d37c44abf",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"transferEntity_B\": {\n        \"stringAttr\": \"{{testAttribute1}}\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create TransferEntity_Base with TransferEntity_B_1",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "70c83f56-f28c-4b8e-8e94-c0f9b4f1c1e4",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "69831fa7-a16e-4b5a-bfb6-b17e4d9ba01a",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -84,7 +198,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "31a7b96c-782c-482c-b6f6-8ae1e4f60bf0",
+								"id": "88ee7686-2906-4c6a-bb95-75a14a9db86a",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -132,12 +246,79 @@
 					"response": []
 				},
 				{
+					"name": "List TransferEntity_Base",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "283cd452-f551-4008-b300-66f3321cb3f6",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var teb = getIndex(\"transferentity_base\");",
+									"",
+									"pm.test(\"transferentity_base is present\", function () {",
+									"    pm.expect(teb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData[teb].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_a is not present\", function () {",
+									"    pm.expect(jsonData[teb].transferEntity_A).to.eql(undefined);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Create TransferEntity_A_1 through transferEntity_A relation",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
-								"id": "aa847e56-49bb-4494-a733-ad8a442163bf",
+								"id": "38c1ab32-1ac3-4f3f-ab8b-cee792ea041d",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -194,7 +375,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "b53873cf-de34-4aaf-bb03-c36ac345c222",
+								"id": "e3de6ed5-5941-4c9d-8812-8ddfaadf7146",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -249,12 +430,80 @@
 					"response": []
 				},
 				{
+					"name": "List TransferEntity_Base",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "28e002d2-3e7f-4b42-87ce-21e88c07962f",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var teb = getIndex(\"transferentity_base\");",
+									"",
+									"pm.test(\"transferentity_base is present\", function () {",
+									"    pm.expect(teb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData[teb].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_a_1 is present\", function () {",
+									"    pm.expect(jsonData[teb].transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
+									"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData[teb].transferEntity_A.__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Create TransferEntity_A_2 through transferEntity_A relation",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
-								"id": "50f41d70-ff5c-414d-bbb9-94df8fccd9bd",
+								"id": "ca705f4c-a5dd-4f25-ba82-1e1098388cdc",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -270,7 +519,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "fb71cb9b-7a43-428d-98d5-8ce8513c8536",
+								"id": "df11d04b-a06e-42db-8d43-358743b7a51a",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute2\", \"pie\");",
 									""
@@ -322,7 +571,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "2506c21c-41cf-4021-8bad-b6857f66fbbe",
+								"id": "a0644c9f-95ca-48e5-9fa2-6ea1eb4fa06f",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -377,12 +626,80 @@
 					"response": []
 				},
 				{
+					"name": "List TransferEntity_Base",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "8a1d3551-81a9-487b-a53a-fe8e76e3fecb",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var teb = getIndex(\"transferentity_base\");",
+									"",
+									"pm.test(\"transferentity_base is present\", function () {",
+									"    pm.expect(teb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData[teb].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_a_2 is present\", function () {",
+									"    pm.expect(jsonData[teb].transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_2\"));",
+									"    pm.collectionVariables.set(\"transferentity_a_2_signed\", jsonData[teb].transferEntity_A.__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Update TransferEntity_A_2 through transferEntity_A relation",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
-								"id": "88d6aa83-d1ab-4121-bc4b-963405e2edc0",
+								"id": "9e04545b-06c4-45f3-8630-d788433176c5",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -395,7 +712,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "8c8b0017-bd27-48d8-8135-6e4e89a972da",
+								"id": "4179dfb4-c69e-4489-99e2-ab1234d7801b",
 								"exec": [
 									"pm.collectionVariables.set(\"testAttribute3\", \"peach\");",
 									""
@@ -445,7 +762,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "f9586480-69b4-4eab-b718-11e6acb9fbbe",
+								"id": "d26f4e75-a1b5-433b-aa2f-f58df2fcb50b",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -500,12 +817,80 @@
 					"response": []
 				},
 				{
+					"name": "List TransferEntity_Base",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "0aba3ad4-a883-4f5d-8f5d-f0c9db9ae7f8",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var teb = getIndex(\"transferentity_base\");",
+									"",
+									"pm.test(\"transferentity_base is present\", function () {",
+									"    pm.expect(teb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData[teb].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_a_2 is present\", function () {",
+									"    pm.expect(jsonData[teb].transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_2\"));",
+									"    pm.collectionVariables.set(\"transferentity_a_2_signed\", jsonData[teb].transferEntity_A.__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Delete TransferEntity_A_2 through transferEntity_A relation",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
-								"id": "9b09f0a3-df8b-482c-97d0-6261a9dc81a7",
+								"id": "0bad2fea-f692-42d7-82b0-4b874145abe8",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -518,7 +903,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "ce368dab-093d-49be-b1cb-47b7acdd2ec1",
+								"id": "f2cc0f19-ccee-4eee-bb3f-910df1dbb161",
 								"exec": [
 									""
 								],
@@ -558,7 +943,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "0e83f621-69a3-40cb-9907-1864fc656192",
+								"id": "f1a508fc-15f1-4d62-982f-f233a4702e4a",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -604,6 +989,73 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "List TransferEntity_Base",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "c84553a3-8313-4481-b883-cafb1ad8d97c",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var teb = getIndex(\"transferentity_base\");",
+									"",
+									"pm.test(\"transferentity_base is present\", function () {",
+									"    pm.expect(teb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData[teb].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_a is not present\", function () {",
+									"    pm.expect(jsonData[teb].transferEntity_A).to.eql(undefined);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~list"
+							]
+						}
+					},
+					"response": []
 				}
 			],
 			"protocolProfileBehavior": {}
@@ -617,7 +1069,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "5cbb2e86-403f-40c4-81ee-960a5bb86db9",
+								"id": "aec361dc-8ea5-4e21-a3b8-55b764c30efd",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -672,12 +1124,80 @@
 					"response": []
 				},
 				{
+					"name": "List TransferEntity_Base",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "25a872da-c250-4039-ab4f-180a34efad8a",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var teb = getIndex(\"transferentity_base\");",
+									"",
+									"pm.test(\"transferentity_base is present\", function () {",
+									"    pm.expect(teb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData[teb].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_b_1 is present\", function () {",
+									"    pm.expect(jsonData[teb].transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
+									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData[teb].transferEntity_B.__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Create TransferEntity_B_2 through transferEntity_B relation",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
-								"id": "c125da0d-7e35-45c7-81fd-181a9badcdd0",
+								"id": "ecb598a2-dc79-4f3f-bb30-86872bcfb583",
 								"exec": [
 									"pm.test(\"Status code is 500\", function () {",
 									"    pm.response.to.have.status(500);",
@@ -690,7 +1210,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "f3d4c85c-8983-4243-b7bc-8eb0460fa5ff",
+								"id": "5303d3c6-c62e-4200-8b84-d26512573144",
 								"exec": [
 									""
 								],
@@ -717,7 +1237,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~update/transferEntity_B/~create",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~update/transferEntity_B/~validate",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -729,7 +1249,7 @@
 								"TransferEntity_Base",
 								"~update",
 								"transferEntity_B",
-								"~create"
+								"~validate"
 							]
 						}
 					},
@@ -741,7 +1261,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "3dff2a39-3169-4c92-af59-8560a0772cdd",
+								"id": "63c9bf2c-483f-44cb-9665-0c334c0e8c71",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -796,12 +1316,80 @@
 					"response": []
 				},
 				{
+					"name": "List TransferEntity_Base",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "2f9d6688-cc6c-4d26-b6c8-d7c509e51a81",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var teb = getIndex(\"transferentity_base\");",
+									"",
+									"pm.test(\"transferentity_base is present\", function () {",
+									"    pm.expect(teb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData[teb].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_b_1 is present\", function () {",
+									"    pm.expect(jsonData[teb].transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
+									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData[teb].transferEntity_B.__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Update TransferEntity_B_1 through transferEntity_B relation",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
-								"id": "7509e510-eca6-45c9-bee8-cbb51080b465",
+								"id": "72dd226b-89eb-409e-86fe-5b4242d567fc",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -814,7 +1402,7 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"id": "ad351a56-fc16-44ef-96bb-5aa4968ff6a9",
+								"id": "5b6e6b41-6b89-4397-86fd-a9cff56f9250",
 								"exec": [
 									""
 								],
@@ -863,7 +1451,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "17fd5ba5-462f-4bae-8be0-052f30731025",
+								"id": "f8dc457f-0af2-4ac2-acce-6284faab85f3",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -916,6 +1504,255 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "List TransferEntity_Base",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "96c75595-d4af-4b6e-9319-48b08ee9962c",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var teb = getIndex(\"transferentity_base\");",
+									"",
+									"pm.test(\"transferentity_base is present\", function () {",
+									"    pm.expect(teb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData[teb].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_b_1 is present\", function () {",
+									"    pm.expect(jsonData[teb].transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
+									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData[teb].transferEntity_B.__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete TransferEntity_B_1 through transferEntity_B relation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "6fadafae-2c90-4d8e-8efc-7429e255edce",
+								"exec": [
+									"pm.test(\"Status code is 500\", function () {",
+									"    pm.response.to.have.status(500);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "1ebb02c0-736d-421e-9241-6095e86e49d4",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{transferentity_b_1_signed}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_B/~delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"TransferEntity_B",
+								"~delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get transferEntity_B relation content",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "db229dce-c517-4846-abca-075552a4461a",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"TransferEntity_B_1 is present\", function () {",
+									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
+									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.__signedIdentifier);",
+									"});",
+									"",
+									"pm.test(\"TransferEntity_B_1's stringAttr is updated\", function () {",
+									"    pm.expect(jsonData.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute3\"));",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{transferentity_base_signed}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/transferEntity_B/~get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"TransferEntity_Base",
+								"transferEntity_B",
+								"~get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List TransferEntity_Base",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "c9551695-8f03-4084-b8f0-eaeeb1532d64",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var teb = getIndex(\"transferentity_base\");",
+									"",
+									"pm.test(\"transferentity_base is present\", function () {",
+									"    pm.expect(teb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData[teb].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_b_1 is present\", function () {",
+									"    pm.expect(jsonData[teb].transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
+									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData[teb].transferEntity_B.__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~list"
+							]
+						}
+					},
+					"response": []
 				}
 			],
 			"protocolProfileBehavior": {}
@@ -929,7 +1766,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "85f2eed8-1b37-4f98-a137-a8bf3f7049b2",
+								"id": "60ed8c9f-dd7f-4941-89ce-f8be1c26a09e",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -977,12 +1814,79 @@
 					"response": []
 				},
 				{
+					"name": "List TransferEntity_Base",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "b6007004-f0fa-4632-a0d8-c610cd1aecbf",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var teb = getIndex(\"transferentity_base\");",
+									"",
+									"pm.test(\"transferentity_base is present\", function () {",
+									"    pm.expect(teb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData[teb].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_c is not present\", function () {",
+									"    pm.expect(jsonData[teb].transferEntity_C.length).to.eql(0);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Create TransferEntity_C_1 through transferEntity_C relation",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
-								"id": "5699b6f4-3165-4ab6-85e6-07502bb39c0c",
+								"id": "c836cef2-e9f4-4471-9d66-51f8c0f3d9a9",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1039,7 +1943,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "d9c21d15-dca8-4f29-a368-a16017af0b51",
+								"id": "a6afd541-036e-48b9-b1ef-27b42fcb29fc",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1096,7 +2000,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "6d1cc147-a459-41fd-92c5-8b59a0f76764",
+								"id": "9aa66c45-a28a-4d9a-9148-c01ec3147a77",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1173,12 +2077,87 @@
 					"response": []
 				},
 				{
+					"name": "List TransferEntity_Base",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "e943f89e-fa0b-470e-9c0f-f52329292d5b",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collection, collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = collection.length;",
+									"    var i = 0;",
+									"    while(i < l && collection[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var teb = getIndex(jsonData, \"transferentity_base\");",
+									"var tec1 = getIndex(jsonData[teb].transferEntity_C, \"transferentity_c_1\");",
+									"var tec2 = getIndex(jsonData[teb].transferEntity_C, \"transferentity_c_2\");",
+									"",
+									"pm.test(\"transferentity_base is present\", function () {",
+									"    pm.expect(teb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData[teb].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_c_1 is present\", function () {",
+									"    pm.expect(tec1).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_c_1_signed\", jsonData[teb].transferEntity_C[tec1].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_c_2 is present\", function () {",
+									"    pm.expect(tec2).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_c_2_signed\", jsonData[teb].transferEntity_C[tec2].__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Update TransferEntity_C_1 through transferEntity_C relation",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
-								"id": "a6023db2-46ca-42b8-a910-5f305cfea382",
+								"id": "bd3c34fe-f24b-4639-9953-ac50744ed091",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1230,7 +2209,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "e26b4266-cd2e-42a4-985d-74a3996ce2c8",
+								"id": "0e1d2c55-5aa4-40dd-a689-1a0734cf5890",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1307,12 +2286,87 @@
 					"response": []
 				},
 				{
+					"name": "List TransferEntity_Base",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "425cf910-fd4b-4213-abd5-f049c9a41369",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collection, collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = collection.length;",
+									"    var i = 0;",
+									"    while(i < l && collection[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var teb = getIndex(jsonData, \"transferentity_base\");",
+									"var tec1 = getIndex(jsonData[teb].transferEntity_C, \"transferentity_c_1\");",
+									"var tec2 = getIndex(jsonData[teb].transferEntity_C, \"transferentity_c_2\");",
+									"",
+									"pm.test(\"transferentity_base is present\", function () {",
+									"    pm.expect(teb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData[teb].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_c_1 is present\", function () {",
+									"    pm.expect(tec1).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_c_1_signed\", jsonData[teb].transferEntity_C[tec1].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_c_2 is present\", function () {",
+									"    pm.expect(tec2).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_c_2_signed\", jsonData[teb].transferEntity_C[tec2].__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Delete TransferEntity_C_1 through transferEntity_C relation",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
-								"id": "a3485751-c039-4421-9fee-bade5624108a",
+								"id": "63259629-0e4b-4265-91c5-33fcf086b900",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1355,7 +2409,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "67359c64-789a-4002-a29c-2953ba51fd3b",
+								"id": "9bbbd442-af80-4884-bc2a-77611129d9de",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1410,12 +2464,86 @@
 					"response": []
 				},
 				{
+					"name": "List TransferEntity_Base",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "bf60c565-a77f-465e-956b-ca15cce4c8d0",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collection, collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = collection.length;",
+									"    var i = 0;",
+									"    while(i < l && collection[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var teb = getIndex(jsonData, \"transferentity_base\");",
+									"var tec1 = getIndex(jsonData[teb].transferEntity_C, \"transferentity_c_1\");",
+									"var tec2 = getIndex(jsonData[teb].transferEntity_C, \"transferentity_c_2\");",
+									"",
+									"pm.test(\"transferentity_base is present\", function () {",
+									"    pm.expect(teb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData[teb].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_c_1 is not present\", function () {",
+									"    pm.expect(tec1).to.eql(-1);",
+									"});",
+									"",
+									"pm.test(\"transferentity_c_2 is present\", function () {",
+									"    pm.expect(tec2).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_c_2_signed\", jsonData[teb].transferEntity_C[tec2].__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Delete TransferEntity_C_2 through transferEntity_C relation",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
-								"id": "82a20b8e-e88c-4b07-89eb-4db8890bdb3f",
+								"id": "695146cf-5c8f-4759-acff-ae9d8df440f3",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1458,7 +2586,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "34d3047b-a03d-4556-8733-28392355bb94",
+								"id": "bf45ba23-8871-48bf-85c2-a9bb82e16cfe",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1504,6 +2632,73 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "List TransferEntity_Base",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "f49f7c81-0f62-4e4c-9778-d220db46b485",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var teb = getIndex(\"transferentity_base\");",
+									"",
+									"pm.test(\"transferentity_base is present\", function () {",
+									"    pm.expect(teb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData[teb].__signedIdentifier)",
+									"});",
+									"",
+									"pm.test(\"transferentity_c is not present\", function () {",
+									"    pm.expect(jsonData[teb].transferEntity_C.length).to.eql(0);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/Actor/accessToTransferEntity_Base/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_m2mMappedComposition",
+								"Actor",
+								"accessToTransferEntity_Base",
+								"~list"
+							]
+						}
+					},
+					"response": []
 				}
 			],
 			"protocolProfileBehavior": {}
@@ -1517,7 +2712,7 @@
 						{
 							"listen": "test",
 							"script": {
-								"id": "3e0cdd2f-6eb6-42e0-bfb7-be1adeef18e3",
+								"id": "2103ba3d-73aa-4f28-9756-7dc67e9c1646",
 								"exec": [
 									"pm.test(\"Status code is 200\", function () {",
 									"    pm.response.to.have.status(200);",
@@ -1554,53 +2749,83 @@
 	],
 	"variable": [
 		{
-			"id": "23a67d6d-d535-43dc-b907-3d2925cd250f",
+			"id": "283dde8c-017a-4119-be85-4a5c212edc67",
 			"key": "testAttribute",
 			"value": ""
 		},
 		{
-			"id": "49d7c36b-16b8-481e-a11a-40d9d91e272d",
+			"id": "8a3ca17c-3a2d-47d6-af15-872e6d05a226",
 			"key": "transferentity_b_1",
 			"value": ""
 		},
 		{
-			"id": "f2498905-b623-4bc6-a889-7283a1641553",
+			"id": "7bc68b79-34d2-45c8-ab8d-039d35c416a3",
 			"key": "transferentity_base",
 			"value": ""
 		},
 		{
-			"id": "85149b1e-561a-4fa3-9518-17d930ab36b3",
+			"id": "b41d90a3-df79-4a36-bfe3-948a7705687b",
 			"key": "testAttribute1",
 			"value": ""
 		},
 		{
-			"id": "76212e8e-31f3-4e08-b51e-7cf3ea36ddd9",
+			"id": "79422156-b725-4185-a0f7-aa2f3e3f0e89",
 			"key": "transferentity_a_1",
 			"value": ""
 		},
 		{
-			"id": "0f7ee9df-5e06-446c-9079-cccf43a74c11",
+			"id": "405049f9-e692-4a0e-94ef-7927c54eec37",
 			"key": "testAttribute2",
 			"value": ""
 		},
 		{
-			"id": "9935c81b-f41c-4c95-86fd-3813373c60ad",
+			"id": "0ac6c7d0-36a3-4b51-b0b4-9b869acbcb6f",
 			"key": "transferentity_a_2",
 			"value": ""
 		},
 		{
-			"id": "2e5090ba-a3f5-45ea-8c2f-ba5156cdbd6b",
+			"id": "afdc22a1-baa4-4dba-9c04-822cc7947f5a",
 			"key": "testAttribute3",
 			"value": ""
 		},
 		{
-			"id": "19312693-3fee-4b6a-88b5-2c2becd5527d",
+			"id": "30b16f9f-10f7-4a50-a8b5-9dfd3cdcf983",
 			"key": "transferentity_c_1",
 			"value": ""
 		},
 		{
-			"id": "92a4614d-1e49-4283-84cf-b3e05b066926",
+			"id": "c6f5491e-0df3-4671-80fe-b43aa7fe9c4e",
 			"key": "transferentity_c_2",
+			"value": ""
+		},
+		{
+			"id": "0d2fe58e-5389-4078-b085-58fc19b82844",
+			"key": "transferentity_b_1_signed",
+			"value": ""
+		},
+		{
+			"id": "899b7001-8a4a-4308-929a-d988a65b1ed0",
+			"key": "transferentity_base_signed",
+			"value": ""
+		},
+		{
+			"id": "3f2fe3ee-61ac-411e-bbe6-f9eda45a3041",
+			"key": "transferentity_a_1_signed",
+			"value": ""
+		},
+		{
+			"id": "04a911e6-3531-4ec2-8b0f-474c5380e132",
+			"key": "transferentity_a_2_signed",
+			"value": ""
+		},
+		{
+			"id": "3fae79ac-ab9c-4607-8720-1b5df7dd1fea",
+			"key": "transferentity_c_1_signed",
+			"value": ""
+		},
+		{
+			"id": "8b653adb-7cf2-42ed-9495-f66be8986ef7",
+			"key": "transferentity_c_2_signed",
 			"value": ""
 		}
 	],
