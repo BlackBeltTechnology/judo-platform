@@ -1,0 +1,532 @@
+{
+	"info": {
+		"_postman_id": "57361c70-12f6-4292-b19b-c700dda643d6",
+		"name": "CRUD_Object_Operations_newcrud",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Call operation create (Entity_A)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "472d4085-f5ff-4186-9b16-cc38ff2a9965",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"var objectName = \"entity_a\";",
+							"",
+							"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "5cc5072f-93b4-4f8d-b261-dbe53f93e0f3",
+						"exec": [
+							"pm.collectionVariables.set(\"testAttribute1\", 666);",
+							"pm.collectionVariables.set(\"testAttribute2\", 999);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"integerAttr\": {{testAttribute1}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Operations_newcrud/_default_transferobjecttypes/Entity_A/create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Operations_newcrud",
+						"_default_transferobjecttypes",
+						"Entity_A",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Entity_As",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "a2a05746-8c63-4a28-9b23-f6149ed37f12",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"// returns -1 if object not exists",
+							"function getIndex(collectionVariable) {",
+							"    var objectID = pm.collectionVariables.get(collectionVariable);",
+							"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+							"    var l = jsonData.length;",
+							"    var i = 0;",
+							"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+							"    return i < l ? i : -1;",
+							"};",
+							"",
+							"var ea = getIndex(\"entity_a\");",
+							"",
+							"pm.test(\"entity_a is present\", function () {",
+							"    pm.expect(ea).to.not.eql(-1);",
+							"    pm.collectionVariables.set(\"entity_a_signed\", jsonData[ea].__signedIdentifier)",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Operations_newcrud/Actor/accessToEntity_A/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Operations_newcrud",
+						"Actor",
+						"accessToEntity_A",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Call operation delete (Entity_A)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "d0a9671a-1e1a-4578-8278-9daabb36d9c6",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "57c29928-9527-4de6-be25-d513b2823e5d",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"__signedIdentifier\": \"{{entity_a_signed}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Operations_newcrud/_default_transferobjecttypes/Entity_A/delete",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Operations_newcrud",
+						"_default_transferobjecttypes",
+						"Entity_A",
+						"delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Entity_As",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "23c234b5-c4d0-437f-a574-a46f0001362a",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"// returns -1 if object not exists",
+							"function getIndex(collectionVariable) {",
+							"    var objectID = pm.collectionVariables.get(collectionVariable);",
+							"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+							"    var l = jsonData.length;",
+							"    var i = 0;",
+							"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+							"    return i < l ? i : -1;",
+							"};",
+							"",
+							"pm.test(\"entity_a is not present\", function () {",
+							"    pm.expect(getIndex(\"entity_a\")).to.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Operations_newcrud/Actor/accessToEntity_A/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Operations_newcrud",
+						"Actor",
+						"accessToEntity_A",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Call operation create (TransferEntity_B)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "9ea9163f-e9ec-4139-9180-69b0ac586903",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"var objectName = \"transferentity_b\";",
+							"",
+							"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "be845399-e421-4598-b430-0996305f5a68",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"integerAttr\": {{testAttribute1}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Operations_newcrud/TransferEntity_B/create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Operations_newcrud",
+						"TransferEntity_B",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List TransferEntity_Bs",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "00145843-8d9c-47c2-a59a-f017b4df2b70",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"// returns -1 if object not exists",
+							"function getIndex(collectionVariable) {",
+							"    var objectID = pm.collectionVariables.get(collectionVariable);",
+							"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+							"    var l = jsonData.length;",
+							"    var i = 0;",
+							"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+							"    return i < l ? i : -1;",
+							"};",
+							"",
+							"var teb = getIndex(\"transferentity_b\");",
+							"",
+							"pm.test(\"transferentity_b is present\", function () {",
+							"    pm.expect(teb).to.not.eql(-1);",
+							"    pm.collectionVariables.set(\"transferentity_b_signed\", jsonData[teb].__signedIdentifier)",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Operations_newcrud/Actor/accessToTransferEntity_B/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Operations_newcrud",
+						"Actor",
+						"accessToTransferEntity_B",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Call operation delete (TransferEntity_B)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "d1941eac-d7c8-4996-b927-fd2621ffabe1",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "62f248fe-a486-4a4a-8a98-265bebe91702",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"__signedIdentifier\": \"{{transferentity_b_signed}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Operations_newcrud/TransferEntity_B/delete",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Operations_newcrud",
+						"TransferEntity_B",
+						"delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List TransferEntity_Bs",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "9ae3b11e-6b1e-450f-8007-e8d05f3031cd",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"// returns -1 if object not exists",
+							"function getIndex(collectionVariable) {",
+							"    var objectID = pm.collectionVariables.get(collectionVariable);",
+							"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+							"    var l = jsonData.length;",
+							"    var i = 0;",
+							"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+							"    return i < l ? i : -1;",
+							"};",
+							"",
+							"pm.test(\"transferentity_b is not present\", function () {",
+							"    pm.expect(getIndex(\"transferentity_b\")).to.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Operations_newcrud/Actor/accessToTransferEntity_B/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Operations_newcrud",
+						"Actor",
+						"accessToTransferEntity_B",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"id": "661bc72d-b58f-4dce-b569-3a664b0df3b1",
+			"key": "testAttribute1",
+			"value": ""
+		},
+		{
+			"id": "4cc2458c-d2e9-483a-b2ce-cf5569ae570f",
+			"key": "testAttribute2",
+			"value": ""
+		},
+		{
+			"id": "f778cece-a352-475f-a9cc-522033ed5c41",
+			"key": "entity_a",
+			"value": ""
+		},
+		{
+			"id": "afd91ed7-809a-4bc4-a766-421ebbd8aea8",
+			"key": "entity_a_signed",
+			"value": ""
+		},
+		{
+			"id": "864b7e5a-4fa4-4cf0-bf84-150d1dc5c551",
+			"key": "transferentity_b",
+			"value": ""
+		},
+		{
+			"id": "53a380f1-2946-4a19-aa85-9eba1a15f222",
+			"key": "transferentity_b_signed",
+			"value": ""
+		}
+	],
+	"protocolProfileBehavior": {}
+}
