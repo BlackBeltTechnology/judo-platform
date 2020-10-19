@@ -50,6 +50,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 public interface ITest {
     // IN PROGRESS... TODO improve collection relations' operations testing + finish all itests that stopped due to bugs
     // TODO test query sort
+    // TODO refactor [1..1] itests (when full, creation no longer allowed, set neither)
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
