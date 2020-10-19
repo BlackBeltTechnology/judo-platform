@@ -30,7 +30,7 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_bidirectional_e2eStored")
     public void testCRUDObjectRelationBidirectionale2eStored() {
-        // PAUSED DUE TO BUG TODO refactor with [1..1] relation
+        // PAUSED: [1..1] relation itest refactor... TODO finish itest
         final String MODEL_NAME = "CRUD_Object_Relation_bidirectional_e2eStored";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
@@ -105,40 +105,42 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
         }
     }
 
-    private void addBidirectionalVariation(final EntityType entity1, final EntityType entity2,
+    private void addBidirectionalVariation(final EntityType entity1,
+                                           final EntityType entity2,
                                            final Cardinality cardinality1,
                                            final Cardinality cardinality2) {
-        final TwoWayRelationMember toEntity1 = TwoWayRelationMemberBuilder.create()
-                .withName(toLowerFirst(entity1.getName()))
-                .withTarget(entity1)
-                .withCreateable(true)
-                .withUpdateable(true)
-                .withDeleteable(true)
-                .withLower(cardinality1.lower)
-                .withUpper(cardinality1.upper)
-                // TODO .withReverseCascadeDelete(cardinality1.upper == 1)
-                .withMemberType(STORED)
-                .withRelationKind(ASSOCIATION)
-                .build();
+        final TwoWayRelationMember toEntity1;
+        entity2.getRelations().add(
+                toEntity1 = TwoWayRelationMemberBuilder.create()
+                        .withName(toLowerFirst(entity1.getName()))
+                        .withTarget(entity1)
+                        .withCreateable(true)
+                        .withUpdateable(true)
+                        .withDeleteable(true)
+                        .withLower(cardinality1.lower)
+                        .withUpper(cardinality1.upper)
+                        .withReverseCascadeDelete(cardinality1.lower == cardinality1.upper) // && cardinality1.upper == 1)
+                        .withMemberType(STORED)
+                        .withRelationKind(ASSOCIATION)
+                        .build());
 
-        final TwoWayRelationMember toEntity2 = TwoWayRelationMemberBuilder.create()
-                .withName(toLowerFirst(entity2.getName()))
-                .withTarget(entity2)
-                .withCreateable(true)
-                .withUpdateable(true)
-                .withDeleteable(true)
-                .withLower(cardinality2.lower)
-                .withUpper(cardinality2.upper)
-                // TODO .withReverseCascadeDelete(cardinality2.upper == 1)
-                .withMemberType(STORED)
-                .withRelationKind(ASSOCIATION)
-                .build();
+        final TwoWayRelationMember toEntity2;
+        entity1.getRelations().add(
+                toEntity2 = TwoWayRelationMemberBuilder.create()
+                        .withName(toLowerFirst(entity2.getName()))
+                        .withTarget(entity2)
+                        .withCreateable(true)
+                        .withUpdateable(true)
+                        .withDeleteable(true)
+                        .withLower(cardinality2.lower)
+                        .withUpper(cardinality2.upper)
+                        .withReverseCascadeDelete(cardinality2.lower == cardinality2.upper) // && cardinality2.upper == 1)
+                        .withMemberType(STORED)
+                        .withRelationKind(ASSOCIATION)
+                        .build());
 
         toEntity1.setPartner(toEntity2);
         toEntity2.setPartner(toEntity1);
-
-        entity1.getRelations().add(toEntity2);
-        entity2.getRelations().add(toEntity1);
     }
 
 }
