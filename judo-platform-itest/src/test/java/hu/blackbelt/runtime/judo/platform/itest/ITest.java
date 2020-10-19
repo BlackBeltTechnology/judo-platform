@@ -48,7 +48,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
-    // TODO improve collection relations' operations testing + finish all itests that stopped due to bugs
+    // IN PROGRESS... TODO improve collection relations' operations testing + finish all itests that stopped due to bugs
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";

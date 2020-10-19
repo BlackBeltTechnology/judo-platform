@@ -56,5 +56,5 @@ function testThread(summaries, callback, collectionPath, index) {
     });
 }
 
-// TODO: JNG-1525, JNG-1573, JNG-1620
+// TODO: JNG-1525, JNG-1573, JNG-1620, etc
 // test();

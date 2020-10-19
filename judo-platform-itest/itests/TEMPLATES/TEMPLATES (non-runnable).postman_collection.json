@@ -1,0 +1,1235 @@
+{
+	"info": {
+		"_postman_id": "bb0cc95a-27e6-4178-a0fc-8144b0e18dff",
+		"name": "TEMPLATES (non-runnable)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create",
+			"item": [
+				{
+					"name": "Create VAR",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "633dfd9d-87a4-4b0a-b8f4-ec8244537e15",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "6a4916f9-85a5-4a19-80d5-346dfa91e7b8",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"var objectName = \"object\";",
+									"",
+									"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+									"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+									"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/Actor/accessToVAR/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"Actor",
+								"accessToVAR",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create VAR through relation (entity)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "f10a2fd8-ca10-4db7-81cf-bdf1af015df5",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "c79b413c-e42f-4d29-8b40-2d0a47b857cb",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"var objectName = \"object\";",
+									"",
+									"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+									"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+									"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"value": "{{VAR}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/_default_transferobjecttypes/VAR/~update/VAR/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"_default_transferobjecttypes",
+								"VAR",
+								"~update",
+								"VAR",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create VAR through relation (to)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "70ed7c12-16f5-4de6-b197-dc5d35e7e080",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "979a7793-10f6-41d6-8e53-3a5bffc2086c",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"var objectName = \"object\";",
+									"",
+									"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+									"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+									"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/VAR/~update/VAR/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"VAR",
+								"~update",
+								"VAR",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "Get/List",
+			"item": [
+				{
+					"name": "List VARs",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "42094e14-ab7b-41b6-ab4c-46038ab8a9ff",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var objectIndex = getIndex(\"VAR\");",
+									"",
+									"pm.test(\"VAR is present\", function () {",
+									"    pm.expect(objectIndex).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"VAR_signed\", jsonData[objectIndex].__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/Actor/accessToVAR/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"Actor",
+								"accessToVAR",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content (entity)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "8d581f77-ef70-442f-9f1e-fd6dfa1e8656",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"VAR is present\", function () {",
+									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"VAR\"));",
+									"    pm.collectionVariables.set(\"VAR_signed\", jsonData.__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"value": "{{VAR}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/_default_transferobjecttypes/VAR/VAR/~get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"_default_transferobjecttypes",
+								"VAR",
+								"VAR",
+								"~get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get relation content (to)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "b30c6fd7-009d-4c75-9c68-ac84c5e13ac5",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"VAR is present\", function () {",
+									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"VAR\"));",
+									"    pm.collectionVariables.set(\"VAR_signed\", jsonData.__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							},
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/VAR/VAR/~get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"VAR",
+								"VAR",
+								"~get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List relation content (entity)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "f7cb8c3c-9116-4768-9fa9-3c4deae7a311",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var objectIndex = getIndex(\"VAR\");",
+									"",
+									"pm.test(\"VAR is present\", function () {",
+									"    pm.expect(objectIndex).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"VAR_signed\", jsonData[objectIndex].__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							},
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/_default_transferobjecttypes/VAR/VAR/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"_default_transferobjecttypes",
+								"VAR",
+								"VAR",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List relation content (to)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "5e75fec1-2720-4b7d-8486-9da478a73b68",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var objectIndex = getIndex(\"VAR\");",
+									"",
+									"pm.test(\"VAR is present\", function () {",
+									"    pm.expect(objectIndex).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"VAR_signed\", jsonData[objectIndex].__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							},
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/VAR/VAR/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"VAR",
+								"VAR",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "Update",
+			"item": [
+				{
+					"name": "Update VAR (entity)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "fa84bf6f-c5cb-48fe-b9ec-8ed7524e273c",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "f948f720-6ef9-4c50-ab33-6c1160db18b6",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"object_signed\", pm.response.json().__signedIdentifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/_default_transferobjecttypes/VAR/~update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"_default_transferobjecttypes",
+								"VAR",
+								"~update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update VAR (to)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "9b85d2a4-d506-4481-a1e8-b81b1c3da4fb",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "dd2c79ad-a4d2-4bfe-9b04-0b4188371260",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"object_signed\", pm.response.json().__signedIdentifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/VAR/~update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"VAR",
+								"~update"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "Delete",
+			"item": [
+				{
+					"name": "Delete VAR (entity)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "20343410-c71c-4074-96f3-8d84dc3f141a",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "96b2531d-c8db-4876-9ca4-cd60f35acbd6",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/_default_transferobjecttypes/VAR/~delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"_default_transferobjecttypes",
+								"VAR",
+								"~delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete VAR (to)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "7a9d7d49-51ff-467b-a3c5-7d361bc55b62",
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "dab0ca3e-1751-478d-b1e8-d70fc3787222",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/VAR/~delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"VAR",
+								"~delete"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "Set",
+			"item": [
+				{
+					"name": "Set VAR to VAR (entity)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "9a94e44c-b48a-493a-a0e4-141114c95aaf",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/_default_transferobjecttypes/VAR/~update/VAR/~set",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"_default_transferobjecttypes",
+								"VAR",
+								"~update",
+								"VAR",
+								"~set"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set VAR to VAR (to)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "fc2ae5c5-16a9-4f2d-9853-81688fcf4a33",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/VAR/~update/VAR/~set",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"VAR",
+								"~update",
+								"VAR",
+								"~set"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "Unset",
+			"item": [
+				{
+					"name": "Unset VAR to VAR (entity)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "381b939b-4494-43b6-aea4-87b258245afa",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/_default_transferobjecttypes/VAR/~update/VAR/~unset",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"_default_transferobjecttypes",
+								"VAR",
+								"~update",
+								"VAR",
+								"~unset"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Unset VAR to VAR (to)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "33528d66-919d-4ac1-a723-9ff8a9d81479",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/VAR/~update/VAR/~set",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"VAR",
+								"~update",
+								"VAR",
+								"~set"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "Add",
+			"item": [
+				{
+					"name": "Add VAR to VAR (entity)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "a3de3e06-7dfd-40c5-9a3a-419af2c11175",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/_default_transferobjecttypes/VAR/~update/VAR/~add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"_default_transferobjecttypes",
+								"VAR",
+								"~update",
+								"VAR",
+								"~add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add VAR to VAR (to)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "0b384507-4149-48c5-b914-7d6c53dd3579",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/VAR/~update/VAR/~add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"VAR",
+								"~update",
+								"VAR",
+								"~add"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "Remove",
+			"item": [
+				{
+					"name": "Remove VAR from VAR (entity)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "87542a2f-4dd1-4f24-b088-a6d363ae0048",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/_default_transferobjecttypes/VAR/~update/VAR/~remove",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"_default_transferobjecttypes",
+								"VAR",
+								"~update",
+								"VAR",
+								"~remove"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove VAR from VAR (to)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "d5b3fd77-81db-4e3c-b1c8-2556cfa7ca2e",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/VAR/~update/VAR/~remove",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"VAR",
+								"~update",
+								"VAR",
+								"~remove"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		}
+	],
+	"protocolProfileBehavior": {}
+}
