@@ -48,9 +48,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
-    // IN PROGRESS... TODO improve collection relations' operations testing + finish all itests that stopped due to bugs
+    // TODO improve relation itests + refactor
+    //      + on relation [0..x] : if the number of relation content equals to "x" then creation is not allowed
+    //      + on relation [x..x] (x > 0) only instance update is allowed
     // TODO test query sort
-    // TODO refactor [1..1] itests (when full, creation no longer allowed, set neither)
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
@@ -266,7 +267,7 @@ public interface ITest {
     }
 
     @NonNull
-    // TODO recreate as a parameterized operation that deletes all the given objects
+    @Deprecated
     static Operation createDeleteAllOperation(final String MODEL_NAME, final EntityType... entities) {
         assert !asList(entities).isEmpty() : DELETE_ALL_OPERATION_NAME + " operation's body cannot be empty";
 

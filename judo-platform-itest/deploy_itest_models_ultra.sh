@@ -65,9 +65,12 @@ echo "##    ##    ##       ########  ######## ##        ########  #######     ##
 tries=1
 done=0
 waiting=1
+count=0
 for i in $ITEST_MODEL_FILES; do
-    echo $(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)
+    echo "$((count=count+1)). $(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)"
 done
+echo ">> max wait time is $((MODEL_NUMBER*ALLOWED_AVG_DEPLOY_TIME)) sec"
+echo ">> max tries with $RETRY_INTERVAL sec wait between each check is $((MODEL_NUMBER*ALLOWED_AVG_DEPLOY_TIME))"
 echo -n "loading..."
 while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
     sleep $RETRY_INTERVAL
@@ -91,7 +94,7 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
     for i in $(seq $waiting); do
         echo -n " "
     done
-    echo -n "] $(python -c "print(\"{:.2f}\".format($done./$MODEL_NUMBER*100))")%, $(($MAX_TRIES - $tries)) tries left   "
+    echo -n "] $((done*100/MODEL_NUMBER))%, $(($MAX_TRIES - $tries)) tries left   "
 
     ((tries=tries+1))
 done
