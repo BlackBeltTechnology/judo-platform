@@ -4,8 +4,8 @@ import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
-import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
-import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
+import static hu.blackbelt.judo.meta.esm.operation.OperationType.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.INPUT;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.lang.String.format;
@@ -34,22 +34,23 @@ public class CRUD_Object_Operations_newcrud implements ITest {
 
         final EntityType entityA = createEntityWithIntegerAttribute("Entity_A").build();
         namespaceElements.add(entityA);
-        entityA.getOperations().addAll(
-                asList(newCreate(entityA),
-                       //newUpdate(entityA), FIXME
-                       newDelete(entityA)
-                ));
+        entityA.getOperations().addAll(asList(
+                newCreate(entityA),
+                newUpdate(entityA, INSTANCE),
+                newDelete(INSTANCE)));
 
         final EntityType entityB = createEntityWithIntegerAttribute("Entity_B").build();
         namespaceElements.add(entityB);
+        entityB.getOperations().addAll(asList(
+                newUpdate(entityB, INSTANCE),
+                newDelete(INSTANCE)));
 
         final TransferObjectType transferEntityB = createMappedTransferObjectWithMappedAttributes(entityB).build();
         namespaceElements.add(transferEntityB);
-        transferEntityB.getOperations().addAll(
-                asList(newCreate(transferEntityB),
-                       //newUpdate(transferEntityB), FIXME
-                       newDelete(transferEntityB)
-                ));
+        transferEntityB.getOperations().addAll(asList(
+                newCreate(transferEntityB),
+                newUpdate(transferEntityB, MAPPED),
+                newDelete(MAPPED)));
 
         final ActorType actorType = ActorTypeBuilder.create()
                 .withName(ACTOR)
@@ -81,35 +82,30 @@ public class CRUD_Object_Operations_newcrud implements ITest {
                 .build();
     }
 
-    // FIXME
-    private static Operation newUpdate(final TransferObjectType target) {
-        final IOParameter ioParameter = createIOParameter(target, 1, 1);
+    private static Operation newUpdate(final TransferObjectType target, OperationType operationType) {
+        final IOParameter ioParameter = createIOParameter((TransferObjectType) target.getMapping().getTarget(), 1, 1);
         return OperationBuilder.create()
                 .withName("update")
-                .withBinding("")
+                .withBinding(operationType.equals(MAPPED) ? "update" : "")
                 .withStateful(true)
                 .withCustomImplementation(false)
-                .withOperationType(STATIC)
+                .withOperationType(operationType)
                 .withInput(ioParameter.input)
                 .withOutput(ioParameter.output)
-                .withBody("return " + INPUT)
+                .withBody(String.format("" +
+                                                "this.%1$s = input.%1$s\n" +
+                                                "return this", INTEGER_ATTRIBUTE_NAME))
                 .build();
     }
 
-    private static Operation newDelete(final TransferObjectType target) {
+    private static Operation newDelete(OperationType operationType) {
         return OperationBuilder.create()
                 .withName("delete")
-                .withBinding("")
+                .withBinding(operationType.equals(MAPPED) ? "delete" : "")
                 .withStateful(true)
                 .withCustomImplementation(false)
-                .withOperationType(STATIC)
-                .withInput(ParameterBuilder.create()
-                                   .withName(INPUT)
-                                   .withTarget(target)
-                                   .withLower(1)
-                                   .withUpper(1)
-                                   .build())
-                .withBody("delete " + INPUT)
+                .withOperationType(operationType)
+                .withBody("delete this")
                 .build();
     }
 
