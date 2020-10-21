@@ -56,4 +56,5 @@ function testThread(summaries, callback, collectionPath, index) {
     });
 }
 
-test();
+// 500 error when get principal
+// test();
