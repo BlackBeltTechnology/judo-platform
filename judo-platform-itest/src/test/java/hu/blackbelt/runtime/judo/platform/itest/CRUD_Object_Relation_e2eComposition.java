@@ -60,12 +60,12 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase, entityA, entityB, entityC))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log);
+        // TODO enable itest
+        build(MODEL_NAME, namespaceElements, log, false);
     }
 
     private static OneWayRelationMember createStoredCompositionTo(final TransferObjectType target, int lower, int upper) {
@@ -74,11 +74,11 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
                 .withTarget(target)
                 .withLower(lower)
                 .withUpper(upper)
-                .withMemberType(STORED)
-                .withRelationKind(COMPOSITION)
                 .withCreateable(true)
                 .withUpdateable(true)
                 .withDeleteable(true)
+                .withMemberType(STORED)
+                .withRelationKind(COMPOSITION)
                 .build();
     }
 

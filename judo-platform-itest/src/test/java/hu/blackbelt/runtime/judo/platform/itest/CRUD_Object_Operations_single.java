@@ -133,7 +133,8 @@ public class CRUD_Object_Operations_single implements ITest {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log);
+        // TODO enable itest
+        build(MODEL_NAME, namespaceElements, log, false);
     }
 
     private static Operation createEmptyAssignmentOperation(

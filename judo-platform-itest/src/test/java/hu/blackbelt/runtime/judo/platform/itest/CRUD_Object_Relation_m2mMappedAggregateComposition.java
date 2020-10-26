@@ -86,12 +86,12 @@ public class CRUD_Object_Relation_m2mMappedAggregateComposition implements ITest
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log);
+        // TODO enable itest
+        build(MODEL_NAME, namespaceElements, log, false);
     }
 
     private static OneWayRelationMember createCompositionTo(final EntityType target, int lower, int upper) {

@@ -52,6 +52,7 @@ public interface ITest {
     //      + on relation [0..x] : if the number of relation content equals to "x" then creation is not allowed
     //      + on relation [x..x] (x > 0) only instance update is allowed
     // TODO test query sort
+    // TODO revert deleted previously known as invalid itests
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
@@ -67,7 +68,7 @@ public interface ITest {
     NumericType INTEGER = NumericTypeBuilder.create().withName(INTEGER_TYPE_NAME).withPrecision(10).withScale(0).build();
 
     @NonNull
-    static void build(final String modelName, final ArrayList<NamespaceElement> namespaceElements, final Logger log) {
+    static void build(final String modelName, final ArrayList<NamespaceElement> namespaceElements, final Logger log, boolean saveModel) {
         final Model model = ModelBuilder.create()
                 .withName(modelName)
                 .withDemoAccessPoint(false)
@@ -83,17 +84,23 @@ public interface ITest {
             assertTrue(esmModel.isValid(), esmModel.getDiagnosticsAsString());
             validateEsm(new Slf4jLog(log), esmModel, calculateEsmValidationScriptURI());
 
-            // TODO use tatami profiles if it can be paralleled
-            final File modelFile = new File(MODEL_DESTINATION, esmModel.getName() + "-esm.model");
-            esmModel.saveEsmModel(
-                    esmSaveArgumentsBuilder()
-                            .file(modelFile)
-                            .build());
+            if(saveModel) {
+                final File modelFile = new File(MODEL_DESTINATION, esmModel.getName() + "-esm.model");
+                esmModel.saveEsmModel(
+                        esmSaveArgumentsBuilder()
+                                .file(modelFile)
+                                .build());
+            }
         } catch(IOException e) {
             fail("Unable to save model", e);
         } catch(EsmValidationException | ScriptExecutionException | URISyntaxException e) {
             fail("Esm model is not valid", e);
         }
+    }
+
+    @NonNull
+    static void build(final String modelName, final ArrayList<NamespaceElement> namespaceElements, final Logger log) {
+        build(modelName, namespaceElements, log, true);
     }
 
     /////////////////////////////////////////

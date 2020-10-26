@@ -91,7 +91,8 @@ public class CRUD_Object_Relation_m2mMappedComposition implements ITest {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log);
+        // TODO enable itest
+        build(MODEL_NAME, namespaceElements, log, false);
     }
 
     private static OneWayRelationMember createCompositionTo(final EntityType target, int lower, int upper) {

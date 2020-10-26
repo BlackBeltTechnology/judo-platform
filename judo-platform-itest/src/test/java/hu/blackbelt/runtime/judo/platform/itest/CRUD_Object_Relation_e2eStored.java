@@ -61,12 +61,12 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(MODEL_NAME, entityA, entityC, entityBase, entityB))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log);
+        // TODO enable itest
+        build(MODEL_NAME, namespaceElements, log, false);
     }
 
     private static OneWayRelationMember createStoredAssociationTo(final EntityType target, int lower, int upper) {

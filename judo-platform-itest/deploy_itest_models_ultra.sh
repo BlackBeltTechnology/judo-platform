@@ -69,8 +69,9 @@ count=0
 for i in $ITEST_MODEL_FILES; do
     echo "$((count=count+1)). $(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)"
 done
-echo ">> max wait time is $((MODEL_NUMBER*ALLOWED_AVG_DEPLOY_TIME)) sec"
-echo ">> max tries with $RETRY_INTERVAL sec wait between each check is $((MODEL_NUMBER*ALLOWED_AVG_DEPLOY_TIME))"
+echo ">> max wait: $((MODEL_NUMBER*ALLOWED_AVG_DEPLOY_TIME)) sec"
+echo ">> max tries: $MAX_TRIES"
+echo ">> retry interval: $RETRY_INTERVAL sec"
 echo -n "loading..."
 while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
     sleep $RETRY_INTERVAL

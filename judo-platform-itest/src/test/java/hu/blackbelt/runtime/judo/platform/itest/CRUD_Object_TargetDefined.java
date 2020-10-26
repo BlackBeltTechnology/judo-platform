@@ -97,7 +97,8 @@ public class CRUD_Object_TargetDefined implements ITest {
                 .build();
         namespaceElements.add(AccessPoint);
 
-        build(MODEL_NAME, namespaceElements, log);
+        // TODO enable itest
+        build(MODEL_NAME, namespaceElements, log, false);
     }
 
     private static OneWayRelationMember createStoredAssociationTo(final EntityType target) {

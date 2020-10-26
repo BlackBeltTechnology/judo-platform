@@ -106,7 +106,8 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log);
+        // TODO enable itest
+        build(MODEL_NAME, namespaceElements, log, false);
     }
 
     private static Operation createAbsOperation(final EntityType target, final OperationType operationType) {
