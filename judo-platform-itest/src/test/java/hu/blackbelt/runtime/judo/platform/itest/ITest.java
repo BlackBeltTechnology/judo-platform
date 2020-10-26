@@ -7,9 +7,7 @@ import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccessBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.namespace.util.builder.ModelBuilder;
-import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.Parameter;
-import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
@@ -32,7 +30,6 @@ import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.List;
 
-import static hu.blackbelt.judo.meta.esm.operation.OperationType.STATIC;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.calculateEsmValidationScriptURI;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.validateEsm;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveArgumentsBuilder;
@@ -62,7 +59,6 @@ public interface ITest {
     String STRING_ATTRIBUTE_NAME = "stringAttr";
     String INTEGER_ATTRIBUTE_NAME = "integerAttr";
     String ACCESS_PREFIX = "accessTo";
-    String DELETE_ALL_OPERATION_NAME = "deleteAll";
 
     StringType STRING = StringTypeBuilder.create().withName(STRING_TYPE_NAME).withMaxLength(255).build();
     NumericType INTEGER = NumericTypeBuilder.create().withName(INTEGER_TYPE_NAME).withPrecision(10).withScale(0).build();
@@ -273,24 +269,6 @@ public interface ITest {
                         .withLower(lower)
                         .withUpper(upper)
                         .build());
-    }
-
-    @NonNull
-    @Deprecated
-    static Operation createDeleteAllOperation(final String MODEL_NAME, final EntityType... entities) {
-        assert !asList(entities).isEmpty() : DELETE_ALL_OPERATION_NAME + " operation's body cannot be empty";
-
-        final StringBuilder operationBodyBuilder = new StringBuilder();
-        stream(entities).forEach(e -> operationBodyBuilder.append("delete " + MODEL_NAME + "::" + e.getName() + "\n"));
-
-        return OperationBuilder.create()
-                .withName(DELETE_ALL_OPERATION_NAME)
-                .withBinding("")
-                .withOperationType(STATIC)
-                .withStateful(true)
-                .withCustomImplementation(false)
-                .withBody(operationBodyBuilder.toString())
-                .build();
     }
 
 }

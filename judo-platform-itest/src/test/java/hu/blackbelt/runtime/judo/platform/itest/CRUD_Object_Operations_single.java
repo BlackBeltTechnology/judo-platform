@@ -116,14 +116,13 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withAnonymous(true)
                 .withKind(SYSTEM)
                 .withAccesses(createRelationDefinedAccessTo(
-                        asList(entityA, entityA, entityB, entityD, transferEntityC, transferEntityD), CREATE))
+                        asList(entityA, entityB, entityD, transferEntityC, transferEntityD), CREATE))
                 .build();
         namespaceElements.add(actorType);
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withOperations(asList(
-                        createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityC, entityD),
                         createEmptyAssignmentOperation(STATIC, transferEntityD),
                         createIncreaseParamNumber(transferEntityD, STATIC, true),
                         createIncreaseParamNumber(transferEntityD, STATIC, false),

@@ -84,9 +84,6 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(
-                        MODEL_NAME,
-                        entityA, entityB, entityC, entityD, entityE, entityF, entityG, entityH, entityI))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);

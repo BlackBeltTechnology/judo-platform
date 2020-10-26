@@ -106,8 +106,6 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
 
         final TransferObjectType accessPoint = create()
                 .withName(ACCESS_POINT)
-                .withOperations(
-                        createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityC, entityD, entityE, entityF))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);

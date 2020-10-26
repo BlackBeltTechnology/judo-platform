@@ -153,15 +153,11 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(
-                        MODEL_NAME,
-                        entityE, entityG, entityF, entityChild, entityParentB, entityParentC, entityGrandParent))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);
 
         build(MODEL_NAME, namespaceElements, log);
-
     }
 
     private static OneWayRelationMember createStoredAssociationTo(EntityType target) {

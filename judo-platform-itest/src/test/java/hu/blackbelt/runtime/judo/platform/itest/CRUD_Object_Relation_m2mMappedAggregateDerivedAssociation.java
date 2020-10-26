@@ -78,7 +78,6 @@ public class CRUD_Object_Relation_m2mMappedAggregateDerivedAssociation implement
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase, entityA, entityB))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);

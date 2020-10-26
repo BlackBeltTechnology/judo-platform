@@ -86,7 +86,6 @@ public class CRUD_Object_Relation_m2mMappedComposition implements ITest {
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(MODEL_NAME, entityBase))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);

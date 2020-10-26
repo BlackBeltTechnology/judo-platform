@@ -88,7 +88,6 @@ public class CRUD_Object_Inheritance_mixin_mapped implements ITest {
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(MODEL_NAME, entityC, entityB))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);

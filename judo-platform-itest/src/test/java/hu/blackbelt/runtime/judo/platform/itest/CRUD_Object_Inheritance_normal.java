@@ -85,7 +85,6 @@ public class CRUD_Object_Inheritance_normal implements ITest {
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(MODEL_NAME, entityB, entityDerived, entityParent))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);

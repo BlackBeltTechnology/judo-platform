@@ -92,7 +92,6 @@ public class CRUD_Object_Operations_collection implements ITest {
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withOperations(asList(
-                        createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityC, entityD),
                         createIncreaseParamNumber(transferEntityD, STATIC),
                         createReturnInput(transferEntityD, STATIC)))
                 .withActorType(actorType)

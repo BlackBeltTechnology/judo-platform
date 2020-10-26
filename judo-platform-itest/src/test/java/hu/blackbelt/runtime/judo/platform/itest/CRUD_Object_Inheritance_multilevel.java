@@ -128,9 +128,6 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(
-                        MODEL_NAME,
-                        entityChild, entityE, entityParent, entityD, entityGrandParent))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);

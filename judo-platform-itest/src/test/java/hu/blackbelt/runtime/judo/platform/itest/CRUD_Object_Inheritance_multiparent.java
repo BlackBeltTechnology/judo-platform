@@ -120,7 +120,6 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(MODEL_NAME, entityE, entityD, entityChild, entityParent1, entityParent2))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);
