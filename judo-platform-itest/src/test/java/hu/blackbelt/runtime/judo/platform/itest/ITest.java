@@ -247,8 +247,8 @@ public interface ITest {
 
     @AllArgsConstructor
     class IOParameter {
-        public static String INPUT = "input";
-        public static String OUTPUT = "output";
+        public static final String INPUT = "input";
+        public static final String OUTPUT = "output";
 
         final Parameter input;
         final Parameter output;
