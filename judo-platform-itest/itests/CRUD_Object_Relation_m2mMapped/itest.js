@@ -56,6 +56,5 @@ function testThread(summaries, callback, collectionPath, index) {
     });
 }
 
-// TODO test [1..1] relation
-// TODO: JNG-1525, JNG-1573
+// TODO: JNG-1525, JNG-1573 + some other stuff
 // test();

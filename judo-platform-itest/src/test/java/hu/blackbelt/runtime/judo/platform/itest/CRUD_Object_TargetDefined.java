@@ -92,7 +92,6 @@ public class CRUD_Object_TargetDefined implements ITest {
 
         final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityC, entityD))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(AccessPoint);

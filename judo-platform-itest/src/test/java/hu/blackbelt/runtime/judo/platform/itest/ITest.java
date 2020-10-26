@@ -90,6 +90,8 @@ public interface ITest {
                         esmSaveArgumentsBuilder()
                                 .file(modelFile)
                                 .build());
+            } else {
+                log.warn(modelName + " model itest is disabled");
             }
         } catch(IOException e) {
             fail("Unable to save model", e);

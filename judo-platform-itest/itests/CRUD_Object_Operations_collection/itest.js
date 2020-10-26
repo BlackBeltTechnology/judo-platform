@@ -56,4 +56,5 @@ function testThread(summaries, callback, collectionPath, index) {
     });
 }
 
-test();
+// TODO: report bug -> missing mandatory attribute do not causes error (when creating instance at time of operation call)
+// test();

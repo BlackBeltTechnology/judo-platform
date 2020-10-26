@@ -116,7 +116,7 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withAnonymous(true)
                 .withKind(SYSTEM)
                 .withAccesses(createRelationDefinedAccessTo(
-                        asList(entityA, entityB, entityD, transferEntityC, transferEntityD), CREATE))
+                        asList(entityA, entityA, entityB, entityD, transferEntityC, transferEntityD), CREATE))
                 .build();
         namespaceElements.add(actorType);
 

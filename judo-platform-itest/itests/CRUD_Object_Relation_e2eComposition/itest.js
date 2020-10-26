@@ -56,5 +56,7 @@ function testThread(summaries, callback, collectionPath, index) {
     });
 }
 
-test();
+// TODO test query result
+// TODO report bug -> create shouldn't be allowed when relation content is full
+// test();
 

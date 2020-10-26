@@ -32,13 +32,13 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
     public void testCRUDObjectRelationm2mMappedAggregation() {
         final String MODEL_NAME = "CRUD_Object_Relation_m2mMappedAggregation";
 
-        ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
+        ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
 
-        final EntityType entityA = createEntityWithIntegerAttribute("Entity_A").build();
+        final EntityType entityA = createEntityWithStringAttribute("Entity_A").build();
         namespaceElements.add(entityA);
-        final EntityType entityB = createEntityWithIntegerAttribute("Entity_B").build();
+        final EntityType entityB = createEntityWithStringAttribute("Entity_B").build();
         namespaceElements.add(entityB);
-        final EntityType entityC = createEntityWithIntegerAttribute("Entity_C").build();
+        final EntityType entityC = createEntityWithStringAttribute("Entity_C").build();
         namespaceElements.add(entityC);
 
         final OneWayRelationMember storedAssociationToEntityA = createStoredAssociationTo(entityA, 0, 1);
@@ -94,11 +94,11 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                 .withTarget(ioTarget)
                 .withLower(lower)
                 .withUpper(upper)
-                .withMemberType(STORED)
-                .withRelationKind(ASSOCIATION)
                 .withCreateable(true)
                 .withUpdateable(true)
                 .withDeleteable(true)
+                .withMemberType(STORED)
+                .withRelationKind(ASSOCIATION)
                 .build();
     }
 

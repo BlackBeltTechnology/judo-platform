@@ -56,5 +56,5 @@ function testThread(summaries, callback, collectionPath, index) {
     });
 }
 
-// TODO: JNG-1597
+// TODO: JNG-1597 + report new bugs
 // test();

@@ -70,7 +70,6 @@ public class CRUD_Object_Relation_m2mDerivedAggregation implements ITest {
 
         final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
-                .withOperations(createDeleteAllOperation(MODEL_NAME, entityA, entityB, entityBase))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);
