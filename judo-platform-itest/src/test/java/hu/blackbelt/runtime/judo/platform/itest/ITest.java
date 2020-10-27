@@ -48,8 +48,11 @@ public interface ITest {
     // TODO improve relation itests + refactor
     //      + on relation [0..x] : if the number of relation content equals to "x" then creation is not allowed
     //      + on relation [x..x] (x > 0) only instance update is allowed
+    // TODO test if composition owner is deleted, then relation instances are deleted, too
     // TODO test query sort
-    // TODO revert deleted previously known as invalid itests
+    // TODO check and correct expected errors (404 or 500)
+    // TODO set is allowed everywhere except composition
+    // TODO revert deleted previously known as invalid itests (aggregations on entity level)
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";

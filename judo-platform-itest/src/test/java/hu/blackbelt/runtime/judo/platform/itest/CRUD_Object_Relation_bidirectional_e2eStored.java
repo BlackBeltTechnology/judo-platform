@@ -30,7 +30,6 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
     @Test
     @DisplayName("Test CRUD_Object_Relation_bidirectional_e2eStored")
     public void testCRUDObjectRelationBidirectionale2eStored() {
-        // PAUSED: [1..1] relation itest refactor... TODO finish itest
         final String MODEL_NAME = "CRUD_Object_Relation_bidirectional_e2eStored";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
@@ -117,7 +116,7 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
                         .withDeleteable(true)
                         .withLower(cardinality1.lower)
                         .withUpper(cardinality1.upper)
-                        .withReverseCascadeDelete(cardinality1.lower == cardinality1.upper) // && cardinality1.upper == 1)
+                        .withReverseCascadeDelete(cardinality1.lower == cardinality1.upper && cardinality1.upper == 1)
                         .withMemberType(STORED)
                         .withRelationKind(ASSOCIATION)
                         .build());
@@ -132,7 +131,7 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
                         .withDeleteable(true)
                         .withLower(cardinality2.lower)
                         .withUpper(cardinality2.upper)
-                        .withReverseCascadeDelete(cardinality2.lower == cardinality2.upper) // && cardinality2.upper == 1)
+                        .withReverseCascadeDelete(cardinality2.lower == cardinality2.upper && cardinality2.upper == 1)
                         .withMemberType(STORED)
                         .withRelationKind(ASSOCIATION)
                         .build());
