@@ -48,7 +48,7 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
     echo -e "\nlog4j2.logger.dao.name = hu.blackbelt.judo.services.dao.rdbms\nlog4j2.logger.dao.level = TRACE\n" >> ./judo-platform-karaf-offline/etc/org.ops4j.pax.logging.cfg && \
     ./judo-platform-karaf-offline/bin/start clean debug)
 
-ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP)
+ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP | sort)
 MODEL_NUMBER=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c)
 MAX_TRIES=$((MODEL_NUMBER * $ALLOWED_AVG_DEPLOY_TIME / RETRY_INTERVAL))
 

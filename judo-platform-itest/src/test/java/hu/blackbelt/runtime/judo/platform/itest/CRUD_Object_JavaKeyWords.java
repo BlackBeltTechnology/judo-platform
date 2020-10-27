@@ -15,14 +15,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 
 import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
-import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder.create;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder.create;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
-import static java.util.Arrays.*;
+import static java.util.Arrays.asList;
 
 /**
  * This itest is for testing java keywords as names of NamespaceElements.

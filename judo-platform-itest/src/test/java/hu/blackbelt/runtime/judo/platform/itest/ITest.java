@@ -11,10 +11,7 @@ import hu.blackbelt.judo.meta.esm.operation.Parameter;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
-import hu.blackbelt.judo.meta.esm.structure.RelationKind;
-import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
@@ -45,12 +42,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
-    // TODO improve relation itests + refactor
-    //      + on relation [0..x] : if the number of relation content equals to "x" then creation is not allowed
-    //      + on relation [x..x] (x > 0) only instance update is allowed
     // TODO test if composition owner is deleted, then relation instances are deleted, too
     // TODO test query sort
     // TODO check and correct expected errors (404 or 500)
+    //      + on relation [0..x] : if the number of relation content equals to "x" then creation is not allowed
+    //      + on relation [x..x] (x > 0) only instance update is allowed
     // TODO set is allowed everywhere except composition
     // TODO revert deleted previously known as invalid itests (aggregations on entity level)
 
@@ -235,12 +231,30 @@ public interface ITest {
                 .withRelationKind(relationKind)
                 .withLower(binding.getLower())
                 .withUpper(binding.getUpper())
-                .withReverseCascadeDelete(binding.isReverseCascadeDelete())
                 .withTargetDefinedCRUD(binding.isTargetDefinedCRUD())
                 .withDeleteable(binding.isDeleteable())
                 .withUpdateable(binding.isUpdateable())
                 .withCreateable(binding.isCreateable())
                 .withGetterExpression(binding.getGetterExpression())
+                .build();
+    }
+
+    @NonNull
+    static OneWayRelationMember createMappedRelation(final TwoWayRelationMember binding,
+                                                     final TransferObjectType target,
+                                                     RelationKind relationKind) {
+        return OneWayRelationMemberBuilder.create()
+                .withName(toLowerFirst(target.getName()))
+                .withTarget(target)
+                .withBinding(binding)
+                .withMemberType(MAPPED)
+                .withRelationKind(relationKind)
+                .withLower(binding.getLower())
+                .withUpper(binding.getUpper())
+                .withTargetDefinedCRUD(binding.isTargetDefinedCRUD())
+                .withDeleteable(binding.isDeleteable())
+                .withUpdateable(binding.isUpdateable())
+                .withCreateable(binding.isCreateable())
                 .build();
     }
 
