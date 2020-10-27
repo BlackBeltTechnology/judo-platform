@@ -129,8 +129,7 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
         namespaceElements.add(accessPoint);
 
         // TODO enable itest
-        build(MODEL_NAME, namespaceElements, log);
-//        build(MODEL_NAME, namespaceElements, log, false);
+        build(MODEL_NAME, namespaceElements, log, false);
     }
 
     private void addBidirectionalVariation(final TransferObjectType transferEntity1,
