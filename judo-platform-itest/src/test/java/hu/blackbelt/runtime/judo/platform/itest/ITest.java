@@ -43,12 +43,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
     // TODO test if composition owner is deleted, then relation instances are deleted, too
-    // TODO test query sort
-    // TODO check and correct expected errors (404 or 500)
-    //      + on relation [0..x] : if the number of relation content equals to "x" then creation is not allowed
-    //      + on relation [x..x] (x > 0) only instance update is allowed
-    // TODO set is allowed everywhere except composition
     // TODO revert deleted previously known as invalid itests (aggregations on entity level)
+    // TODO test query sort
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
