@@ -218,6 +218,123 @@
 			"name": "Get",
 			"item": [
 				{
+					"name": "Get VAR (entity)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"VAR is present\", function () {",
+									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"VAR\"));",
+									"    pm.collectionVariables.set(\"VAR_signed\", jsonData.__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/_default_transferobjecttypes/VAR/~get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"_default_transferobjecttypes",
+								"VAR",
+								"~get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get VAR (to)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"VAR is present\", function () {",
+									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"VAR\"));",
+									"    pm.collectionVariables.set(\"VAR_signed\", jsonData.__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"type": "text",
+								"value": "{{VAR}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/VAR/~get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"VAR",
+								"~get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Get relation content (entity)",
 					"event": [
 						{
