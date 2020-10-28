@@ -42,9 +42,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
-    // TODO test if composition owner is deleted, then relation instances are deleted, too
+    // IN PROGRESS... TODO test if composition owner is deleted, then relation instances are deleted, too
     // TODO revert deleted previously known as invalid itests (aggregations on entity level)
+    // TODO check if aggregation itets contains tests for transferred data (on query)
+    //      + CRUD_Object_Relation_m2mMappedAggregateComposition
     // TODO test query sort
+    // TODO test derived relations' getter expression are valid
+    // TODO java documentation for ITest methods
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
@@ -193,7 +197,6 @@ public interface ITest {
                 .build();
     }
 
-    // TODO use this...
     @NonNull
     static List<Access> createRelationDefinedAccessTo(final List<TransferObjectType> target, final Crud... crud) {
         assert !target.isEmpty() : "target array cannot be empty";
@@ -267,7 +270,7 @@ public interface ITest {
         final Parameter output;
     }
 
-    @NonNull // !!! special case -> input and output is the same
+    @NonNull
     static IOParameter createIOParameter(final TransferObjectType ioTarget, int lower, int upper) {
         return new IOParameter(
                 ParameterBuilder.create()
