@@ -42,12 +42,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
-    // IN PROGRESS... TODO test if composition owner is deleted, then relation instances are deleted, too
-    // TODO revert deleted previously known as invalid itests (aggregations on entity level)
-    // TODO check if aggregation itets contains tests for transferred data (on query)
-    //      + CRUD_Object_Relation_m2mMappedAggregateComposition
+    // TODO validate issues on JIRA
+    // TODO revert deleted - previously known as invalid - itests (aggregations on entity level)
     // TODO test query sort
-    // TODO test derived relations' getter expression are valid
+    // TODO when calling relation operations like set, unset, add, remove -> check items that shouldn't exist, too
+    // TODO test derived relations' getter expressions are valid
     // TODO java documentation for ITest methods
 
     String ACCESS_POINT = "AccessPoint";
@@ -100,17 +99,13 @@ public interface ITest {
         build(modelName, namespaceElements, log, true);
     }
 
-    /////////////////////////////////////////
-    // HELPERS
-
     @NonNull
     static String toLowerFirst(final String s) {
         return s.substring(0, 1).toLowerCase() + s.substring(1);
     }
 
-    // HELPERS
     /////////////////////////////////////////
-    // ENTITY CREATORS
+    // ENTITY CREATORS //////////////////////
 
     @NonNull
     static EntityTypeBuilder createEntity(final String name, final EntityType... parents) {
@@ -286,5 +281,8 @@ public interface ITest {
                         .withUpper(upper)
                         .build());
     }
+
+    // OPERATION CREATORS ///////////////////
+    /////////////////////////////////////////
 
 }
