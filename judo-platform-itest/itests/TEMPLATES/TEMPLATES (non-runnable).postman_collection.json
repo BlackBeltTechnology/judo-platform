@@ -215,70 +215,8 @@
 			"protocolProfileBehavior": {}
 		},
 		{
-			"name": "Get/List",
+			"name": "Get",
 			"item": [
-				{
-					"name": "List VARs",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"// returns -1 if object not exists",
-									"function getIndex(collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
-									"    var l = jsonData.length;",
-									"    var i = 0;",
-									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"};",
-									"",
-									"var objectIndex = getIndex(\"VAR\");",
-									"",
-									"pm.test(\"VAR is present\", function () {",
-									"    pm.expect(objectIndex).to.not.eql(-1);",
-									"    pm.collectionVariables.set(\"VAR_signed\", jsonData[objectIndex].__signedIdentifier)",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"type": "text",
-								"value": "application/json"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/VAR/Actor/accessToVAR/~list",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"VAR",
-								"Actor",
-								"accessToVAR",
-								"~list"
-							]
-						}
-					},
-					"response": []
-				},
 				{
 					"name": "Get relation content (entity)",
 					"event": [
@@ -385,6 +323,74 @@
 								"VAR",
 								"VAR",
 								"~get"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "List",
+			"item": [
+				{
+					"name": "List VARs",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var objectIndex = getIndex(\"VAR\");",
+									"",
+									"pm.test(\"VAR is present\", function () {",
+									"    pm.expect(objectIndex).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"VAR_signed\", jsonData[objectIndex].__signedIdentifier)",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/VAR/Actor/accessToVAR/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"VAR",
+								"Actor",
+								"accessToVAR",
+								"~list"
 							]
 						}
 					},
