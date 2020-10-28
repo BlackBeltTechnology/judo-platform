@@ -12,6 +12,8 @@
 
 == Build and deploy offline
 
+"clean" can be used as the last argument for each command to recompile the parent project without having to cd back and forth
+
 === Classic
 
 Classic model deployment: build model, copy to karaf then start, full karaf log can be seen during deployment
@@ -88,7 +90,7 @@ CAUTION: Never forget to stop karaf on succesful deployment when it is not neede
 
 == Add new itest
 
-=== Add model builder
+=== Add model builder - TODO (changed)
 
 . add java file with _CRUD_ prefix that implements _ITest_ (not required)
 . create a model builder test method
@@ -99,7 +101,7 @@ CAUTION: Never forget to stop karaf on succesful deployment when it is not neede
 ITest.build(MODEL_NAME, namespaceElements);
 ----
 
-=== Add postman collection
+=== Add postman collection - TODO (changed)
 
 . create postman collection test in postman app
 . export postman collection into _./itests/[MODEL_NAME]_ folder
@@ -107,7 +109,7 @@ ITest.build(MODEL_NAME, namespaceElements);
 
 === Connect to itest runner
 
-==== Add new line to scripts in _./package.json_
+==== Add new line to scripts in _./package.json_  - TODO (changed)
 
 ----
 "[MODEL_NAME]" : "node ./itests/[MODEL_NAME]/itest.js"
@@ -119,6 +121,6 @@ ITest.build(MODEL_NAME, namespaceElements);
 "&& npm run [MODEL_NAME]"
 ----
 
-== Disable postman test
+== Disable postman test - TODO (changed)
 
 Search the *itest.js* file _(./itests/[MODEL_NAME]/itest.js)_ that is responsible for running the tests and comment out the *newman.run* function
