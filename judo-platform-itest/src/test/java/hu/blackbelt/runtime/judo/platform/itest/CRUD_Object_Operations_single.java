@@ -58,7 +58,7 @@ public class CRUD_Object_Operations_single implements ITest {
                 createIncreaseParamNumber(entityB, INSTANCE, true),
                 createIncreaseParamNumber(entityB, INSTANCE, false),
                 createReturnInput(entityB, INSTANCE),
-                createReturnInputOptional(entityB, INSTANCE)));
+                createReturnInput(entityB, INSTANCE, true)));
         namespaceElements.add(entityA);
 
         ///////////////////////////////////////////
@@ -85,7 +85,7 @@ public class CRUD_Object_Operations_single implements ITest {
         final Operation entityCIncreaseParamNumber = createIncreaseParamNumber(entityD, INSTANCE, true);
         final Operation entityCIncreaseNonRequiredParamNumber = createIncreaseParamNumber(entityD, INSTANCE, false);
         final Operation entityCReturnInput = createReturnInput(entityD, INSTANCE);
-        final Operation entityCReturnInputOptional = createReturnInputOptional(entityD, INSTANCE);
+        final Operation entityCReturnInputOptional = createReturnInput(entityD, INSTANCE, true);
 
         final EntityType entityC = createEntityWithIntegerAttribute("Entity_C").build();
         entityC.getOperations().addAll(asList(
@@ -106,7 +106,7 @@ public class CRUD_Object_Operations_single implements ITest {
                 createIncreaseParamNumber(transferEntityD, MAPPED, true),
                 createIncreaseParamNumber(transferEntityD, MAPPED, false),
                 createReturnInput(transferEntityD, MAPPED),
-                createReturnInputOptional(transferEntityD, MAPPED)));
+                createReturnInput(transferEntityD, MAPPED, true)));
         namespaceElements.add(transferEntityC);
 
         ///////////////////////////////////////////
@@ -127,7 +127,7 @@ public class CRUD_Object_Operations_single implements ITest {
                         createIncreaseParamNumber(transferEntityD, STATIC, true),
                         createIncreaseParamNumber(transferEntityD, STATIC, false),
                         createReturnInput(transferEntityD, STATIC),
-                        createReturnInputOptional(transferEntityD, STATIC)))
+                        createReturnInput(transferEntityD, STATIC, true)))
                 .withActorType(actorType)
                 .build();
         namespaceElements.add(accessPoint);
@@ -181,13 +181,14 @@ public class CRUD_Object_Operations_single implements ITest {
                 .build();
     }
 
-    private static Operation createReturnInput(final TransferObjectType io, final OperationType operationType) {
+    private static Operation createReturnInput(final TransferObjectType io, final OperationType operationType, boolean isOptional) {
         final boolean isMapped = operationType.equals(MAPPED);
         final IOParameter ioParameter = createIOParameter(
-                isMapped ? (TransferObjectType) io.getMapping().getTarget() : io, 1, 1);
+                isMapped ? (TransferObjectType) io.getMapping().getTarget() : io, isOptional ? 0 : 1, 1);
+        final String opName = isOptional ? "returnInputOptional" : "returnInput";
         return OperationBuilder.create()
-                .withName("returnInput")
-                .withBinding(isMapped ? "returnInput" : "")
+                .withName(opName)
+                .withBinding(isMapped ? opName : "")
                 .withStateful(false)
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
@@ -197,20 +198,8 @@ public class CRUD_Object_Operations_single implements ITest {
                 .build();
     }
 
-    private static Operation createReturnInputOptional(final TransferObjectType io, final OperationType operationType) {
-        final boolean isMapped = operationType.equals(MAPPED);
-        final IOParameter ioParameter = createIOParameter(
-                isMapped ? (TransferObjectType) io.getMapping().getTarget() : io, 0, 1);
-        return OperationBuilder.create()
-                .withName("returnInputOptional")
-                .withBinding(isMapped ? "returnInputOptional" : "")
-                .withStateful(false)
-                .withCustomImplementation(false)
-                .withOperationType(operationType)
-                .withInput(ioParameter.input)
-                .withBody("return input")
-                .withOutput(ioParameter.output)
-                .build();
+    private static Operation createReturnInput(final TransferObjectType io, final OperationType operationType) {
+        return createReturnInput(io, operationType, false);
     }
 
 }

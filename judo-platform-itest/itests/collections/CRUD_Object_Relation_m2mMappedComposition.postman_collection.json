@@ -142,9 +142,6 @@
 									"",
 									"pm.collectionVariables.set(\"transferentity_base\", pm.response.json().__identifier);",
 									"pm.collectionVariables.set(\"transferentity_base_signed\", pm.response.json().__signedIdentifier);",
-									"",
-									"pm.collectionVariables.set(\"transferentity_b_1\", pm.response.json().transferEntity_B.__identifier);",
-									"pm.collectionVariables.set(\"transferentity_b_1_signed\", pm.response.json().transferEntity_B.__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -182,17 +179,8 @@
 					"response": []
 				},
 				{
-					"name": "Get TransferEntity_Base",
+					"name": "Get transferEntity_B relation content",
 					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
 						{
 							"listen": "test",
 							"script": {
@@ -203,19 +191,8 @@
 									"",
 									"var jsonData = pm.response.json();",
 									"",
-									"pm.test(\"transferentity_base is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_base\"));",
-									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.transferEntity_B.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
+									"pm.collectionVariables.set(\"transferentity_b_1\", jsonData.__identifier);",
+									"pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.__signedIdentifier);",
 									""
 								],
 								"type": "text/javascript"
@@ -229,10 +206,15 @@
 								"key": "__signedIdentifier",
 								"type": "text",
 								"value": "{{transferentity_base_signed}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~get",
+							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/transferEntity_B/~get",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -242,6 +224,7 @@
 								"api",
 								"CRUD_Object_Relation_m2mMappedComposition",
 								"TransferEntity_Base",
+								"transferEntity_B",
 								"~get"
 							]
 						}
@@ -422,82 +405,6 @@
 					"response": []
 				},
 				{
-					"name": "Get TransferEntity_Base",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"pm.test(\"transferentity_base is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_base\"));",
-									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData.transferEntity_A.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.transferEntity_B.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__signedIdentifier",
-								"type": "text",
-								"value": "{{transferentity_base_signed}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_m2mMappedComposition",
-								"TransferEntity_Base",
-								"~get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "Create TransferEntity_A_2 through transferEntity_A relation (negative)",
 					"event": [
 						{
@@ -612,82 +519,6 @@
 								"CRUD_Object_Relation_m2mMappedComposition",
 								"TransferEntity_Base",
 								"transferEntity_A",
-								"~get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get TransferEntity_Base",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"pm.test(\"transferentity_base is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_base\"));",
-									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData.transferEntity_A.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.transferEntity_B.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__signedIdentifier",
-								"type": "text",
-								"value": "{{transferentity_base_signed}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_m2mMappedComposition",
-								"TransferEntity_Base",
 								"~get"
 							]
 						}
@@ -814,82 +645,6 @@
 					"response": []
 				},
 				{
-					"name": "Get TransferEntity_Base",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"pm.test(\"transferentity_base is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_base\"));",
-									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData.transferEntity_A.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.transferEntity_B.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1's stringAttr is updated\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute3\"));",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__signedIdentifier",
-								"type": "text",
-								"value": "{{transferentity_base_signed}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_m2mMappedComposition",
-								"TransferEntity_Base",
-								"~get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "Delete TransferEntity_A_1",
 					"event": [
 						{
@@ -920,7 +675,7 @@
 							{
 								"key": "__signedIdentifier",
 								"type": "text",
-								"value": "{{transferentity_a_2_signed}}"
+								"value": "{{transferentity_a_1_signed}}"
 							}
 						],
 						"url": {
@@ -986,77 +741,6 @@
 								"CRUD_Object_Relation_m2mMappedComposition",
 								"TransferEntity_Base",
 								"transferEntity_A",
-								"~get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get TransferEntity_Base",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"pm.test(\"transferentity_base is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_base\"));",
-									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1 is not present\", function () {",
-									"    pm.expect(jsonData.transferEntity_A).to.eql(undefined);",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.transferEntity_B.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__signedIdentifier",
-								"type": "text",
-								"value": "{{transferentity_base_signed}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_m2mMappedComposition",
-								"TransferEntity_Base",
 								"~get"
 							]
 						}
@@ -1172,82 +856,6 @@
 								"CRUD_Object_Relation_m2mMappedComposition",
 								"TransferEntity_Base",
 								"transferEntity_A",
-								"~get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get TransferEntity_Base",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"pm.test(\"transferentity_base is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_base\"));",
-									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData.transferEntity_A.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.transferEntity_B.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__signedIdentifier",
-								"type": "text",
-								"value": "{{transferentity_base_signed}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_m2mMappedComposition",
-								"TransferEntity_Base",
 								"~get"
 							]
 						}
@@ -1503,82 +1111,6 @@
 					"response": []
 				},
 				{
-					"name": "Get TransferEntity_Base",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"pm.test(\"transferentity_base is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_base\"));",
-									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData.transferEntity_A.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.transferEntity_B.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__signedIdentifier",
-								"type": "text",
-								"value": "{{transferentity_base_signed}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_m2mMappedComposition",
-								"TransferEntity_Base",
-								"~get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "Update TransferEntity_B_1",
 					"event": [
 						{
@@ -1698,82 +1230,6 @@
 					"response": []
 				},
 				{
-					"name": "Get TransferEntity_Base",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"pm.test(\"transferentity_base is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_base\"));",
-									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData.transferEntity_A.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.transferEntity_B.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1's stringAttr is udpated\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute3\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__signedIdentifier",
-								"type": "text",
-								"value": "{{transferentity_base_signed}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_m2mMappedComposition",
-								"TransferEntity_Base",
-								"~get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "Delete TransferEntity_B_1",
 					"event": [
 						{
@@ -1877,82 +1333,6 @@
 								"CRUD_Object_Relation_m2mMappedComposition",
 								"TransferEntity_Base",
 								"transferEntity_B",
-								"~get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get TransferEntity_Base",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"pm.test(\"transferentity_base is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_base\"));",
-									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData.transferEntity_A.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.transferEntity_B.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute3\"));",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__signedIdentifier",
-								"type": "text",
-								"value": "{{transferentity_base_signed}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_m2mMappedComposition",
-								"TransferEntity_Base",
 								"~get"
 							]
 						}
@@ -2211,104 +1591,6 @@
 					"response": []
 				},
 				{
-					"name": "Get TransferEntity_Base",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"// returns -1 if objectID not exists",
-									"function getIndex(collection, collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(\"collectionVariable is undefined\");",
-									"    var l = collection.length;",
-									"    var i = 0;",
-									"    while(i < l && collection[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"}",
-									"",
-									"var tec1 = getIndex(jsonData.transferEntity_C, \"transferentity_c_1\");",
-									"var tec2 = getIndex(jsonData.transferEntity_C, \"transferentity_c_2\");",
-									"",
-									"pm.test(\"transferentity_base is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_base\"));",
-									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData.transferEntity_A.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.transferEntity_B.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_1 is present\", function () {",
-									"    pm.expect(tec1).to.not.eql(-1);",
-									"    pm.collectionVariables.set(\"transferentity_c_1_signed\", jsonData.transferEntity_C[tec1].__signedIdentifier);",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_2 is present\", function () {",
-									"    pm.expect(tec2).to.not.eql(-1);",
-									"    pm.collectionVariables.set(\"transferentity_c_2_signed\", jsonData.transferEntity_C[tec2].__signedIdentifier);",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_C[tec1].stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_2's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_C[tec2].stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__signedIdentifier",
-								"type": "text",
-								"value": "{{transferentity_base_signed}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_m2mMappedComposition",
-								"TransferEntity_Base",
-								"~get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "Update TransferEntity_C_1",
 					"event": [
 						{
@@ -2441,104 +1723,6 @@
 					"response": []
 				},
 				{
-					"name": "Get TransferEntity_Base",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"// returns -1 if objectID not exists",
-									"function getIndex(collection, collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(\"collectionVariable is undefined\");",
-									"    var l = collection.length;",
-									"    var i = 0;",
-									"    while(i < l && collection[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"}",
-									"",
-									"var tec1 = getIndex(jsonData.transferEntity_C, \"transferentity_c_1\");",
-									"var tec2 = getIndex(jsonData.transferEntity_C, \"transferentity_c_2\");",
-									"",
-									"pm.test(\"transferentity_base is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_base\"));",
-									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData.transferEntity_A.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.transferEntity_B.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_1 is present\", function () {",
-									"    pm.expect(tec1).to.not.eql(-1);",
-									"    pm.collectionVariables.set(\"transferentity_c_1_signed\", jsonData.transferEntity_C[tec1].__signedIdentifier);",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_2 is present\", function () {",
-									"    pm.expect(tec2).to.not.eql(-1);",
-									"    pm.collectionVariables.set(\"transferentity_c_2_signed\", jsonData.transferEntity_C[tec2].__signedIdentifier);",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_C[tec1].stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute3\"));",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_2's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_C[tec2].stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__signedIdentifier",
-								"type": "text",
-								"value": "{{transferentity_base_signed}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_m2mMappedComposition",
-								"TransferEntity_Base",
-								"~get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "Delete TransferEntity_C_1",
 					"event": [
 						{
@@ -2640,99 +1824,6 @@
 					"response": []
 				},
 				{
-					"name": "Get TransferEntity_Base",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"// returns -1 if objectID not exists",
-									"function getIndex(collection, collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(\"collectionVariable is undefined\");",
-									"    var l = collection.length;",
-									"    var i = 0;",
-									"    while(i < l && collection[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"}",
-									"",
-									"var tec1 = getIndex(jsonData.transferEntity_C, \"transferentity_c_1\");",
-									"var tec2 = getIndex(jsonData.transferEntity_C, \"transferentity_c_2\");",
-									"",
-									"pm.test(\"transferentity_base is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_base\"));",
-									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData.transferEntity_A.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.transferEntity_B.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_1 is not present\", function () {",
-									"    pm.expect(tec1).to.eql(-1);",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_2 is present\", function () {",
-									"    pm.expect(tec2).to.not.eql(-1);",
-									"    pm.collectionVariables.set(\"transferentity_c_2_signed\", jsonData.transferEntity_C[tec2].__signedIdentifier);",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_2's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_C[tec2].stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__signedIdentifier",
-								"type": "text",
-								"value": "{{transferentity_base_signed}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_m2mMappedComposition",
-								"TransferEntity_Base",
-								"~get"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "Delete TransferEntity_C_2",
 					"event": [
 						{
@@ -2821,95 +1912,6 @@
 								"TransferEntity_Base",
 								"transferEntity_C",
 								"~list"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get TransferEntity_Base",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"// returns -1 if objectID not exists",
-									"function getIndex(collection, collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(\"collectionVariable is undefined\");",
-									"    var l = collection.length;",
-									"    var i = 0;",
-									"    while(i < l && collection[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"}",
-									"",
-									"var tec1 = getIndex(jsonData.transferEntity_C, \"transferentity_c_1\");",
-									"var tec2 = getIndex(jsonData.transferEntity_C, \"transferentity_c_2\");",
-									"",
-									"pm.test(\"transferentity_base is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_base\"));",
-									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData.transferEntity_A.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.transferEntity_B.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_1 is not present\", function () {",
-									"    pm.expect(tec1).to.eql(-1);",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_2 is not present\", function () {",
-									"    pm.expect(tec2).to.eql(-1);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__signedIdentifier",
-								"type": "text",
-								"value": "{{transferentity_base_signed}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_m2mMappedComposition",
-								"TransferEntity_Base",
-								"~get"
 							]
 						}
 					},
@@ -3103,104 +2105,6 @@
 								"TransferEntity_Base",
 								"transferEntity_C",
 								"~list"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get TransferEntity_Base",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"// returns -1 if objectID not exists",
-									"function getIndex(collection, collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(\"collectionVariable is undefined\");",
-									"    var l = collection.length;",
-									"    var i = 0;",
-									"    while(i < l && collection[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"}",
-									"",
-									"var tec1 = getIndex(jsonData.transferEntity_C, \"transferentity_c_1\");",
-									"var tec2 = getIndex(jsonData.transferEntity_C, \"transferentity_c_2\");",
-									"",
-									"pm.test(\"transferentity_base is present\", function () {",
-									"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_base\"));",
-									"    pm.collectionVariables.set(\"transferentity_base_signed\", jsonData.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_a_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_A.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData.transferEntity_A.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"transferentity_b_1 is present\", function () {",
-									"    pm.expect(jsonData.transferEntity_B.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b_1\"));",
-									"    pm.collectionVariables.set(\"transferentity_b_1_signed\", jsonData.transferEntity_B.__signedIdentifier)",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_1 is present\", function () {",
-									"    pm.expect(tec1).to.not.eql(-1);",
-									"    pm.collectionVariables.set(\"transferentity_c_1_signed\", jsonData.transferEntity_C[tec1].__signedIdentifier);",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_2 is present\", function () {",
-									"    pm.expect(tec2).to.not.eql(-1);",
-									"    pm.collectionVariables.set(\"transferentity_c_2_signed\", jsonData.transferEntity_C[tec2].__signedIdentifier);",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_1's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_C[tec1].stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-									"});",
-									"",
-									"pm.test(\"TransferEntity_C_2's stringAttr is valid\", function () {",
-									"    pm.expect(jsonData.transferEntity_C[tec2].stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "__signedIdentifier",
-								"type": "text",
-								"value": "{{transferentity_base_signed}}"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Relation_m2mMappedComposition/TransferEntity_Base/~get",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_m2mMappedComposition",
-								"TransferEntity_Base",
-								"~get"
 							]
 						}
 					},

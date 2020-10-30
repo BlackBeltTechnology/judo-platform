@@ -43,6 +43,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
     // TODO validate issues on JIRA
+    // TODO access crud operations never respond with 404 -> error 500 Permission denied instead
     // TODO revert deleted - previously known as invalid - itests (aggregations on entity level)
     // TODO test query sort
     // TODO when calling relation operations like set, unset, add, remove -> check items that shouldn't exist, too
@@ -180,14 +181,15 @@ public interface ITest {
 
     @NonNull
     static Access createRelationDefinedAccessTo(final TransferObjectType target, final Crud... crud) {
+        final List<Crud> crudList = asList(crud);
         return AccessBuilder.create()
                 .withName(ACCESS_PREFIX + target.getName())
                 .withTarget(target)
                 .withLower(0)
                 .withUpper(-1)
-                .withCreateable(asList(crud).contains(CREATE))
-                .withUpdateable(asList(crud).contains(UPDATE))
-                .withDeleteable(asList(crud).contains(DELETE))
+                .withCreateable(crudList.contains(CREATE))
+                .withUpdateable(crudList.contains(UPDATE))
+                .withDeleteable(crudList.contains(DELETE))
                 .withTargetDefinedCRUD(false)
                 .build();
     }

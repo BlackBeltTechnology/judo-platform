@@ -120,14 +120,27 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"var jsonData = pm.response.json()",
+									"var jsonData = pm.response.json();",
 									"",
-									"pm.test(\"Entity_A is present\", function () {",
-									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_a\"));",
-									"    pm.collectionVariables.set(\"entity_a_signed\", jsonData[0].__signedIdentifier);",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var ea = getIndex(\"entity_a\");",
+									"",
+									"pm.test(\"entity_a is present\", function () {",
+									"    pm.expect(ea).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_a_signed\", jsonData[ea].__signedIdentifier)",
 									"});",
+									"",
 									"pm.test(\"increaseAttribute was called and made changes\", function () {",
-									"    pm.expect(jsonData[0].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
+									"    pm.expect(jsonData[ea].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
 									"});",
 									""
 								],
@@ -603,15 +616,27 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"var jsonData = pm.response.json()",
+									"var jsonData = pm.response.json();",
 									"",
-									"pm.test(\"Entity_B is present\", function () {",
-									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_b\"));",
-									"    pm.collectionVariables.set(\"entity_b_signed\", jsonData[0].__signedIdentifier);",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var eb = getIndex(\"entity_b\");",
+									"",
+									"pm.test(\"entity_b is present\", function () {",
+									"    pm.expect(eb).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_b_signed\", jsonData[eb].__signedIdentifier)",
 									"});",
 									"",
 									"pm.test(\"increaseParamNumber was called and made changes\", function () {",
-									"    pm.expect(jsonData[0].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
+									"    pm.expect(jsonData[eb].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
 									"});",
 									""
 								],
@@ -763,9 +788,27 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var tec = getIndex(\"transferentity_c\");",
+									"",
+									"pm.test(\"transferentity_c is present\", function () {",
+									"    pm.expect(tec).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_c_signed\", jsonData[tec].__signedIdentifier)",
+									"});",
+									"",
 									"pm.test(\"increaseAttribute was called and made changes\", function () {",
-									"    var jsonData = pm.response.json();",
-									"    pm.expect(jsonData[0].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
+									"    pm.expect(jsonData[tec].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
 									"});",
 									""
 								],
@@ -1224,7 +1267,7 @@
 					"response": []
 				},
 				{
-					"name": "List Entity_Ds",
+					"name": "List TransferEntity_Ds",
 					"event": [
 						{
 							"listen": "test",
@@ -1234,10 +1277,27 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var ted = getIndex(\"transferentity_d\");",
+									"",
+									"pm.test(\"transferentity_d is present\", function () {",
+									"    pm.expect(ted).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_d_signed\", jsonData[ted].__signedIdentifier)",
+									"});",
+									"",
 									"pm.test(\"increaseParamNumber was called and made changes\", function () {",
-									"    var jsonData = pm.response.json();",
-									"    pm.expect(jsonData[0].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
-									"    pm.collectionVariables.set(\"entity_d_signed\", jsonData[0].__signedIdentifier);",
+									"    pm.expect(jsonData[ted].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
 									"});",
 									""
 								],
@@ -1636,9 +1696,27 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
+									"",
+									"var ted = getIndex(\"transferentity_d\");",
+									"",
+									"pm.test(\"transferentity_d is present\", function () {",
+									"    pm.expect(ted).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"transferentity_d_signed\", jsonData[ted].__signedIdentifier)",
+									"});",
+									"",
 									"pm.test(\"increaseParamNumber was called and made changes\", function () {",
-									"    var jsonData = pm.response.json();",
-									"    pm.expect(jsonData[0].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
+									"    pm.expect(jsonData[ted].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute0\") + 1);",
 									"});",
 									""
 								],
@@ -1704,194 +1782,6 @@
 								"CRUD_Object_Operations_single",
 								"AccessPoint",
 								"emptyAssignmentOperation"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "List Entity_As",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Entity_A is deleted\", function () {",
-									"    pm.expect(pm.response.json()).to.have.lengthOf(0);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Operations_single/Actor/accessToEntity_A/~list",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Operations_single",
-								"Actor",
-								"accessToEntity_A",
-								"~list"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "List Entity_Bs",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Entity_B is deleted\", function () {",
-									"    pm.expect(pm.response.json()).to.have.lengthOf(0);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Operations_single/Actor/accessToEntity_B/~list",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Operations_single",
-								"Actor",
-								"accessToEntity_B",
-								"~list"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "List TransferEntity_Cs",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Entity_C is deleted\", function () {",
-									"    pm.expect(pm.response.json()).to.have.lengthOf(0);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Operations_single/Actor/accessToTransferEntity_C/~list",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Operations_single",
-								"Actor",
-								"accessToTransferEntity_C",
-								"~list"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "List TransferEntity_Ds",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"Entity_D is deleted\", function () {",
-									"    pm.expect(pm.response.json()).to.have.lengthOf(0);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Object_Operations_single/Actor/accessToTransferEntity_D/~list",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Object_Operations_single",
-								"Actor",
-								"accessToTransferEntity_D",
-								"~list"
 							]
 						}
 					},

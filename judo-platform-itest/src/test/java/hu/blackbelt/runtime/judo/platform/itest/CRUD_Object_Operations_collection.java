@@ -116,8 +116,8 @@ public class CRUD_Object_Operations_collection implements ITest {
                 .withBody(format("" +
                                          "if(input!any()!isDefined()) {\n" +
                                          "    input!any().%1$s = input!any().%1$s + 1\n" +
-                                         "    return input\n" +
-                                         "}\n", INTEGER_ATTRIBUTE_NAME))
+                                         "}\n" +
+                                         "return input\n", INTEGER_ATTRIBUTE_NAME))
                 .withOutput(ioParameter.output)
                 .build();
     }

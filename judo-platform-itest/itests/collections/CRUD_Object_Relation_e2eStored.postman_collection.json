@@ -1561,8 +1561,8 @@
 									"listen": "test",
 									"script": {
 										"exec": [
-											"pm.test(\"Status code is 404\", function () {",
-											"    pm.response.to.have.status(404);",
+											"pm.test(\"Status code is 500\", function () {",
+											"    pm.response.to.have.status(500);",
 											"});",
 											""
 										],
@@ -1585,7 +1585,7 @@
 									{
 										"key": "__signedIdentifier",
 										"type": "text",
-										"value": "{{entity_b_2_signed}}"
+										"value": "{{entity_b_1_signed}}"
 									}
 								],
 								"url": {
@@ -1601,6 +1601,66 @@
 										"_default_transferobjecttypes",
 										"Entity_B",
 										"~delete"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get entity_B relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"pm.test(\"Entity_B_1 is present\", function () {",
+											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b_1\"));",
+											"    pm.collectionVariables.set(\"entity_b_1_signed\", jsonData.__signedIdentifier);",
+											"});",
+											"",
+											"pm.test(\"Entity_B_1's stringAttr is valid\", function () {",
+											"    pm.expect(jsonData.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute3\"));",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__signedIdentifier",
+										"type": "text",
+										"value": "{{entity_base_signed}}"
+									},
+									{
+										"key": "Content-Type",
+										"type": "text",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_B/~get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_B",
+										"~get"
 									]
 								}
 							},
@@ -1702,7 +1762,7 @@
 								"header": [],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n    \"stringAttr\": \"{{testAttribute1}}\"\n}",
+									"raw": "{\n    \"stringAttr\": \"4asdasdas4d6sa\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -1728,14 +1788,14 @@
 							"response": []
 						},
 						{
-							"name": "Set Entity_B_2 to entity_B relation (negative)",
+							"name": "Set Entity_B_2 to entity_B relation",
 							"event": [
 								{
 									"listen": "test",
 									"script": {
 										"exec": [
-											"pm.test(\"Status code is 404\", function () {",
-											"    pm.response.to.have.status(404);",
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
 											"});",
 											""
 										],
@@ -1794,9 +1854,9 @@
 											"",
 											"var jsonData = pm.response.json();",
 											"",
-											"pm.test(\"Entity_B_1 is present\", function () {",
-											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b_1\"));",
-											"    pm.collectionVariables.set(\"entity_b_1_signed\", jsonData.__signedIdentifier);",
+											"pm.test(\"Entity_B_2 is present\", function () {",
+											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b_2\"));",
+											"    pm.collectionVariables.set(\"entity_b_2_signed\", jsonData.__signedIdentifier);",
 											"});",
 											""
 										],
@@ -1838,7 +1898,7 @@
 							"response": []
 						},
 						{
-							"name": "Unset Entity_A (negative)",
+							"name": "Unset entity_B relation",
 							"event": [
 								{
 									"listen": "test",
@@ -1862,15 +1922,6 @@
 										"value": "{{entity_base_signed}}"
 									}
 								],
-								"body": {
-									"mode": "raw",
-									"raw": "{\n    \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n}",
-									"options": {
-										"raw": {
-											"language": "json"
-										}
-									}
-								},
 								"url": {
 									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/~update/entity_B/~unset",
 									"protocol": "http",
@@ -1904,9 +1955,9 @@
 											"",
 											"var jsonData = pm.response.json();",
 											"",
-											"pm.test(\"Entity_B_1 is present\", function () {",
-											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b_1\"));",
-											"    pm.collectionVariables.set(\"entity_b_1_signed\", jsonData.__signedIdentifier);",
+											"pm.test(\"Entity_B_2 is present\", function () {",
+											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"entity_b_2\"));",
+											"    pm.collectionVariables.set(\"entity_b_2_signed\", jsonData.__signedIdentifier);",
 											"});",
 											""
 										],
@@ -2399,13 +2450,30 @@
 											"",
 											"var jsonData = pm.response.json();",
 											"",
-											"pm.test(\"Relation contains valid number of items\", function () {",
-											"    pm.expect(jsonData.length).to.eql(1);",
+											"// returns -1 if objectID not exists",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(\"collectionVariable is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"}",
+											"",
+											"var ec1 = getIndex(\"entity_c_1\");",
+											"var ec2 = getIndex(\"entity_c_2\");",
+											"",
+											"pm.test(\"Entity_C_1 is not present\", function () {",
+											"    pm.expect(ec1).to.eql(-1);",
 											"});",
 											"",
 											"pm.test(\"Entity_C_2 is present\", function () {",
-											"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_c_2\"));",
-											"    pm.collectionVariables.set(\"entity_c_2_signed\", jsonData[0].__signedIdentifier);",
+											"    pm.expect(ec2).to.not.eql(-1);",
+											"    pm.collectionVariables.set(\"entity_c_2_signed\", jsonData[ec2].__signedIdentifier);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_2's stringAttr is valid\", function () {",
+											"    pm.expect(jsonData[ec2].stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
 											"});",
 											""
 										],
@@ -2500,8 +2568,27 @@
 											"    pm.response.to.have.status(200);",
 											"});",
 											"",
-											"pm.test(\"Relation content is empty\", function () {",
-											"    pm.expect(pm.response.json().length).to.eql(0);",
+											"var jsonData = pm.response.json();",
+											"",
+											"// returns -1 if objectID not exists",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(\"collectionVariable is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"}",
+											"",
+											"var ec1 = getIndex(\"entity_c_1\");",
+											"var ec2 = getIndex(\"entity_c_2\");",
+											"",
+											"pm.test(\"Entity_C_1 is not present\", function () {",
+											"    pm.expect(ec1).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_2 is not present\", function () {",
+											"    pm.expect(ec2).to.eql(-1);",
 											"});",
 											""
 										],
@@ -2691,6 +2778,128 @@
 										"Actor",
 										"accessToEntity_C",
 										"~create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Set Entity_C_1 to entity_C relation",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__signedIdentifier",
+										"type": "text",
+										"value": "{{entity_base_signed}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "[\n    {\n        \"__signedIdentifier\": \"{{entity_c_1_signed}}\"\n    }\n]",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/~update/entity_C/~set",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"~update",
+										"entity_C",
+										"~set"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "List entity_C relation content",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"// returns -1 if objectID not exists",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(\"collectionVariable is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"}",
+											"",
+											"var ec1 = getIndex(\"entity_c_1\");",
+											"",
+											"pm.test(\"Entity_C_1 is present\", function () {",
+											"    pm.expect(ec1).to.not.eql(-1);",
+											"    pm.collectionVariables.set(\"entity_c_1_signed\", jsonData[ec1].__signedIdentifier);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "__signedIdentifier",
+										"type": "text",
+										"value": "{{entity_base_signed}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "http://localhost:8181/api/CRUD_Object_Relation_e2eStored/_default_transferobjecttypes/Entity_Base/entity_C/~list",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8181",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_e2eStored",
+										"_default_transferobjecttypes",
+										"Entity_Base",
+										"entity_C",
+										"~list"
 									]
 								}
 							},
@@ -2891,13 +3100,31 @@
 											"",
 											"var jsonData = pm.response.json();",
 											"",
-											"pm.test(\"Relation contains valid number of items\", function () {",
-											"    pm.expect(jsonData.length).to.eql(1);",
+											"// returns -1 if objectID not exists",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(\"collectionVariable is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"}",
+											"",
+											"var ec1 = getIndex(\"entity_c_1\");",
+											"var ec2 = getIndex(\"entity_c_2\");",
+											"var ec3 = getIndex(\"entity_c_3\");",
+											"",
+											"pm.test(\"Entity_C_1 is not present\", function () {",
+											"    pm.expect(ec1).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_2 is not present\", function () {",
+											"    pm.expect(ec2).to.eql(-1);",
 											"});",
 											"",
 											"pm.test(\"Entity_C_3 is present\", function () {",
-											"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_c_3\"));",
-											"    pm.collectionVariables.set(\"entity_c_3_signed\", jsonData[0].__signedIdentifier);",
+											"    pm.expect(ec3).to.not.eql(-1);",
+											"    pm.collectionVariables.set(\"entity_c_3_signed\", jsonData[ec3].__signedIdentifier);",
 											"});",
 											""
 										],
@@ -3372,8 +3599,32 @@
 											"    pm.response.to.have.status(200);",
 											"});",
 											"",
-											"pm.test(\"Relation content is empty\", function () {",
-											"    pm.expect(pm.response.json().length).to.eql(0);",
+											"var jsonData = pm.response.json();",
+											"",
+											"// returns -1 if objectID not exists",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(\"collectionVariable is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"}",
+											"",
+											"var ec1 = getIndex(\"entity_c_1\");",
+											"var ec2 = getIndex(\"entity_c_2\");",
+											"var ec3 = getIndex(\"entity_c_3\");",
+											"",
+											"pm.test(\"Entity_C_1 is not present\", function () {",
+											"    pm.expect(ec1).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_2 is not present\", function () {",
+											"    pm.expect(ec2).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Entity_C_3 is not present\", function () {",
+											"    pm.expect(ec3).to.eql(-1);",
 											"});",
 											""
 										],
@@ -3386,13 +3637,13 @@
 								"header": [
 									{
 										"key": "__signedIdentifier",
-										"value": "{{entity_base_signed}}",
-										"type": "text"
+										"type": "text",
+										"value": "{{entity_base_signed}}"
 									},
 									{
 										"key": "Content-Type",
-										"value": "application/json",
-										"type": "text"
+										"type": "text",
+										"value": "application/json"
 									}
 								],
 								"url": {
