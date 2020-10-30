@@ -42,13 +42,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
-    // TODO validate issues on JIRA
     // TODO access crud operations never respond with 404 -> error 500 Permission denied instead
     // TODO revert deleted - previously known as invalid - itests (aggregations on entity level)
     // TODO test query sort
     // TODO when calling relation operations like set, unset, add, remove -> check items that shouldn't exist, too
     // TODO test derived relations' getter expressions are valid
     // TODO java documentation for ITest methods
+    // TODO test init operations
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
