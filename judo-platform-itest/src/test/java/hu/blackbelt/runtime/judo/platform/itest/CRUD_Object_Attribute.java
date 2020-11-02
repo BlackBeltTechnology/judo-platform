@@ -85,7 +85,7 @@ public class CRUD_Object_Attribute implements ITest {
         final EnumerationType enumerationType = EnumerationTypeBuilder.create()
                 .withName(ENUM_TYPE_NAME)
                 .build();
-        for(int i = 1; i <= numberOfEnumMember; i++) {
+        for (int i = 1; i <= numberOfEnumMember; i++) {
             enumerationType.getMembers().add(createEnumerationMember(i));
         }
         return enumerationType;

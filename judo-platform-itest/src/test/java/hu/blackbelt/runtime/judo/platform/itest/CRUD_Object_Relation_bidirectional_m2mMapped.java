@@ -173,9 +173,9 @@ public class CRUD_Object_Relation_bidirectional_m2mMapped implements ITest {
 
         RelationKind relationKind1 = ASSOCIATION;
         RelationKind relationKind2 = ASSOCIATION;
-        if(cardinality1.lower == 1) {
+        if (cardinality1.lower == 1) {
             relationKind1 = AGGREGATION;
-        } else if(cardinality2.lower == 1) {
+        } else if (cardinality2.lower == 1) {
             relationKind2 = AGGREGATION;
         }
 

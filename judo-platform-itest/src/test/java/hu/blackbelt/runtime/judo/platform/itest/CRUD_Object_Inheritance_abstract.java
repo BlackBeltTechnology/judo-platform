@@ -113,7 +113,7 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
                 .withBody("")
                 .withOperationType(operationType)
                 .build();
-        if(isInstance) operation.setBody(format("var %1$s::%2$s[] c = %1$s::%2$s", MODEL_NAME, target.getName()));
+        if (isInstance) operation.setBody(format("var %1$s::%2$s[] c = %1$s::%2$s", MODEL_NAME, target.getName()));
         return operation;
     }
 
@@ -127,7 +127,7 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
                 .withInput(ioParameter.input)
                 .withOutput(ioParameter.output)
                 .build();
-        if(isInstance) operation.setBody("return input");
+        if (isInstance) operation.setBody("return input");
         return operation;
     }
 

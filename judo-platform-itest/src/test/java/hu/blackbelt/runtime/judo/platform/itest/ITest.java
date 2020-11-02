@@ -79,7 +79,7 @@ public interface ITest {
             assertTrue(esmModel.isValid(), esmModel.getDiagnosticsAsString());
             validateEsm(new Slf4jLog(log), esmModel, calculateEsmValidationScriptURI());
 
-            if(saveModel) {
+            if (saveModel) {
                 final File modelFile = new File(MODEL_DESTINATION, esmModel.getName() + "-esm.model");
                 esmModel.saveEsmModel(
                         esmSaveArgumentsBuilder()
@@ -88,9 +88,9 @@ public interface ITest {
             } else {
                 log.warn(format("Deployment of %s is disabled", modelName));
             }
-        } catch(IOException e) {
+        } catch (IOException e) {
             fail("Unable to save model", e);
-        } catch(EsmValidationException | ScriptExecutionException | URISyntaxException e) {
+        } catch (EsmValidationException | ScriptExecutionException | URISyntaxException e) {
             fail("Esm model is not valid", e);
         }
     }
