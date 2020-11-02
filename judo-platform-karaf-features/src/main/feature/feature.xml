@@ -30,6 +30,7 @@
         <feature>judo-tatami-meta-expression-asm</feature>
         <feature>judo-tatami-meta-measure</feature>
         <feature>judo-tatami-meta-openapi</feature>
+        <feature>judo-tatami-meta-keycloak</feature>
         <feature>judo-tatami-meta-rdbms</feature>
         <feature>judo-tatami-meta-liquibase</feature>
         <feature>judo-tatami-core</feature>
@@ -39,6 +40,7 @@
         <feature>judo-tatami-asm2jaxrsapi</feature>
         <feature>judo-tatami-asm2openapi</feature>
         <feature>judo-tatami-asm2rdbms</feature>
+        <feature>judo-tatami-asm2keycloak</feature>
         <feature>judo-tatami-asm2expression</feature>
         <feature>judo-tatami-asm2script</feature>
         <feature>judo-tatami-script2operation</feature>
@@ -129,8 +131,10 @@
     </feature>
 
     <feature name="judo-platform-security-keycloak" version="${project.version}" description="JUDO Platform - CXF with Keycloak JAXRS" install="true">
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.keycloak.runtime.KeycloakModel</capability>
         <feature>judo-platform-cxf-jaxrs</feature>
         <feature>keycloak-osgi-adapter</feature>
+        <feature>judo-services-security-keycloak</feature>
         <feature>judo-services-security-keycloak-cxf</feature>
     </feature>
 
@@ -177,8 +181,26 @@
             # Rest API root
             restApiRoot = /api
 
-            # Only Keykloak security provider supported now
+            # Only Keycloak security provider supported now
             securityProvider = keycloak
+
+            # Keycloak server URL for authentication
+            keycloakAuthServerUrl = https://sso.judo.technology/auth
+
+            # Keycloak management enabled. Default to false.
+            keycloakManagementEnabled = false
+
+            # Keycloak server URL managed by JUDO
+            keycloakServerUrl = http://localhost:8080
+
+            # Keycloak admin user (for realm/user management)
+            keycloakUser = admin
+
+            # Keycloak admin password (for realm/user management)
+            keycloakPassword = judo
+
+            # Keycloak client secret for admin API, confidential clients only (for realm/user management)
+            keycloakClientSecret =
 
             # Only default dispatcher supported now
             dispatcher = default
