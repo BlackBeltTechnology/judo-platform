@@ -48,11 +48,11 @@ public class CRUD_Object_MappingFilter implements ITest {
                 .build();
         namespaceElements.add(actorType);
 
-        final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
+        final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(actorType)
                 .build();
-        namespaceElements.add(AccessPoint);
+        namespaceElements.add(accessPoint);
 
         build(MODEL_NAME, namespaceElements, log);
     }

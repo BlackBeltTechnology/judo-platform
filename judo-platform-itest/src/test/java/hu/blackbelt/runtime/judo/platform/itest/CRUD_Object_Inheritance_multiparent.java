@@ -51,12 +51,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
         // ENTITY_PARENT1 ///////////////////////
         final EntityType entityParent1 = createEntity("Entity_Parent1")
                 .withAttributes(asList(
-                        DataMemberBuilder.create()
-                                .withName("parent1Attr")
-                                .withRequired(true)
-                                .withMemberType(STORED)
-                                .withDataType(STRING)
-                                .build(),
+                        createMandatoryAttribute("parent1Attr", STRING),
                         DataMemberBuilder.create()
                                 .withName("derivedParent1Attr")
                                 .withMemberType(DERIVED)
@@ -79,12 +74,7 @@ public class CRUD_Object_Inheritance_multiparent implements ITest {
         // ENTITY_PARENT2 ///////////////////////
         final EntityType entityParent2 = createEntity("Entity_Parent2")
                 .withAttributes(asList(
-                        DataMemberBuilder.create()
-                                .withName("parent2Attr")
-                                .withRequired(true)
-                                .withMemberType(STORED)
-                                .withDataType(STRING)
-                                .build(),
+                        createMandatoryAttribute("parent2Attr", STRING),
                         DataMemberBuilder.create()
                                 .withName("derivedParent2Attr")
                                 .withMemberType(DERIVED)

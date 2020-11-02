@@ -1,5 +1,7 @@
 #!/bin/bash
 
+export JUDO_STARTUP_FEATURE=judo-platform-all
+
 if [[ $1 == "clean" ]] || [[ $2 == "clean" ]]; then
     (cd ..; mvn clean install)
 fi

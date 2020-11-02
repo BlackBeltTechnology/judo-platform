@@ -1,6 +1,6 @@
 #!/bin/bash
 
-export EXTRA_JAVA_OPTS=-Dfile.encoding=UTF-8
+export JUDO_STARTUP_FEATURE=judo-platform-all
 
 if [[ $1 == "clean" ]] || [[ $2 == "clean" ]]; then
     (cd ..; mvn clean install)

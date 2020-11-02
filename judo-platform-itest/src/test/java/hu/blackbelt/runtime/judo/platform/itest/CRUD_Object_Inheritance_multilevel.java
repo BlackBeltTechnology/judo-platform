@@ -50,12 +50,7 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
         final EntityType entityGrandParent = EntityTypeBuilder.create()
                 .withName("Entity_GrandParent")
                 .withAttributes(asList(
-                        DataMemberBuilder.create()
-                                .withName("grandParentAttr")
-                                .withRequired(true)
-                                .withMemberType(STORED)
-                                .withDataType(STRING)
-                                .build(),
+                        createMandatoryAttribute("grandParentAttr", STRING),
                         DataMemberBuilder.create()
                                 .withName("derivedGrandParentAttr")
                                 .withMemberType(DERIVED)
@@ -81,12 +76,7 @@ public class CRUD_Object_Inheritance_multilevel implements ITest {
                 .withName("Entity_Parent")
                 .withGeneralizations(GeneralizationBuilder.create().withTarget(entityGrandParent).build())
                 .withAttributes(asList(
-                        DataMemberBuilder.create()
-                                .withName("parentAttr")
-                                .withRequired(true)
-                                .withMemberType(STORED)
-                                .withDataType(STRING)
-                                .build(),
+                        createMandatoryAttribute("parentAttr", STRING),
                         DataMemberBuilder.create()
                                 .withName("derivedParentAttr")
                                 .withMemberType(DERIVED)

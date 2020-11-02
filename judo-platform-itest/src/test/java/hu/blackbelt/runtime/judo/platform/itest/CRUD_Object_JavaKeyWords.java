@@ -60,11 +60,11 @@ public class CRUD_Object_JavaKeyWords implements ITest {
                 .build();
         namespaceElements.add(actorType);
 
-        final TransferObjectType AccessPoint = TransferObjectTypeBuilder.create()
+        final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
                 .withName(ACCESS_POINT)
                 .withActorType(actorType)
                 .build();
-        namespaceElements.add(AccessPoint);
+        namespaceElements.add(accessPoint);
 
         build(MODEL_NAME, namespaceElements, log, false); // TODO JNG-1737, JNG-1560
     }

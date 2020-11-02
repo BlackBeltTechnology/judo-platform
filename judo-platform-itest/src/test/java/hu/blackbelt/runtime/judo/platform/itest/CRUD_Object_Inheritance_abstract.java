@@ -50,12 +50,7 @@ public class CRUD_Object_Inheritance_abstract implements ITest {
         final EntityType entityA = createEntity("Entity_A")
                 .withAbstract_(true)
                 .withAttributes(asList(
-                        DataMemberBuilder.create()
-                                .withName("absStoredAttr")
-                                .withRequired(true)
-                                .withMemberType(STORED)
-                                .withDataType(STRING)
-                                .build(),
+                        createMandatoryAttribute("absStoredAttr", STRING),
                         DataMemberBuilder.create()
                                 .withName("absDerivedAttr")
                                 .withMemberType(DERIVED)

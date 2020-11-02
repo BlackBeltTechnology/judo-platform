@@ -50,12 +50,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
         // ENTITY_GRANDPARENT ///////////////////
         final EntityType entityGrandParent = createEntity("Entity_GrandParent")
                 .withAttributes(asList(
-                        DataMemberBuilder.create()
-                                .withName("grandParentAttr")
-                                .withRequired(true)
-                                .withMemberType(STORED)
-                                .withDataType(STRING)
-                                .build(),
+                        createMandatoryAttribute("grandParentAttr", STRING),
                         DataMemberBuilder.create()
                                 .withName("derivedGrandParentAttr")
                                 .withMemberType(DERIVED)
@@ -78,12 +73,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
         // ENTITY_PARENT_B //////////////////////
         final EntityType entityParentB = createEntity("Entity_Parent_B", entityGrandParent)
                 .withAttributes(asList(
-                        DataMemberBuilder.create()
-                                .withName("parentBAttr")
-                                .withRequired(true)
-                                .withMemberType(STORED)
-                                .withDataType(STRING)
-                                .build(),
+                        createMandatoryAttribute("parentBAttr", STRING),
                         DataMemberBuilder.create()
                                 .withName("derivedParentBAttr")
                                 .withMemberType(DERIVED)
@@ -108,12 +98,7 @@ public class CRUD_Object_Inheritance_diamond implements ITest {
         // ENTITY_PARENT_C //////////////////////
         final EntityType entityParentC = createEntity("Entity_Parent_C", entityGrandParent)
                 .withAttributes(asList(
-                        DataMemberBuilder.create()
-                                .withName("parentCAttr")
-                                .withRequired(true)
-                                .withMemberType(STORED)
-                                .withDataType(STRING)
-                                .build(),
+                        createMandatoryAttribute("parentCAttr", STRING),
                         DataMemberBuilder.create()
                                 .withName("derivedParentCAttr")
                                 .withMemberType(DERIVED)

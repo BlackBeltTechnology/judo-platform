@@ -13,6 +13,7 @@ import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel.EsmValidationException;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.*;
+import hu.blackbelt.judo.meta.esm.type.FlatPrimitiveType;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.NumericTypeBuilder;
@@ -35,6 +36,7 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.INPUT;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.OUTPUT;
+import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toList;
@@ -44,10 +46,9 @@ import static org.junit.jupiter.api.Assertions.fail;
 public interface ITest {
     // TODO revert deleted - previously known as invalid - itests (aggregations on entity level)
     // TODO test query sort
-    // TODO when calling relation operations like set, unset, add, remove -> check items that shouldn't exist, too
+    // TODO test init operations
     // TODO test derived relations' getter expressions are valid
     // TODO java documentation for ITest methods
-    // TODO test init operations
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
@@ -85,7 +86,7 @@ public interface ITest {
                                 .file(modelFile)
                                 .build());
             } else {
-                log.warn(modelName + " model itest is disabled");
+                log.warn(format("Deployment of %s is disabled", modelName));
             }
         } catch(IOException e) {
             fail("Unable to save model", e);
@@ -105,14 +106,27 @@ public interface ITest {
     }
 
     /////////////////////////////////////////
-    // ENTITY CREATORS //////////////////////
+    // DATA MEMBER CREATORS /////////////////
+
+    @NonNull
+    static DataMember createMandatoryAttribute(final String name, final FlatPrimitiveType dataType) {
+        return DataMemberBuilder.create()
+                .withName(name)
+                .withRequired(true)
+                .withMemberType(STORED)
+                .withDataType(dataType)
+                .build();
+    }
+
+    // DATA MEMBER CREATORS
+    /////////////////////////////////////////
+    // ENTITY CREATORS
 
     @NonNull
     static EntityTypeBuilder createEntity(final String name, final EntityType... parents) {
         final EntityType entityType = EntityTypeBuilder.create()
                 .withName(name)
-                .withGeneralizations(
-                        stream(parents).map(e -> GeneralizationBuilder.create().withTarget(e).build()).collect(toList()))
+                .withGeneralizations(stream(parents).map(e -> GeneralizationBuilder.create().withTarget(e).build()).collect(toList()))
                 .build();
         entityType.setMapping(MappingBuilder.create().withTarget(entityType).build());
         return EntityTypeBuilder.use(entityType);
@@ -121,25 +135,13 @@ public interface ITest {
     @NonNull
     static EntityTypeBuilder createEntityWithStringAttribute(final String name, final EntityType... parents) {
         return createEntity(name, parents)
-                .withAttributes(
-                        DataMemberBuilder.create()
-                                .withName(STRING_ATTRIBUTE_NAME)
-                                .withRequired(true)
-                                .withMemberType(STORED)
-                                .withDataType(STRING)
-                                .build());
+                .withAttributes(createMandatoryAttribute(STRING_ATTRIBUTE_NAME, STRING));
     }
 
     @NonNull
     static EntityTypeBuilder createEntityWithIntegerAttribute(final String name, final EntityType... parents) {
         return createEntity(name, parents)
-                .withAttributes(
-                        DataMemberBuilder.create()
-                                .withName(INTEGER_ATTRIBUTE_NAME)
-                                .withRequired(true)
-                                .withMemberType(STORED)
-                                .withDataType(INTEGER)
-                                .build());
+                .withAttributes(createMandatoryAttribute(INTEGER_ATTRIBUTE_NAME, INTEGER));
     }
 
     // ENTITY CREATORS
