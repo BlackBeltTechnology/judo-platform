@@ -65,7 +65,6 @@ function testThread(summaries, callback, collectionPath, index) {
     });
 }
 
-// TODO add test names issues
 var itestList = [
     "CRUD_Object",
     "CRUD_Object_Attribute",

@@ -66,7 +66,7 @@ public class CRUD_Object_JavaKeyWords implements ITest {
                 .build();
         namespaceElements.add(AccessPoint);
 
-        build(MODEL_NAME, namespaceElements, log, false);
+        build(MODEL_NAME, namespaceElements, log, false); // TODO JNG-1737, JNG-1560
     }
 
 }

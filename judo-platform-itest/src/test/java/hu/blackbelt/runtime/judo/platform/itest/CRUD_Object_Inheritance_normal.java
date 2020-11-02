@@ -89,8 +89,7 @@ public class CRUD_Object_Inheritance_normal implements ITest {
                 .build();
         namespaceElements.add(accessPoint);
 
-        // TODO enable itest
-        build(MODEL_NAME, namespaceElements, log, false);
+        build(MODEL_NAME, namespaceElements, log);
 
     }
 

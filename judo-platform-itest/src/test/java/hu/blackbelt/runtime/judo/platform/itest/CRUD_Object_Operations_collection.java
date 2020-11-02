@@ -98,8 +98,7 @@ public class CRUD_Object_Operations_collection implements ITest {
                 .build();
         namespaceElements.add(accessPoint);
 
-        // TODO enable itest
-        build(MODEL_NAME, namespaceElements, log, false);
+        build(MODEL_NAME, namespaceElements, log);
     }
 
     private static Operation createIncreaseParamNumber(final TransferObjectType ioTarget, final OperationType operationType) {

@@ -87,8 +87,7 @@ public class CRUD_Object_Relation_bidirectional_e2eStored implements ITest {
                 .build();
         namespaceElements.add(accessPoint);
 
-        // TODO enable itest
-        build(MODEL_NAME, namespaceElements, log, false);
+        build(MODEL_NAME, namespaceElements, log);
 
     }
 

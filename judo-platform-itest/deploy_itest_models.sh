@@ -10,13 +10,10 @@ CURR_DIR=$(cd $(dirname ${BASH_SOURCE[0]}) && pwd)
 REGEXP="/[^-]+-esm\.model$"
 
 if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
-    MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models -P unpack-northwind-esm-model"
+    MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models"
 else
-    if [[ $1 == "northwind" ]]; then
-        MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -P unpack-northwind-esm-model -D model-name=$1"
-    else
-        MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
-    fi
+    MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
+    ALLOWED_AVG_DEPLOY_TIME=180 # sec
 fi
 
 echo "Building model(s)..."
