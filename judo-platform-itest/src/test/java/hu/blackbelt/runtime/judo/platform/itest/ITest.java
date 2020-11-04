@@ -45,8 +45,6 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
     // TODO revert deleted - previously known as invalid - itests (aggregations on entity level)
-    // TODO test derived relations' getter expressions are valid
-    // TODO java documentation for ITest methods
 
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
@@ -60,6 +58,14 @@ public interface ITest {
     StringType STRING = StringTypeBuilder.create().withName(STRING_TYPE_NAME).withMaxLength(255).build();
     NumericType INTEGER = NumericTypeBuilder.create().withName(INTEGER_TYPE_NAME).withPrecision(10).withScale(0).build();
 
+    /**
+     * Create EsmModel from namespaceElements, run syntactic and semantic tests then save it to a file (optional)
+     *
+     * @param modelName         EsmModel's name
+     * @param namespaceElements EsmModel's model elements
+     * @param log               logger for syntactic and semantic tests
+     * @param saveModel         if true save to a file, do nothing otherwise
+     */
     @NonNull
     static void build(final String modelName, final ArrayList<NamespaceElement> namespaceElements, final Logger log, boolean saveModel) {
         final Model model = ModelBuilder.create()
@@ -93,11 +99,25 @@ public interface ITest {
         }
     }
 
+
+    /**
+     * Create EsmModel from namespaceElements, run syntactic and semantic tests then save it to a file
+     *
+     * @param modelName         EsmModel's name
+     * @param namespaceElements EsmModel's model elements
+     * @param log               logger for syntactic and semantic tests
+     */
     @NonNull
     static void build(final String modelName, final ArrayList<NamespaceElement> namespaceElements, final Logger log) {
         build(modelName, namespaceElements, log, true);
     }
 
+    /**
+     * Makes the first element of the string lowercase
+     *
+     * @param s source string
+     * @return returns s with first element as lowercase
+     */
     @NonNull
     static String toLowerFirst(final String s) {
         return s.substring(0, 1).toLowerCase() + s.substring(1);
@@ -106,6 +126,13 @@ public interface ITest {
     /////////////////////////////////////////
     // DATA MEMBER CREATORS /////////////////
 
+    /**
+     * Create mandatory DataMember
+     *
+     * @param name     new DataMember's name
+     * @param dataType new DataMember's datatype
+     * @return Returns new DataMember
+     */
     @NonNull
     static DataMember createMandatoryAttribute(final String name, final FlatPrimitiveType dataType) {
         return DataMemberBuilder.create()
@@ -120,6 +147,13 @@ public interface ITest {
     /////////////////////////////////////////
     // ENTITY CREATORS
 
+    /**
+     * Create EntityTypeBuilder for new EntityType
+     *
+     * @param name    new EntityType's name
+     * @param parents new EntityType's parents (optional)
+     * @return Returns EntityTypeBuilder for new EntityType mapped to itself
+     */
     @NonNull
     static EntityTypeBuilder createEntity(final String name, final EntityType... parents) {
         final EntityType entityType = EntityTypeBuilder.create()
@@ -130,12 +164,26 @@ public interface ITest {
         return EntityTypeBuilder.use(entityType);
     }
 
+    /**
+     * Create EntityTypeBuilder for new EntityType with mandatory String attribute
+     *
+     * @param name    new EntityType's name
+     * @param parents new EntityType's parents (optional)
+     * @return Returns EntityTypeBuilder for new EntityType with mandatory String attribute, mapped to itself
+     */
     @NonNull
     static EntityTypeBuilder createEntityWithStringAttribute(final String name, final EntityType... parents) {
         return createEntity(name, parents)
                 .withAttributes(createMandatoryAttribute(STRING_ATTRIBUTE_NAME, STRING));
     }
 
+    /**
+     * Create EntityTypeBuilder for new EntityType with mandatory Integer attribute
+     *
+     * @param name    new EntityType's name
+     * @param parents new EntityType's parents (optional)
+     * @return Returns EntityTypeBuilder for new EntityType with mandatory Integer attribute, mapped to itself
+     */
     @NonNull
     static EntityTypeBuilder createEntityWithIntegerAttribute(final String name, final EntityType... parents) {
         return createEntity(name, parents)
@@ -146,6 +194,13 @@ public interface ITest {
     /////////////////////////////////////////
     // TRANSFER OBJECT CREATORS
 
+    /**
+     * Create TransferObjectTypeBuilder for new MappedTransferObject
+     *
+     * @param mapping new MappedTransferObject's mapping
+     * @param parents new MappedTransferObject's parents (mixin, optional)
+     * @return Returns TransferObjectTypeBuilder for new MappedTransferObject with mapping to an EntityType
+     */
     @NonNull
     static TransferObjectTypeBuilder createMappedTransferObject(final EntityType mapping, final TransferObjectType... parents) {
         return TransferObjectTypeBuilder.create()
@@ -155,6 +210,13 @@ public interface ITest {
                 .withMapping(MappingBuilder.create().withTarget(mapping).build());
     }
 
+    /**
+     * Create TransferObjectTypeBuilder for new MappedTransferObject
+     *
+     * @param mapTarget new MappedTransferObject's mapping
+     * @param parents   new MappedTransferObject's parents (mixin, optional)
+     * @return Returns TransferObjectTypeBuilder for new MappedTransferObject with mapping to an EntityType and its attributes
+     */
     @NonNull
     static TransferObjectTypeBuilder createMappedTransferObjectWithMappedAttributes(final EntityType mapTarget,
                                                                                     final TransferObjectType... parents) {
@@ -178,6 +240,13 @@ public interface ITest {
 
     enum Crud {CREATE, UPDATE, DELETE}
 
+    /**
+     * Create relation defined access to target TransferObjectType
+     *
+     * @param target Access' target
+     * @param crud   Optional CRUD operations (Create, Update, Delete)
+     * @return Returns new relation defined access to target TransferObjectType with optional CRUD operations
+     */
     @NonNull
     static Access createRelationDefinedAccessTo(final TransferObjectType target, final Crud... crud) {
         final List<Crud> crudList = asList(crud);
@@ -193,6 +262,13 @@ public interface ITest {
                 .build();
     }
 
+    /**
+     * Create relation defined accesses to target TransferObjectType
+     *
+     * @param target Access' targets
+     * @param crud   Optional CRUD operations (Create, Update, Delete) for all targets
+     * @return Returns new relation defined accesses to target TransferObjectTypes with optional CRUD operations
+     */
     @NonNull
     static List<Access> createRelationDefinedAccessTo(final List<TransferObjectType> target, final Crud... crud) {
         assert !target.isEmpty() : "target array cannot be empty";
@@ -201,6 +277,12 @@ public interface ITest {
                 .collect(toList());
     }
 
+    /**
+     * Create target defined accesses to target TransferObjectType
+     *
+     * @param target Access' targets
+     * @return Returns new target defined accesses to target TransferObjectTypes
+     */
     @NonNull
     static List<Access> createTargetDefinedAccessTo(final List<TransferObjectType> target) {
         return target.stream()
@@ -214,6 +296,14 @@ public interface ITest {
                 .collect(toList());
     }
 
+    /**
+     * Create new OneWayRelationMember mapped to a OneWayRelationMember
+     *
+     * @param binding      new OneWayRelationMember's binding
+     * @param target       new OneWayRelationMember's target
+     * @param relationKind new OneWayRelationMember's relationKind
+     * @return Returns new OneWayRelationMember mapped to a OneWayRelationMember
+     */
     @NonNull
     static OneWayRelationMember createMappedRelation(final OneWayRelationMember binding,
                                                      final TransferObjectType target,
@@ -234,6 +324,14 @@ public interface ITest {
                 .build();
     }
 
+    /**
+     * Create new OneWayRelationMember mapped to a TwoWayRelationMember's part
+     *
+     * @param binding      new OneWayRelationMember's binding
+     * @param target       new OneWayRelationMember's target
+     * @param relationKind new OneWayRelationMember's relationKind
+     * @return Returns new OneWayRelationMember mapped to a TwoWayRelationMember's part
+     */
     @NonNull
     static OneWayRelationMember createMappedRelation(final TwoWayRelationMember binding,
                                                      final TransferObjectType target,
@@ -266,6 +364,15 @@ public interface ITest {
         final Parameter output;
     }
 
+    /**
+     * Create new IOParameter for an Operation
+     * It includes an input and output parameter with the same cardinality and target
+     *
+     * @param ioTarget input and output's target
+     * @param lower    input and output's lower cardinality
+     * @param upper    input and output's upper cardinality
+     * @return Returns new IOParameter for an Operation
+     */
     @NonNull
     static IOParameter createIOParameter(final TransferObjectType ioTarget, int lower, int upper) {
         return new IOParameter(
