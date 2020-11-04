@@ -34,7 +34,7 @@ fi
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGEXP="[^-]+-esm\.model$"
 RETRY_INTERVAL=3
-ALLOWED_AVG_DEPLOY_TIME=45 # sec
+ALLOWED_AVG_DEPLOY_TIME=30 # sec
 
 if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
     MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models"
@@ -42,7 +42,7 @@ if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
 else
     MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
     MAVEN_EXECUTION_PARAMETERS="-P prepare-postman-itests -P run-specific-postman-itest -D model-name=$1"
-    ALLOWED_AVG_DEPLOY_TIME=180 # sec
+    ALLOWED_AVG_DEPLOY_TIME=120 # sec
 fi
 
 if [[ -z "${CI}" ]]; then

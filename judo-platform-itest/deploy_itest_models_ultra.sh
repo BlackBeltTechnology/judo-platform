@@ -34,13 +34,13 @@ fi
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGEXP="[^-]+-esm\.model$"
 RETRY_INTERVAL=1
-ALLOWED_AVG_DEPLOY_TIME=45 # sec
+ALLOWED_AVG_DEPLOY_TIME=30 # sec
 
 if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
     MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models"
 else
     MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
-    ALLOWED_AVG_DEPLOY_TIME=180 # sec
+    ALLOWED_AVG_DEPLOY_TIME=120 # sec
 fi
 
 ./karaf.sh -s
