@@ -49,6 +49,7 @@
         <feature>judo-services-core</feature>
         <feature>judo-services-dao-core</feature>
         <feature>judo-services-dao-rdbms</feature>
+        <feature>judo-services-dao-compose</feature>
         <feature>judo-services-query</feature>
         <feature>judo-services-persistence</feature>
         <feature>judo-services-swagger-ui</feature>
@@ -60,7 +61,16 @@
         <feature>judo-services-karaf-bundle-watch-configurator</feature>
         <feature>osgi-email</feature>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.services.core.DataTypeManager</capability>
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.dao.api.DAO</capability>
         <capability>osgi.service;effective:=active;objectClass=org.apache.karaf.bundle.core.BundleWatcher</capability>
+    </feature>
+
+    <feature name="judo-platform-model-capabilities" version="${project.version}" description="JUDO Platform - registered models" install="false">
+        <feature dependency="true">judo-platform-core</feature>
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.asm.runtime.AsmModel</capability>
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel</capability>
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.expression.runtime.ExpressionModel</capability>
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.tatami.core.TransformationTrace</capability>
     </feature>
 
     <feature name="judo-platform-metrics" version="${project.version}" description="JUDO Platform - metrics" install="false">
@@ -68,10 +78,8 @@
     </feature>
 
     <feature name="judo-platform-cxf-jaxrs" version="${project.version}" description="JUDO Platform - CXF JAXRS" install="false">
-        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.asm.runtime.AsmModel</capability>
-        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.expression.runtime.ExpressionModel</capability>
-        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.dao.api.DAO</capability>
-
+        <feature dependency="true">judo-platform-core</feature>
+        <feature dependency="true">judo-platform-model-capabilities</feature>
         <feature>cxf-jackson</feature>
         <feature>cxf-jaxrs</feature>
         <feature>cxf-features-logging</feature>
@@ -79,16 +87,16 @@
         <feature>cxf-commands</feature>
         <feature>judo-services-jaxrs-cxf</feature>
         <bundle>mvn:com.fasterxml.jackson.module/jackson-module-jaxb-annotations/2.10.1</bundle>
+        <capability>osgi.service;effective:=active;objectClass=javax.ws.rs.core.Application</capability>
     </feature>
 
     <feature name="judo-platform-model-workflow" version="${project.version}" description="JUDO Platform - PSM Workflow based pipeline" install="false">
-        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.asm.runtime.AsmModel</capability>
-        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel</capability>
+        <feature>judo-platform-model-capabilities</feature>
         <feature>judo-tatami-workflow</feature>
     </feature>
 
-
     <feature name="judo-platform-model-deployer" version="${project.version}" description="JUDO Platform - PSM/ESM/AllIn model deployer" install="false">
+        <feature>judo-platform-model-capabilities</feature>
         <feature>judo-services-karaf-model-deployer</feature>
         <feature>judo-services-model-bundle-deployer</feature>
     </feature>
@@ -131,6 +139,7 @@
     </feature>
 
     <feature name="judo-platform-security-keycloak" version="${project.version}" description="JUDO Platform - CXF with Keycloak JAXRS" install="true">
+        <feature dependency="true">judo-platform-model-capabilities</feature>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.keycloak.runtime.KeycloakModel</capability>
         <feature>judo-platform-cxf-jaxrs</feature>
         <feature>keycloak-osgi-adapter</feature>
@@ -187,9 +196,6 @@
             # Keycloak server URL for authentication
             keycloakAuthServerUrl = https://sso.judo.technology/auth
 
-            # Keycloak management enabled. Default to false.
-            keycloakManagementEnabled = false
-
             # Keycloak server URL managed by JUDO
             keycloakServerUrl = http://localhost:8080
 
@@ -201,6 +207,18 @@
 
             # Keycloak client secret for admin API, confidential clients only (for realm/user management)
             keycloakClientSecret =
+
+            # Keycloak (realm/client) management enabled. Default to false.
+            keycloakManagementEnabled = false
+
+            # Enable user manager. Defaults to true.
+            userManagerEnabled = false
+
+            # Default password policy. Options: NO_PASSWORD (default), SAME_EMAIL.
+            keycloakDefaultPasswordPolicy = SAME_EMAIL
+
+            # Update existing users by default. Defaults to false.
+            keycloakUpdateExistingUsers = true
 
             # Only default dispatcher supported now
             dispatcher = default
@@ -308,7 +326,6 @@
         <feature>judo-platform-model-workflow</feature>
         <feature>judo-tatami-example-northwind-esm</feature>
         <feature>judo-platform-model-deployer</feature>
-        <capability>osgi.service;effective:=active;objectClass=javax.ws.rs.core.Application</capability>
         <bundle>mvn:hu.blackbelt.judo/judo-application-listener/${judo-application-listener-version}</bundle>
     </feature>
 
@@ -324,7 +341,6 @@
         <feature>judo-tatami-example-northwind-esm</feature>
         <feature>judo-platform-model-deployer</feature>
         <feature>judo-platform-metrics</feature>
-        <capability>osgi.service;effective:=active;objectClass=javax.ws.rs.core.Application</capability>
         <bundle>mvn:hu.blackbelt.judo/judo-application-listener/${judo-application-listener-version}</bundle>
     </feature>
 
@@ -337,7 +353,6 @@
         <feature>judo-platform-model-workflow</feature>
         <feature>judo-platform-model-deployer</feature>
 
-        <capability>osgi.service;effective:=active;objectClass=javax.ws.rs.core.Application</capability>
         <bundle>mvn:hu.blackbelt.judo/judo-application-listener/${judo-application-listener-version}</bundle>
     </feature>
 
