@@ -1,5 +1,30 @@
 #!/bin/bash
 
+start_time=$(date | cut -d" " -f5)
+
+# 1: time, 2: col
+function cutTime () {
+    echo $1 | cut -d":" -f$2
+}
+
+function buildTime () {
+    end_time=$(date | cut -d" " -f5)
+    sh=$(cutTime $start_time 1)
+    sm=$(cutTime $start_time 2)
+    ss=$(cutTime $start_time 3)
+    eh=$(cutTime $end_time 1)
+    em=$(cutTime $end_time 2)
+    es=$(cutTime $end_time 3)
+
+    sSec=$((sh*60*60+sm*60+ss))
+    eSec=$((eh*60*60+em*60+es))
+
+    # TODO print formatted time
+    echo "====================="
+    echo "Itest time: $((eSec-sSec)) sec"
+    echo "====================="
+}
+
 export JUDO_STARTUP_FEATURE=judo-platform-all
 
 if [[ $1 == "clean" ]] || [[ $2 == "clean" ]]; then
@@ -28,6 +53,7 @@ echo "Building model(s)..."
 mvn clean install  $MAVEN_PREPERATION_PARAMETERS
 build_success=$?
 if [[ $build_success -ne 0 ]]; then
+    buildTime
     exit $build_success
 fi
 
@@ -64,6 +90,7 @@ tries=1
 done=0
 waiting=1
 count=0
+unit=5
 for i in $ITEST_MODEL_FILES; do
     echo "$((count=count+1)). $(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)"
 done
@@ -86,14 +113,15 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
         fi
     done
 
+    percentage=$((done*100/MODEL_NUMBER))
     echo -ne "\r["
-    for i in $(seq $done); do
+    for i in $(seq $((percentage/5))); do
         echo -n "#"
     done
-    for i in $(seq $waiting); do
-        echo -n " "
+    for i in $(seq $((100/unit-percentage/5))); do
+        echo -n "."
     done
-    echo -n "] $((done*100/MODEL_NUMBER))%, $(($MAX_TRIES - $tries)) tries left   "
+    echo -n "] $percentage%, $(($MAX_TRIES - $tries)) tries left   "
 
     ((tries=tries+1))
 done
@@ -108,7 +136,7 @@ fi
 
 if [[ $rc -eq 0 ]]; then
     echo ""
-    if [[ ! -z $1 ]]; then
+    if [[ ! -z $1 ]] && [[ $1 != "clean" ]]; then
         echo "Opening swagger..."
         for i in $ITEST_MODEL_FILES; do
             modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)
@@ -134,5 +162,6 @@ if [[ $rc -ne 0 ]]; then
     ./karaf.sh -s
     echo ""
     echo "Model deployment is failed. See karaf log above"
+    buildTime
     exit $rc
 fi
