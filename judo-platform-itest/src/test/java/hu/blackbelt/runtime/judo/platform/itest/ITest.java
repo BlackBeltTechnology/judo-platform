@@ -45,8 +45,6 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 public interface ITest {
     // TODO revert deleted - previously known as invalid - itests (aggregations on entity level)
-    // TODO test query sort
-    // TODO test init operations
     // TODO test derived relations' getter expressions are valid
     // TODO java documentation for ITest methods
 
