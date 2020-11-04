@@ -4,15 +4,16 @@
 
 = POSTMAN INTEGRATION TEST
 
-== Preperation
+== Preparation
 
 * Model builders can be found in _./src/test/java_ folder
 ** built models can be found in _./target/test-classes_ folder
-* Postman collections (tests) for each model can be found in _./itests_ folder
+* Postman collections (itests) for each model can be found in _./itests/collections_ folder
+* Postman template (for itests) collection can be found in _./itests/_ folder
 
 == Build and deploy offline
 
-"clean" can be used as the last argument for each command to recompile the parent project without having to cd back and forth
+"clean" can be used as the last argument for each command to recompile the parent project without having to navigate back and forth
 
 === Classic
 
@@ -66,7 +67,7 @@ On failing, karaf is stopped automatically and log is printed
     $ ./karaf.sh -stop # or -s
 ----
 
-CAUTION: Never forget to stop karaf on succesful deployment when it is not needed anymore
+WARNING: On successful deploy, karaf is not stopped automatically
 
 ==== Karaf log
 
@@ -82,7 +83,7 @@ CAUTION: Never forget to stop karaf on succesful deployment when it is not neede
     $ ./postman-integration-test.sh
 ----
 
-=== Build and run specific model and itest
+=== Build and run a specific model and itest
 
 ----
     $ ./postman-integration-test.sh [MODEL_NAME]
@@ -90,29 +91,32 @@ CAUTION: Never forget to stop karaf on succesful deployment when it is not neede
 
 == Add new itest
 
-=== Add model builder - TODO (changed)
+=== Add model builder
 
 . add java file with _CRUD_ prefix that implements _ITest_ (not required)
 . create a model builder test method
-. the end of the model builder method must contain a call of _ITest.build_ method or save the model _manually_ into _./target/test-classes_ folder
+. the end of the test method must contain a call of _ITest.build_ method
 
 ----
 // namespaceElements (ArrayList) contains required model elements like Entities etc.
-ITest.build(MODEL_NAME, namespaceElements);
+ITest.build(MODEL_NAME, namespaceElements, log);
+
+// model won't be saved but there will be a syntactic and semantic test
+ITest.build(MODEL_NAME, namespaceElements, log, false);
 ----
 
-=== Add postman collection - TODO (changed)
+=== Add postman collection
 
 . create postman collection test in postman app
-. export postman collection into _./itests/[MODEL_NAME]_ folder
-. add itest.js that refers to the postman collection previously added
+. export postman collection into _./itests/collections_ folder
+. add model's name to itestList in _itest/itest.js_
 
 === Connect to itest runner
 
-==== Add new line to scripts in _./package.json_  - TODO (changed)
+==== Add new line to scripts in _./package.json_
 
 ----
-"[MODEL_NAME]" : "node ./itests/[MODEL_NAME]/itest.js"
+"[MODEL_NAME]" : "node ./itests/itest.js [MODEL_NAME]"
 ----
 
 ==== Then concat the following to *all* script:
@@ -121,6 +125,6 @@ ITest.build(MODEL_NAME, namespaceElements);
 "&& npm run [MODEL_NAME]"
 ----
 
-== Disable postman test - TODO (changed)
+== Disable postman test
 
-Search the *itest.js* file _(./itests/[MODEL_NAME]/itest.js)_ that is responsible for running the tests and comment out the *newman.run* function
+Comment out the model name from itestList in _./itests/itest.js_
