@@ -89,8 +89,10 @@ done=0
 waiting=1
 count=0
 unit=5
+units=$((100/unit))
+goBack=$((MODEL_NUMBER+3))
 for i in $ITEST_MODEL_FILES; do
-    echo "$((count=count+1)). $(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)"
+    echo "   $((count=count+1)). $(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)"
 done
 echo ">> max wait: $((MODEL_NUMBER*ALLOWED_AVG_DEPLOY_TIME)) sec"
 echo ">> max tries: $MAX_TRIES"
@@ -99,6 +101,8 @@ echo -n "loading..."
 while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
     sleep $RETRY_INTERVAL
 
+    echo -ne "\033[${goBack}A\r"
+
     waiting=0
     done=0
     for i in $ITEST_MODEL_FILES; do
@@ -106,18 +110,24 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
         response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/$modelName/index.html#)"
         if [[ $response == "200" ]]; then
             ((done=done+1))
+            echo -e " \u2713" # checkmark
         else
             ((waiting=waiting+1))
+            echo "  "
         fi
     done
+    echo ""
+    echo ""
+    echo ""
 
     percentage=$((done*100/MODEL_NUMBER))
-    echo -ne "\r["
-    for i in $(seq $((percentage/5))); do
-        echo -n "#"
+    progress=$((percentage/5))
+    echo -ne "["
+    for i in $(seq $progress); do
+        echo -n "="
     done
-    for i in $(seq $((100/unit-percentage/5))); do
-        echo -n "."
+    for i in $(seq $((units-progress))); do
+        echo -n " "
     done
     echo -n "] $percentage%, $(($MAX_TRIES - $tries)) tries left   "
 
