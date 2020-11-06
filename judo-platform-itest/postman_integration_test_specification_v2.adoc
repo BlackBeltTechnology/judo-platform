@@ -4,119 +4,34 @@
 
 = Postman Integration Test V2
 
-== Test elements
-
-=== Actions
-
-* Create
-* Update
-* Delete
-* Read
+== Definitions
 
 === Objects
+* EntityType
+* TransferObjectType
+* TransferEntity
+* AccessPoint
+* Actor
 
-* Entity
-* MappedTransferObject
-* UnmappedTransferObject
+=== Relations
+* Access
+* OneWayRelations
+** Association
+** Aggregation
+** Composition
+* TwoWayRelations
+
+=== Relation/Attribute Kinds
+* Stored
+* Derived
+* Mapped
+* Transient
 
 === Attributes
 
-* Stored
-* Derived
-* Mapped
-* Transient
-
-=== Relations
-
-==== Relation kind
-
-. unidirectional
-* association
-* composition
-* aggregation
-* transient
-. bidirectional
-* association
-
-==== Relation types
-
-* Stored
-* Derived
-* Mapped
-* Transient
-
 === Operations
 
-* Instance
-* Abstract
-* Mapped
+=== Operation kinds
+* Stored
 * Static
-
-=== Inheritance
-
-* normal (between entities)
-* mixin (between transferobject types)
-
-== Testflow
-
-=== CRUD_Object
-
-==== NamespaceElements
-
-* Entity_A (entity)
-* Entity_B (entity)
-* TransferEntity_B (mapped transferobject)
-** mapped to Entity_B
-* AccessPoint (unmapped transferobject as accesspoint)
-** derived association to Entity_A
-** derived association to TransferEntity_B
-
-==== Test
-
-Create Entity_As and TransferEntity_Bs then get instances to check if all of them were created properly.
-Afterwards delete them and get instances to see if all of them are deleted.
-
-==== File references
-
-* link:./src/test/java/hu/blackbelt/runtime/judo/platform/itest/CRUD_Object.java[CRUD_Object ESM model builder]
-* link:./itests/CRUD_Object/CRUD_Object.postman_collection.json[CRUD_Object postman collection]
-
-=== CRUD_Object_Attribute
-
-==== NamespaceElements
-
-* Entity_A (entity)
-** storedAttribute (stored, String)
-** derivedAttribute (derived, String)
-* Entity_B (entity)
-** storedAttribute (stored, String)
-** derivedAttribute (derived, String)
-* TransferEntity_B (mapped transferobject)
-** mapped_storedAttribute (mapped, String)
-** mapped_derivedAttribute (mapped, String)
-** derivedAttribute (derived, String)
-** mapped to Entity_B
-* AccessPoint (unmapped transferobject as accesspoint)
-** derived association to Entity_A
-** derived association to TransferEntity_B
-
-==== Test
-
-Create Entity_A with intentionally empty mandatory attributes to see if response is server error.
-
-Create Entity_A with filled attributes then validate their contents when querying instances.
-Update the attributes to see if their values can be changed.
-
-Repeat the same process with TransferEntity_B.
-
-==== File references
-
-* link:./src/test/java/hu/blackbelt/runtime/judo/platform/itest/CRUD_Object_Attribute.java[CRUD_Object_Attribute ESM model builder]
-* link:./itests/CRUD_Object_Attribute/CRUD_Object_Attribute.postman_collection.json[CRUD_Object_Attribute postman collection]
-
-=== CRUD_Object_Relation
-
-=== CRUD_Object_Operation
-
-=== CRUD_Object_Inheritance
-
+* Mapped

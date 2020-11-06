@@ -89,6 +89,7 @@ public interface ITest {
                         esmSaveArgumentsBuilder()
                                 .file(modelFile)
                                 .build());
+                // TODO run transformation here
             } else {
                 log.warn(format("Deployment of %s is disabled", modelName));
             }

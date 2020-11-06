@@ -45,6 +45,7 @@
                 <configuration>
                     <skipTests>true</skipTests>
                     <includes>${model-name}.java</includes>
+                    <!--TODO test: <forkCount>4</forkCount>-->
                 </configuration>
             </plugin>
         </plugins>
@@ -240,6 +241,7 @@
                 <activeByDefault>false</activeByDefault>
             </activation>
             <build>
+                <finalName>${project.name}-${model-name}</finalName>
                 <plugins>
                     <plugin>
                         <artifactId>maven-resources-plugin</artifactId>
@@ -326,11 +328,13 @@
                         <configuration>
                             <instructions>
                                 <Judo-Models>name=${model-name}</Judo-Models>
+                                <!--<Judo-Models>name=${model-name},name=${model-name},name=${model-name},name=${model-name},name=${model-name}</Judo-Models>-->
                                 <Include-Resource>
                                     {maven-resources},
                                     target/classes
                                 </Include-Resource>
                             </instructions>
+                            <classifier>${model-name}</classifier>
                         </configuration>
                     </plugin>
 
@@ -350,7 +354,7 @@
                                         <artifact>
                                             <file>${tatami-models-destination}/${model-name}-asm2sdk.jar</file>
                                             <type>jar</type>
-                                            <classifier>sdk</classifier>
+                                            <classifier>${model-name}-sdk</classifier>
                                         </artifact>
                                     </artifacts>
                                 </configuration>
@@ -364,5 +368,3 @@
 
     </profiles>
 </project>
-
-
