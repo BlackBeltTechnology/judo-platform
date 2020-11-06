@@ -1,328 +1,17 @@
 {
 	"info": {
-		"_postman_id": "5760c208-44fd-4d5c-a089-81145f4987f3",
+		"_postman_id": "39649ce4-6407-46aa-9166-7f7fcb34e988",
 		"name": "Northwind",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
-		{
-			"name": "ExternalUser authentication",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"id": "ebecfef4-3d4c-426c-bc7e-b2d115dd9fb2",
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							"",
-							"pm.environment.set(\"ExternalAPToken\", jsonData.access_token);",
-							""
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "prerequest",
-					"script": {
-						"id": "a62d14f0-61dd-4916-9004-e3652a9f1103",
-						"exec": [
-							"pm.environment.clear();",
-							""
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"auth": {
-					"type": "noauth"
-				},
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"name": "Content-Type",
-						"value": "application/x-www-form-urlencoded",
-						"type": "text"
-					}
-				],
-				"body": {
-					"mode": "urlencoded",
-					"urlencoded": [
-						{
-							"key": "grant_type",
-							"value": "password",
-							"type": "text"
-						},
-						{
-							"key": "client_id",
-							"value": "northwind.ExternalUser",
-							"type": "text"
-						},
-						{
-							"key": "username",
-							"value": "user",
-							"type": "text"
-						},
-						{
-							"key": "password",
-							"value": "judotest",
-							"type": "text"
-						}
-					]
-				},
-				"url": {
-					"raw": "https://sso.judo.technology/auth/realms/sandbox/protocol/openid-connect/token",
-					"protocol": "https",
-					"host": [
-						"sso",
-						"judo",
-						"technology"
-					],
-					"path": [
-						"auth",
-						"realms",
-						"sandbox",
-						"protocol",
-						"openid-connect",
-						"token"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Get ExternalUser principal",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"id": "dd5d552b-2986-4cc0-bf72-8b248fefb104",
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							""
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "prerequest",
-					"script": {
-						"id": "26901234-1e9c-48ad-8d35-cc12b55ae9c0",
-						"exec": [
-							""
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"auth": {
-					"type": "oauth2",
-					"oauth2": [
-						{
-							"key": "accessToken",
-							"value": "{{ExternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
-							"type": "string"
-						}
-					]
-				},
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:8181/api/northwind/ExternalUser/~principal",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8181",
-					"path": [
-						"api",
-						"northwind",
-						"ExternalUser",
-						"~principal"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "InternalUser authentication",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"id": "044581c8-811f-4ccb-aeb6-3a30fc75c068",
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							"",
-							"pm.environment.set(\"InternalAPToken\", jsonData.access_token);",
-							""
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"auth": {
-					"type": "noauth"
-				},
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"name": "Content-Type",
-						"value": "application/x-www-form-urlencoded",
-						"type": "text"
-					}
-				],
-				"body": {
-					"mode": "urlencoded",
-					"urlencoded": [
-						{
-							"key": "grant_type",
-							"value": "password",
-							"type": "text"
-						},
-						{
-							"key": "client_id",
-							"value": "northwind.InternalUser",
-							"type": "text"
-						},
-						{
-							"key": "username",
-							"value": "admin",
-							"type": "text"
-						},
-						{
-							"key": "password",
-							"value": "judotest",
-							"type": "text"
-						}
-					]
-				},
-				"url": {
-					"raw": "https://sso.judo.technology/auth/realms/sandbox/protocol/openid-connect/token",
-					"protocol": "https",
-					"host": [
-						"sso",
-						"judo",
-						"technology"
-					],
-					"path": [
-						"auth",
-						"realms",
-						"sandbox",
-						"protocol",
-						"openid-connect",
-						"token"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Get InternalUser principal",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"id": "d188878c-2245-49d3-96dc-93bb4bff5902",
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							""
-						],
-						"type": "text/javascript"
-					}
-				},
-				{
-					"listen": "prerequest",
-					"script": {
-						"id": "8148d272-cfc3-4c8e-b353-3a2d1310e2cc",
-						"exec": [
-							""
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"auth": {
-					"type": "oauth2",
-					"oauth2": [
-						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
-							"type": "string"
-						}
-					]
-				},
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalUser/~principal",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8181",
-					"path": [
-						"api",
-						"northwind",
-						"InternalUser",
-						"~principal"
-					]
-				}
-			},
-			"response": []
-		},
 		{
 			"name": "AuthInternalUser authentication",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
-						"id": "e61dec38-dbd5-494a-beb5-70185ac288f2",
+						"id": "f7969d01-771a-4038-af5e-06f6a25d4bab",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -402,7 +91,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "57633543-8e2f-448f-a00b-88c9a61c523b",
+						"id": "4e60d471-8a33-463f-b6cf-1946ba53fa30",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -428,7 +117,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "b765e4e3-a8c9-445e-82c4-46d769c81825",
+						"id": "2a6e3b74-d33b-49ca-933a-38d24d231983",
 						"exec": [
 							""
 						],
@@ -438,21 +127,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
+							"key": "token",
 							"value": "{{AuthInternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
 							"type": "string"
 						}
 					]
@@ -482,7 +161,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "a3fa45c8-da5e-487b-b2af-54687fd449bc",
+						"id": "5e7ebd55-b81b-4df3-a893-9980e45467c5",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -508,7 +187,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "868ca88c-925d-42f5-a67c-0a0d97848e46",
+						"id": "b97aba75-bb75-4556-a59a-0a9f8ad67965",
 						"exec": [
 							"pm.environment.set(\"catName\", \"Camera\");"
 						],
@@ -518,24 +197,7 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
-						{
-							"key": "accessToken",
-							"value": "{{ExternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
-							"type": "string"
-						}
-					]
+					"type": "noauth"
 				},
 				"method": "POST",
 				"header": [
@@ -579,7 +241,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "ef024813-56e4-44af-b8a3-d0138cfe7066",
+						"id": "54603476-b9e7-44ac-9f7b-9970040008d8",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -612,7 +274,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "cabc246d-a681-4199-9d47-3aaea874df85",
+						"id": "ffc0e806-29f0-4eb9-b14c-116b7348b672",
 						"exec": [
 							"pm.environment.set(\"catName\", \"Camera\");"
 						],
@@ -622,24 +284,7 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
-						{
-							"key": "accessToken",
-							"value": "{{ExternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
-							"type": "string"
-						}
-					]
+					"type": "noauth"
 				},
 				"method": "POST",
 				"header": [
@@ -683,7 +328,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "70a4a1c6-d230-476c-b484-5beeb267e8c3",
+						"id": "3bbdf7ca-4fa0-4fca-91d1-3790f66e257d",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -716,7 +361,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "7d16f5be-88e3-4e00-ac6d-5d6e0b61a248",
+						"id": "be096f0f-47d8-4d64-9b87-237bcc467edf",
 						"exec": [
 							"pm.environment.set(\"catName\", \"Memory card\");"
 						],
@@ -726,24 +371,7 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
-						{
-							"key": "accessToken",
-							"value": "{{ExternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
-							"type": "string"
-						}
-					]
+					"type": "noauth"
 				},
 				"method": "POST",
 				"header": [
@@ -787,7 +415,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "dd077247-81b0-4a99-a41a-b4fab6c92894",
+						"id": "aca53808-d45f-47d4-b78a-f3bf349c63c6",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -827,7 +455,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "8e5d89bd-8213-4123-9d0f-56019041619d",
+						"id": "4bcb131f-e7b6-4038-8851-2b30d7f64a7c",
 						"exec": [
 							""
 						],
@@ -837,24 +465,7 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
-						{
-							"key": "accessToken",
-							"value": "{{ExternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
-							"type": "string"
-						}
-					]
+					"type": "noauth"
 				},
 				"method": "POST",
 				"header": [],
@@ -891,7 +502,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "2dce2bcd-77d3-4d47-bb1a-d3b17db892d4",
+						"id": "22dc4831-4e8e-42e6-a2a4-f25934e317de",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -925,7 +536,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "e0a71239-57fd-41f8-a501-002c24e4000f",
+						"id": "2b8ed72e-3378-484e-84d9-4a66bd8496cb",
 						"exec": [
 							"pm.environment.set(\"cameraProdName\",\"Nikon D3300 Digital SLR Camera Body Only - Black\");",
 							"pm.environment.set(\"cameraProdPrice\",213.99);"
@@ -936,24 +547,7 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
-						{
-							"key": "accessToken",
-							"value": "{{ExternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
-							"type": "string"
-						}
-					]
+					"type": "noauth"
 				},
 				"method": "POST",
 				"header": [
@@ -1004,7 +598,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "4046031e-6cad-4463-9f28-e2e243481b85",
+						"id": "d3e6c878-5cc8-40b7-bbd4-fc970bc52030",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1038,7 +632,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "68fa1ce4-2abc-4171-b452-e072c3adde8c",
+						"id": "6327562c-7739-4d0e-9e9c-ae3f00b34d83",
 						"exec": [
 							"pm.environment.set(\"cameraProdName\",\"Nikon D5300 Digital SLR Camera Body Only - Black\");",
 							"pm.environment.set(\"cameraProdPrice\",621.95);"
@@ -1049,24 +643,7 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
-						{
-							"key": "accessToken",
-							"value": "{{ExternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
-							"type": "string"
-						}
-					]
+					"type": "noauth"
 				},
 				"method": "POST",
 				"header": [
@@ -1117,7 +694,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "e52d5488-2192-4404-8a24-cc147baa6a80",
+						"id": "8edf667f-4007-40fb-aec8-3cf993f0192f",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1152,7 +729,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "71c42fdb-e4be-4bfd-ae34-6c77ae5757ed",
+						"id": "70aa8c36-c5e0-40c4-8d94-4603cf3e29ec",
 						"exec": [
 							"pm.environment.set(\"memCardProdName\",\"SanDisk PRO 64GB\");",
 							"pm.environment.set(\"memCardProdPrice\",20.22);",
@@ -1164,24 +741,7 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
-						{
-							"key": "accessToken",
-							"value": "{{ExternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
-							"type": "string"
-						}
-					]
+					"type": "noauth"
 				},
 				"method": "POST",
 				"header": [
@@ -1232,7 +792,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "06e80683-3092-43f4-b8fd-791499680093",
+						"id": "3d52dffd-03cd-4cb8-b2b5-78a94fbf3fb3",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1266,7 +826,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "0ef39f35-2e3a-41ed-9a7e-f0a297ee5ad8",
+						"id": "5404dcde-91d2-4c88-bf1a-f1374c279527",
 						"exec": [
 							"pm.environment.set(\"memCardProdName\",\"SanDisk PRO 32GB\");",
 							"pm.environment.set(\"memCardProdPrice\",12.99);",
@@ -1278,24 +838,7 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
-						{
-							"key": "accessToken",
-							"value": "{{ExternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
-							"type": "string"
-						}
-					]
+					"type": "noauth"
 				},
 				"method": "POST",
 				"header": [
@@ -1346,7 +889,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "b113798d-5e41-47ad-bfd4-78f7522ded8b",
+						"id": "9a6acff7-085b-4f85-8f46-c0e4d4deb257",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1380,7 +923,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "72d926e8-1c54-4c2c-8cd9-ce3fcb722bdd",
+						"id": "64da29ea-a300-4fef-8218-607de7aff8f3",
 						"exec": [
 							"pm.environment.set(\"memCardProdName\",\"SanDisk PRO 128GB\");",
 							"pm.environment.set(\"memCardProdPrice\",39.89);"
@@ -1391,24 +934,7 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
-						{
-							"key": "accessToken",
-							"value": "{{ExternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
-							"type": "string"
-						}
-					]
+					"type": "noauth"
 				},
 				"method": "POST",
 				"header": [
@@ -1459,7 +985,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c164e99e-75d8-43cc-bdde-62a5c126c725",
+						"id": "9c72d1ac-7995-4f3c-b6ca-1b2e81d519f3",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1498,24 +1024,7 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
-						{
-							"key": "accessToken",
-							"value": "{{ExternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
-							"type": "string"
-						}
-					]
+					"type": "noauth"
 				},
 				"method": "POST",
 				"header": [
@@ -1559,7 +1068,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "65ba3357-ec62-4871-8ffb-029a74ae5692",
+						"id": "9f70c554-53d5-42d9-be0b-6ef40d4bad51",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1602,24 +1111,7 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
-						{
-							"key": "accessToken",
-							"value": "{{ExternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
-							"type": "string"
-						}
-					]
+					"type": "noauth"
 				},
 				"method": "POST",
 				"header": [
@@ -1663,7 +1155,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "7e4fc49e-c563-45f4-9299-cf1aff67252d",
+						"id": "ded8a967-37d5-410d-b972-71ce40b40cb7",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1714,24 +1206,7 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
-						{
-							"key": "accessToken",
-							"value": "{{ExternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
-							"type": "string"
-						}
-					]
+					"type": "noauth"
 				},
 				"method": "POST",
 				"header": [],
@@ -1768,7 +1243,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "1b7e774b-50a5-49a1-ad1d-a854508a2a9e",
+						"id": "ad760ce6-4bb9-4fbe-8bce-70d563e45896",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1801,7 +1276,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "57dee053-d16d-4720-a67d-11bede5be8c1",
+						"id": "65f8c702-c0b8-41d3-8d50-e00167ae66d7",
 						"exec": [
 							"pm.environment.set(\"companyName\", \"DHL\");"
 						],
@@ -1811,21 +1286,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -1849,7 +1314,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalUser/allShippers/~create",
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/allShippers/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1858,7 +1323,7 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalUser",
+						"AuthInternalUser",
 						"allShippers",
 						"~create"
 					]
@@ -1872,7 +1337,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "0a9e0857-5b0e-4db9-92ef-bdecff8fa17a",
+						"id": "9b393bb3-c873-432f-b269-87b5e5a54c68",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1905,7 +1370,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "516404a2-365a-416e-aee7-cba1dcad5a05",
+						"id": "e6ff17d7-1967-491d-9ab3-59a3de75c8ca",
 						"exec": [
 							"pm.environment.set(\"companyName\", \"FedEX\");"
 						],
@@ -1915,21 +1380,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -1953,7 +1408,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalUser/allShippers/~create",
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/allShippers/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -1962,7 +1417,7 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalUser",
+						"AuthInternalUser",
 						"allShippers",
 						"~create"
 					]
@@ -1976,7 +1431,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "a128d692-082e-4df7-a488-204ef89810ae",
+						"id": "5a19b592-dd19-4d48-bb8b-65cba0ff83ef",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -2015,21 +1470,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -2046,7 +1491,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalUser/allShippers/~list",
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/allShippers/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2055,7 +1500,7 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalUser",
+						"AuthInternalUser",
 						"allShippers",
 						"~list"
 					]
@@ -2069,7 +1514,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "9c368b3f-eb31-4984-9b51-9b700e56a19d",
+						"id": "562088c3-d256-46fd-8f69-fa482c0f3d06",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -2116,21 +1561,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
+							"key": "token",
 							"value": "{{AuthInternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
 							"type": "string"
 						}
 					]
@@ -2168,7 +1603,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c474ae84-4159-4dc3-b1c1-c99b1e17760a",
+						"id": "c5a438b1-7d38-4844-b93a-8dabdb91e9e6",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -2232,21 +1667,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
+							"key": "token",
 							"value": "{{AuthInternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
 							"type": "string"
 						}
 					]
@@ -2284,7 +1709,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "a14fe4fc-f3fa-4883-b1fa-8e1b676f77fe",
+						"id": "bd068c21-a86f-468a-b391-9a5b32c7e58d",
 						"exec": [
 							"var jsonData = pm.response.json();",
 							"",
@@ -2364,7 +1789,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "b29648db-c751-4e2d-9232-e5f0b57a6082",
+						"id": "78f7d9b1-4ef9-4c9b-9e5d-49a35b34fc3f",
 						"exec": [
 							"pm.environment.set(\"order1_tax\",0);",
 							"pm.environment.set(\"order1_description\",\"Photo & assoc.\");",
@@ -2407,21 +1832,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -2445,7 +1860,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalUser/allInternationalOrders/~validate",
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/allInternationalOrders/~validate",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2454,7 +1869,7 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalUser",
+						"AuthInternalUser",
 						"allInternationalOrders",
 						"~validate"
 					]
@@ -2468,7 +1883,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "782d6918-1651-49e7-b470-fe764d7e4ab9",
+						"id": "fd5a5aa8-de7b-4412-9172-c95005321ead",
 						"exec": [
 							"var jsonData = pm.response.json();",
 							"",
@@ -2558,7 +1973,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "f1adfa29-2330-48ff-8784-7f8bb4ec938d",
+						"id": "8b69195d-68e3-472b-bb31-ef17d31c8a68",
 						"exec": [
 							"pm.environment.set(\"order1_tax\",0);",
 							"pm.environment.set(\"order1_description\",\"Photo & assoc.\");",
@@ -2601,21 +2016,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -2639,7 +2044,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalUser/allInternationalOrders/~create",
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/allInternationalOrders/~create",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2648,7 +2053,7 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalUser",
+						"AuthInternalUser",
 						"allInternationalOrders",
 						"~create"
 					]
@@ -2662,7 +2067,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "f2971ab9-5e15-404f-864e-e5b6d2ba11c0",
+						"id": "a8e637c8-ffad-4228-b077-a4dfbd609c14",
 						"exec": [
 							"var jsonData = pm.response.json();",
 							"",
@@ -2751,7 +2156,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "60dc89ae-564e-4b2e-84b5-ad1630c8c05e",
+						"id": "878ceb3d-0956-4ebc-989d-8979bf4b5688",
 						"exec": [
 							""
 						],
@@ -2761,21 +2166,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
+							"key": "token",
 							"value": "{{AuthInternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
 							"type": "string"
 						}
 					]
@@ -2798,7 +2193,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/AuthInternalAP/allInternationalOrders/~list",
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/allInternationalOrders/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -2807,7 +2202,7 @@
 					"path": [
 						"api",
 						"northwind",
-						"AuthInternalAP",
+						"AuthInternalUser",
 						"allInternationalOrders",
 						"~list"
 					]
@@ -2821,7 +2216,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "b3c0e98c-416e-4e92-9c1d-ab5092bb60ac",
+						"id": "a6ea81e9-defe-47e1-850b-6ca2e89bddd7",
 						"exec": [
 							""
 						],
@@ -2831,7 +2226,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "80dd2499-2ad7-4888-ba60-eba7bd34cf8c",
+						"id": "5227373e-df2e-4f8c-8070-3f7d49e901e9",
 						"exec": [
 							"var jsonData = pm.response.json();",
 							"",
@@ -2854,21 +2249,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -2915,7 +2300,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "f45f8ac8-6a05-4fdc-b77b-26b29a35b60c",
+						"id": "eafb80ee-4423-4329-8bf6-bb4af2e538e6",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -2956,7 +2341,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "48100aba-69d2-4b9a-abe7-eb204f1b232c",
+						"id": "07e36c7a-453d-4e40-bde0-cd022c02d030",
 						"exec": [
 							"var orderDate = pm.environment.get(\"Order1 Object\").orderDate;",
 							"pm.environment.set(\"order1_date\", orderDate);",
@@ -2990,21 +2375,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -3033,7 +2408,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/services/InternationalOrderInfo/~update",
+					"raw": "http://localhost:8181/api/northwind/services/InternationalOrderInfo/~validate",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -3044,7 +2419,7 @@
 						"northwind",
 						"services",
 						"InternationalOrderInfo",
-						"~update"
+						"~validate"
 					]
 				}
 			},
@@ -3056,7 +2431,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "b539037b-38f7-4354-9ba0-2e4a17913274",
+						"id": "6cd8fb7b-faee-430f-a409-9e3a06dd01c8",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3125,7 +2500,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "7a501251-2e16-4ecc-9a19-8dae73bce9af",
+						"id": "69d623c2-52e7-4ea0-a21c-affd22d1bcde",
 						"exec": [
 							"var orderDate = pm.environment.get(\"Order1 Object\").orderDate;",
 							"pm.environment.set(\"order1_date\", orderDate);",
@@ -3160,21 +2535,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -3226,7 +2591,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "f38183cc-f6f8-4747-8bf4-03f15aaf2660",
+						"id": "f47dc969-02d3-436d-98d3-02d65b1391cc",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3251,7 +2616,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "4d4e749b-a4cd-4f46-8985-c037a6cb6d3d",
+						"id": "854d5840-4cb5-4e13-9b40-dc54b83161c8",
 						"exec": [
 							"pm.environment.set(\"new_data2\",13.99);",
 							"var detail2_q = pm.environment.get(\"Order1 Detail2 Object\").quantity;",
@@ -3268,21 +2633,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -3334,7 +2689,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "cc81e468-f2bd-4622-af4f-ea6200c24013",
+						"id": "d53563dd-78d7-46ee-98bd-64fbf1f41603",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3372,7 +2727,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "a803e427-0aa5-45e2-9e0c-78477bb9602d",
+						"id": "2060e636-3b75-4b2e-bef3-1568bdc485e9",
 						"exec": [
 							""
 						],
@@ -3382,21 +2737,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -3442,7 +2787,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "7e116b9e-1a83-4ce6-a9c0-545237622ddd",
+						"id": "27f3c47c-f883-492f-aaf3-0617adbb8567",
 						"exec": [
 							"var orderDate = pm.environment.get(\"Order1 Object\").orderDate;",
 							"pm.environment.set(\"order1_date\", orderDate);",
@@ -3485,7 +2830,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "f9cb83e2-f138-4598-af15-bf768095dac1",
+						"id": "1a1fd40c-99bd-4d12-8ab9-9f5ec5af2989",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3529,21 +2874,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -3595,7 +2930,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "5052e696-7e79-43b4-9e6d-5a255e2c6bbc",
+						"id": "76f301c8-aaf6-4ec6-8a67-06001767da24",
 						"exec": [
 							"var orderDate = pm.environment.get(\"Order1 Object\").orderDate;",
 							"pm.environment.set(\"order1_date\", orderDate);",
@@ -3638,7 +2973,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "92e68ce3-c0c3-4741-8f2f-151a0ab1a7bc",
+						"id": "1c14d529-da0f-4b3b-8541-f080cb9aed8a",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3668,21 +3003,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -3734,7 +3059,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "5d42afd0-4677-4c81-b3ee-ac1d395f7e24",
+						"id": "853e95eb-7de2-44a5-8e93-63dd973b70e8",
 						"exec": [
 							"var orderDate = pm.environment.get(\"Order1 Object\").orderDate;",
 							"pm.environment.set(\"order1_date\", orderDate);",
@@ -3781,7 +3106,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "b9ccf930-fa2a-4103-9228-81eb492ec258",
+						"id": "4067499c-ea73-420a-bd8f-f3139d1b1c59",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3829,21 +3154,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -3895,7 +3210,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "dd5dfb3e-d280-40fc-b0f5-dbcb047bfec2",
+						"id": "0668e4c1-4ea9-4881-93b7-d5ba82dc3433",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3967,7 +3282,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "68c29e82-5aba-471a-ad07-46a497473cf9",
+						"id": "403becfb-fd6d-4de5-a082-8645d5635626",
 						"exec": [
 							""
 						],
@@ -3977,21 +3292,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -4037,7 +3342,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "4791559a-b0a7-4264-894a-a2e7aeb7e9e0",
+						"id": "b4f01638-79f3-4491-949e-5384cb29030d",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -4074,7 +3379,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "983b58ca-b7e2-49c5-bc00-66bdf92652a8",
+						"id": "1ce71f22-ffe0-4ed5-b70d-6d67da8f8571",
 						"exec": [
 							"pm.environment.set(\"new_product\",pm.environment.get(\"SanDiskPro32 SignedID\"));",
 							"pm.environment.set(\"new_product_id\",pm.environment.get(\"SanDiskPro32 ID\"));"
@@ -4085,21 +3390,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -4153,7 +3448,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "b2df1c18-50fa-405a-87c2-73a58eddac2f",
+						"id": "21682c0a-139a-4260-922b-c0569810a64a",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -4175,7 +3470,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "814147a3-c7db-4932-9bbd-a436878b94bc",
+						"id": "a5e39b6d-c73c-495b-a2eb-d56f829b8b1a",
 						"exec": [
 							"var allInternationalOrders = pm.environment.get(\"ALL_ORDERS\");",
 							"var found = false;",
@@ -4197,21 +3492,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -4258,7 +3543,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "eec088de-a2de-4970-9490-dc7e703fbfa3",
+						"id": "2c4593a9-5f55-49c3-bf18-f771362e63ca",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -4270,21 +3555,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -4329,7 +3604,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "35d7bac5-b135-44a9-b750-79d4b09060a4",
+						"id": "e7a903ae-c225-45ce-84cc-179dfd706d58",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -4356,7 +3631,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "87818bcc-c4f9-4b70-bdad-1105dd57172f",
+						"id": "0793a6c8-88ad-4092-83fc-d618160198a7",
 						"exec": [
 							""
 						],
@@ -4366,21 +3641,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -4397,7 +3662,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalUser/allInternationalOrders/~list",
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/allInternationalOrders/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4406,7 +3671,7 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalUser",
+						"AuthInternalUser",
 						"allInternationalOrders",
 						"~list"
 					]
@@ -4420,7 +3685,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "73b7a1bd-e764-44f9-98f9-ee2c9327b831",
+						"id": "ba8283f9-3c5a-4d48-a3a6-a3df6da09fe9",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -4432,7 +3697,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "5836a8e8-2bb2-4c09-bc86-9cf88756c919",
+						"id": "a8c5cc20-d5b5-46d7-9e31-8776394894a2",
 						"exec": [
 							"pm.environment.set(\"new_shipper\",pm.environment.get(\"FedEX SignedID\"));",
 							"pm.environment.set(\"new_shipper_id\",pm.environment.get(\"FedEX ID\"));",
@@ -4445,21 +3710,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -4513,7 +3768,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "109235eb-95d3-4e86-b5c5-67da15db580d",
+						"id": "1db2dc45-8dd1-4754-a5c8-dc6372e24f37",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -4547,7 +3802,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "273c6de9-d88c-4c7f-9230-ab9b4f197762",
+						"id": "8e02bcdb-3185-46e5-b7fa-29408e9ced80",
 						"exec": [
 							""
 						],
@@ -4557,21 +3812,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -4588,7 +3833,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalUser/allInternationalOrders/~list",
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/allInternationalOrders/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4597,7 +3842,7 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalUser",
+						"AuthInternalUser",
 						"allInternationalOrders",
 						"~list"
 					]
@@ -4611,7 +3856,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "23d00aac-5c04-4ed2-ba93-c63865639c0d",
+						"id": "a07a49dd-a49b-4035-a932-066cad4e1077",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -4623,21 +3868,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -4689,7 +3924,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "5ad46e33-4e5e-4be6-95e1-f5e7ddbd55b5",
+						"id": "6eac749d-c7f5-44ff-8364-f44668fb9c6f",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -4701,21 +3936,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -4758,7 +3983,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "cb89dcd1-b492-4cf1-9c42-320f06c86d7a",
+						"id": "d115bf98-e8be-4cfc-9041-7750cda64474",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -4770,21 +3995,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -4827,7 +4042,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "9cf8401e-86bc-4699-8847-0b1fb01c20af",
+						"id": "e6202dae-2bd4-426a-9c11-f3515fc17731",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -4858,7 +4073,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "548219eb-04b7-45dc-84a8-9db6529fb2d2",
+						"id": "877d534e-a531-4f18-aaa0-792659e54caf",
 						"exec": [
 							""
 						],
@@ -4868,21 +4083,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -4899,7 +4104,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalUser/allInternationalOrders/~list",
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/allInternationalOrders/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -4908,7 +4113,7 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalUser",
+						"AuthInternalUser",
 						"allInternationalOrders",
 						"~list"
 					]
@@ -4922,7 +4127,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "9c3b0dad-4382-4fb2-92f5-748837581d65",
+						"id": "c7aad2b8-9605-44bc-8d21-23eecc491afa",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -4934,21 +4139,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -4985,7 +4180,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "2c91a307-e0c6-48a8-99f3-1ddedf0c5dbd",
+						"id": "bbb22790-18d8-441a-a6e4-a6e287e1adad",
 						"exec": [
 							"pm.test(\"Status code is 500\", function () {",
 							"    pm.response.to.have.status(500);",
@@ -4997,21 +4192,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -5042,7 +4227,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "9bf81c2c-b691-4b5b-b9bc-3623ab83f00a",
+						"id": "b73f6da0-7cbd-4220-88bd-48af516d7403",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -5054,21 +4239,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -5099,7 +4274,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "257faca8-6896-49fa-82bb-493eaf89b0eb",
+						"id": "2a80220d-5860-431d-9388-f950128a4719",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -5111,21 +4286,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -5168,7 +4333,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "5d0f3def-9697-47d7-ba2e-0f47477a9ffe",
+						"id": "c3eaded0-4a87-4087-a50b-29c9fda23175",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -5200,7 +4365,7 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "101fadaf-cc6b-4aa7-ac6c-9b577a11d68b",
+						"id": "2c8b6524-dbbd-4ed8-82db-9a7cac112f57",
 						"exec": [
 							""
 						],
@@ -5210,21 +4375,11 @@
 			],
 			"request": {
 				"auth": {
-					"type": "oauth2",
-					"oauth2": [
+					"type": "bearer",
+					"bearer": [
 						{
-							"key": "accessToken",
-							"value": "{{InternalAPToken}}",
-							"type": "string"
-						},
-						{
-							"key": "tokenType",
-							"value": "bearer",
-							"type": "string"
-						},
-						{
-							"key": "addTokenTo",
-							"value": "header",
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
 							"type": "string"
 						}
 					]
@@ -5241,7 +4396,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8181/api/northwind/InternalUser/allInternationalOrders/~list",
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/allInternationalOrders/~list",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -5250,7 +4405,7 @@
 					"path": [
 						"api",
 						"northwind",
-						"InternalUser",
+						"AuthInternalUser",
 						"allInternationalOrders",
 						"~list"
 					]
