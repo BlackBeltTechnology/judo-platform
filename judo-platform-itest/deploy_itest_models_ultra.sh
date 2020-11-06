@@ -2,6 +2,9 @@
 
 start_time=$(date | cut -d" " -f5)
 
+export JUDO_STARTUP_FEATURE=judo-platform-all
+export JUDO_PLATFORM_MODEL_PIPELINE=all-in-bundle
+
 # 1: time, 2: col
 function cutTime () {
     echo $1 | cut -d":" -f$2
@@ -25,7 +28,10 @@ function buildTime () {
     echo "====================="
 }
 
-export JUDO_STARTUP_FEATURE=judo-platform-all
+# 1: path
+function extractModelName () {
+    echo $1 | rev | cut -d'/' -f1 | rev | cut -d'-' -f1
+}
 
 if [[ $1 == "clean" ]] || [[ $2 == "clean" ]]; then
     (cd ..; mvn clean install)
@@ -40,7 +46,7 @@ if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
     MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models"
 else
     MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
-    ALLOWED_AVG_DEPLOY_TIME=120 # sec
+    ALLOWED_AVG_DEPLOY_TIME=20 # sec
 fi
 
 ./karaf.sh -s
@@ -57,7 +63,24 @@ if [[ $build_success -ne 0 ]]; then
     exit $build_success
 fi
 
-ITEST_MODEL_FILES=$(find ${CURR_DIR}/target | egrep $REGEXP)
+if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
+    MODEL_FILES=$(find target/test-classes/model | egrep $REGEXP)
+    model_names_list=""
+    for i in $MODEL_FILES; do
+        model_names_list="${model_names_list}name=$(extractModelName $i),"
+    done
+    model_names_list=$(echo ${model_names_list::-1})
+    MAVEN_COPYANDPACKAGE_PARAMETERS="-Pcopy-and-package -Dmodel-names-list=$model_names_list"
+else
+    MAVEN_COPYANDPACKAGE_PARAMETERS="-Pcopy-and-package -Dmodel-names-list=name=$1"
+fi
+
+echo "Packaging model(s)..."
+mvn install $MAVEN_COPYANDPACKAGE_PARAMETERS
+build_success=$?
+if [[ $build_success -ne 0 ]]; then
+    exit $build_success
+fi
 
 RUN_DIR=./.karaf
 rm -rf ${RUN_DIR}
@@ -69,12 +92,12 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
 cd ${RUN_DIR} && \
 tar xvvzf ${CURR_DIR}/../judo-platform-karaf-offline/target/judo-platform-karaf-offline-*.tar.gz -C ./judo-platform-karaf-offline --strip-components=1 && \
 cp -R ${CURR_DIR}/../judo-platform-karaf-offline/target/assembly/etc/ ./judo-platform-karaf-offline/etc && \
-cp ${ITEST_MODEL_FILES} ./judo-platform-karaf-offline/deploy && \
+cp $(find ${CURR_DIR}/target | egrep "judo-platform-itest[^/]*?\.jar$") ./judo-platform-karaf-offline/deploy && \
 # echo -e "\nlog4j2.logger.dao.name = hu.blackbelt.judo.services.dao.rdbms\nlog4j2.logger.dao.level = TRACE\n" >> ./judo-platform-karaf-offline/etc/org.ops4j.pax.logging.cfg && \echo -e "\nlog4j2.logger.dao.name = hu.blackbelt.judo.services.dao.rdbms\nlog4j2.logger.dao.level = TRACE\n" >> ./judo-platform-karaf-offline/etc/org.ops4j.pax.logging.cfg && \
 ./judo-platform-karaf-offline/bin/start clean debug)
 
-ITEST_MODEL_FILES=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP | sort)
-MODEL_NUMBER=$(find ${RUN_DIR}/judo-platform-karaf-offline/deploy | egrep $REGEXP -c)
+ESM_MODEL_FILES=$(find ${CURR_DIR}/target/test-classes/model | egrep $REGEXP | sort)
+MODEL_NUMBER=$(find ${CURR_DIR}/target/test-classes/model | egrep $REGEXP -c)
 MAX_TRIES=$((MODEL_NUMBER * ALLOWED_AVG_DEPLOY_TIME / RETRY_INTERVAL))
 
 clear
@@ -93,8 +116,8 @@ count=0
 unit=5
 units=$((100/unit))
 goBack=$((MODEL_NUMBER+3))
-for i in $ITEST_MODEL_FILES; do
-    echo "   $((count=count+1)). $(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)"
+for i in $ESM_MODEL_FILES; do
+    echo "   $((count=count+1)). $(extractModelName $i)"
 done
 echo ">> max wait: $((MODEL_NUMBER*ALLOWED_AVG_DEPLOY_TIME)) sec"
 echo ">> max tries: $MAX_TRIES"
@@ -107,8 +130,8 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
 
     waiting=0
     done=0
-    for i in $ITEST_MODEL_FILES; do
-        modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)
+    for i in $ESM_MODEL_FILES; do
+        modelName=$(extractModelName $i)
         response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/$modelName/index.html#)"
         if [[ $response == "200" ]]; then
             ((done=done+1))
@@ -148,8 +171,8 @@ if [[ $rc -eq 0 ]]; then
     echo ""
     if [[ ! -z $1 ]] && [[ $1 != "clean" ]]; then
         echo "Opening swagger..."
-        for i in $ITEST_MODEL_FILES; do
-            modelName=$(echo $i | rev | cut -d'/' -f1 | rev | cut -d'-' -f1)
+        for i in $ESM_MODEL_FILES; do
+            modelName=$(extractModelName $i)
             modelUrl="http://localhost:8181/api-spec/$modelName/index.html#"
             echo "Model link: $modelUrl"
             if which xdg-open > /dev/null; then
@@ -162,7 +185,7 @@ if [[ $rc -eq 0 ]]; then
     else
         echo "Example swagger link for deployed model: http://localhost:8181/api-spec/[MODEL_NAME]/index.html#"
     fi
-    rc=$?
+    buildTime
 fi
 
 if [[ $rc -ne 0 ]]; then

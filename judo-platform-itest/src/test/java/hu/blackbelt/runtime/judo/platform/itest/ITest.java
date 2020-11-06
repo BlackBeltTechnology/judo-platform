@@ -18,6 +18,16 @@ import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.NumericTypeBuilder;
 import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
+import hu.blackbelt.judo.meta.psm.runtime.PsmModel;
+import hu.blackbelt.judo.meta.psm.runtime.PsmModel.PsmValidationException;
+import hu.blackbelt.judo.tatami.core.workflow.engine.WorkFlowEngine;
+import hu.blackbelt.judo.tatami.core.workflow.flow.WorkFlow;
+import hu.blackbelt.judo.tatami.core.workflow.work.TransformationContext;
+import hu.blackbelt.judo.tatami.core.workflow.work.WorkReport;
+import hu.blackbelt.judo.tatami.core.workflow.work.WorkStatus;
+import hu.blackbelt.judo.tatami.esm2psm.Esm2PsmWork;
+import hu.blackbelt.judo.tatami.workflow.DefaultWorkflowSetupParameters;
+import hu.blackbelt.judo.tatami.workflow.PsmDefaultWorkflow;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import org.slf4j.Logger;
@@ -26,13 +36,20 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.calculateEsmValidationScriptURI;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.validateEsm;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveArgumentsBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
+import static hu.blackbelt.judo.meta.psm.runtime.PsmModel.SaveArguments.psmSaveArgumentsBuilder;
+import static hu.blackbelt.judo.tatami.core.workflow.engine.WorkFlowEngineBuilder.aNewWorkFlowEngine;
+import static hu.blackbelt.judo.tatami.core.workflow.flow.SequentialFlow.Builder.aNewSequentialFlow;
+import static hu.blackbelt.judo.tatami.esm2psm.Esm2Psm.calculateEsm2PsmTransformationScriptURI;
+import static hu.blackbelt.judo.tatami.workflow.DefaultWorkflowSave.saveModels;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.INPUT;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.OUTPUT;
@@ -40,15 +57,11 @@ import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toList;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.*;
 
 public interface ITest {
-    // TODO revert deleted - previously known as invalid - itests (aggregations on entity level)
-
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
-    String MODEL_DESTINATION = "target/test-classes";
     String STRING_TYPE_NAME = "String";
     String INTEGER_TYPE_NAME = "Integer";
     String STRING_ATTRIBUTE_NAME = "stringAttr";
@@ -83,12 +96,47 @@ public interface ITest {
             validateEsm(new Slf4jLog(log), esmModel, calculateEsmValidationScriptURI());
 
             if (saveModel) {
-                final File modelFile = new File(MODEL_DESTINATION, esmModel.getName() + "-esm.model");
-                esmModel.saveEsmModel(
-                        esmSaveArgumentsBuilder()
-                                .file(modelFile)
-                                .build());
-                // TODO run transformation here
+                final String MODEL_DESTINATION = "target/test-classes/model";
+                final String ESM_MODEL_NAME = modelName + "-esm.model";
+                final String PSM_MODEL_NAME = ESM_MODEL_NAME.replace("esm", "psm");
+                final String PSM_MODEL_FILE = MODEL_DESTINATION + "/" + PSM_MODEL_NAME;
+
+                final File MODEL_DESTINATION_DIR = new File(MODEL_DESTINATION);
+
+                if (!MODEL_DESTINATION_DIR.exists()) {
+                    assertTrue(MODEL_DESTINATION_DIR.mkdir(), "Directory cannot be created for models");
+                }
+
+                final List<String> DIALECT_LIST = new ArrayList<>(Arrays.asList("hsqldb", "oracle"));
+
+                TransformationContext transformationContext = new TransformationContext(modelName);
+                transformationContext.put(esmModel);
+
+                Esm2PsmWork esm2PsmWork = new Esm2PsmWork(transformationContext, calculateEsm2PsmTransformationScriptURI());
+                esmModel.saveEsmModel(esmSaveArgumentsBuilder().file(new File(MODEL_DESTINATION, ESM_MODEL_NAME)).build());
+
+                WorkFlow workflow = aNewSequentialFlow().execute(esm2PsmWork).build();
+                WorkFlowEngine workFlowEngine = aNewWorkFlowEngine().build();
+                WorkReport workReport = workFlowEngine.run(workflow);
+
+                assertEquals(workReport.getStatus(), WorkStatus.COMPLETED, workReport.getStatus().toString());
+
+                Optional<PsmModel> psmModel = transformationContext.getByClass(PsmModel.class);
+                assertTrue(psmModel.isPresent());
+                psmModel.get().savePsmModel(psmSaveArgumentsBuilder().file(new File(PSM_MODEL_FILE)));
+
+                PsmDefaultWorkflow defaultWorkflow = new PsmDefaultWorkflow(
+                        DefaultWorkflowSetupParameters.defaultWorkflowSetupParameters()
+                                .psmModelSourceURI(new File(PSM_MODEL_FILE).toURI())
+                                .modelName(modelName)
+                                .dialectList(DIALECT_LIST));
+
+                workReport = defaultWorkflow.startDefaultWorkflow();
+
+                assertEquals(workReport.getStatus(), WorkStatus.COMPLETED, workReport.getStatus().toString());
+
+                saveModels(defaultWorkflow.getTransformationContext(), new File(MODEL_DESTINATION), DIALECT_LIST);
+
             } else {
                 log.warn(format("Deployment of %s is disabled", modelName));
             }
@@ -96,6 +144,8 @@ public interface ITest {
             fail("Unable to save model", e);
         } catch (EsmValidationException | ScriptExecutionException | URISyntaxException e) {
             fail("Esm model is not valid", e);
+        } catch (PsmValidationException e) {
+            fail("Psm model is not valid", e);
         }
     }
 

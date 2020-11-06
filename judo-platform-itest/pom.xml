@@ -15,9 +15,9 @@
 
     <properties>
         <model-name>CRUD*</model-name>
-        <package-classes>${basedir}/target/classes</package-classes>
-        <built-model-destination>${basedir}/target/test-classes</built-model-destination>
-        <tatami-models-destination>${package-classes}/model</tatami-models-destination>
+        <package-classes>${basedir}/target/classes/model</package-classes>
+        <built-model-destination>${basedir}/target/test-classes/model</built-model-destination>
+        <model-names-list>name=${model-name}</model-names-list>
     </properties>
 
     <build>
@@ -45,7 +45,10 @@
                 <configuration>
                     <skipTests>true</skipTests>
                     <includes>${model-name}.java</includes>
-                    <!--TODO test: <forkCount>4</forkCount>-->
+                    <parallel>methods</parallel>
+<!--                    <parallel>classes</parallel>-->
+                    <useUnlimitedThreads>false</useUnlimitedThreads>
+                    <threadCount>4</threadCount>
                 </configuration>
             </plugin>
         </plugins>
@@ -56,6 +59,16 @@
             <groupId>hu.blackbelt.judo.meta</groupId>
             <artifactId>hu.blackbelt.judo.meta.esm.model</artifactId>
             <version>${judo-meta-esm-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.tatami</groupId>
+            <artifactId>judo-tatami-esm2psm</artifactId>
+            <version>${judo-tatami-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.tatami</groupId>
+            <artifactId>judo-tatami-workflow</artifactId>
+            <version>${judo-tatami-version}</version>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -165,9 +178,9 @@
             </build>
         </profile>
 
-        <!-->//////////////////////////////////////////////////<-->
-        <!-->/////////////////////// ALL //////////////////////<-->
-        <!-->//////////////////////////////////////////////////<-->
+        <!--//////////////////////////////////////////////////-->
+        <!--/////////////////////// ALL //////////////////////-->
+        <!--//////////////////////////////////////////////////-->
 
         <profile>
             <id>generate-all-itest-models</id>
@@ -215,9 +228,9 @@
             </build>
         </profile>
 
-        <!-->//////////////////////////////////////////////////<-->
-        <!-->/////////////////// SPECIFIC /////////////////////<-->
-        <!-->//////////////////////////////////////////////////<-->
+        <!--//////////////////////////////////////////////////-->
+        <!--/////////////////// SPECIFIC /////////////////////-->
+        <!--//////////////////////////////////////////////////-->
 
         <profile>
             <id>generate-specific-itest-model</id>
@@ -265,17 +278,17 @@
             </build>
         </profile>
 
-        <!-->//////////////////////////////////////////////////<-->
-        <!-->//////////////////// TATAMI //////////////////////<-->
-        <!-->//////////////////////////////////////////////////<-->
+        <!--//////////////////////////////////////////////////-->
+        <!--//////////////// COPY-AND-PACKAGE ////////////////-->
+        <!--//////////////////////////////////////////////////-->
 
         <profile>
-            <id>tatami</id>
+            <id>copy-and-package</id>
             <activation>
                 <activeByDefault>false</activeByDefault>
             </activation>
             <build>
-                <finalName>${project.name}-${model-name}</finalName>
+                <!--<finalName>${project.name}-${model-name}</finalName>-->
                 <plugins>
                     <plugin>
                         <artifactId>maven-resources-plugin</artifactId>
@@ -288,7 +301,7 @@
                                     <goal>copy-resources</goal>
                                 </goals>
                                 <configuration>
-                                    <outputDirectory>${tatami-models-destination}</outputDirectory>
+                                    <outputDirectory>${package-classes}</outputDirectory>
                                     <resources>
                                         <resource>
                                             <directory>${built-model-destination}</directory>
@@ -301,99 +314,19 @@
                     </plugin>
 
                     <plugin>
-                        <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>exec-maven-plugin</artifactId>
-                        <version>3.0.0</version>
-                        <executions>
-                            <execution>
-                                <id>generate-psm</id>
-                                <phase>generate-sources</phase>
-                                <goals>
-                                    <goal>java</goal>
-                                </goals>
-                                <configuration>
-                                    <mainClass>hu.blackbelt.judo.tatami.esm2psm.Esm2PsmWork</mainClass>
-                                    <arguments>
-                                        <argument>${tatami-models-destination}/${model-name}-esm.model</argument>
-                                        <argument>${model-name}</argument>
-                                        <argument>${tatami-models-destination}/${model-name}-psm.model</argument>
-                                    </arguments>
-                                    <includeProjectDependencies>true</includeProjectDependencies>
-                                    <includePluginDependencies>true</includePluginDependencies>
-                                    <cleanupDaemonThreads>false</cleanupDaemonThreads>
-                                </configuration>
-                            </execution>
-                        </executions>
-                        <dependencies>
-                            <dependency>
-                                <groupId>hu.blackbelt.judo.tatami</groupId>
-                                <artifactId>judo-tatami-esm2psm</artifactId>
-                                <version>${judo-tatami-version}</version>
-                            </dependency>
-                        </dependencies>
-                    </plugin>
-
-                    <plugin>
-                        <groupId>hu.blackbelt.judo.tatami</groupId>
-                        <artifactId>judo-tatami-workflow-maven-plugin</artifactId>
-                        <version>${judo-tatami-version}</version>
-                        <executions>
-                            <execution>
-                                <id>execute-model-from-file</id>
-                                <phase>compile</phase>
-                                <goals>
-                                    <goal>psm-default-workflow</goal>
-                                </goals>
-                                <configuration>
-                                    <modelName>${model-name}</modelName>
-                                    <destination>${tatami-models-destination}</destination>
-                                    <psmModelFile>${tatami-models-destination}/${model-name}-psm.model</psmModelFile>
-                                    <dialectList>hsqldb,postgresql,oracle</dialectList>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-
-                    <plugin>
                         <groupId>org.apache.felix</groupId>
                         <artifactId>maven-bundle-plugin</artifactId>
                         <version>3.5.1</version>
                         <extensions>true</extensions>
                         <configuration>
                             <instructions>
-                                <Judo-Models>name=${model-name}</Judo-Models>
-                                <!--<Judo-Models>name=${model-name},name=${model-name},name=${model-name},name=${model-name},name=${model-name}</Judo-Models>-->
+                                <Judo-Models>${model-names-list}</Judo-Models>
                                 <Include-Resource>
                                     {maven-resources},
                                     target/classes
                                 </Include-Resource>
                             </instructions>
-                            <classifier>${model-name}</classifier>
                         </configuration>
-                    </plugin>
-
-                    <plugin>
-                        <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>build-helper-maven-plugin</artifactId>
-                        <version>3.2.0</version>
-                        <executions>
-                            <execution>
-                                <id>attach-artifacts</id>
-                                <phase>package</phase>
-                                <goals>
-                                    <goal>attach-artifact</goal>
-                                </goals>
-                                <configuration>
-                                    <artifacts>
-                                        <artifact>
-                                            <file>${tatami-models-destination}/${model-name}-asm2sdk.jar</file>
-                                            <type>jar</type>
-                                            <classifier>${model-name}-sdk</classifier>
-                                        </artifact>
-                                    </artifacts>
-                                </configuration>
-                            </execution>
-                        </executions>
                     </plugin>
 
                 </plugins>
