@@ -60,6 +60,9 @@ import static java.util.stream.Collectors.toList;
 import static org.junit.jupiter.api.Assertions.*;
 
 public interface ITest {
+    // TODO test transient relation/attribute through operation JNG-1491
+    // TODO test measure filter JNG-1712
+
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
     String STRING_TYPE_NAME = "String";

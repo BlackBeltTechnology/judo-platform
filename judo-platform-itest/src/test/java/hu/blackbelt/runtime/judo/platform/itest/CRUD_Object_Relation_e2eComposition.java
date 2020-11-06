@@ -64,7 +64,7 @@ public class CRUD_Object_Relation_e2eComposition implements ITest {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log);
+        build(MODEL_NAME, namespaceElements, log, false);
     }
 
     private static OneWayRelationMember createStoredCompositionTo(final TransferObjectType target, int lower, int upper) {
