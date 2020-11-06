@@ -70,7 +70,6 @@ public interface ITest {
     static void build(final String modelName, final ArrayList<NamespaceElement> namespaceElements, final Logger log, boolean saveModel) {
         final Model model = ModelBuilder.create()
                 .withName(modelName)
-                .withDemoAccessPoint(false)
                 .withElements(namespaceElements)
                 .build();
 

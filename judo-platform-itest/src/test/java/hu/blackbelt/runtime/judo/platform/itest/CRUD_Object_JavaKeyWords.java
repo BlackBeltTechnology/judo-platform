@@ -35,7 +35,7 @@ public class CRUD_Object_JavaKeyWords implements ITest {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Collections.singletonList(INTEGER));
 
-        final Package aPackage = PackageBuilder.create().withName("package").withDemoAccessPoint(false).build();
+        final Package aPackage = PackageBuilder.create().withName("package").build();
         namespaceElements.add(aPackage);
 
         final EntityType aClass = createEntity("class")
