@@ -112,33 +112,26 @@ tries=1
 done=0
 waiting=1
 count=0
-goBack=$((MODEL_NUMBER+1))
 for i in $ESM_MODEL_FILES; do
-    echo "   $((count=count+1)). $(extractModelName $i)"
+    echo " $((count=count+1)). $(extractModelName $i)"
 done
 echo ">> max tries: $MAX_TRIES"
-echo -n "loading..."
+echo -ne "loading...\r"
 while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
     sleep 1
-
-    echo -ne "\033[${goBack}A\r"
 
     waiting=0
     done=0
     for i in $ESM_MODEL_FILES; do
-        modelName=$(extractModelName $i)
-        response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/$modelName/index.html#)"
+        response="$(curl -s -o /dev/null -w ''%{http_code}'' http://localhost:8181/api-spec/$(extractModelName $i)/index.html#)"
         if [[ $response == "200" ]]; then
             ((done=done+1))
-            echo -e " \u2713" # checkmark
         else
             ((waiting=waiting+1))
-            echo "  "
         fi
     done
-    echo ""
 
-    echo -ne "loading... $(($MAX_TRIES - $tries)) tries left   \r"
+    echo -ne "loading... $(($MAX_TRIES - $tries)) tries left  \r"
 
     ((tries=tries+1))
 done
