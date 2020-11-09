@@ -59,10 +59,11 @@ if [[ $build_success -ne 0 ]]; then
     exit $build_success
 fi
 
+ESM_MODEL_FILES=$(find ${CURR_DIR}/target/test-classes/model | egrep $REGEXP | sort)
+MODEL_NUMBER=$(find ${CURR_DIR}/target/test-classes/model | egrep $REGEXP -c)
 if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
-    MODEL_FILES=$(find ${CURR_DIR}/target/test-classes/model | egrep $REGEXP)
     model_names_list=""
-    for i in $MODEL_FILES; do
+    for i in $ESM_MODEL_FILES; do
         model_names_list="${model_names_list}name=$(extractModelName $i),"
     done
     model_names_list=$(echo ${model_names_list::-1})
@@ -96,9 +97,6 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
     echo -e "\nlog4j2.logger.dao.name = hu.blackbelt.judo.services.dao.rdbms\nlog4j2.logger.dao.level = TRACE\n" >> ./judo-platform-karaf-offline/etc/org.ops4j.pax.logging.cfg && \
     ./judo-platform-karaf-offline/bin/start clean debug)
 
-ESM_MODEL_FILES=$(find ${CURR_DIR}/target/test-classes/model | egrep $REGEXP | sort)
-MODEL_NUMBER=$(find ${CURR_DIR}/target/test-classes/model | egrep $REGEXP -c)
-MAX_TRIES=30
 
 echo "##    ##    ##       ########  ######## ########  ##        #######  ##    ##       ##    ##    ##"
 echo " ##    ##    ##      ##     ## ##       ##     ## ##       ##     ##  ##  ##       ##    ##    ##"
@@ -108,12 +106,12 @@ echo "  ##    ##    ##     ##     ## ##       ##        ##       ##     ##    ##
 echo " ##    ##    ##      ##     ## ##       ##        ##       ##     ##    ##         ##    ##    ##"
 echo "##    ##    ##       ########  ######## ##        ########  #######     ##          ##    ##    ##"
 
+MAX_TRIES=30
+
 tries=1
 done=0
 waiting=1
 count=0
-unit=5
-units=$((100/unit))
 goBack=$((MODEL_NUMBER+1))
 for i in $ESM_MODEL_FILES; do
     echo "   $((count=count+1)). $(extractModelName $i)"
@@ -139,23 +137,11 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
         fi
     done
     echo ""
-    echo ""
-    echo ""
 
-    percentage=$((done*100/MODEL_NUMBER))
-    progress=$((percentage/5))
-    echo -ne "["
-    for i in $(seq $progress); do
-        echo -n "="
-    done
-    for i in $(seq $((units-progress))); do
-        echo -n " "
-    done
-    echo -n "] $percentage%, $(($MAX_TRIES - $tries)) tries left   "
+    echo -ne "loading... $(($MAX_TRIES - $tries)) tries left   \r"
 
     ((tries=tries+1))
 done
-echo ""
 sleep 2
 
 rc=0
