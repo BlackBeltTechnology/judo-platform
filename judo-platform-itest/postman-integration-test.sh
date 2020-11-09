@@ -55,7 +55,6 @@ else
 fi
 build_success=$?
 if [[ $build_success -ne 0 ]]; then
-    buildTime
     exit $build_success
 fi
 
@@ -79,7 +78,6 @@ else
 fi
 build_success=$?
 if [[ $build_success -ne 0 ]]; then
-    buildTime
     exit $build_success
 fi
 

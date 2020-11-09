@@ -39,14 +39,11 @@ fi
 
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGEXP="[^-]+-esm\.model$"
-RETRY_INTERVAL=1
-ALLOWED_AVG_DEPLOY_TIME=30 # sec
 
 if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
     MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models"
 else
     MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
-    ALLOWED_AVG_DEPLOY_TIME=20 # sec
 fi
 
 ./karaf.sh -s
@@ -59,7 +56,6 @@ echo "Building model(s)..."
 mvn clean install  $MAVEN_PREPERATION_PARAMETERS
 build_success=$?
 if [[ $build_success -ne 0 ]]; then
-    buildTime
     exit $build_success
 fi
 
@@ -132,6 +128,9 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
     done
 
     echo -ne "loading... $(($MAX_TRIES - $tries)) tries left  \r"
+    if [[ $waiting -eq 0 ]]; then
+        echo -ne "done                       \r"
+    fi
 
     ((tries=tries+1))
 done
@@ -168,6 +167,5 @@ if [[ $rc -ne 0 ]]; then
     ./karaf.sh -s
     echo ""
     echo "Model deployment is failed. See karaf log above"
-    buildTime
     exit $rc
 fi

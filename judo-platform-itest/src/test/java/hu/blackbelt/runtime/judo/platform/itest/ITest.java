@@ -43,8 +43,7 @@ import java.util.Optional;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.calculateEsmValidationScriptURI;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.validateEsm;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveArgumentsBuilder;
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.MAPPED;
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.psm.runtime.PsmModel.SaveArguments.psmSaveArgumentsBuilder;
 import static hu.blackbelt.judo.tatami.core.workflow.engine.WorkFlowEngineBuilder.aNewWorkFlowEngine;
 import static hu.blackbelt.judo.tatami.core.workflow.flow.SequentialFlow.Builder.aNewSequentialFlow;
@@ -83,7 +82,7 @@ public interface ITest {
      * @param saveModel         if true save to a file, do nothing otherwise
      */
     @NonNull
-    static void build(final String modelName, final ArrayList<NamespaceElement> namespaceElements, final Logger log, boolean saveModel) {
+    static void build(final String modelName, final List<NamespaceElement> namespaceElements, final Logger log, boolean saveModel) {
         final Model model = ModelBuilder.create()
                 .withName(modelName)
                 .withElements(namespaceElements)
@@ -161,7 +160,7 @@ public interface ITest {
      * @param log               logger for syntactic and semantic tests
      */
     @NonNull
-    static void build(final String modelName, final ArrayList<NamespaceElement> namespaceElements, final Logger log) {
+    static void build(String modelName, final List<NamespaceElement> namespaceElements, final Logger log) {
         build(modelName, namespaceElements, log, true);
     }
 
@@ -172,7 +171,7 @@ public interface ITest {
      * @return returns s with first element as lowercase
      */
     @NonNull
-    static String toLowerFirst(final String s) {
+    static String toLowerFirst(String s) {
         return s.substring(0, 1).toLowerCase() + s.substring(1);
     }
 
@@ -187,12 +186,30 @@ public interface ITest {
      * @return Returns new DataMember
      */
     @NonNull
-    static DataMember createMandatoryAttribute(final String name, final FlatPrimitiveType dataType) {
+    static DataMember createMandatoryAttribute(String name, FlatPrimitiveType dataType) {
         return DataMemberBuilder.create()
                 .withName(name)
                 .withRequired(true)
                 .withMemberType(STORED)
                 .withDataType(dataType)
+                .build();
+    }
+
+    /**
+     * Create derived DataMember
+     *
+     * @param name             new DataMember's name
+     * @param dataType         new DataMember's datatype
+     * @param getterExpression new DataMember's getterExpression
+     * @return Returns new DataMember
+     */
+    @NonNull
+    static DataMember createDerivedAttribute(String name, FlatPrimitiveType dataType, String getterExpression) {
+        return DataMemberBuilder.create()
+                .withName(name)
+                .withDataType(dataType)
+                .withMemberType(DERIVED)
+                .withGetterExpression(getterExpression)
                 .build();
     }
 
@@ -208,7 +225,7 @@ public interface ITest {
      * @return Returns EntityTypeBuilder for new EntityType mapped to itself
      */
     @NonNull
-    static EntityTypeBuilder createEntity(final String name, final EntityType... parents) {
+    static EntityTypeBuilder createEntity(String name, final EntityType... parents) {
         final EntityType entityType = EntityTypeBuilder.create()
                 .withName(name)
                 .withGeneralizations(stream(parents).map(e -> GeneralizationBuilder.create().withTarget(e).build()).collect(toList()))
@@ -225,7 +242,7 @@ public interface ITest {
      * @return Returns EntityTypeBuilder for new EntityType with mandatory String attribute, mapped to itself
      */
     @NonNull
-    static EntityTypeBuilder createEntityWithStringAttribute(final String name, final EntityType... parents) {
+    static EntityTypeBuilder createEntityWithStringAttribute(String name, final EntityType... parents) {
         return createEntity(name, parents)
                 .withAttributes(createMandatoryAttribute(STRING_ATTRIBUTE_NAME, STRING));
     }
@@ -238,7 +255,7 @@ public interface ITest {
      * @return Returns EntityTypeBuilder for new EntityType with mandatory Integer attribute, mapped to itself
      */
     @NonNull
-    static EntityTypeBuilder createEntityWithIntegerAttribute(final String name, final EntityType... parents) {
+    static EntityTypeBuilder createEntityWithIntegerAttribute(String name, final EntityType... parents) {
         return createEntity(name, parents)
                 .withAttributes(createMandatoryAttribute(INTEGER_ATTRIBUTE_NAME, INTEGER));
     }
