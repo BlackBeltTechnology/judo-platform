@@ -39,8 +39,6 @@ fi
 
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGEXP="[^-]+-esm\.model$"
-RETRY_INTERVAL=3
-ALLOWED_AVG_DEPLOY_TIME=20 # sec
 
 if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
     MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models"
@@ -62,7 +60,7 @@ if [[ $build_success -ne 0 ]]; then
 fi
 
 if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
-    MODEL_FILES=$(find target/test-classes/model | egrep $REGEXP)
+    MODEL_FILES=$(find ${CURR_DIR}/target/test-classes/model | egrep $REGEXP)
     model_names_list=""
     for i in $MODEL_FILES; do
         model_names_list="${model_names_list}name=$(extractModelName $i),"
@@ -100,7 +98,7 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
 
 ESM_MODEL_FILES=$(find ${CURR_DIR}/target/test-classes/model | egrep $REGEXP | sort)
 MODEL_NUMBER=$(find ${CURR_DIR}/target/test-classes/model | egrep $REGEXP -c)
-MAX_TRIES=$((MODEL_NUMBER * $ALLOWED_AVG_DEPLOY_TIME / RETRY_INTERVAL))
+MAX_TRIES=30
 
 echo "##    ##    ##       ########  ######## ########  ##        #######  ##    ##       ##    ##    ##"
 echo " ##    ##    ##      ##     ## ##       ##     ## ##       ##     ##  ##  ##       ##    ##    ##"
@@ -116,16 +114,14 @@ waiting=1
 count=0
 unit=5
 units=$((100/unit))
-goBack=$((MODEL_NUMBER+3))
+goBack=$((MODEL_NUMBER+1))
 for i in $ESM_MODEL_FILES; do
     echo "   $((count=count+1)). $(extractModelName $i)"
 done
-echo ">> max wait: $((MODEL_NUMBER*ALLOWED_AVG_DEPLOY_TIME)) sec"
 echo ">> max tries: $MAX_TRIES"
-echo ">> retry interval: $RETRY_INTERVAL sec"
 echo -n "loading..."
 while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
-    sleep $RETRY_INTERVAL
+    sleep 1
 
     echo -ne "\033[${goBack}A\r"
 
