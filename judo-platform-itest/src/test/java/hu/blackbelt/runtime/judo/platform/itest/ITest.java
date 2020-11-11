@@ -151,7 +151,6 @@ public interface ITest {
         }
     }
 
-
     /**
      * Create EsmModel from namespaceElements, run syntactic and semantic tests then save it to a file
      *

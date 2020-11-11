@@ -26,30 +26,6 @@ build:
       settings: .maven.xml
       cache_repo: true
 
-# No eclipse platform used in this project
-#    - wercker/maven:
-#      goals: tycho-versions:update-eclipse-metadata
-#      profiles: modules-eclipse
-#      maven_opts: -Dtycho.mode=maven
-#      cache_repo: true
-#      settings: .maven.xml
-
-#    - wercker/maven:
-#      goals: validate
-#      pom: ./judo-tatami-eclipse-targetdefinition/pom.xml
-#      profiles: update-target-versions,modules-eclipse
-#      maven_opts: -Dtycho.mode=maven
-#      settings: .maven.xml
-#      cache_repo: true
-
-#    - wercker/maven:
-#      goals: validate
-#      pom: ./judo-tatami-eclipse-site/pom.xml
-#      profiles: update-category-versions,modules-eclipse
-#      maven_opts: -Dtycho.mode=maven
-#      settings: .maven.xml
-#      cache_repo: true
-
     - wercker/maven:
       goals: clean deploy
       profiles: ${BUILD_PROFILES}
@@ -57,10 +33,10 @@ build:
       maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -Djib.baseImageCache=${WERCKER_CACHE_DIR}/jib
       cache_repo: true
 
-    - script:
-      name: Run integration test
-      code: |-
-        ./judo-platform-itest/postman-integration-test.sh
+#    - script:
+#      name: Run integration test
+#      code: |-
+#        ./judo-platform-itest/postman-integration-test.sh
 
     - script:
       name: Run Northwind integration test
@@ -81,29 +57,12 @@ build:
       password: ${JUDONG_NEXUS_PASSWORD}
       proc:     "6"
 
-#  after-steps:
-#    - mbrevda/github-status:
-#      token: $GITHUB_ACCESS_TOKEN
-#      context: $WERCKER_APPLICATION_NAME
-#      msg: build completed
-#      fail: an error has occurred
-#      url: $WERCKER_RUN_URL
-
-
 # Based on http://vincent.demeester.fr/posts/2012-07-23-maven-release-gitflow/
 release:
   steps:
     - blackbelttechnology/import-gpg-keys@1.0.4:
       secretkeys: $GPG_SECRET_KEYS
       ownertrust: $GPG_OWNERTRUST
-
-    # Github for SSH access
-    #    - add-to-known_hosts:
-    #      hostname: github.com
-    #      fingerprint: $GITHUB_RSA_FINGERPRINT
-    #      type: rsa
-    #    - add-ssh-key:
-    #      keyname: GITHUB_SSH_KEY
 
     - script:
       name: set git remote origis
@@ -143,49 +102,12 @@ release:
       name: create release branch from current commit
       code: |-
         git checkout -b release/v$VERSION_FROM_POM_BASE_VERSION wercker_$WERCKER_RUN_ID
-
-    ## Deploy using release plugin
-    #    - wercker/maven:
-    #      goals: release:prepare
-    #      settings: .maven.xml
-    #      profiles: release-blackbelt
-    #      cache_repo: true
-    #
-    #    - wercker/maven:
-    #      goals: release:perform
-    #      settings: .maven.xml
-    #      profiles: release-blackbelt
-    #      cache_repo: true
-
     # Set version and deploy with steps
     - wercker/maven:
       goals: versions:set
       maven_opts: -Dtycho.mode=maven -DnewVersion=${VERSION_FROM_POM_BASE_VERSION} -DgenerateBackupPoms=false
       settings: .maven.xml
       cache_repo: true
-
-# Deploy using release plugin
-#    - wercker/maven:
-#      goals: validate
-#      pom: ./judo-tatami-eclipse-targetdefinition/pom.xml
-#      profiles: update-target-versions,modules-eclipse
-#      maven_opts: -Dtycho.mode=maven
-#      settings: .maven.xml
-#      cache_repo: true
-#
-#    - wercker/maven:
-#      goals: validate
-#      pom: ./judo-tatami-eclipse-site/pom.xml
-#      profiles: update-category-versions,modules-eclipse
-#      maven_opts: -Dtycho.mode=maven
-#      settings: .maven.xml
-#      cache_repo: true
-#
-#    - wercker/maven:
-#      goals: tycho-versions:update-eclipse-metadata
-#      maven_opts: -Dtycho.mode=maven
-#      cache_repo: true
-#      settings: .maven.xml
 
     - wercker/maven:
       goals: clean deploy
@@ -194,10 +116,10 @@ release:
       maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true
       cache_repo: true
 
-    - script:
-      name: Run integration test
-      code: |-
-        ./judo-platform-itest/postman-integration-test.sh
+#    - script:
+#      name: Run integration test
+#      code: |-
+#        ./judo-platform-itest/postman-integration-test.sh
 
     - script:
       name: Run Northwind integration test

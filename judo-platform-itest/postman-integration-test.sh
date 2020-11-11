@@ -130,6 +130,9 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
     done
 
     echo -ne "loading... $(($MAX_TRIES - $tries)) tries left  \r"
+    if [[ $waiting -eq 0 ]]; then
+        echo -ne "done                       \r"
+    fi
 
     ((tries=tries+1))
 done

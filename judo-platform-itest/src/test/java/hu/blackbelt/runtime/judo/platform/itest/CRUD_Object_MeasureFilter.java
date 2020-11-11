@@ -66,14 +66,14 @@ public class CRUD_Object_MeasureFilter implements ITest {
          */
 
         final EntityType entityB = createEntity("Entity_B")
-                .withAttributes(createMandatoryAttribute("lengthInDeciMeter", deciMeter))
+                .withAttributes(createMandatoryAttribute("lengthIn_dm", deciMeter))
                 .build();
         namespaceElements.add(entityB);
 
         final EntityType entityA = createEntity("Entity_A")
                 .withAttributes(asList(
-                        createMandatoryAttribute("lengthInMeter", meter),
-                        createDerivedAttribute("lengthInCentimeter", centiMeter, "self.lengthInMeter")))
+                        createMandatoryAttribute("lengthIn_m", meter),
+                        createDerivedAttribute("lengthIn_cm", centiMeter, "self.lengthIn_m")))
                 .withRelations(
                         OneWayRelationMemberBuilder.create()
                                 .withName(toLowerFirst(entityB.getName()))
@@ -82,7 +82,7 @@ public class CRUD_Object_MeasureFilter implements ITest {
                                 .withMemberType(DERIVED)
                                 .withRelationKind(ASSOCIATION)
                                 .withTarget(entityB)
-                                .withGetterExpression(format("%s::%s!filter(e | e.lengthInDeciMeter < 10[m])",
+                                .withGetterExpression(format("%s::%s!filter(e | e.lengthIn_dm < 10[m])",
                                                              MODEL_NAME, entityB.getName()))
                                 .build())
                 .withOperations(
@@ -92,7 +92,7 @@ public class CRUD_Object_MeasureFilter implements ITest {
                                 .withStateful(false)
                                 .withCustomImplementation(false)
                                 .withOperationType(INSTANCE)
-                                .withBody(format("return %s::%s!filter(e | e.lengthInDeciMeter > 1[km])",
+                                .withBody(format("return %s::%s!filter(e | e.lengthIn_dm > 1[km])",
                                                  MODEL_NAME, entityB.getName()))
                                 .withOutput(
                                         ParameterBuilder.create()
@@ -110,7 +110,7 @@ public class CRUD_Object_MeasureFilter implements ITest {
                 .withMapping(
                         MappingBuilder.create()
                                 .withTarget(entityA)
-                                .withFilter("self.lengthInCentimeter > 1[dm]")
+                                .withFilter("self.lengthIn_cm > 1[dm]")
                                 .build())
                 .build();
         namespaceElements.add(transferEntityA);
