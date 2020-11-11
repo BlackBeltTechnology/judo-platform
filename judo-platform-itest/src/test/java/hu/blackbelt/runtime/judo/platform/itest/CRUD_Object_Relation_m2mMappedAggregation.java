@@ -83,7 +83,7 @@ public class CRUD_Object_Relation_m2mMappedAggregation implements ITest {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log, false);
+        build(MODEL_NAME, namespaceElements, log);
     }
 
     private static OneWayRelationMember createStoredAssociationTo(final TransferObjectType ioTarget, int lower, int upper) {

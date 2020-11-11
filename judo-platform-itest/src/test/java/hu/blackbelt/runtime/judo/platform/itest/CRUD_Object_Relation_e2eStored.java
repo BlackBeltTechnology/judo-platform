@@ -65,7 +65,7 @@ public class CRUD_Object_Relation_e2eStored implements ITest {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log, false);
+        build(MODEL_NAME, namespaceElements, log);
     }
 
     private static OneWayRelationMember createStoredAssociationTo(final EntityType target, int lower, int upper) {

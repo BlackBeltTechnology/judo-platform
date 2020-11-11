@@ -1,32 +1,7 @@
 #!/bin/bash
 
-start_time=$(date | cut -d" " -f5)
-
 export JUDO_STARTUP_FEATURE=judo-platform-all
 export JUDO_PLATFORM_MODEL_PIPELINE=all-in-bundle
-
-# 1: time, 2: col
-function cutTime () {
-    echo $1 | cut -d":" -f$2
-}
-
-function buildTime () {
-    end_time=$(date | cut -d" " -f5)
-    sh=$(cutTime $start_time 1)
-    sm=$(cutTime $start_time 2)
-    ss=$(cutTime $start_time 3)
-    eh=$(cutTime $end_time 1)
-    em=$(cutTime $end_time 2)
-    es=$(cutTime $end_time 3)
-
-    sSec=$((sh*60*60+sm*60+ss))
-    eSec=$((eh*60*60+em*60+es))
-
-    # TODO print formatted time
-    echo "====================="
-    echo "Itest time: $((eSec-sSec)) sec"
-    echo "====================="
-}
 
 # 1: path
 function extractModelName () {
@@ -129,7 +104,8 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
 
     echo -ne "loading... $(($MAX_TRIES - $tries)) tries left  \r"
     if [[ $waiting -eq 0 ]]; then
-        echo -ne "done                       \r"
+        echo ""
+        echo "done"
     fi
 
     ((tries=tries+1))
@@ -160,7 +136,6 @@ if [[ $rc -eq 0 ]]; then
     else
         echo "Example swagger link for deployed model: http://localhost:8181/api-spec/[MODEL_NAME]/index.html#"
     fi
-    buildTime
 fi
 
 if [[ $rc -ne 0 ]]; then
