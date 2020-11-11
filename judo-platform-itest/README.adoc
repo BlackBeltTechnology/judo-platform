@@ -1,0 +1,130 @@
+:sectnums:
+:toc: left
+:toclevels: 3
+
+= POSTMAN INTEGRATION TEST
+
+== Preparation
+
+* Model builders can be found in _./src/test/java_ folder
+** built models can be found in _./target/test-classes_ folder
+* Postman collections (itests) for each model can be found in _./itests/collections_ folder
+* Postman template (for itests) collection can be found in _./itests/_ folder
+
+== Build and deploy offline
+
+"clean" can be used as the last argument for each command to recompile the parent project without having to navigate back and forth
+
+=== Classic
+
+Classic model deployment: build model, copy to karaf then start, full karaf log can be seen during deployment
+
+==== Build and deploy all models
+
+----
+    $ ./deploy_itest_models.sh
+----
+
+==== Build and deploy specific model
+
+----
+    $ ./deploy_itest_models.sh [MODEL_NAME]
+----
+
+==== Stop karaf
+
+`ctrl` + `c` (`command` + `c` on Mac)
+
+==== Karaf log
+
+----
+    $ ./karaf.sh -log # or -l
+----
+
+=== Ultra
+
+Enhanced model deployment: build model, copy to karaf then progress of deployment is shown to the user in a simplified way
+
+If only one model is deployed, swagger ui is automatically opens in current/default browser
+
+On failing, karaf is stopped automatically and log is printed
+
+==== Build and deploy all models
+
+----
+    $ ./deploy_itest_models_ultra.sh
+----
+
+==== Build and deploy specific models
+
+----
+    $ ./deploy_itest_models_ultra.sh [MODEL_NAME]
+----
+
+==== Stop karaf
+
+----
+    $ ./karaf.sh -stop # or -s
+----
+
+WARNING: On successful deploy, karaf is not stopped automatically
+
+==== Karaf log
+
+----
+    $ ./karaf.sh -log # or -l
+----
+
+== Build and run itests
+
+=== Build and run all models and itests
+
+----
+    $ ./postman-integration-test.sh
+----
+
+=== Build and run a specific model and itest
+
+----
+    $ ./postman-integration-test.sh [MODEL_NAME]
+----
+
+== Add new itest
+
+=== Add model builder
+
+. add java file with _CRUD_ prefix that implements _ITest_ (not required)
+. create a model builder test method
+. the end of the test method must contain a call of _ITest.build_ method
+
+----
+// namespaceElements (ArrayList) contains required model elements like Entities etc.
+ITest.build(MODEL_NAME, namespaceElements, log);
+
+// model won't be saved but there will be a syntactic and semantic test
+ITest.build(MODEL_NAME, namespaceElements, log, false);
+----
+
+=== Add postman collection
+
+. create postman collection test in postman app
+. export postman collection into _./itests/collections_ folder
+. add model's name to itestList in _itest/itest.js_
+
+=== Connect to itest runner
+
+==== Add new line to scripts in _./package.json_
+
+----
+"[MODEL_NAME]" : "node ./itests/itest.js [MODEL_NAME]"
+----
+
+==== Then concat the following to *all* script:
+
+----
+"&& npm run [MODEL_NAME]"
+----
+
+== Disable postman test
+
+Comment out the model name from itestList in _./itests/itest.js_

@@ -1,0 +1,848 @@
+{
+	"info": {
+		"name": "CRUD_Object_Inheritance_mixin_mapped",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create TransferEntity_B",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.collectionVariables.set(\"transferentity_b\", pm.response.json().__identifier);",
+							"pm.collectionVariables.set(\"transferentity_b_signed\", pm.response.json().__signedIdentifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/Actor/accessToTransferEntity_B/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Inheritance_mixin_mapped",
+						"Actor",
+						"accessToTransferEntity_B",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List TransferEntity_Bs",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"// returns -1 if object not exists",
+							"function getIndex(collectionVariable) {",
+							"    var objectID = pm.collectionVariables.get(collectionVariable);",
+							"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+							"    var l = jsonData.length;",
+							"    var i = 0;",
+							"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+							"    return i < l ? i : -1;",
+							"};",
+							"",
+							"var teb = getIndex(\"transferentity_b\");",
+							"",
+							"pm.test(\"transferentity_b is present\", function () {",
+							"    pm.expect(teb).to.not.eql(-1);",
+							"    pm.collectionVariables.set(\"transferentity_b_signed\", jsonData[teb].__signedIdentifier)",
+							"});",
+							"    ",
+							"pm.test(\"TransferEntity_B's \\\"inherited\\\" derivedAttribute is valid\", function () {",
+							"    pm.expect(jsonData[teb].derivedAttribute).to.eql(15);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/Actor/accessToTransferEntity_B/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Inheritance_mixin_mapped",
+						"Actor",
+						"accessToTransferEntity_B",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List entity_C relation content",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Relation contains valid number of items\", function () {",
+							"    pm.expect(pm.response.json().length).to.eql(0);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"type": "text",
+						"value": "{{transferentity_b_signed}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferEntity_B/entity_C/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Inheritance_mixin_mapped",
+						"TransferEntity_B",
+						"entity_C",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Entity_C_1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.collectionVariables.set(\"entity_c_1\", pm.response.json().__identifier);",
+							"pm.collectionVariables.set(\"entity_c_1_signed\", pm.response.json().__signedIdentifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.collectionVariables.set(\"testAttribute1\", 20);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"type": "text",
+						"value": "{{transferentity_b_signed}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"integerAttr\": {{testAttribute1}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/Actor/accessToEntity_C/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Inheritance_mixin_mapped",
+						"Actor",
+						"accessToEntity_C",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Entity_C_2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.collectionVariables.set(\"entity_c_2\", pm.response.json().__identifier);",
+							"pm.collectionVariables.set(\"entity_c_2_signed\", pm.response.json().__signedIdentifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.collectionVariables.set(\"testAttribute2\", 66);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"type": "text",
+						"value": "{{transferentity_b_signed}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"integerAttr\": {{testAttribute2}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/Actor/accessToEntity_C/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Inheritance_mixin_mapped",
+						"Actor",
+						"accessToEntity_C",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List entity_C relation content",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"// returns -1 if objectID not exists",
+							"function getIndex(collectionVariable) {",
+							"    var objectID = pm.collectionVariables.get(collectionVariable);",
+							"    if(objectID == undefined) throw new RuntimeException(\"collectionVariable is undefined\");",
+							"    var l = jsonData.length;",
+							"    var i = 0;",
+							"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+							"    return i < l ? i : -1;",
+							"}",
+							"",
+							"var ec1 = getIndex(\"entity_c_1\");",
+							"var ec2 = getIndex(\"entity_c_2\");",
+							"",
+							"pm.test(\"Entity_C_1 is present\", function () {",
+							"    pm.expect(ec1).to.not.eql(-1);",
+							"    pm.collectionVariables.set(\"entity_c_1_signed\", jsonData[ec1].__signedIdentifier);",
+							"});",
+							"",
+							"pm.test(\"Entity_C_2 is present\", function () {",
+							"    pm.expect(ec2).to.not.eql(-1);",
+							"    pm.collectionVariables.set(\"entity_c_2_signed\", jsonData[ec2].__signedIdentifier);",
+							"});",
+							"",
+							"pm.test(\"Entity_C_1's attribute is valid\", function () {",
+							"    pm.expect(jsonData[ec1].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
+							"});",
+							"",
+							"pm.test(\"Entity_C_2's attribute is valid\", function () {",
+							"    pm.expect(jsonData[ec2].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{transferentity_b_signed}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferEntity_B/entity_C/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Inheritance_mixin_mapped",
+						"TransferEntity_B",
+						"entity_C",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Entity_C_1",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.collectionVariables.set(\"testAttribute3\", 2);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{entity_c_1_signed}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"integerAttr\": {{testAttribute3}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/Entity_C/~update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Inheritance_mixin_mapped",
+						"Entity_C",
+						"~update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List entity_C relation content",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.test(\"Relation contains valid number of items\", function () {",
+							"    pm.expect(jsonData.length).to.eql(1);",
+							"});",
+							"",
+							"pm.test(\"Entity_C_2 is present\", function () {",
+							"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_c_2\"));",
+							"    pm.collectionVariables.set(\"entity_c_2_signed\", jsonData[0].__signedIdentifier);",
+							"});",
+							"",
+							"pm.test(\"Entity_C_2's attribute is valid\", function () {",
+							"    pm.expect(jsonData[0].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"type": "text",
+						"value": "{{transferentity_b_signed}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferEntity_B/entity_C/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Inheritance_mixin_mapped",
+						"TransferEntity_B",
+						"entity_C",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Entity_C_1",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.collectionVariables.set(\"testAttribute4\", 45);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{entity_c_1_signed}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"integerAttr\": {{testAttribute4}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/Entity_C/~update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Inheritance_mixin_mapped",
+						"Entity_C",
+						"~update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List entity_C relation content",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"// returns -1 if objectID not exists",
+							"function getIndex(collectionVariable) {",
+							"    var objectID = pm.collectionVariables.get(collectionVariable);",
+							"    if(objectID == undefined) throw new RuntimeException(\"collectionVariable is undefined\");",
+							"    var l = jsonData.length;",
+							"    var i = 0;",
+							"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+							"    return i < l ? i : -1;",
+							"}",
+							"",
+							"var ec1 = getIndex(\"entity_c_1\");",
+							"var ec2 = getIndex(\"entity_c_2\");",
+							"",
+							"pm.test(\"Entity_C_1 is present\", function () {",
+							"    pm.expect(ec1).to.not.eql(-1);",
+							"    pm.collectionVariables.set(\"entity_c_1_signed\", jsonData[ec1].__signedIdentifier);",
+							"});",
+							"",
+							"pm.test(\"Entity_C_2 is present\", function () {",
+							"    pm.expect(ec2).to.not.eql(-1);",
+							"    pm.collectionVariables.set(\"entity_c_2_signed\", jsonData[ec2].__signedIdentifier);",
+							"});",
+							"",
+							"pm.test(\"Entity_C_1's attribute is updated\", function () {",
+							"    pm.expect(jsonData[ec1].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute4\"));",
+							"});",
+							"",
+							"pm.test(\"Entity_C_2's attribute is valid\", function () {",
+							"    pm.expect(jsonData[ec2].integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"type": "text",
+						"value": "{{transferentity_b_signed}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferEntity_B/entity_C/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Inheritance_mixin_mapped",
+						"TransferEntity_B",
+						"entity_C",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Entity_C_1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {",
+							"    pm.response.to.have.status(204);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{entity_c_1_signed}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/Entity_C/~delete",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Inheritance_mixin_mapped",
+						"Entity_C",
+						"~delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List entity_C relation content",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.test(\"Relation contains valid number of items\", function () {",
+							"    pm.expect(jsonData.length).to.eql(1);",
+							"});",
+							"",
+							"pm.test(\"Entity_C_2 is present\", function () {",
+							"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_c_2\"));",
+							"    pm.collectionVariables.set(\"entity_c_2_signed\", jsonData[0].__signedIdentifier);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"type": "text",
+						"value": "{{transferentity_b_signed}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferEntity_B/entity_C/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Inheritance_mixin_mapped",
+						"TransferEntity_B",
+						"entity_C",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Entity_C_2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {",
+							"    pm.response.to.have.status(204);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"type": "text",
+						"value": "{{entity_c_2_signed}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/Entity_C/~delete",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Inheritance_mixin_mapped",
+						"Entity_C",
+						"~delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List entity_C relation content",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Relation contains valid number of items\", function () {",
+							"    pm.expect(pm.response.json().length).to.eql(0);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"type": "text",
+						"value": "{{transferentity_b_signed}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Inheritance_mixin_mapped/TransferEntity_B/entity_C/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Inheritance_mixin_mapped",
+						"TransferEntity_B",
+						"entity_C",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"protocolProfileBehavior": {}
+}
