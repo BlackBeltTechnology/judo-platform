@@ -1,0 +1,913 @@
+{
+	"info": {
+		"name": "CRUD_Object_Attribute",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create Entity_A with left out mandatory attributes (negative)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 500\", function () {",
+							"    pm.response.to.have.status(500);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToEntity_A/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToEntity_A",
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Entity_A with wrong enum (negative)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 500\", function () {",
+							"    pm.response.to.have.status(500);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"apple\",\n    \"storedEnum\": \"anum_alma\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToEntity_A/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToEntity_A",
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Entity_A (validate)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.collectionVariables.set(\"testAttribute\", \"apple\");",
+							"pm.collectionVariables.set(\"testAttribute1_enum\", \"ENUM_1\");"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"{{testAttribute}}\",\n    \"storedEnum\": \"{{testAttribute1_enum}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToEntity_A/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToEntity_A",
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Entity_A",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.collectionVariables.set(\"entity_a\", pm.response.json().__identifier);",
+							"pm.collectionVariables.set(\"entity_a_signed\", pm.response.json().__signedIdentifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"{{testAttribute}}\",\n    \"storedEnum\": \"{{testAttribute1_enum}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToEntity_A/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToEntity_A",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Entity_As",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.test(\"There is only one entity_A\", function () {",
+							"    pm.expect(jsonData).to.have.lengthOf(1);",
+							"});",
+							"",
+							"pm.test(\"Entity_A is present\", function () {",
+							"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_a\"));",
+							"    pm.collectionVariables.set(\"entity_a_signed\", jsonData[0].__signedIdentifier);",
+							"});",
+							"",
+							"pm.test(\"Test entity_A's stringAttr is valid\", function () {",
+							"    pm.expect(jsonData[0].stringAttr).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test entity_A's derivedAttribute is valid\", function () {",
+							"    pm.expect(jsonData[0].derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test entity_A's storedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].storedEnum).to.equal(pm.collectionVariables.get(\"testAttribute1_enum\"));",
+							"});",
+							"",
+							"pm.test(\"Test entity_A's derivedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].derivedEnum).to.equal(pm.collectionVariables.get(\"testAttribute1_enum\"));",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToEntity_A/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToEntity_A",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Entity_A",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.collectionVariables.set(\"testAttribute1\", \"pear\");",
+							"pm.collectionVariables.set(\"testAttribute2_enum\", \"ENUM_2\");"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{entity_a_signed}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\" : \"{{testAttribute1}}\",\n    \"storedEnum\": \"{{testAttribute2_enum}}\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Entity_A/~update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Entity_A",
+						"~update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Entity_As",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.test(\"There is only one entity_A\", function () {",
+							"    pm.expect(jsonData).to.have.lengthOf(1);",
+							"});",
+							"",
+							"pm.test(\"Entity_A is present\", function () {",
+							"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_a\"));",
+							"    pm.collectionVariables.set(\"entity_a_signed\", jsonData[0].__signedIdentifier);",
+							"});",
+							"",
+							"pm.test(\"Test entity_A's stringAttr is updated\", function () {",
+							"    pm.expect(jsonData[0].stringAttr).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
+							"});",
+							"",
+							"pm.test(\"Test entity_A's derivedAttribute is valid\", function () {",
+							"    pm.expect(jsonData[0].derivedAttribute).to.equal(jsonData[0].stringAttr);",
+							"});",
+							"",
+							"pm.test(\"Test entity_A's storedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].storedEnum).to.equal(pm.collectionVariables.get(\"testAttribute2_enum\"));",
+							"});",
+							"",
+							"pm.test(\"Test entity_A's derivedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].derivedEnum).to.equal(pm.collectionVariables.get(\"testAttribute2_enum\"));",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToEntity_A/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToEntity_A",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Entity_A",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {",
+							"    pm.response.to.have.status(204);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{entity_a_signed}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Entity_A/~delete",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Entity_A",
+						"~delete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create TransferEntity_B with left out mandatory attributes (negative)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 500\", function () {",
+							"    pm.response.to.have.status(500);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToTransferEntity_B/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToTransferEntity_B",
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create TransferEntity_B with wrong enum (negative)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 500\", function () {",
+							"    pm.response.to.have.status(500);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"apple\",\n    \"storedEnum\": \"enum_apple\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToTransferEntity_B/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToTransferEntity_B",
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create TransferEntity_B (validate)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"{{testAttribute}}\",\n    \"storedEnum\": \"{{testAttribute1_enum}}\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToTransferEntity_B/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToTransferEntity_B",
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create TransferEntity_B",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.collectionVariables.set(\"transferentity_b\", pm.response.json().__identifier);",
+							"pm.collectionVariables.set(\"transferentity_b_signed\", pm.response.json().__signedIdentifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"{{testAttribute}}\",\n    \"storedEnum\": \"{{testAttribute1_enum}}\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToTransferEntity_B/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToTransferEntity_B",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List TransferEntity_Bs",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.test(\"There's only one transfer entity_B\", function () {",
+							"    pm.expect(jsonData).to.have.lengthOf(1);",
+							"});",
+							"",
+							"pm.test(\"TransferEntity_B is present\", function () {",
+							"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b\"));",
+							"    pm.collectionVariables.set(\"transferentity_b_signed\", jsonData[0].__signedIdentifier);",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's stringAttr is valid\", function () {",
+							"    pm.expect(jsonData[0].stringAttr).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's derivedAttribute is valid\", function () {",
+							"    pm.expect(jsonData[0].derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's transfer_derivedAttribute is valid\", function () {",
+							"    pm.expect(jsonData[0].transfer_derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's storedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].storedEnum).to.equal(pm.collectionVariables.get(\"testAttribute1_enum\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's derivedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].derivedEnum).to.equal(pm.collectionVariables.get(\"testAttribute1_enum\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's transfer_derivedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].transfer_derivedEnum).to.equal(pm.collectionVariables.get(\"testAttribute1_enum\"));",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToTransferEntity_B/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToTransferEntity_B",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update TransferEntity_B",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{transferentity_b_signed}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\" : \"{{testAttribute1}}\",\n    \"storedEnum\": \"{{testAttribute2_enum}}\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/TransferEntity_B/~update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"TransferEntity_B",
+						"~update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List TransferEntity_Bs",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.test(\"There's only one transfer entity_B\", function () {",
+							"    pm.expect(jsonData).to.have.lengthOf(1);",
+							"});",
+							"",
+							"pm.test(\"TransferEntity_B is present\", function () {",
+							"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"transferentity_b\"));",
+							"    pm.collectionVariables.set(\"transferentity_b_signed\", jsonData[0].__signedIdentifier);",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's stringAttr is valid\", function () {",
+							"    pm.expect(jsonData[0].stringAttr).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's derivedAttribute is valid\", function () {",
+							"    pm.expect(jsonData[0].derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's transfer_derivedAttribute is valid\", function () {",
+							"    pm.expect(jsonData[0].transfer_derivedAttribute).to.equal(pm.collectionVariables.get(\"testAttribute1\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's storedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].storedEnum).to.equal(pm.collectionVariables.get(\"testAttribute2_enum\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's derivedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].derivedEnum).to.equal(pm.collectionVariables.get(\"testAttribute2_enum\"));",
+							"});",
+							"",
+							"pm.test(\"Test TransferEntity_B's transfer_derivedEnum is valid\", function () {",
+							"    pm.expect(jsonData[0].transfer_derivedEnum).to.equal(pm.collectionVariables.get(\"testAttribute2_enum\"));",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/Actor/accessToTransferEntity_B/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"Actor",
+						"accessToTransferEntity_B",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete TransferEntity_B",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {",
+							"    pm.response.to.have.status(204);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{transferentity_b_signed}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Object_Attribute/TransferEntity_B/~delete",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Object_Attribute",
+						"TransferEntity_B",
+						"~delete"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"protocolProfileBehavior": {}
+}
