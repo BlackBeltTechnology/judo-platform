@@ -17,18 +17,18 @@
 
 === Classic
 
-Classic model deployment: build model, copy to karaf then start, full karaf log can be seen during deployment
+Classic model deployment: build model, copy to karaf then start, full karaf log can be seen during deployment With "clean" as the last argument, parent project will be recompiled
 
 ==== Build and deploy all models
 
 ----
-    $ ./deploy_itest_models.sh
+    $ ./deploy_itest_models.sh clean(OPTIONAL)
 ----
 
 ==== Build and deploy specific model
 
 ----
-    $ ./deploy_itest_models.sh [MODEL_NAME]
+    $ ./deploy_itest_models.sh [MODEL_NAME] clean(OPTIONAL)
 ----
 
 ==== Stop karaf
@@ -43,7 +43,7 @@ Classic model deployment: build model, copy to karaf then start, full karaf log 
 
 === Ultra
 
-Enhanced model deployment: build model, copy to karaf then progress of deployment is shown to the user in a simplified way
+Enhanced model deployment: build model, copy to karaf then progress of deployment is shown to the user in a simplified way With "clean" as the last argument, parent project will be recompiled
 
 If only one model is deployed, swagger ui is automatically opens in current/default browser
 
@@ -52,13 +52,13 @@ On failing, karaf is stopped automatically and log is printed
 ==== Build and deploy all models
 
 ----
-    $ ./deploy_itest_models_ultra.sh
+    $ ./deploy_itest_models_ultra.sh clean(OPTIONAL)
 ----
 
 ==== Build and deploy specific models
 
 ----
-    $ ./deploy_itest_models_ultra.sh [MODEL_NAME]
+    $ ./deploy_itest_models_ultra.sh [MODEL_NAME] clean(OPTIONAL)
 ----
 
 ==== Stop karaf
@@ -77,23 +77,31 @@ WARNING: On successful deploy, karaf is not stopped automatically
 
 == Build and run itests
 
+With "clean" as the last argument, parent project will be recompiled (except northwind-itest)
+
 === Build and run all models and itests
 
 ----
-    $ ./postman-integration-test.sh
+    $ ./postman-integration-test.sh clean(OPTIONAL)
 ----
 
 === Build and run a specific model and itest
 
 ----
-    $ ./postman-integration-test.sh [MODEL_NAME]
+    $ ./postman-integration-test.sh [MODEL_NAME] clean(OPTIONAL)
+----
+
+=== Run northwind itest
+
+----
+    $ ./run-northwind-itest.sh
 ----
 
 == Add new itest
 
 === Add model builder
 
-. add java file with _CRUD_ prefix that implements _ITest_ (not required)
+. add java file with _CRUD_ prefix that implements _ITest_ (implementing is not required)
 . create a model builder test method
 . the end of the test method must contain a call of _ITest.build_ method
 
@@ -128,3 +136,14 @@ ITest.build(MODEL_NAME, namespaceElements, log, false);
 == Disable postman test
 
 Comment out the model name from itestList in _./itests/itest.js_
+
+== EXTRAS
+
+=== Unnecessary postman specific id-s and variable collection can be removed with this regexp search
+
+----
+(\n\s*"(id|_postman_id)": ".*?",?)|(\n\s*"variable": \[(\n.*)*\],?)
+----
+
+WARNING: There will be commas left over (that brake tests).
+Use code cleanup to remove those.

@@ -28,7 +28,7 @@ for i in $(ps | egrep "(karaf|java)" | cut -d' ' -f2); do
 done
 
 echo "Building model(s)..."
-mvn clean install  $MAVEN_PREPERATION_PARAMETERS
+mvn clean install $MAVEN_PREPERATION_PARAMETERS
 build_success=$?
 if [[ $build_success -ne 0 ]]; then
     exit $build_success

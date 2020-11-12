@@ -23,6 +23,7 @@ else
     MAVEN_EXECUTION_PARAMETERS="-P prepare-postman-itests -P run-specific-postman-itest -D model-name=$1"
 fi
 
+echo "Building model(s)..."
 if [[ -z "${CI}" ]]; then
     mvn clean install -f $CURR_DIR/pom.xml $MAVEN_PREPERATION_PARAMETERS
 else
@@ -46,6 +47,7 @@ else
     MAVEN_COPYANDPACKAGE_PARAMETERS="-Pcopy-and-package -Dmodel-names-list=name=$1"
 fi
 
+echo "Packaging model(s)..."
 if [[ -z "${CI}" ]]; then
     mvn install -f $CURR_DIR/pom.xml $MAVEN_COPYANDPACKAGE_PARAMETERS
 else
@@ -63,12 +65,12 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
 
 # navigate to running directory, extract karaf then start it
 (export EXTRA_JAVA_OPTS="-Xmx512m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"; \
-    cd ${RUN_DIR} && \
-    tar xvvzf ${CURR_DIR}/../judo-platform-karaf-offline/target/judo-platform-karaf-offline-*.tar.gz -C ./judo-platform-karaf-offline --strip-components=1 && \
-    cp -R ${CURR_DIR}/../judo-platform-karaf-offline/target/assembly/etc/ ./judo-platform-karaf-offline/etc && \
-    cp $(find ${CURR_DIR}/target | egrep "judo-platform-itest[^/]*?\.jar$") ./judo-platform-karaf-offline/deploy && \
-    echo -e "\nlog4j2.logger.dao.name = hu.blackbelt.judo.services.dao.rdbms\nlog4j2.logger.dao.level = TRACE\n" >> ./judo-platform-karaf-offline/etc/org.ops4j.pax.logging.cfg && \
-    ./judo-platform-karaf-offline/bin/start clean debug)
+cd ${RUN_DIR} && \
+tar xvvzf ${CURR_DIR}/../judo-platform-karaf-offline/target/judo-platform-karaf-offline-*.tar.gz -C ./judo-platform-karaf-offline --strip-components=1 && \
+cp -R ${CURR_DIR}/../judo-platform-karaf-offline/target/assembly/etc/ ./judo-platform-karaf-offline/etc && \
+cp $(find ${CURR_DIR}/target | egrep "judo-platform-itest[^/]*?\.jar$") ./judo-platform-karaf-offline/deploy && \
+echo -e "\nlog4j2.logger.dao.name = hu.blackbelt.judo.services.dao.rdbms\nlog4j2.logger.dao.level = TRACE\n" >> ./judo-platform-karaf-offline/etc/org.ops4j.pax.logging.cfg && \echo -e "\nlog4j2.logger.dao.name = hu.blackbelt.judo.services.dao.rdbms\nlog4j2.logger.dao.level = TRACE\n" >> ./judo-platform-karaf-offline/etc/org.ops4j.pax.logging.cfg && \
+./judo-platform-karaf-offline/bin/start clean debug)
 
 
 echo "##    ##    ##       ########  ######## ########  ##        #######  ##    ##       ##    ##    ##"
