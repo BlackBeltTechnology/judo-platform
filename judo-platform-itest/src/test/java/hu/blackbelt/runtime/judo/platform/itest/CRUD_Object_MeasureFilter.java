@@ -11,6 +11,7 @@ import hu.blackbelt.judo.meta.esm.measure.util.builder.UnitBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
+import hu.blackbelt.judo.meta.esm.structure.DataMember;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
@@ -58,21 +59,16 @@ public class CRUD_Object_MeasureFilter implements ITest {
         final MeasuredType kiloMeter = createLength(km);
         namespaceElements.addAll(asList(centiMeter, deciMeter, meter, kiloMeter));
 
-        /* TODO test in
-            - getter expression (both derived attribute and relation)
-            - script
-            - query filter/sort
-            - mapping filter
-         */
-
         final EntityType entityB = createEntity("Entity_B")
                 .withAttributes(createMandatoryAttribute("lengthIn_dm", deciMeter))
                 .build();
         namespaceElements.add(entityB);
 
+        final DataMember lengthIn_m = createMandatoryAttribute("lengthIn_m", meter);
+
         final EntityType entityA = createEntity("Entity_A")
                 .withAttributes(asList(
-                        createMandatoryAttribute("lengthIn_m", meter),
+                        lengthIn_m,
                         createDerivedAttribute("lengthIn_cm", centiMeter, "self.lengthIn_m")))
                 .withRelations(
                         OneWayRelationMemberBuilder.create()
@@ -87,7 +83,7 @@ public class CRUD_Object_MeasureFilter implements ITest {
                                 .build())
                 .withOperations(
                         OperationBuilder.create()
-                                .withName("listKMEntityBs")
+                                .withName("listKMEntity_Bs")
                                 .withBinding("")
                                 .withStateful(false)
                                 .withCustomImplementation(false)
@@ -112,6 +108,7 @@ public class CRUD_Object_MeasureFilter implements ITest {
                                 .withTarget(entityA)
                                 .withFilter("self.lengthIn_cm > 1[dm]")
                                 .build())
+                .withAttributes(createMappedAttribute(lengthIn_m, null))
                 .build();
         namespaceElements.add(transferEntityA);
 

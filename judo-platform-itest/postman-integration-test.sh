@@ -23,6 +23,7 @@ else
     MAVEN_EXECUTION_PARAMETERS="-P prepare-postman-itests -P run-specific-postman-itest -D model-name=$1"
 fi
 
+echo "Building model(s)..."
 if [[ -z "${CI}" ]]; then
     mvn clean install -f $CURR_DIR/pom.xml $MAVEN_PREPERATION_PARAMETERS
 else
@@ -46,6 +47,7 @@ else
     MAVEN_COPYANDPACKAGE_PARAMETERS="-Pcopy-and-package -Dmodel-names-list=name=$1"
 fi
 
+echo "Packaging model(s)..."
 if [[ -z "${CI}" ]]; then
     mvn install -f $CURR_DIR/pom.xml $MAVEN_COPYANDPACKAGE_PARAMETERS
 else
@@ -80,7 +82,7 @@ echo "  ##    ##    ##     ##     ## ##       ##        ##       ##     ##    ##
 echo " ##    ##    ##      ##     ## ##       ##        ##       ##     ##    ##         ##    ##    ##"
 echo "##    ##    ##       ########  ######## ##        ########  #######     ##          ##    ##    ##"
 
-MAX_TRIES=30
+MAX_TRIES=60
 
 tries=1
 done=0
@@ -113,7 +115,6 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
 
     ((tries=tries+1))
 done
-sleep 2
 
 rc=0
 if [[ $waiting -ne 0 ]]; then
@@ -122,6 +123,13 @@ if [[ $waiting -ne 0 ]]; then
 fi
 
 if [[ $rc -eq 0 ]]; then
+    echo ""
+    echo "wait for proper startup..."
+    for i in $(seq 10); do
+        echo -ne "$((10-i))\r"
+        sleep 1
+    done
+
     echo ""
     echo ""
     echo "##    ##    ##       #### ######## ########  ######  ########       ##    ##    ##"

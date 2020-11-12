@@ -59,9 +59,6 @@ import static java.util.stream.Collectors.toList;
 import static org.junit.jupiter.api.Assertions.*;
 
 public interface ITest {
-    // TODO test transient relation/attribute through operation JNG-1491
-    // TODO test measure filter JNG-1712
-
     String ACCESS_POINT = "AccessPoint";
     String ACTOR = "Actor";
     String STRING_TYPE_NAME = "String";
@@ -209,6 +206,25 @@ public interface ITest {
                 .withDataType(dataType)
                 .withMemberType(DERIVED)
                 .withGetterExpression(getterExpression)
+                .build();
+    }
+
+    /**
+     * Create mapped DataMember
+     *
+     * @param binding DataMember's binding
+     * @param name    DataMember's name. if null or empty, binding's name will be used with "mapped_" prefix
+     * @return Returns new mapped DataMember
+     */
+    static DataMember createMappedAttribute(@NonNull DataMember binding, String name) {
+        if (name == null || name.isEmpty())
+            name = "mapped_" + binding.getName();
+        return DataMemberBuilder.create()
+                .withName(name)
+                .withMemberType(MAPPED)
+                .withBinding(binding)
+                .withDataType(binding.getDataType())
+                .withRequired(binding.isRequired())
                 .build();
     }
 

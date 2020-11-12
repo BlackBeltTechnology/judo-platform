@@ -28,7 +28,7 @@ for i in $(ps | egrep "(karaf|java)" | cut -d' ' -f2); do
 done
 
 echo "Building model(s)..."
-mvn clean install  $MAVEN_PREPERATION_PARAMETERS
+mvn clean install $MAVEN_PREPERATION_PARAMETERS
 build_success=$?
 if [[ $build_success -ne 0 ]]; then
     exit $build_success
@@ -77,7 +77,7 @@ echo "  ##    ##    ##     ##     ## ##       ##        ##       ##     ##    ##
 echo " ##    ##    ##      ##     ## ##       ##        ##       ##     ##    ##         ##    ##    ##"
 echo "##    ##    ##       ########  ######## ##        ########  #######     ##          ##    ##    ##"
 
-MAX_TRIES=30
+MAX_TRIES=60
 
 tries=1
 done=0
@@ -110,7 +110,6 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
 
     ((tries=tries+1))
 done
-sleep 2
 
 rc=0
 if [[ $waiting -ne 0 ]]; then
@@ -119,6 +118,13 @@ if [[ $waiting -ne 0 ]]; then
 fi
 
 if [[ $rc -eq 0 ]]; then
+    echo ""
+    echo "wait for proper startup..."
+    for i in $(seq 10); do
+        echo -ne "$((10-i))\r"
+        sleep 1
+    done
+
     echo ""
     if [[ ! -z $1 ]] && [[ $1 != "clean" ]]; then
         echo "Opening swagger..."
