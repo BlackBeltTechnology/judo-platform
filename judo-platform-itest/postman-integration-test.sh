@@ -67,7 +67,8 @@ mkdir ${RUN_DIR}/judo-platform-karaf-offline
     tar xvvzf ${CURR_DIR}/../judo-platform-karaf-offline/target/judo-platform-karaf-offline-*.tar.gz -C ./judo-platform-karaf-offline --strip-components=1 && \
     cp -R ${CURR_DIR}/../judo-platform-karaf-offline/target/assembly/etc/ ./judo-platform-karaf-offline/etc && \
     cp $(find ${CURR_DIR}/target | egrep "judo-platform-itest[^/]*?\.jar$") ./judo-platform-karaf-offline/deploy && \
-    echo -e "\nlog4j2.logger.dao.name = hu.blackbelt.judo.services.dao.rdbms\nlog4j2.logger.dao.level = TRACE\n" >> ./judo-platform-karaf-offline/etc/org.ops4j.pax.logging.cfg && \
+    echo -e "\nlog4j2.logger.dao.name = hu.blackbelt.judo.services.dao.rdbms\nlog4j2.logger.dao.level = INFO\n" >> ./judo-platform-karaf-offline/etc/org.ops4j.pax.logging.cfg && \
+    echo -e "\nlog4j2.logger.dispatcher.name = hu.blackbelt.judo.services.dispatcher\nlog4j2.logger.dispatcher.level = INFO\n" >> ./judo-platform-karaf-offline/etc/org.ops4j.pax.logging.cfg && \
     ./judo-platform-karaf-offline/bin/start clean debug)
 
 
