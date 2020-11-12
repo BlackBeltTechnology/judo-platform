@@ -172,9 +172,9 @@ public class CRUD_Object_Operations_single implements ITest {
                 .withOperationType(operationType)
                 .withInput(ioParameter.input)
                 .withBody(format("" +
-                                         "input.%1$s = input.%1$s + 1\n" +
+                                         "var %s::%s i = input.%s + 1\n" +
                                          "\n" +
-                                         "return input\n",
+                                         "return input\n", MODEL_NAME, INTEGER_TYPE_NAME,
                                  isRequired ? INTEGER_ATTRIBUTE_NAME : NON_REQUIRED_ATTR_NAME))
                 .withOutput(ioParameter.output)
                 .build();
