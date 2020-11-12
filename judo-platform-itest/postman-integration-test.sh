@@ -114,7 +114,6 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
 
     ((tries=tries+1))
 done
-sleep 2
 
 rc=0
 if [[ $waiting -ne 0 ]]; then
@@ -123,6 +122,13 @@ if [[ $waiting -ne 0 ]]; then
 fi
 
 if [[ $rc -eq 0 ]]; then
+    echo ""
+    echo "wait for proper startup..."
+    for i in $(seq 10); do
+        echo -ne "$i\r"
+        sleep 1
+    done
+
     echo ""
     echo ""
     echo "##    ##    ##       #### ######## ########  ######  ########       ##    ##    ##"
