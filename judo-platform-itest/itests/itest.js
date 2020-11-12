@@ -76,7 +76,7 @@ var itestList = [
     "CRUD_Object_Inheritance_multiparent",
 //    "CRUD_Object_Inheritance_normal", TODO JNG-1573, JNG-1695
     "CRUD_Object_MappingFilter",
-//    "CRUD_Object_MeasureFilter", TODO JNG-...
+//    "CRUD_Object_MeasureFilter", TODO JNG-1901, JNG-1902, JNG-1903
     "CRUD_Object_Operation_initializer",
 //    "CRUD_Object_Operations_collection", TODO JNG-1787
     "CRUD_Object_Operations_newcrud",
