@@ -68,13 +68,13 @@ function testThread(summaries, callback, collectionPath, index) {
 var itestList = [
     "CRUD_Object",
     "CRUD_Object_Attribute",
-//    "CRUD_Object_Inheritance_abstract", TODO JNG-1573, JNG-1695
+//    "CRUD_Object_Inheritance_abstract", TODO JNG-1695
     "CRUD_Object_Inheritance_diamond",
     "CRUD_Object_Inheritance_mixin_mapped",
     "CRUD_Object_Inheritance_mixin_unmapped",
     "CRUD_Object_Inheritance_multilevel",
     "CRUD_Object_Inheritance_multiparent",
-//    "CRUD_Object_Inheritance_normal", TODO JNG-1573, JNG-1695
+//    "CRUD_Object_Inheritance_normal", TODO JNG-1695
     "CRUD_Object_MappingFilter",
 //    "CRUD_Object_MeasureFilter", TODO JNG-1901, JNG-1902, JNG-1903
     "CRUD_Object_Operation_initializer",
@@ -82,21 +82,21 @@ var itestList = [
     "CRUD_Object_Operations_newcrud",
 //    "CRUD_Object_Operations_single", TODO JNG-1713
     "CRUD_Object_QuerySortAndFilter",
-//    "CRUD_Object_Relation_bidirectional_e2eStored", TODO JNG-1573, JNG-1695, JNG-1597, JNG-1751, JNG-1788, JNG-1789, JNG-1790, JNG-1791
-//    "CRUD_Object_Relation_bidirectional_m2mMapped", TODO JNG-1573, JNG-1695, JNG-1597, JNG-1751, JNG-1788, JNG-1789, JNG-1790, JNG-1791
+//    "CRUD_Object_Relation_bidirectional_e2eStored", TODO JNG-1695, JNG-1597, JNG-1751, JNG-1788, JNG-1789, JNG-1790
+//    "CRUD_Object_Relation_bidirectional_m2mMapped", TODO JNG-1695, JNG-1597, JNG-1751, JNG-1788, JNG-1789, JNG-1790
 //    "CRUD_Object_Relation_e2eComposition", TODO JNG-1597, JNG-1707
     "CRUD_Object_Relation_e2eDerived",
     "CRUD_Object_Relation_e2eDerivedAggregation",
-//    "CRUD_Object_Relation_e2eStored", TODO JNG-1695, JNG-1597, JNG-1791
+//    "CRUD_Object_Relation_e2eStored", TODO JNG-1695, JNG-1597
     "CRUD_Object_Relation_m2mDerived",
     "CRUD_Object_Relation_m2mDerivedAggregation",
-//    "CRUD_Object_Relation_m2mMapped", TODO JNG-1695, JNG-1597, JNG-1791
+//    "CRUD_Object_Relation_m2mMapped", TODO JNG-1695, JNG-1597
 //    "CRUD_Object_Relation_m2mMappedAggregateComposition", TODO JNG-1597, JNG-1707
     "CRUD_Object_Relation_m2mMappedAggregateDerivedAssociation",
-//    "CRUD_Object_Relation_m2mMappedAggregation", TODO JNG-1695, JNG-1597, JNG-1791
+//    "CRUD_Object_Relation_m2mMappedAggregation", TODO JNG-1695, JNG-1597
 //    "CRUD_Object_Relation_m2mMappedComposition", TODO JNG-1597, JNG-1707, JNG-1792, JNG-1793
     "CRUD_Object_Relation_m2mMappedDerivedAssociation",
-//    "CRUD_Object_TargetDefined", TODO JNG-1695, JNG-1791
+//    "CRUD_Object_TargetDefined", TODO JNG-1695
     "Northwind"
 ]
 
