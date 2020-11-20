@@ -71,6 +71,7 @@
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel</capability>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.expression.runtime.ExpressionModel</capability>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.tatami.core.TransformationTrace</capability>
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentConfigurator</capability>
     </feature>
 
     <feature name="judo-platform-metrics" version="${project.version}" description="JUDO Platform - metrics" install="false">
@@ -118,6 +119,7 @@
 
         <feature>judo-framework-rdbms-hsqldb</feature>
         <feature>judo-services-persistence-hsqldb</feature>
+        <feature dependency="true">judo-platform-model-capabilities</feature>
     </feature>
 
     <feature name="judo-platform-persistence-postgresql" version="${project.version}" description="JUDO Platform Postgresql persistence" install="false">
@@ -136,6 +138,7 @@
 
         <feature>jdbc-postgresql</feature>
         <feature>judo-services-persistence-postgresql</feature>
+        <feature dependency="true">judo-platform-model-capabilities</feature>
     </feature>
 
     <feature name="judo-platform-security-keycloak" version="${project.version}" description="JUDO Platform - CXF with Keycloak JAXRS" install="true">
