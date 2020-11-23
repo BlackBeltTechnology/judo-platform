@@ -3531,9 +3531,8 @@
 													"",
 													"var ed1 = getIndex(\"entity_d_1\");",
 													"",
-													"pm.test(\"entity_d_1 is present\", function () {",
-													"    pm.expect(ed1).to.not.eql(-1);",
-													"    pm.collectionVariables.set(\"entity_d_1_signed\", jsonData[ed1].__signedIdentifier)",
+													"pm.test(\"entity_d_1 is not present\", function () {",
+													"    pm.expect(ed1).to.eql(-1);",
 													"});",
 													""
 												],
@@ -3575,6 +3574,71 @@
 						{
 							"name": "Operation",
 							"item": [
+								{
+									"name": "Create Entity_D_1",
+									"event": [
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													"pm.collectionVariables.set(\"testAttribute1\", 666);",
+													"pm.collectionVariables.set(\"testAttribute2\", 999);",
+													""
+												],
+												"type": "text/javascript"
+											}
+										},
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
+													"});",
+													"",
+													"var jsonData = pm.response.json();",
+													"",
+													"var objectName = \"entity_d_1\";",
+													"",
+													"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+													"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+													"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+													""
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"integerAttr\": 999\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8181/api/CRUD_Object_Relation_bidirectional_e2eStored/Actor/accessToEntity_D/~create",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8181",
+											"path": [
+												"api",
+												"CRUD_Object_Relation_bidirectional_e2eStored",
+												"Actor",
+												"accessToEntity_D",
+												"~create"
+											]
+										}
+									},
+									"response": []
+								},
 								{
 									"name": "Create Entity_D_2",
 									"event": [
