@@ -121,7 +121,7 @@ if [[ $rc -eq 0 ]]; then
     echo ""
     echo "wait for proper startup..."
     for i in $(seq 15); do
-        echo -ne "$((15-i))\r"
+        echo -ne "$((15-i)) \r"
         sleep 1
     done
 
