@@ -1,25 +1,20 @@
 
 # Default user name for SMTP.
 # String
-<#if mailSmtpUser?has_content>
-mail.smtp.user = ${mailSmtpUser}
-</#if>
+mail.smtp.user = ${mailSmtpUser!((logSmtpServer!"false")?switch("true", "user", ""))}
 
 # Default password for SMTP.
 # String
-<#if mailSmtpUser?has_content>
-mail.smtp.password = ${mailSmtpPassword}
-</#if>
+mail.smtp.password = ${mailSmtpPassword!((logSmtpServer!"false")?switch("true", "password", ""))}
 
 # The SMTP server to connect to.
 # String
-<#if mailSmtpHost?has_content>
-mail.smtp.host = ${mailSmtpHost}
-</#if>
+mail.smtp.host = ${mailSmtpHost!((logSmtpServer!"false")?switch("true", localhost", "localhost"))}
 
 # The SMTP server port to connect to, if the connect() method doesn't explicitly specify one. Defaults to 25.
 # int
-mail.smtp.port = ${mailSmtpPort ! "25"}
+mail.smtp.port = ${mailSmtpHost!((logSmtpServer!"false")?switch("true", "1025", "25"))}
+
 
 # Socket connection timeout value in milliseconds. This timeout is implemented by java.net.Socket. Default is infinite timeout.
 # int
