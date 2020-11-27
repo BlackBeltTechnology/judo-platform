@@ -118,7 +118,10 @@ public interface ITest {
                 WorkFlowEngine workFlowEngine = aNewWorkFlowEngine().build();
                 WorkReport workReport = workFlowEngine.run(workflow);
 
-                assertEquals(workReport.getStatus(), WorkStatus.COMPLETED, workReport.getStatus().toString());
+                if (!WorkStatus.COMPLETED.equals(workReport.getStatus())) {
+                    log.error("Esm2Psm transformation failed: ", workReport.getError());
+                    fail();
+                }
 
                 Optional<PsmModel> psmModel = transformationContext.getByClass(PsmModel.class);
                 assertTrue(psmModel.isPresent());
@@ -132,7 +135,10 @@ public interface ITest {
 
                 workReport = defaultWorkflow.startDefaultWorkflow();
 
-                assertEquals(workReport.getStatus(), WorkStatus.COMPLETED, workReport.getStatus().toString());
+                if (!WorkStatus.COMPLETED.equals(workReport.getStatus())) {
+                    log.error("PsmDefaultWorkflow failed: ", workReport.getError());
+                    fail();
+                }
 
                 saveModels(defaultWorkflow.getTransformationContext(), new File(MODEL_DESTINATION), DIALECT_LIST);
 
