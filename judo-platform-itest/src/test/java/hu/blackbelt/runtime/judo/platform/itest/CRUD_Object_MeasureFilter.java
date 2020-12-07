@@ -27,13 +27,13 @@ import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
 
 @Slf4j
-public class CRUD_Object_MeasureFilter implements ITest {
+public class CRUD_Object_MeasureFilter {
 
     @Test
     @DisplayName("Test CRUD_Object_MeasureFilter")

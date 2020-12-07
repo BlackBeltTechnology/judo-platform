@@ -24,7 +24,7 @@ import static java.util.Collections.singletonList;
  * This test's only purpose is to test if initializer script runs at start and it is successful
  */
 @Slf4j
-public class CRUD_Object_Operation_initializer implements ITest {
+public class CRUD_Object_Operation_initializer {
 
     @Test
     @DisplayName("Test CRUD_Object_Operation_initializer")

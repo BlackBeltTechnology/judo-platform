@@ -17,14 +17,14 @@ import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.judo.meta.esm.operation.OperationType.*;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
 @Slf4j
-public class CRUD_Object_Operations_collection implements ITest {
+public class CRUD_Object_Operations_collection {
 
     @Test
     @DisplayName("Test CRUD_Object_Operations_collection")

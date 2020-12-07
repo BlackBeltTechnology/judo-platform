@@ -15,12 +15,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static java.util.Arrays.asList;
 
 @Slf4j
-public class CRUD_Object_MappingFilter implements ITest {
+public class CRUD_Object_MappingFilter {
 
     @Test
     @DisplayName("Test CRUD_Object_MappingFilter")

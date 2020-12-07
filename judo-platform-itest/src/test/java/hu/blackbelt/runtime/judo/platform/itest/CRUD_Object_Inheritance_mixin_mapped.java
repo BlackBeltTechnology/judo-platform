@@ -18,13 +18,13 @@ import java.util.ArrayList;
 import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 
 @Slf4j
-public class CRUD_Object_Inheritance_mixin_mapped implements ITest {
+public class CRUD_Object_Inheritance_mixin_mapped {
 
     @Test
     @DisplayName("Test CRUD_Object_Inheritance_mixin_mapped")

@@ -1,5 +1,6 @@
 package hu.blackbelt.runtime.judo.platform.itest;
 
+import com.google.common.collect.ImmutableSet;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.ScriptExecutionException;
 import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
@@ -35,10 +36,7 @@ import org.slf4j.Logger;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.calculateEsmValidationScriptURI;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.validateEsm;
@@ -53,22 +51,25 @@ import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.INPUT;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.OUTPUT;
 import static java.lang.String.format;
-import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toList;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
-public interface ITest {
-    String ACCESS_POINT = "AccessPoint";
-    String ACTOR = "Actor";
-    String STRING_TYPE_NAME = "String";
-    String INTEGER_TYPE_NAME = "Integer";
-    String STRING_ATTRIBUTE_NAME = "stringAttr";
-    String INTEGER_ATTRIBUTE_NAME = "integerAttr";
-    String ACCESS_PREFIX = "accessTo";
+public class ITest {
+    static final String ACCESS_POINT = "AccessPoint";
+    static final String ACTOR = "Actor";
+    static final String STRING_TYPE_NAME = "String";
+    static final String INTEGER_TYPE_NAME = "Integer";
+    static final String STRING_ATTRIBUTE_NAME = "stringAttr";
+    static final String INTEGER_ATTRIBUTE_NAME = "integerAttr";
+    static final String ACCESS_PREFIX = "accessTo";
 
-    StringType STRING = StringTypeBuilder.create().withName(STRING_TYPE_NAME).withMaxLength(255).build();
-    NumericType INTEGER = NumericTypeBuilder.create().withName(INTEGER_TYPE_NAME).withPrecision(10).withScale(0).build();
+    static final StringType STRING = StringTypeBuilder.create().withName(STRING_TYPE_NAME).withMaxLength(255).build();
+    static final NumericType INTEGER = NumericTypeBuilder.create().withName(INTEGER_TYPE_NAME).withPrecision(10).withScale(0).build();
+
+    private ITest() {
+    }
 
     /**
      * Create EsmModel from namespaceElements, run syntactic and semantic tests then save it to a file (optional)
@@ -340,15 +341,15 @@ public interface ITest {
      */
     @NonNull
     static Access createRelationDefinedAccessTo(final TransferObjectType target, final Crud... crud) {
-        final List<Crud> crudList = asList(crud);
+        final Set<Crud> crudSet = ImmutableSet.copyOf(crud);
         return AccessBuilder.create()
                 .withName(ACCESS_PREFIX + target.getName())
                 .withTarget(target)
                 .withLower(0)
                 .withUpper(-1)
-                .withCreateable(crudList.contains(CREATE))
-                .withUpdateable(crudList.contains(UPDATE))
-                .withDeleteable(crudList.contains(DELETE))
+                .withCreateable(crudSet.contains(CREATE))
+                .withUpdateable(crudSet.contains(UPDATE))
+                .withDeleteable(crudSet.contains(DELETE))
                 .withTargetDefinedCRUD(false)
                 .build();
     }
@@ -447,7 +448,7 @@ public interface ITest {
     // OPERATION CREATORS
 
     @AllArgsConstructor
-    class IOParameter {
+    static class IOParameter {
         public static final String INPUT = "input";
         public static final String OUTPUT = "output";
 

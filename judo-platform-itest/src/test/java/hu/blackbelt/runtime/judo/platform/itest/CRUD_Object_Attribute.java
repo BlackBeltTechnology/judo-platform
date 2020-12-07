@@ -21,12 +21,12 @@ import java.util.ArrayList;
 import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static java.util.Arrays.asList;
 
 @Slf4j
-public class CRUD_Object_Attribute implements ITest {
+public class CRUD_Object_Attribute {
 
     private static final String TRANSFER_ATTRIBUTE_PREFIX = "transfer_";
     private static final String ENUM_TYPE_NAME = "EnumType";

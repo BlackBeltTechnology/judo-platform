@@ -23,15 +23,15 @@ import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
 @Slf4j
-public class CRUD_Object_Inheritance_abstract implements ITest {
+public class CRUD_Object_Inheritance_abstract {
 
     private static final String MODEL_NAME = "CRUD_Object_Inheritance_abstract";
 

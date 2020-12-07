@@ -13,12 +13,12 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static java.util.Arrays.asList;
 
 @Slf4j
-public class CRUD_Object_QuerySortAndFilter implements ITest {
+public class CRUD_Object_QuerySortAndFilter {
 
     @Test
     @DisplayName("Test CRUD_Object_QuerySortAndFilter")

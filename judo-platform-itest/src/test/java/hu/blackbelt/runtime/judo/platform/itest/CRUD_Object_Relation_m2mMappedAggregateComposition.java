@@ -18,13 +18,13 @@ import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
 @Slf4j
-public class CRUD_Object_Relation_m2mMappedAggregateComposition implements ITest {
+public class CRUD_Object_Relation_m2mMappedAggregateComposition {
 
     @Test
     @DisplayName("Test CRUD_Object_Relation_m2mMappedAggregateComposition")

@@ -26,7 +26,7 @@ import static java.util.Arrays.asList;
  * In ideal cases these keywords should be valid.
  */
 @Slf4j
-public class CRUD_Object_JavaKeyWords implements ITest {
+public class CRUD_Object_JavaKeyWords {
 
     @Test
     @DisplayName("Test CRUD_Object_JavaKeyWords")

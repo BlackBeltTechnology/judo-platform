@@ -22,7 +22,7 @@ import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 
 @Slf4j
-public class CRUD_Object_TargetDefined implements ITest {
+public class CRUD_Object_TargetDefined {
 
     @Test
     @DisplayName("Test CRUD_Object_TargetDefined")
