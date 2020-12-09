@@ -94,7 +94,7 @@ var itestList = [
     "CRUD_Object_Relation_m2mMappedAggregateComposition",
     "CRUD_Object_Relation_m2mMappedAggregateDerivedAssociation",
     "CRUD_Object_Relation_m2mMappedAggregation",
-//    "CRUD_Object_Relation_m2mMappedComposition", TODO JNG-1792, JNG-1793
+    "CRUD_Object_Relation_m2mMappedComposition",
     "CRUD_Object_Relation_m2mMappedDerivedAssociation",
     "CRUD_Object_TargetDefined",
     "Northwind"
