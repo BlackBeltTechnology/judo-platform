@@ -44,4 +44,4 @@ RUN_DIR=/tmp/.karaf
 rm -rf $RUN_DIR
 mkdir $RUN_DIR
 
-(export EXTRA_JAVA_OPTS="-Xmx512m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"; export KARAF_BASE=$KARAF_DIR; cd $RUN_DIR && tar xvvzf $CURR_DIR/judo-platform-karaf-offline/target/judo-platform-karaf-offline-${VERSION_NUMBER}.tar.gz && ./judo-platform-karaf-offline-${VERSION_NUMBER}/bin/karaf run clean debug)
+(export EXTRA_JAVA_OPTS="-Xmx512m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -Dorg.jooq.no-logo=true"; export KARAF_BASE=$KARAF_DIR; cd $RUN_DIR && tar xvvzf $CURR_DIR/judo-platform-karaf-offline/target/judo-platform-karaf-offline-${VERSION_NUMBER}.tar.gz && ./judo-platform-karaf-offline-${VERSION_NUMBER}/bin/karaf run clean debug)
