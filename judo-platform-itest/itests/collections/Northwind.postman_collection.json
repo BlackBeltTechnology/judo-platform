@@ -49,6 +49,93 @@
 			"response": []
 		},
 		{
+			"name": "Get metadata",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "308487ff-5b3c-40bc-96fa-6855aa191072",
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.environment.set(\"AuthTokenEndpoint\", jsonData[\"security\"][0].tokenEndpoint);",
+							"pm.environment.set(\"AuthClientID\", jsonData[\"security\"][0].clientId);",
+							"pm.environment.set(\"OpenIDConfigurationUrl\", jsonData[\"security\"][0].openIdConfigurationUrl);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "057f08d3-7a32-4a2b-a969-acafbc650789",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/~meta",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"AuthInternalUser",
+						"~meta"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Check OpenID configuration",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "91d29022-0c83-4c64-a5b0-c7b1a6587f5b",
+						"exec": [
+							"var response = pm.response;",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{OpenIDConfigurationUrl}}",
+					"host": [
+						"{{OpenIDConfigurationUrl}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "AuthInternalUser authentication",
 			"event": [
 				{
@@ -93,36 +180,25 @@
 						},
 						{
 							"key": "client_id",
-							"value": "northwind.AuthInternalUser",
+							"value": "northwind-AuthInternalUser",
 							"type": "text"
 						},
 						{
 							"key": "username",
-							"value": "admin",
+							"value": "test.admin@example.com",
 							"type": "text"
 						},
 						{
 							"key": "password",
-							"value": "judotest",
+							"value": "test.admin@example.com",
 							"type": "text"
 						}
 					]
 				},
 				"url": {
-					"raw": "https://sso.judo.technology/auth/realms/sandbox/protocol/openid-connect/token",
-					"protocol": "https",
+					"raw": "{{AuthTokenEndpoint}}",
 					"host": [
-						"sso",
-						"judo",
-						"technology"
-					],
-					"path": [
-						"auth",
-						"realms",
-						"sandbox",
-						"protocol",
-						"openid-connect",
-						"token"
+						"{{AuthTokenEndpoint}}"
 					]
 				}
 			},
