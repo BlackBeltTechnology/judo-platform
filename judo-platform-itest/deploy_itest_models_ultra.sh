@@ -102,7 +102,7 @@ while [[ $waiting -ne 0 ]] && [[ $tries -le $MAX_TRIES ]]; do
         fi
     done
 
-    echo -ne "loading... $(($MAX_TRIES - $tries)) tries left  \r"
+    echo -ne "deploying models... $(($MAX_TRIES - $tries)) tries left  \r"
     if [[ $waiting -eq 0 ]]; then
         echo ""
         echo "done"
@@ -119,11 +119,12 @@ fi
 
 if [[ $rc -eq 0 ]]; then
     echo ""
-    echo "wait for proper startup..."
-    for i in $(seq 15); do
-        echo -ne "$((15-i)) \r"
+    startup_delay=15
+    for i in $(seq $startup_delay); do
+        echo -ne "waiting for proper startup: $(($startup_delay-i)) \r"
         sleep 1
     done
+    echo ""
 
     echo ""
     if [[ ! -z $1 ]] && [[ $1 != "clean" ]]; then
