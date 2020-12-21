@@ -27,16 +27,12 @@ if npm_process.returncode:
 else:
     print("npm version:", stdout.decode("utf-8"))
 
-# Newman
+# newman
 newman_process = subprocess.Popen(["newman", "-v"], stdout=PIPE, stderr=PIPE)
 stdout, _ = newman_process.communicate()
 if newman_process.returncode:
     print("newman is not installed\nBefore running itests newman must be installed")
-    newman_install_process = subprocess.Popen(shlex.split("npm install newman"))
-    newman_install_process.communicate()
-    if newman_install_process.returncode:
-        print("Failed to install newman\n")
-        exit(-1)
+    exit(-1)
 else:
     print("newman version:", stdout.decode("utf-8"))
 

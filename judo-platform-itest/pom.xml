@@ -176,21 +176,22 @@
                             </execution>
                         </executions>
                     </plugin>
+
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId>
                         <artifactId>exec-maven-plugin</artifactId>
                         <executions>
                             <execution>
-                                <configuration>
-                                    <arguments>
-                                        <argument>northwind.py</argument>
-                                    </arguments>
-                                </configuration>
                                 <id>python_build</id>
                                 <phase>test</phase>
                                 <goals>
                                     <goal>exec</goal>
                                 </goals>
+                                <configuration>
+                                    <arguments>
+                                        <argument>northwind.py</argument>
+                                    </arguments>
+                                </configuration>
                             </execution>
                         </executions>
                     </plugin>
@@ -232,16 +233,16 @@
                         <artifactId>exec-maven-plugin</artifactId>
                         <executions>
                             <execution>
-                                <configuration>
-                                    <arguments>
-                                        <argument>itest.py</argument>
-                                    </arguments>
-                                </configuration>
                                 <id>python_build</id>
                                 <phase>test</phase>
                                 <goals>
                                     <goal>exec</goal>
                                 </goals>
+                                <configuration>
+                                    <arguments>
+                                        <argument>itest.py</argument>
+                                    </arguments>
+                                </configuration>
                             </execution>
                         </executions>
                     </plugin>
@@ -283,17 +284,17 @@
                         <artifactId>exec-maven-plugin</artifactId>
                         <executions>
                             <execution>
+                                <id>python_build</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
                                 <configuration>
                                     <arguments>
                                         <argument>itest.py</argument>
                                         <argument>${model-name}</argument>
                                     </arguments>
                                 </configuration>
-                                <id>python_build</id>
-                                <phase>test</phase>
-                                <goals>
-                                    <goal>exec</goal>
-                                </goals>
                             </execution>
                         </executions>
                     </plugin>
@@ -311,7 +312,6 @@
                 <activeByDefault>false</activeByDefault>
             </activation>
             <build>
-                <!--<finalName>${project.name}-${model-name}</finalName>-->
                 <plugins>
                     <plugin>
                         <artifactId>maven-resources-plugin</artifactId>
@@ -351,10 +351,8 @@
                             </instructions>
                         </configuration>
                     </plugin>
-
                 </plugins>
             </build>
         </profile>
-
     </profiles>
 </project>
