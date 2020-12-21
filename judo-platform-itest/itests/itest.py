@@ -76,31 +76,32 @@ itest_list = [
 
 
 def test(collection_name: str):
+    files = []
     processes = []
     completed = True
     os.mkdir(f"{file_directory}/reports/{collection_name}")
-    print(f"Collection run started: {collection_name}")
+    print(f"{collection_name}")
+    print(f"\tcollection run started")
     for i in range(thread_count):
+        file = open(f"{file_directory}/reports/{collection_name}/{collection_name}_t{i}.txt", "wb")
+        files.append(file)
         processes.append((i, subprocess.Popen(shlex.split(
             f"newman run {file_directory}/collections/{collection_name}.postman_collection.json -n {iteration_count} --timeout 180000"),
-            stdout=PIPE, stderr=PIPE)))
-        print(f"\tstarted thread<{i}>")
-    print(f"\t-------------------")
+            stdout=file, stderr=file)))
+        print(f"\t\tstarted thread<{i}>")
     while processes:
         for tp in processes:
             t, p = tp
             if p.poll() is not None:
                 if p.returncode:
-                    print(f"\tfailed thread<{t}>")
+                    print(f"\t\tfailed thread<{t}>")
                     completed = False
                 else:
-                    print(f"\tcompleted thread<{t}>")
-                o, e = p.communicate()
-                with open(f"{file_directory}/reports/{collection_name}/{collection_name}_t{t}.txt", "wb") as f:
-                    if o: f.write(o)
-                    if e: f.write(e)
+                    print(f"\t\tcompleted thread<{t}>")
                 processes.remove(tp)
-    print(f"Collection run {'completed' if completed else 'failed'}: {collection_name}\n")
+    for files in files:
+        files.close()
+    print(f"\tcollection run {'completed' if completed else 'failed'}\n")
     return completed
 
 
