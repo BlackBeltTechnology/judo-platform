@@ -391,8 +391,7 @@
 					},
 					"response": []
 				}
-			],
-			"protocolProfileBehavior": {}
+			]
 		},
 		{
 			"name": "Attribute",
@@ -615,8 +614,7 @@
 					},
 					"response": []
 				}
-			],
-			"protocolProfileBehavior": {}
+			]
 		},
 		{
 			"name": "Relation",
@@ -690,13 +688,21 @@
 									"",
 									"var jsonData = pm.response.json();",
 									"",
-									"pm.test(\"There is a valid number of Entity_Ds\", function () {",
-									"    pm.expect(jsonData).to.have.lengthOf(1);",
-									"});",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
 									"",
-									"pm.test(\"Entity_D is present\", function () {",
-									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_d\"));",
-									"    pm.collectionVariables.set(\"entity_d_signed\", jsonData[0].__signedIdentifier);",
+									"var ed = getIndex(\"entity_d\");",
+									"",
+									"pm.test(\"entity_d is present\", function () {",
+									"    pm.expect(ed).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_d_signed\", jsonData[ed].__signedIdentifier)",
 									"});",
 									""
 								],
@@ -800,13 +806,21 @@
 									"",
 									"var jsonData = pm.response.json();",
 									"",
-									"pm.test(\"There is a valid number of Entity_Es\", function () {",
-									"    pm.expect(jsonData).to.have.lengthOf(1);",
-									"});",
+									"// returns -1 if object not exists",
+									"function getIndex(collectionVariable) {",
+									"    var objectID = pm.collectionVariables.get(collectionVariable);",
+									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+									"    var l = jsonData.length;",
+									"    var i = 0;",
+									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+									"    return i < l ? i : -1;",
+									"};",
 									"",
-									"pm.test(\"Entity_E is present\", function () {",
-									"    pm.expect(jsonData[0].__identifier).to.eql(pm.collectionVariables.get(\"entity_e\"));",
-									"    pm.collectionVariables.set(\"entity_e_signed\", jsonData[0].__signedIdentifier);",
+									"var ee = getIndex(\"entity_e\");",
+									"",
+									"pm.test(\"entity_e is present\", function () {",
+									"    pm.expect(ee).to.not.eql(-1);",
+									"    pm.collectionVariables.set(\"entity_e_signed\", jsonData[ee].__signedIdentifier)",
 									"});",
 									""
 								],
@@ -841,8 +855,7 @@
 					},
 					"response": []
 				}
-			],
-			"protocolProfileBehavior": {}
+			]
 		},
 		{
 			"name": "Operation",
@@ -1288,9 +1301,7 @@
 					},
 					"response": []
 				}
-			],
-			"protocolProfileBehavior": {}
+			]
 		}
-	],
-	"protocolProfileBehavior": {}
+	]
 }

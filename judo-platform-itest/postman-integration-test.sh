@@ -124,11 +124,13 @@ fi
 
 if [[ $rc -eq 0 ]]; then
     echo ""
-    startup_delay=15
-    for i in $(seq $startup_delay); do
-        echo -ne "waiting for proper startup: $(($startup_delay-i)) \r"
-        sleep 1
-    done
+    if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
+        startup_delay=15
+        for i in $(seq $startup_delay); do
+            echo -ne "waiting for proper startup: $(($startup_delay-i)) \r"
+            sleep 1
+        done
+    fi
 
     echo ""
     echo ""
