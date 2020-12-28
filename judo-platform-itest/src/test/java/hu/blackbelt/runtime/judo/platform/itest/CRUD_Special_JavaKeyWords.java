@@ -26,12 +26,12 @@ import static java.util.Arrays.asList;
  * In ideal cases these keywords should be valid.
  */
 @Slf4j
-public class CRUD_Object_JavaKeyWords {
+public class CRUD_Special_JavaKeyWords {
 
     @Test
-    @DisplayName("Test CRUD_Object_JavaKeyWords")
-    public void testCRUDObjectJavaKeyWords() {
-        final String MODEL_NAME = "CRUD_Object_JavaKeyWords";
+    @DisplayName("Test CRUD_Special_JavaKeyWords")
+    public void testCRUDSpecialJavaKeyWords() {
+        final String MODEL_NAME = "CRUD_Special_JavaKeyWords";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(Collections.singletonList(INTEGER));
 

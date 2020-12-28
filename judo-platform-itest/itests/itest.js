@@ -76,12 +76,10 @@ var itestList = [
     "CRUD_Object_Inheritance_multiparent",
     "CRUD_Object_Inheritance_normal",
     "CRUD_Object_MappingFilter",
-    "CRUD_Object_MeasureFilter",
     "CRUD_Object_Operation_initializer",
     "CRUD_Object_Operations_collection",
     "CRUD_Object_Operations_newcrud",
 //    "CRUD_Object_Operations_single", TODO JNG-1713
-    "CRUD_Object_QuerySortAndFilter",
 //    "CRUD_Object_Relation_bidirectional_e2eStored", TODO JNG-1751, JNG-1789
 //    "CRUD_Object_Relation_bidirectional_m2mMapped", TODO JNG-1751, JNG-1789
     "CRUD_Object_Relation_e2eComposition",
@@ -97,6 +95,9 @@ var itestList = [
     "CRUD_Object_Relation_m2mMappedComposition",
     "CRUD_Object_Relation_m2mMappedDerivedAssociation",
     "CRUD_Object_TargetDefined",
+    "CRUD_Special_MeasureFilter",
+    "CRUD_Special_PartialUpdate",
+    "CRUD_Special_QuerySortAndFilter",
     "Northwind"
 ]
 

@@ -33,12 +33,12 @@ import static java.lang.String.format;
 import static java.util.Arrays.asList;
 
 @Slf4j
-public class CRUD_Object_MeasureFilter {
+public class CRUD_Special_MeasureFilter {
 
     @Test
-    @DisplayName("Test CRUD_Object_MeasureFilter")
-    public void testCRUDObjectMeasureFilter() {
-        final String MODEL_NAME = "CRUD_Object_MeasureFilter";
+    @DisplayName("Test CRUD_Special_MeasureFilter")
+    public void testCRUDSpecialMeasureFilter() {
+        final String MODEL_NAME = "CRUD_Special_MeasureFilter";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>();
 
