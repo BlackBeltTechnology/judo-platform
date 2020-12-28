@@ -52,7 +52,7 @@ import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.INPUT;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.OUTPUT;
 import static java.lang.String.format;
 import static java.util.Arrays.stream;
-import static java.util.stream.Collectors.toList;
+import static java.util.stream.Collectors.toSet;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -224,10 +224,9 @@ public class ITest {
      * @return Returns new mapped DataMember
      */
     static DataMember createMappedAttribute(@NonNull DataMember binding, String name) {
-        if (name == null || name.isEmpty())
-            name = "mapped_" + binding.getName();
+        final String usedName = (name == null || name.isEmpty()) ? "mapped_" + binding.getName() : name;
         return DataMemberBuilder.create()
-                .withName(name)
+                .withName(usedName)
                 .withMemberType(MAPPED)
                 .withBinding(binding)
                 .withDataType(binding.getDataType())
@@ -250,7 +249,7 @@ public class ITest {
     static EntityTypeBuilder createEntity(String name, final EntityType... parents) {
         final EntityType entityType = EntityTypeBuilder.create()
                 .withName(name)
-                .withGeneralizations(stream(parents).map(e -> GeneralizationBuilder.create().withTarget(e).build()).collect(toList()))
+                .withGeneralizations(stream(parents).map(e -> GeneralizationBuilder.create().withTarget(e).build()).collect(toSet()))
                 .build();
         entityType.setMapping(MappingBuilder.create().withTarget(entityType).build());
         return EntityTypeBuilder.use(entityType);
@@ -298,7 +297,7 @@ public class ITest {
         return TransferObjectTypeBuilder.create()
                 .withName("Transfer" + mapping.getName())
                 .withGeneralizations(
-                        stream(parents).map(e -> GeneralizationBuilder.create().withTarget(e).build()).collect(toList()))
+                        stream(parents).map(e -> GeneralizationBuilder.create().withTarget(e).build()).collect(toSet()))
                 .withMapping(MappingBuilder.create().withTarget(mapping).build());
     }
 
@@ -323,7 +322,7 @@ public class ITest {
                                         .withDataType(attribute.getDataType())
                                         .withGetterExpression(attribute.getDefaultExpression())
                                         .build())
-                                .collect(toList()));
+                                .collect(toSet()));
     }
 
     // TRANSFER OBJECT CREATORS
@@ -341,7 +340,7 @@ public class ITest {
      */
     @NonNull
     static Access createRelationDefinedAccessTo(final TransferObjectType target, final Crud... crud) {
-        final Set<Crud> crudSet = ImmutableSet.copyOf(crud);
+        final Collection<Crud> crudSet = ImmutableSet.copyOf(crud);
         return AccessBuilder.create()
                 .withName(ACCESS_PREFIX + target.getName())
                 .withTarget(target)
@@ -362,11 +361,10 @@ public class ITest {
      * @return Returns new relation defined accesses to target TransferObjectTypes with optional CRUD operations
      */
     @NonNull
-    static List<Access> createRelationDefinedAccessTo(final List<TransferObjectType> target, final Crud... crud) {
-        assert !target.isEmpty() : "target array cannot be empty";
+    static Collection<Access> createRelationDefinedAccessTo(final Collection<TransferObjectType> target, final Crud... crud) {
         return target.stream()
                 .map(t -> createRelationDefinedAccessTo(t, crud))
-                .collect(toList());
+                .collect(toSet());
     }
 
     /**
@@ -376,7 +374,7 @@ public class ITest {
      * @return Returns new target defined accesses to target TransferObjectTypes
      */
     @NonNull
-    static List<Access> createTargetDefinedAccessTo(final List<TransferObjectType> target) {
+    static Collection<Access> createTargetDefinedAccessTo(final Collection<TransferObjectType> target) {
         return target.stream()
                 .map(t -> AccessBuilder.create()
                         .withName(ACCESS_PREFIX + t.getName())
@@ -385,7 +383,7 @@ public class ITest {
                         .withUpper(-1)
                         .withTargetDefinedCRUD(true)
                         .build())
-                .collect(toList());
+                .collect(toSet());
     }
 
     /**

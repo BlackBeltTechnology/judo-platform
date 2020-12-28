@@ -16,12 +16,15 @@
 							"});",
 							"",
 							"var jsonData = pm.response.json();",
-							"",
 							"var objectName = \"object\";",
 							"",
+							"pm.expect(jsonData.__identifier).to.not.eql(undefined);",
+							"pm.expect(jsonData.__signedIdentifier).to.not.eql(undefined);",
+							"",
 							"pm.collectionVariables.set(objectName, jsonData.__identifier);",
-							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
 							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+							"",
+							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
 							""
 						],
 						"type": "text/javascript"
@@ -70,12 +73,15 @@
 							"});",
 							"",
 							"var jsonData = pm.response.json();",
-							"",
 							"var objectName = \"object\";",
 							"",
+							"pm.expect(jsonData.__identifier).to.not.eql(undefined);",
+							"pm.expect(jsonData.__signedIdentifier).to.not.eql(undefined);",
+							"",
 							"pm.collectionVariables.set(objectName, jsonData.__identifier);",
-							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
 							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+							"",
+							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
 							""
 						],
 						"type": "text/javascript"
@@ -134,6 +140,7 @@
 							"",
 							"pm.test(\"VAR is present\", function () {",
 							"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"VAR\"));",
+							"    pm.expect(jsonData.__signedIdentifier).to.not.eql(undefined);",
 							"    pm.collectionVariables.set(\"VAR_signed\", jsonData.__signedIdentifier)",
 							"});",
 							"",
@@ -187,6 +194,7 @@
 							"",
 							"pm.test(\"VAR is present\", function () {",
 							"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"VAR\"));",
+							"    pm.expect(jsonData.__signedIdentifier).to.not.eql(undefined);",
 							"    pm.collectionVariables.set(\"VAR_signed\", jsonData.__signedIdentifier)",
 							"});",
 							"",
@@ -258,6 +266,7 @@
 							"",
 							"pm.test(\"VAR is present\", function () {",
 							"    pm.expect(objectIndex).to.not.eql(-1);",
+							"    pm.expect(jsonData[objectIndex].__signedIdentifier).to.not.eql(undefined);",
 							"    pm.collectionVariables.set(\"VAR_signed\", jsonData[objectIndex].__signedIdentifier)",
 							"});",
 							"",
@@ -324,6 +333,7 @@
 							"",
 							"pm.test(\"VAR is present\", function () {",
 							"    pm.expect(objectIndex).to.not.eql(-1);",
+							"    pm.expect(jsonData[objectIndex].__signedIdentifier).to.not.eql(undefined);",
 							"    pm.collectionVariables.set(\"VAR_signed\", jsonData[objectIndex].__signedIdentifier)",
 							"});",
 							"",
@@ -706,6 +716,5 @@
 			},
 			"response": []
 		}
-	],
-	"protocolProfileBehavior": {}
+	]
 }
