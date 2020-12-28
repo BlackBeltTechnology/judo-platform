@@ -21,12 +21,12 @@ import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static java.util.Arrays.asList;
 
 @Slf4j
-public class CRUD_Object_PartialUpdate {
+public class CRUD_Special_PartialUpdate {
 
     @Test
-    @DisplayName("Test CRUD_Object_PartialUpdate")
-    public void testCRUDObjectPartialUpdate() {
-        final String MODEL_NAME = "CRUD_Object_PartialUpdate";
+    @DisplayName("Test CRUD_Special_PartialUpdate")
+    public void testCRUDSpecialPartialUpdate() {
+        final String MODEL_NAME = "CRUD_Special_PartialUpdate";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(INTEGER, STRING));
 

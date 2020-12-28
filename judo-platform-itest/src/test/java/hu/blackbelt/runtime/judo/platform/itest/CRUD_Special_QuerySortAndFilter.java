@@ -18,12 +18,12 @@ import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static java.util.Arrays.asList;
 
 @Slf4j
-public class CRUD_Object_QuerySortAndFilter {
+public class CRUD_Special_QuerySortAndFilter {
 
     @Test
-    @DisplayName("Test CRUD_Object_QuerySortAndFilter")
-    public void testCRUDObjectQuerySortAndFilter() {
-        final String MODEL_NAME = "CRUD_Object_QuerySortAndFilter";
+    @DisplayName("Test CRUD_Special_QuerySortAndFilter")
+    public void testCRUDSpecialQuerySortAndFilter() {
+        final String MODEL_NAME = "CRUD_Special_QuerySortAndFilter";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(INTEGER, STRING));
 
