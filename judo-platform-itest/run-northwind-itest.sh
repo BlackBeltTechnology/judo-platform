@@ -74,6 +74,12 @@ fi
 # navigate to running directory then stop karaf
 (cd ${RUN_DIR} && ./judo-platform-karaf-offline/bin/stop)
 
+# To be sure its killed
+if [ "$KARAF_PIDS" != "" ]; then
+  echo "Killing karaf processes: $KARAF_PIDS"
+  kill -9 $KARAF_PIDS
+fi
+
 if [ $rc -ne 0 ] ; then
   exit $rc
 fi
