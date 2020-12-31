@@ -179,121 +179,187 @@
             envPrefix=JUDO_PLATFORM_
             variableScopePreference=osgi,environment,system
 
-            # RDBMS SQL Dialects - hsqldb, postgresql
-            rdbmsDialect = hsqldb
+            # RDBMS SQL Dialects
+            # Options:
+            #  - hsqldb
+            #  - postgresql
+            # Default: hsqldb
+            # rdbmsDialect = hsqldb
 
-            # RDBMS Db Host
+            # RDBMS Db Host.
+            # Default: Depends on dialect
             # rdbmsDbHost = localhost
 
             # RDBMS Db Port
+            # Default: Depends on dialect
             # rdbmsDbPort =
 
             # RDBMS Database name
+            # Default: Depends on dialect
             # rdbmsDbDatabase = judo
 
-            # RDBMS XA supported  - true, false)
-            rdbmsDbXa = false
+            # RDBMS XA supported
+            # Default: false
+            # rdbmsDbXa = false
 
-            # RDBMS Connection pooler - hikari, dbcp2, transx
-            rdbmsDbPool = hikari
+            # RDBMS Connection pooler
+            # Options:
+            #  - hikari
+            #  - dbcp2
+            #  - transx
+            # Default: hikari
+            # rdbmsDbPool = hikari
 
             # Model pipeline
-            # Supported values:
+            # Options:
             # - model-tracked-separately - Tracked by model basis, all model separated
-            # - psm-workflow             - Tracked PSM model and model worflow called
+            # - psm-workflow             - Tracked PSM model and model workflow called
             # - all-in-bundle            - precompuled PSM bundle deployed all in one
-            modelPipeline = psm-workflow
+            # Default: psm-workflow
+            # modelPipeline = psm-workflow
 
             # Only CXF supported now
-            jaxrs = cxf
+            # Default: cxf
+            # jaxrs = cxf
 
             # Rest API root
-            restApiRoot = /api
+            # Default: /api
+            # restApiRoot = /api
 
             # Only Keycloak security provider supported now
-            securityProvider = keycloak
+            # securityProvider = keycloak
 
             # Keycloak server URL for authentication
-            keycloakAuthServerUrl = https://sso.judo.technology/auth
-            #keycloakAuthServerUrl = http://localhost:8080/auth
+            # Default: http://localhost:8080/auth
+            # keycloakAuthServerUrl = http://localhost:8080/auth
 
-            # Keycloak admin user (for realm/user management). Defaults to admin.
-            #keycloakUser = admin
+            # Keycloak admin user (for realm/user management).
+            # Default: admin.
+            # keycloakUser = admin
 
-            # Keycloak admin password (for realm/user management). Defaults to judo.
-            #keycloakPassword = judo
+            # Keycloak admin password (for realm/user management).
+            # Defaults: judo.
+            # keycloakPassword = judo
 
             # Keycloak client secret for admin API, confidential clients only (for realm/user management)
-            #keycloakClientSecret =
+            # keycloakClientSecret =
 
-            # Keycloak (realm/client) management enabled. Default to true.
-            keycloakManagementEnabled = false
+            # Keycloak (realm/client) management enabled.
+            # Default: true.
+            # keycloakManagementEnabled = true
 
-            # Enable user manager. Defaults to true.
-            userManagerEnabled = false
+            # Enable user manager.
+            # Default: true.
+            # userManagerEnabled = true
 
-            # Default password policy. Options: NO_PASSWORD (default), SAME_EMAIL.
-            keycloakDefaultPasswordPolicy = SAME_EMAIL
+            # Default password policy.
+            # Options:
+            #   - NO_PASSWORD
+            #   - SAME_EMAIL.
+            # Default: NO_PASSWORD
+            # keycloakDefaultPasswordPolicy = NO_PASSWORD
 
-            # Update existing users on create by default. Defaults to true.
-            #keycloakUpdateExistingUsers = true
+            # Update existing users on create by default.
+            # Default: true.
+            # keycloakUpdateExistingUsers = true
 
-            # Default Keycloak client access type of system actors, options: PUBLIC, CONFIDENTIAL, BEARER_ONLY. Defaults to CONFIDENTIAL, used only if not filled in Keycloak model by tatami!
-            #keycloakHumanActorAccessType = CONFIDENTIAL
+            # Default Keycloak client access type of system actors.
+            # Used as default when in Keycloak model is not set by tatami!
+            # Options:
+            #   - PUBLIC
+            #   - CONFIDENTIAL
+            #   - BEARER_ONLY.
+            # Default: CONFIDENTIAL,
+            # keycloakHumanActorAccessType = CONFIDENTIAL
 
-            # Default Keycloak client access type of system actors, options: PUBLIC, CONFIDENTIAL, BEARER_ONLY. Defaults to BEARER_ONLY, used only if not filled in Keycloak model by tatami!
-            #keycloakSystemActorAccessType = BEARER_ONLY
+            # Default Keycloak client access type of system actors.
+            # Used as default when in Keycloak model is not set by tatami!
+            # Options:
+            #   - PUBLIC
+            #   - CONFIDENTIAL
+            #   - BEARER_ONLY
+            # Default: BEARER_ONLY, used only if not filled in Keycloak model by tatami!
+            # keycloakSystemActorAccessType = BEARER_ONLY
 
-            # Keycloak realm support to login with email by default (in realms created on-the-fly). Defaults to true, usd ony if not filled in Keycloak model by tatami!
-            #keycloakSupportLoginByEmail = true
+            # Keycloak realm support to login with email by default (in realms created on-the-fly).
+            # Used as default when in Keycloak model is not set by tatami!
+            # Default: true
+            # keycloakSupportLoginByEmail = true
 
-            # Keycloak required actions on user creation (comma-separated list). Options: update_user_locale,CONFIGURE_TOTP,VERIFY_EMAIL,UPDATE_PASSWORD,UPDATE_PROFILE.
-            #keycloakRequiredActionsOnUserCreate =
+            # Keycloak required actions on user creation (comma-separated list).
+            # Options:
+            #   - update_user_locale
+            #   - CONFIGURE_TOTP
+            #   - VERIFY_EMAIL
+            #   - UPDATE_PASSWORD
+            #   - UPDATE_PROFILE
+            # Default: -empty-
+            # keycloakRequiredActionsOnUserCreate =
 
             # Only default dispatcher supported now
-            dispatcher = default
+            # dispatcher = default
 
             # Only default data type manager supported now
-            dataTypeManager = default
+            # dataTypeManager = default
 
             # Only default access manager supported now
-            accessManager = default
+            # accessManager = default
 
             # Context implementation. Options: thread.
-            context = thread
+            # context = thread
 
             # Only default environment variable provider supported now
-            variableProvider = default
+            # variableProvider = default
 
             # Default zone ID used by current timestamp/current date
-            defaultZoneId = UTC
+            # Default: UTC
+            # defaultZoneId = UTC
 
             # Only UUID identifier provider supported now
-            identifierProvider = UUID
+            # identifierProvider = UUID
 
             # Only default coercer factory supported now
-            coercerFactory = default
+            # coercerFactory = default
 
             # SQL Dialects - hsqldb, postgresql
-            rdbmsDialect = hsqldb
+            # Default: hsqldb
+            # rdbmsDialect = hsqldb
 
             # Only datasource trackerd rdbms dao supported now
-            dao = rdbms-dao-datasource-tracked
+            # dao = rdbms-dao-datasource-tracked
 
             # Swagger model based UI enabled
-            swaggerUi = true
+            # Default: true
+            # swaggerUi = true
 
+            # ==============================================
             # PSM Workflow Model pipeline options
-            modelPipelinePsmWorkflowIgnoreAsm2Sdk = true
-            modelPipelinePsmWorkflowValidateModels = true
-            modelPipelinePsmWorkflowSaveCompletedModels = true
-            modelPipelinePsmWorkflowSaveFailedModels = true
-            modelPipelinePsmWorkflowOutputDirectory = \${karaf.data}/judo-models
+            # ==============================================
+            # Ignore SDK generation on PSM Workflow Pipeline execution
+            # Default: true
+            # modelPipelinePsmWorkflowIgnoreAsm2Sdk = true
+
+            # Validate models on PSM Workflow Pipeline execution
+            # Default: true
+            # modelPipelinePsmWorkflowValidateModels = true
+
+            # Save success models on PSM Workflow Pipeline execution
+            # Default: true
+            # modelPipelinePsmWorkflowSaveCompletedModels = true
+
+            # Save failed models on PSM Workflow Pipeline execution
+            # Default: true
+            # modelPipelinePsmWorkflowSaveFailedModels = true
+
+            # Output directory of saved models on PSM Workflow Pipeline execution
+            # Default: \${karaf.data}/judo-models
+            # modelPipelinePsmWorkflowOutputDirectory = \${karaf.data}/judo-models
 
             # Bundle update watcher
-            bundleWatcher = false
+            # bundleWatcher = false
 
             # Identifier Signer (JWT) signature algorithm
+            # Options:
             # - HS256 (HMAC SHA-256)
             # - HS384 (HMAC SHA-384)
             # - HS512 (HMAC SHA-512)
@@ -306,44 +372,56 @@
             # - PS256 (RSA PSS USING_SHA256)
             # - PS384 (RSA PSS USING_SHA384)
             # - PS512 (RSA PSS USING_SHA512)
-            identifierSignerAlgorithm = HS512
+            # Defailt: HS512
+            # identifierSignerAlgorithm = HS512
 
-            // BASE64 coded secret for HMAC key - related to algorithm
-            // When HMAC algoritthm is selected
+            # BASE64 coded secret for HMAC key - related to algorithm
+            # It used when HMAC algorithm is selected
+            # If not set, generated automatically one
             identifierSignerSecret = c85830cff937442bf5993cb8f6279122cf619685802557db881c8a16825c92b33474697015ae9c50fd441c9d950d2f4c70b2ec01c17e218c93625a456997ce4c
 
-            // BASE64 coded JSON of private and public RSA/EC key pair when algorithm are RSA / RSA.
+            # BASE64 coded JSON of private and public RSA/EC key pair when algorithm are RSA / RSA.
             # identifierSignerKeys =
 
-            // Check mapped actors are exist in database (on service calls). Defaults to true.
-            checkMappedActors = true
+            # Check mapped actors are exist in database (on service calls).
+            # Default: true.
+            # checkMappedActors = true
 
-            # Local SMTP server which logging sent mail.
-            logSmtpServer = true
+            # Local log SMTP server which logging only the sent mails.
+            # Defailt: true
+            # logSmtpServer = true
 
             # Default user name for SMTP.
-            mailSmtpUser = user
+            # Default: user
+            # mailSmtpUser = user
 
             # Default password for SMTP.
-            mailSmtpPassword = password
+            # Default: password
+            # mailSmtpPassword = password
 
             # The SMTP server to connect to.
-            mailSmtpHost = localhost
+            $ Default: localhost
+            # mailSmtpHost = localhost
 
-            # The SMTP server port to connect to, if the connect() method doesn't explicitly specify one. Defaults to 25.
-            mailSmtpPort = 10025
+            # The SMTP server port to connect to. When logSmtpServer true,
+            # Default: 25 (10025 - When logSmtpServer true).
+            # mailSmtpPort = 25
 
-            # CXF logging enabled. Defaults to false.
-            cxfLoggingEnabled = true
+            # CXF logging enabled.
+            # Default: false
+            # cxfLoggingEnabled = false
 
-            # CXF metrics enabled. Defaults to false.
-            cxfMetricsEnabled = true
+            # CXF metrics enabled.
+            # Default: false
+            # cxfMetricsEnabled = false
 
-            # Skip default JAX-RS JSON provider registration (CXF). Defaults to true.
-            cxfSkipDefaultJsonProviderRegistration = true
+            # Skip default JAX-RS JSON provider registration (CXF)
+            # Default: true
+            # cxfSkipDefaultJsonProviderRegistration = true
 
-            # Enable WADL descriptor (CXF). Defaults to true.
-            cxfWadlServiceDescriptionAvailable = true
+            # Enable WADL descriptor (CXF).
+            # Default: true
+            # cxfWadlServiceDescriptionAvailable = true
         </config>
     </feature>
 

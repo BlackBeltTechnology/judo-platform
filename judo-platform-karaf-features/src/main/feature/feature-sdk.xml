@@ -38,6 +38,7 @@
         <bundle>mvn:hu.blackbelt/osgi-configuration-mapper/${osgi-configuration-mapper-version}</bundle>
         <feature>guava-21</feature>
 
+        <!-- Config overrides -->
         <config name="configset-judo-platform-sdk">
             templatePath=/judo-platform-config-templates
             envPrefix=JUDO_PLATFORM_
@@ -45,34 +46,8 @@
             modelPipeline = all-in-bundle
             bundleWatcher = true
 
-            rdbmsDialect = hsqldb
-            rdbmsDbXa = false
-            rdbmsDbPool = hikari
-            jaxrs = cxf
-            restApiRoot = /api
-            securityProvider = keycloak
-            dispatcher = default
-            dataTypeManager = default
-            accessManager = default
-            identifierProvider = UUID
-            coercerFactory = default
-            dao = rdbms-dao-datasource-tracked
-            swaggerUi = true
-            modelPipelinePsmWorkflowIgnoreAsm2Sdk = true
-            modelPipelinePsmWorkflowValidateModels = true
-            modelPipelinePsmWorkflowSaveCompletedModels = true
-            modelPipelinePsmWorkflowSaveFailedModels = true
-            modelPipelinePsmWorkflowOutputDirectory = \${karaf.data}/judo-models
-            identifierSignerAlgorithm = HS512
-            checkMappedActors = true
-
             cxfLoggingEnabled = true
-            cxfMetricsEnabled = false
-            cxfSkipDefaultJsonProviderRegistration = true
-            cxfWadlServiceDescriptionAvailable = true
-
             keycloakManagementEnabled = false
-
             userManagerEnabled = false
 
         </config>

@@ -1,0 +1,225 @@
+package hu.blackbelt.judo.platform.configuraton;
+
+import lombok.extern.slf4j.Slf4j;
+import org.hamcrest.Matcher;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.ops4j.pax.exam.Configuration;
+import org.ops4j.pax.exam.Option;
+import org.ops4j.pax.exam.junit.PaxExam;
+import org.ops4j.pax.exam.spi.reactors.ExamReactorStrategy;
+import org.ops4j.pax.exam.spi.reactors.PerMethod;
+import org.osgi.framework.InvalidSyntaxException;
+import org.osgi.service.cm.ConfigurationAdmin;
+
+import javax.inject.Inject;
+import java.io.IOException;
+import java.util.*;
+import java.util.stream.Collectors;
+
+import static hu.blackbelt.judo.platform.configuraton.TimeoutMatcherAssert.assertThatWithinSeconds;
+import static org.hamcrest.Matchers.*;
+import static org.ops4j.pax.exam.CoreOptions.*;
+
+@RunWith(PaxExam.class)
+@ExamReactorStrategy(PerMethod.class)
+@Slf4j
+public class DefaultTemplatedConfigSetTest {
+
+    private static final String CONFIGSET_PID = "configset";
+    private static final String KARAF_HOME = "/karaf";
+    public static final String PID = "pid";
+    public static final String FACTORY_PID = "factoryPid";
+    public static final String CONFIGSET = "configset";
+
+    public static final String HEALTH_CHECK_EXECUTOR_IMPL = "org.apache.felix.hc.core.impl.executor.HealthCheckExecutorImpl";
+    public static final String HEALTH_CHECK_EXECUTOR_SERVLET = "org.apache.felix.hc.core.impl.servlet.HealthCheckExecutorServlet";
+    public static final String HEALTH_CHECK_MONITOR = "org.apache.felix.hc.core.impl.monitor.HealthCheckMonitor";
+    public static final String JACKSON_PROVIDER = "hu.blackbelt.jaxrs.providers.JacksonProvider";
+    public static final String DEFAULT_COERCER_FACTORY = "hu.blackbelt.mapper.impl.DefaultCoercerFactory";
+    public static final String HEALTH_CHECK_ACTIVATOR = "hu.blackbelt.judo.services.healthcheck.osgi.HealthCheckActivator";
+    public static final String UUIDIDENTIFIER_PROVIDER = "hu.blackbelt.judo.services.core.UUIDIdentifierProvider";
+    public static final String DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER = "hu.blackbelt.judo.services.persistence.DaoDataSourceToRdbmsDAOTracker";
+    public static final String VARIABLE_PROVIDER_ACTIVATOR = "hu.blackbelt.judo.services.dispatcher.osgi.VariableProviderActivator";
+    public static final String KEYCLOAK_SECURITY_ACTIVATOR = "hu.blackbelt.judo.services.security.keycloak.osgi.KeycloakSecurityActivator";
+    public static final String THREAD_CONTEXT_ACTIVATOR = "hu.blackbelt.judo.services.dispatcher.osgi.ThreadContextActivator";
+    public static final String CXF_SECURITY_ACTIVATOR = "hu.blackbelt.judo.services.security.cxf.osgi.CxfSecurityActivator";
+    public static final String ACCESS_MANAGER_SERVICE_ACTIVATOR = "hu.blackbelt.judo.services.accessmanager.osgi.AccessManagerServiceActivator";
+    public static final String ESM_2_PSM_TRANSFORMATION_ESM_MODEL_TRACKER = "hu.blackbelt.judo.tatami.esm2psm.osgi.Esm2PsmTransformationEsmModelTracker";
+    public static final String KEYCLOAK_CXF_SECURITY_ACTIVATOR = "hu.blackbelt.judo.services.security.keycloak.cxf.osgi.KeycloakCxfSecurityActivator";
+    public static final String DATA_TYPE_MANAGER_ACTIVATOR = "hu.blackbelt.judo.services.datatypemanager.osgi.DataTypeManagerActivator";
+    public static final String CXF_ACTIVATOR = "hu.blackbelt.judo.services.cxf.osgi.CxfActivator";
+    public static final String JOB_ACTIVATOR = "hu.blackbelt.judo.services.job.osgi.JobActivator";
+    public static final String SWAGGER_SERVLET_ACTIVATOR_OPEN_APIMODEL_SERVICE_TRACKER = "hu.blackbelt.judo.services.swagger.ui.SwaggerServletActivatorOpenAPIModelServiceTracker";
+    public static final String PSM_WORKFLOW_DEFAULT_PSM_MODEL_TRACKER = "hu.blackbelt.judo.tatami.workflow.osgi.PsmWorkflowDefaultPsmModelTracker";
+    public static final String HSQLDB_DATA_SOURCE_INIT_TRACKER = "hu.blackbelt.judo.services.persistence.hsqldb.ModelDataSourceHsqldbInitTracker";
+    public static final String HSQLDB_LIQUIBASE_DATABASE_SERVICE_TRACKER = "hu.blackbelt.judo.services.persistence.hsqldb.LiquibaseModelToEmbeddedHsqlDatabaseServiceTracker";
+
+    public static final String DISPATCHER_SERVICE_ACTIVATOR = "hu.blackbelt.judo.services.dispatcher.osgi.DispatcherServiceActivator";
+
+    public static final String JAVA_MAIL_SENDER_ACTIVATOR = "hu.blackbelt.email.impl.JavaMailSenderActivator";
+    public static final String LOG_SMTP_SERVER = "hu.blackbelt.email.impl.LogSmtpServer";
+    public static final String TRACKER_BASED_COMPONENT_ACTIVATOR = "hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentActivator";
+
+
+    @Inject
+    private ConfigurationAdmin configAdmin;
+
+    @Configuration
+    public Option[] config() {
+        System.getProperties().put("KARAF_HOME", KARAF_HOME);
+
+        return options(
+                cleanCaches(),
+
+                systemPackage("org.w3c.dom.traversal;uses:=\"org.w3c.dom\";version=\"0.0.0.1\""),
+
+                /* Base container with XML support */
+                mavenBundle("org.apache.servicemix.specs", "org.apache.servicemix.specs.activation-api-1.2.1", "1.2.1_3"),
+                mavenBundle("org.apache.servicemix.specs", "org.apache.servicemix.specs.stax-api-1.0", "2.9.0"),
+                mavenBundle("org.apache.servicemix.specs", "org.apache.servicemix.specs.jaxb-api-2.2", "2.2.0"),
+                mavenBundle("org.apache.servicemix.bundles", "org.apache.servicemix.bundles.jaxb-impl", "2.2.11_1"),
+
+                mavenBundle("org.osgi", "org.osgi.util.promise", "1.1.1"),
+                mavenBundle("org.osgi", "org.osgi.util.function", "1.1.0"),
+                mavenBundle("org.apache.felix", "org.apache.felix.scr", "2.1.20"),
+                mavenBundle("org.apache.felix", "org.apache.felix.configadmin", "1.9.16"),
+                mavenBundle("org.apache.felix", "org.apache.felix.eventadmin", "1.5.0"),
+
+                mavenBundle("org.slf4j", "slf4j-api", "1.6.1"),
+                mavenBundle("ch.qos.logback", "logback-core", "1.0.6"),
+                mavenBundle("ch.qos.logback", "logback-classic", "1.0.6"),
+
+                // JUnit, Hamcrast
+                mavenBundle().groupId( "org.apache.servicemix.bundles" ).artifactId( "org.apache.servicemix.bundles.hamcrest" ).version( "1.3_1"),
+                junitBundles(),
+
+                // Dependencies
+                mavenBundle("com.google.guava", "guava", "27.0-jre"),
+                mavenBundle("org.apache.servicemix.bundles", "org.apache.servicemix.bundles.freemarker", "2.3.30_1"),
+
+                mavenBundle("hu.blackbelt", "osgi-configuration-mapper").versionAsInProject(),
+                bundle("reference:file:target/classes")
+
+        );
+    }
+
+    @Test
+    public void testEmptyConfigSet() throws Exception {
+        org.osgi.service.cm.Configuration configuration = configAdmin.createFactoryConfiguration(CONFIGSET_PID, null);
+        Dictionary props = new Hashtable();
+        props.put("templatePath", "/judo-platform-config-templates");
+        props.put("envPrefix", "JUDO_PLATFORM_");
+        props.put("variableScopePrecedence", "environment,system,osgi");
+        configuration.update(props);
+
+        assertThatWithinSeconds(() -> getAllPids(), 10, healthcheckMatcher());
+        assertThatWithinSeconds(() -> getAllPids(), 10, essentialMatcher());
+        assertThatWithinSeconds(() -> getAllPids(), 10, modelTrackerMatcher());
+        assertThatWithinSeconds(() -> getAllPids(), 10, securityMatcher());
+        assertThatWithinSeconds(() -> getAllPids(), 10, hsqldbMatcher());
+
+        assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(JAVA_MAIL_SENDER_ACTIVATOR))));
+        assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(LOG_SMTP_SERVER))));
+        assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER))));
+        assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(ESM_2_PSM_TRANSFORMATION_ESM_MODEL_TRACKER))));
+        assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(SWAGGER_SERVLET_ACTIVATOR_OPEN_APIMODEL_SERVICE_TRACKER))));
+        assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(PSM_WORKFLOW_DEFAULT_PSM_MODEL_TRACKER))));
+
+    }
+
+    /*
+    private Matcher emptyConfigSetMatcher() throws IOException, InvalidSyntaxException {
+
+        return allOf(
+                systemConfigMatcher(),
+                securityMatcher(),
+                hsqldbMatcher(),
+                hasItem(hasProperty(PID, equalTo(JAVA_MAIL_SENDER_ACTIVATOR))),
+                hasItem(hasProperty(PID, equalTo(LOG_SMTP_SERVER))),
+                hasItem(hasProperty(PID, equalTo(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER))),
+                hasItem(hasProperty(PID, equalTo(ESM_2_PSM_TRANSFORMATION_ESM_MODEL_TRACKER))),
+                hasItem(hasProperty(PID, equalTo(SWAGGER_SERVLET_ACTIVATOR_OPEN_APIMODEL_SERVICE_TRACKER))),
+                hasItem(hasProperty(PID, equalTo(PSM_WORKFLOW_DEFAULT_PSM_MODEL_TRACKER)))
+        );
+    } */
+
+    private Matcher hsqldbMatcher() throws IOException, InvalidSyntaxException {
+        return allOf(
+                hasItem(hasProperty(PID, equalTo(HSQLDB_DATA_SOURCE_INIT_TRACKER))),
+                hasItem(hasProperty(PID, equalTo(HSQLDB_LIQUIBASE_DATABASE_SERVICE_TRACKER)))
+        );
+    }
+
+    private Matcher mailConfigMatcher() throws IOException, InvalidSyntaxException {
+        return allOf(
+                hasItem(hasProperty(PID, equalTo(JAVA_MAIL_SENDER_ACTIVATOR))),
+                hasItem(hasProperty(PID, equalTo(LOG_SMTP_SERVER)))
+        );
+    }
+
+
+    private Matcher systemConfigMatcher() throws IOException, InvalidSyntaxException {
+
+        return allOf(
+                hasItem(hasProperty(FACTORY_PID, equalTo(CONFIGSET))),
+                healthcheckMatcher(),
+                essentialMatcher(),
+                modelTrackerMatcher()
+        );
+    }
+
+    private Matcher securityMatcher() {
+        return allOf(
+                hasItem(hasProperty(PID, equalTo(KEYCLOAK_SECURITY_ACTIVATOR))),
+                hasItem(hasProperty(PID, equalTo(KEYCLOAK_CXF_SECURITY_ACTIVATOR))),
+                hasItem(hasProperty(PID, equalTo(CXF_SECURITY_ACTIVATOR))),
+                hasItem(hasProperty(PID, equalTo(ACCESS_MANAGER_SERVICE_ACTIVATOR)))
+        );
+    }
+
+
+    private Matcher essentialMatcher() {
+        return allOf(
+                hasItem(hasProperty(PID, equalTo(JACKSON_PROVIDER))),
+                hasItem(hasProperty(PID, equalTo(DEFAULT_COERCER_FACTORY))),
+                hasItem(hasProperty(PID, equalTo(UUIDIDENTIFIER_PROVIDER))),
+                hasItem(hasProperty(PID, equalTo(CXF_ACTIVATOR))),
+                hasItem(hasProperty(PID, equalTo(JOB_ACTIVATOR))),
+                hasItem(hasProperty(PID, equalTo(DATA_TYPE_MANAGER_ACTIVATOR))),
+                hasItem(hasProperty(PID, equalTo(DISPATCHER_SERVICE_ACTIVATOR))),
+                hasItem(hasProperty(PID, equalTo(VARIABLE_PROVIDER_ACTIVATOR))),
+                hasItem(hasProperty(PID, equalTo(THREAD_CONTEXT_ACTIVATOR)))
+        );
+    }
+
+    private Matcher modelTrackerMatcher() {
+        return allOf(
+                hasItem(
+                        allOf(hasProperty(FACTORY_PID,
+                                equalTo(TRACKER_BASED_COMPONENT_ACTIVATOR)),
+                                hasProperty("properties",
+                                        IsDictionaryContaining.hasEntry(equalTo("sourceType"), equalTo("hu.blackbelt.judo.meta.asm.runtime.AsmModel"))))),
+                hasItem(
+                        allOf(hasProperty(FACTORY_PID,
+                                equalTo(TRACKER_BASED_COMPONENT_ACTIVATOR)),
+                                hasProperty("properties",
+                                        IsDictionaryContaining.hasEntry(equalTo("sourceType"), equalTo("hu.blackbelt.judo.meta.keycloak.runtime.KeycloakModel")))))
+
+        );
+    }
+
+
+    private Matcher healthcheckMatcher() {
+        return allOf(
+                hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_EXECUTOR_IMPL))),
+                hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_EXECUTOR_SERVLET))),
+                hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_MONITOR))),
+                hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_ACTIVATOR)))
+                );
+    }
+
+    private Set<org.osgi.service.cm.Configuration> getAllPids() throws IOException, InvalidSyntaxException {
+        return Arrays.stream(configAdmin.listConfigurations(null)).collect(Collectors.toSet());
+    }
+}
