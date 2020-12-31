@@ -111,7 +111,7 @@ if arg_length == 1:
         if not test(collection): failed = True
 elif arg_length == 2:
     cName = sys.argv[1]
-    if cName not in itest_list or cName != "Northwind":
+    if cName not in itest_list and cName != "Northwind":
         print(f"{cName} (collection) does not exist or not included in available itests")
         exit(-1)
     print(f"Run test on {cName} with {iteration_count} iteration(s) on {thread_count} thread(s)")

@@ -1,14 +1,13 @@
 box:
-  id: eu.gcr.io/judo-ng/maven
-  tag: latest
-  tag: 3.5.4-jdk-8
-  registry: https:/eu.gcr.io
+  id: eu.gcr.io/judo-ng/judo-compiler
+  tag: 3.6.1-jdk11
 no-response-timeout: 15
 command-timeout: 60
 ignore-file: .gitignore
 
 build:
   steps:
+
     - blackbelttechnology/import-gpg-keys@1.0.4:
       secretkeys: $GPG_SECRET_KEYS
       ownertrust: $GPG_OWNERTRUST
@@ -37,10 +36,16 @@ build:
       maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -Djib.baseImageCache=${WERCKER_CACHE_DIR}/jib
       cache_repo: true
 
-#    - script:
-#      name: Run integration test
-#      code: |-
-#        ./judo-platform-itest/postman-integration-test.sh
+    - script:
+      name: install nodejs, npm and newman
+      code: |-
+         curl -sL https://deb.nodesource.com/setup_14.x | bash - && apt-get install -y nodejs
+         npm install -g newman
+
+    - script:
+      name: Run integration test
+      code: |-
+        ./judo-platform-itest/postman-integration-test.sh
 
     - script:
       name: Run Northwind integration test
@@ -64,6 +69,9 @@ build:
 # Based on http://vincent.demeester.fr/posts/2012-07-23-maven-release-gitflow/
 release:
   steps:
+    - install-packages:
+      packages: curl python3
+
     - blackbelttechnology/import-gpg-keys@1.0.4:
       secretkeys: $GPG_SECRET_KEYS
       ownertrust: $GPG_OWNERTRUST
@@ -120,10 +128,16 @@ release:
       maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true
       cache_repo: true
 
-#    - script:
-#      name: Run integration test
-#      code: |-
-#        ./judo-platform-itest/postman-integration-test.sh
+    - script:
+      name: install nodejs, npm and newman
+      code: |-
+         curl -sL https://deb.nodesource.com/setup_14.x | bash - && apt-get install -y nodejs
+         npm install -g newman
+
+    - script:
+      name: Run integration test
+      code: |-
+        ./judo-platform-itest/postman-integration-test.sh
 
     - script:
       name: Run Northwind integration test
