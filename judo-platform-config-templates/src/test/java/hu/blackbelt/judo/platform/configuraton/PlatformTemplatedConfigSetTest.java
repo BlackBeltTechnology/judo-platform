@@ -24,7 +24,7 @@ import static org.ops4j.pax.exam.CoreOptions.*;
 @RunWith(PaxExam.class)
 @ExamReactorStrategy(PerMethod.class)
 @Slf4j
-public class DefaultTemplatedConfigSetTest {
+public class PlatformTemplatedConfigSetTest {
 
     private static final String CONFIGSET_PID = "configset";
     private static final String KARAF_HOME = "/karaf";
