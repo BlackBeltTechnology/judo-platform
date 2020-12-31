@@ -1,15 +1,15 @@
 
 # Default user name for SMTP.
 # String
-mail.smtp.user = ${mailSmtpUser!((logSmtpServer!"false")?switch("true", "user", ""))}
+mail.smtp.user = ${mailSmtpUser!((logSmtpServer!"true")?switch("true", mailSmtpUser!"user", ""))}
 
 # Default password for SMTP.
 # String
-mail.smtp.password = ${mailSmtpPassword!((logSmtpServer!"false")?switch("true", "password", ""))}
+mail.smtp.password = ${mailSmtpPassword!((logSmtpServer!"true")?switch("true", mailSmtpPassword!"password", ""))}
 
 # The SMTP server to connect to.
 # String
-mail.smtp.host = ${mailSmtpHost!((logSmtpServer!"false")?switch("true", localhost", "localhost"))}
+mail.smtp.host = ${mailSmtpHost!((logSmtpServer!"true")?switch("true", "localhost", "localhost"))}
 
 # The SMTP server port to connect to, if the connect() method doesn't explicitly specify one. Defaults to 25.
 # int
@@ -295,7 +295,7 @@ mail.smtp.socks.host = ${mailSmtpSocksHost}
 # Specifies the port number for the SOCKS5 proxy server. This should only need to be used if the proxy server is not using the standard port number of 1080.
 # string
 <#if mailSmtpSocksPort?has_content>
-mail.smtp.socks.port = ${mailSmtpSocks.port}
+mail.smtp.socks.port = ${mailSmtpSocksPort}
 </#if>
 
 # Extension string to append to the MAIL command. The extension string can be used to specify standard SMTP service extensions as well as vendor-specific extensions. Typically the application should use the SMTPTransport method supportsExtension to verify that the server supports the desired service extension. See RFC 1869 and other RFCs that define specific extensions.
