@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "0e805298-07e5-47db-82ab-8f0a01c4709d",
+		"_postman_id": "39ee8c58-ae5c-4e25-a4a1-ec12b41856fb",
 		"name": "Northwind",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -11,7 +11,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "8d539c3c-4294-44b9-a4b3-d26b433fe199",
 						"exec": [
 							"var response = pm.response;",
 							"",
@@ -49,18 +48,98 @@
 			"response": []
 		},
 		{
+			"name": "CORS preflight request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Preflight response contains CORS headers\", function () {",
+							"    response.to.have.header(\"Access-Control-Allow-Origin\", \"http://www.example.com\");",
+							"    response.to.have.header(\"Access-Control-Allow-Credentials\", \"true\");",
+							"    response.to.have.header(\"Access-Control-Allow-Methods\", \"GET\");",
+							"    response.to.have.header(\"Access-Control-Allow-Headers\", \"Origin\");",
+							"    response.to.have.header(\"Access-Control-Max-Age\", \"-1\");",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "OPTIONS",
+				"header": [
+					{
+						"key": "Origin",
+						"value": "http://www.example.com",
+						"type": "text"
+					},
+					{
+						"key": "Access-Control-Request-Method",
+						"value": "GET",
+						"type": "text"
+					},
+					{
+						"key": "Access-Control-Request-Headers",
+						"value": "Origin",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/~meta",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"AuthInternalUser",
+						"~meta"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Get metadata",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
-						"id": "308487ff-5b3c-40bc-96fa-6855aa191072",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
 							"",
 							"pm.test(\"Status code is 200\", function () {",
 							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response contains CORS headers\", function () {",
+							"    response.to.have.header(\"Access-Control-Allow-Origin\", \"http://www.example.com\");",
+							"    response.to.have.header(\"Access-Control-Allow-Credentials\", \"true\");",
+							"    response.to.have.header(\"Access-Control-Expose-Headers\", \"X-Exchange-Id\");",
+							"    pm.expect(response.headers.get(\"X-Exchange-Id\")).to.not.empty;",
 							"});",
 							"",
 							"pm.environment.set(\"AuthTokenEndpoint\", jsonData[\"security\"][0].tokenEndpoint);",
@@ -74,7 +153,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "057f08d3-7a32-4a2b-a969-acafbc650789",
 						"exec": [
 							""
 						],
@@ -87,7 +165,13 @@
 					"type": "noauth"
 				},
 				"method": "GET",
-				"header": [],
+				"header": [
+					{
+						"key": "Origin",
+						"value": "http://www.example.com",
+						"type": "text"
+					}
+				],
 				"url": {
 					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/~meta",
 					"protocol": "http",
@@ -111,7 +195,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "91d29022-0c83-4c64-a5b0-c7b1a6587f5b",
 						"exec": [
 							"var response = pm.response;",
 							"",
@@ -141,7 +224,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "e40c28a6-bc36-40a2-92a4-b11682e3d7d6",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -210,7 +292,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "f60966da-3126-4524-9d5d-f8be4bb85844",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -236,7 +317,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "f20baa53-1849-4c9c-8e75-1d18bb70f298",
 						"exec": [
 							""
 						],
@@ -280,7 +360,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "3a5903ad-ef0c-4403-b4af-9cea7dba50e4",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -305,7 +384,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "6e22318b-9f06-45fc-9338-f6fb25c8e9a6",
 						"exec": [
 							""
 						],
@@ -359,7 +437,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "8ceb6266-fa35-496d-9bbd-2413689d1328",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -379,7 +456,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "a3a39b33-5307-4159-8a25-03f62d8c1367",
 						"exec": [
 							""
 						],
@@ -426,7 +502,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "a6150c38-2d2b-4452-9d0b-5bf29d574b89",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -459,7 +534,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "aa479cbf-9734-41de-974b-8c569d91962e",
 						"exec": [
 							"pm.environment.set(\"catName\", \"Camera\");"
 						],
@@ -513,7 +587,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "23deb547-32af-4e23-a437-a6bc15b16c4e",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -546,7 +619,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "2f89b840-27de-43db-b59f-6ceecbd93b9f",
 						"exec": [
 							"pm.environment.set(\"catName\", \"Memory card\");"
 						],
@@ -600,7 +672,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "f4b0a419-f42a-4296-ba76-53cf3c2f2e70",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -640,7 +711,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "d42c13a0-5156-4e57-9703-c31dafc25ce5",
 						"exec": [
 							""
 						],
@@ -687,7 +757,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "5293870f-030c-4824-908a-b73916f22d70",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -721,7 +790,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "451078d0-ced1-408c-9378-6530d3b6a270",
 						"exec": [
 							"pm.environment.set(\"cameraProdName\",\"Nikon D3300 Digital SLR Camera Body Only - Black\");",
 							"pm.environment.set(\"cameraProdPrice\",213.99);"
@@ -783,7 +851,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "e44f912d-5834-4481-966c-d53e7aaa69e0",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -817,7 +884,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "e9fae256-4197-4f3a-b8e4-3bd316663263",
 						"exec": [
 							"pm.environment.set(\"cameraProdName\",\"Nikon D5300 Digital SLR Camera Body Only - Black\");",
 							"pm.environment.set(\"cameraProdPrice\",621.95);"
@@ -879,7 +945,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "cf4416f3-3f2d-4892-8dce-8f3184dd5fbf",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -914,7 +979,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "c445ec2b-f868-42ac-918c-c921a5e0fa75",
 						"exec": [
 							"pm.environment.set(\"memCardProdName\",\"SanDisk PRO 64GB\");",
 							"pm.environment.set(\"memCardProdPrice\",20.22);",
@@ -977,7 +1041,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c9e61c7c-ba15-4827-af52-430e13728de6",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1011,7 +1074,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "0216d4c8-f6b3-40ba-a7fd-068eba1cc10b",
 						"exec": [
 							"pm.environment.set(\"memCardProdName\",\"SanDisk PRO 32GB\");",
 							"pm.environment.set(\"memCardProdPrice\",12.99);",
@@ -1074,7 +1136,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "906fedb8-8728-47ca-90fb-3da633d62370",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1108,7 +1169,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "e656e5f9-8841-4315-9173-8dc1e90b5169",
 						"exec": [
 							"pm.environment.set(\"memCardProdName\",\"SanDisk PRO 128GB\");",
 							"pm.environment.set(\"memCardProdPrice\",39.89);"
@@ -1170,7 +1230,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "4fad97e4-115b-406b-a1d9-1883f566b1a7",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1253,7 +1312,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "3b7bf4d6-16ee-4508-abce-2dc9c817a37b",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1340,7 +1398,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "f69c07d2-4186-483d-ae0e-dc037095ca7e",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1428,7 +1485,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "5e1ad3c2-80fc-40c3-8d88-cffe6d24e893",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1461,7 +1517,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "4cf1196b-aa27-4f4e-a5ad-5def669c175a",
 						"exec": [
 							"pm.environment.set(\"companyName\", \"DHL\");"
 						],
@@ -1522,7 +1577,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "98ce1919-54e1-4507-8a4b-01b9ff1cd6cc",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1555,7 +1609,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "9afa35c3-bdae-496d-830b-4daa5fd8b279",
 						"exec": [
 							"pm.environment.set(\"companyName\", \"FedEX\");"
 						],
@@ -1616,7 +1669,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "f6db9c26-de9c-4aa7-b682-31007fa4e544",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1699,7 +1751,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "008987fa-1427-48a8-8fa0-5ce63256f002",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1788,7 +1839,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "f5f74284-072f-49bd-9372-8e1ea18f3427",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -1894,7 +1944,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "91273c7f-ed1d-4856-a49e-9ba35b7b2566",
 						"exec": [
 							"var jsonData = pm.response.json();",
 							"",
@@ -1974,7 +2023,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "3edf06b5-d11b-43b1-9ea6-75af94b746c2",
 						"exec": [
 							"pm.environment.set(\"order1_tax\",0);",
 							"pm.environment.set(\"order1_description\",\"Photo & assoc.\");",
@@ -2068,7 +2116,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "c2df0593-8c16-46e4-aaa0-78bd28352bfc",
 						"exec": [
 							"var jsonData = pm.response.json();",
 							"",
@@ -2158,7 +2205,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "cf190077-4840-4c30-a25a-0091f0fde714",
 						"exec": [
 							"pm.environment.set(\"order1_tax\",0);",
 							"pm.environment.set(\"order1_description\",\"Photo & assoc.\");",
@@ -2252,7 +2298,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "6be8b681-5505-4a05-bd71-3d27481074c2",
 						"exec": [
 							"var response = pm.response;",
 							"var jsonData = response.json();",
@@ -2365,7 +2410,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "b2a6b37c-8262-4fa8-9352-be778d7755c6",
 						"exec": [
 							"var jsonData = pm.response.json();",
 							"",
@@ -2454,7 +2498,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "c4098a4a-2de8-466a-b80c-e25080edd03f",
 						"exec": [
 							""
 						],
@@ -2514,7 +2557,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "2fb4884a-835c-46a6-9a9d-f644b88d0561",
 						"exec": [
 							""
 						],
@@ -2524,7 +2566,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "515d6ae3-5561-46d5-b134-e69b895f04df",
 						"exec": [
 							"var jsonData = pm.response.json();",
 							"",
@@ -2598,7 +2639,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "251d1ffa-a8f7-45d3-863a-c912d74d838d",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -2639,7 +2679,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "b199dfda-605e-4563-b0a8-ba5cbeef2163",
 						"exec": [
 							"var orderDate = pm.environment.get(\"Order1 Object\").orderDate;",
 							"pm.environment.set(\"order1_date\", orderDate);",
@@ -2729,7 +2768,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "133dc206-a7c0-4ef5-8676-91e4e2936b23",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -2798,7 +2836,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "9ba4b8ab-ba81-4b09-9185-e27ebacc378f",
 						"exec": [
 							"var orderDate = pm.environment.get(\"Order1 Object\").orderDate;",
 							"pm.environment.set(\"order1_date\", orderDate);",
@@ -2889,7 +2926,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "2805c650-9056-4a35-8f6f-130315a35719",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -2914,7 +2950,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "7560902b-aae6-4340-bf44-5965b4a6129b",
 						"exec": [
 							"pm.environment.set(\"new_data2\",13.99);",
 							"var detail2_q = pm.environment.get(\"Order1 Detail2 Object\").quantity;",
@@ -2987,7 +3022,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "60bf189c-ba2c-4c47-97fd-8e955deef7e9",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3025,7 +3059,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "83fb2903-c33a-4153-95f6-2df864b13c27",
 						"exec": [
 							""
 						],
@@ -3085,7 +3118,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "839f032c-7859-4c17-95de-4ad03001c816",
 						"exec": [
 							"var orderDate = pm.environment.get(\"Order1 Object\").orderDate;",
 							"pm.environment.set(\"order1_date\", orderDate);",
@@ -3128,7 +3160,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "8e56895f-854f-4eef-9b8d-4566b5888601",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3228,7 +3259,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "f2f44fd1-696d-42d2-94e3-8ca71a669e1a",
 						"exec": [
 							"var orderDate = pm.environment.get(\"Order1 Object\").orderDate;",
 							"pm.environment.set(\"order1_date\", orderDate);",
@@ -3271,7 +3301,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "05c67866-8a84-4e74-ac79-1f28a4fad3dd",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3357,7 +3386,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "09758d2f-3e59-4b2b-b59d-6c48ec98838a",
 						"exec": [
 							"var orderDate = pm.environment.get(\"Order1 Object\").orderDate;",
 							"pm.environment.set(\"order1_date\", orderDate);",
@@ -3404,7 +3432,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "cf2572b5-a42a-4367-ab47-cadb069b121d",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3508,7 +3535,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "8b07a8aa-56fd-4bb9-8a90-939355a9a7b2",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3580,7 +3606,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "fbe14c75-7f3e-4fe2-b418-cb3f35034179",
 						"exec": [
 							""
 						],
@@ -3640,7 +3665,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "3fabeca3-ff66-4f6a-a7b5-e263d5a39cbb",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -3677,7 +3701,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "f5d20817-6fd9-4276-8849-3073313c5c0c",
 						"exec": [
 							"pm.environment.set(\"new_product\",pm.environment.get(\"SanDiskPro32 SignedID\"));",
 							"pm.environment.set(\"new_product_id\",pm.environment.get(\"SanDiskPro32 ID\"));"
@@ -3746,7 +3769,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "0ac0cfd3-9219-4ada-8b9f-8a1c60ea8caf",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3768,7 +3790,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "54cca2b9-7bdf-470a-9620-b005f79cb21e",
 						"exec": [
 							"var allInternationalOrders = pm.environment.get(\"ALL_ORDERS\");",
 							"var found = false;",
@@ -3841,7 +3862,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "3b070fb4-ebd9-4409-930d-bc21d0e2cddd",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -3902,7 +3922,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "84b0f7ba-2c3d-4fde-b87b-e89dc7b75242",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -3929,7 +3948,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "e607ac5f-8778-4d55-b159-0ab0b72912a7",
 						"exec": [
 							""
 						],
@@ -3983,7 +4001,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "a92261c7-8b4f-429f-9678-cba492b8653e",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -3995,7 +4012,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "4403fc18-17a6-4492-bf8a-4cf809b5aad7",
 						"exec": [
 							"pm.environment.set(\"new_shipper\",pm.environment.get(\"FedEX SignedID\"));",
 							"pm.environment.set(\"new_shipper_id\",pm.environment.get(\"FedEX ID\"));",
@@ -4066,7 +4082,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "5858400e-2950-45f1-83e9-6ce5b8a62bea",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -4100,7 +4115,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "cf9582d9-4e8d-4889-936b-2d34fde6f007",
 						"exec": [
 							""
 						],
@@ -4154,7 +4168,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "60ab927c-ef39-45b3-a4bb-baa0bc2d6d55",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -4222,7 +4235,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "7a1c632e-ef22-4629-a92e-aeae6b78f5e4",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -4281,7 +4293,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "5f679552-30d2-4c8d-9efa-17f078851132",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -4340,7 +4351,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "d07ddb09-751e-48c0-9cc5-c8a34efb094d",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -4371,7 +4381,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "5c2fa5ad-946b-41a3-902d-2ad791e1c0a9",
 						"exec": [
 							""
 						],
@@ -4425,7 +4434,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "a648191d-f825-40b5-af4e-ec1e4dec91bb",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -4478,7 +4486,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "d6bef182-b726-4d31-af91-f438b2976a30",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -4525,7 +4532,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "38751cc0-2a23-4166-b9aa-14bad92f07e9",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -4572,7 +4578,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "4339b6f1-e322-4e87-9e31-24d0a306762a",
 						"exec": [
 							"pm.test(\"Status code is 204\", function () {",
 							"    pm.response.to.have.status(204);",
@@ -4631,7 +4636,6 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "3ccc9400-d6e7-49f2-a4df-407d4e71f90a",
 						"exec": [
 							"pm.test(\"Status code is 200\", function () {",
 							"    pm.response.to.have.status(200);",
@@ -4663,7 +4667,6 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"id": "edfcd8e8-788d-43a7-b549-8c568db099f5",
 						"exec": [
 							""
 						],
@@ -4711,6 +4714,5 @@
 			},
 			"response": []
 		}
-	],
-	"protocolProfileBehavior": {}
+	]
 }
