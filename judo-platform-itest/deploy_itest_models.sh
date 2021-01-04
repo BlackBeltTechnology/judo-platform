@@ -8,12 +8,19 @@ function extractModelName () {
     echo $1 | rev | cut -d'/' -f1 | rev | cut -d'-' -f1
 }
 
-if [[ $1 == "clean" ]] || [[ $2 == "clean" ]]; then
-    (cd ..; mvn clean install)
-fi
+CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
+REGEXP="[^-]+-esm\.model$"
 
-CURR_DIR=$(cd $(dirname ${BASH_SOURCE[0]}) && pwd)
-REGEXP="/[^-]+-esm\.model$"
+if [[ $1 == "clean" ]] || [[ $2 == "clean" ]]; then
+    cd $CURR_DIR/..
+    mvn clean install
+    exit_code=$?
+    if [[ $exit_code -ne 0 ]]; then
+        echo "parent clean install failed"
+        exit $exit_code
+    fi
+    cd $CURR_DIR
+fi
 
 if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
     MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models"
