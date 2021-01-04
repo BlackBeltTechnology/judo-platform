@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
@@ -18,6 +17,7 @@
         <package-classes>${basedir}/target/classes/model</package-classes>
         <built-model-destination>${basedir}/target/test-classes/model</built-model-destination>
         <model-names-list>name=${model-name}</model-names-list>
+        <python-executable>python3</python-executable>
     </properties>
 
     <build>
@@ -25,18 +25,8 @@
             <plugin>
                 <groupId>org.apache.felix</groupId>
                 <artifactId>maven-bundle-plugin</artifactId>
-                <version>3.5.1</version>
+                <version>${maven-bundle-plugin-version}</version>
                 <extensions>true</extensions>
-            </plugin>
-            <plugin>
-                <groupId>com.github.eirslett</groupId>
-                <artifactId>frontend-maven-plugin</artifactId>
-                <version>1.9.1</version>
-                <configuration>
-                    <nodeVersion>v14.15.1</nodeVersion>
-                    <npmVersion>6.14.8</npmVersion>
-                    <installDirectory>target</installDirectory>
-                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -46,9 +36,18 @@
                     <skipTests>true</skipTests>
                     <includes>${model-name}.java</includes>
                     <parallel>methods</parallel>
-<!--                    <parallel>classes</parallel>-->
+                    <!--<parallel>classes</parallel>-->
                     <useUnlimitedThreads>false</useUnlimitedThreads>
                     <threadCount>4</threadCount>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>${exec-maven-plugin-version}</version>
+                <configuration>
+                    <executable>${python-executable}</executable>
+                    <workingDirectory>itests</workingDirectory>
                 </configuration>
             </plugin>
         </plugins>
@@ -97,46 +96,12 @@
         <dependency>
             <groupId>org.hamcrest</groupId>
             <artifactId>hamcrest</artifactId>
-            <version>2.1</version>
+            <version>${org-hamcrest-version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
 
     <profiles>
-        <profile>
-            <id>prepare-postman-itests</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>com.github.eirslett</groupId>
-                        <artifactId>frontend-maven-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <id>install node and npm</id>
-                                <goals>
-                                    <goal>install-node-and-npm</goal>
-                                </goals>
-                                <phase>generate-resources</phase>
-                            </execution>
-
-                            <execution>
-                                <id>run npm install</id>
-                                <goals>
-                                    <goal>npm</goal>
-                                </goals>
-                                <configuration>
-                                    <arguments>install</arguments>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-
         <profile>
             <id>execute-postman-itest</id>
             <activation>
@@ -145,38 +110,21 @@
             <build>
                 <plugins>
                     <plugin>
-                        <groupId>com.github.eirslett</groupId>
-                        <artifactId>frontend-maven-plugin</artifactId>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
                         <executions>
                             <execution>
-                                <id>install node and npm</id>
-                                <goals>
-                                    <goal>install-node-and-npm</goal>
-                                </goals>
-                                <phase>generate-resources</phase>
-                            </execution>
-
-                            <execution>
-                                <id>run npm install</id>
-                                <goals>
-                                    <goal>npm</goal>
-                                </goals>
-                                <configuration>
-                                    <arguments>install</arguments>
-                                </configuration>
-                            </execution>
-
-                            <execution>
-                                <id>run npm test</id>
-                                <goals>
-                                    <goal>npm</goal>
-                                </goals>
-                                <configuration>
-                                    <arguments>run northwind</arguments>
-                                    <!--<failOnError>false</failOnError> -->
-                                    <testFailureIgnore>false</testFailureIgnore>
-                                </configuration>
+                                <id>python_build</id>
                                 <phase>test</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <arguments>
+                                        <argument>itest.py</argument>
+                                        <argument>Northwind</argument>
+                                    </arguments>
+                                </configuration>
                             </execution>
                         </executions>
                     </plugin>
@@ -214,19 +162,20 @@
             <build>
                 <plugins>
                     <plugin>
-                        <groupId>com.github.eirslett</groupId>
-                        <artifactId>frontend-maven-plugin</artifactId>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
                         <executions>
                             <execution>
-                                <id>run npm test</id>
+                                <id>python_build</id>
+                                <phase>test</phase>
                                 <goals>
-                                    <goal>npm</goal>
+                                    <goal>exec</goal>
                                 </goals>
                                 <configuration>
-                                    <arguments>run all</arguments>
-                                    <testFailureIgnore>false</testFailureIgnore>
+                                    <arguments>
+                                        <argument>itest.py</argument>
+                                    </arguments>
                                 </configuration>
-                                <phase>test</phase>
                             </execution>
                         </executions>
                     </plugin>
@@ -264,19 +213,21 @@
             <build>
                 <plugins>
                     <plugin>
-                        <groupId>com.github.eirslett</groupId>
-                        <artifactId>frontend-maven-plugin</artifactId>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
                         <executions>
                             <execution>
-                                <id>run npm test</id>
+                                <id>python_build</id>
+                                <phase>test</phase>
                                 <goals>
-                                    <goal>npm</goal>
+                                    <goal>exec</goal>
                                 </goals>
                                 <configuration>
-                                    <arguments>run ${model-name}</arguments>
-                                    <testFailureIgnore>false</testFailureIgnore>
+                                    <arguments>
+                                        <argument>itest.py</argument>
+                                        <argument>${model-name}</argument>
+                                    </arguments>
                                 </configuration>
-                                <phase>test</phase>
                             </execution>
                         </executions>
                     </plugin>
@@ -294,7 +245,6 @@
                 <activeByDefault>false</activeByDefault>
             </activation>
             <build>
-                <!--<finalName>${project.name}-${model-name}</finalName>-->
                 <plugins>
                     <plugin>
                         <artifactId>maven-resources-plugin</artifactId>
@@ -334,10 +284,8 @@
                             </instructions>
                         </configuration>
                     </plugin>
-
                 </plugins>
             </build>
         </profile>
-
     </profiles>
 </project>

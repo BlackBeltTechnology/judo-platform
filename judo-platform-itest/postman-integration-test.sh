@@ -16,19 +16,26 @@ function extractModelName () {
     echo $1 | rev | cut -d'/' -f1 | rev | cut -d'-' -f1
 }
 
-if [[ $1 == "clean" ]] || [[ $2 == "clean" ]]; then
-    (cd ..; mvn clean install)
-fi
-
 CURR_DIR="$(cd "$(dirname "$0")" && pwd)"
 REGEXP="[^-]+-esm\.model$"
 
+if [[ $1 == "clean" ]] || [[ $2 == "clean" ]]; then
+    cd $CURR_DIR/..
+    mvn clean install
+    exit_code=$?
+    if [[ $exit_code -ne 0 ]]; then
+        echo "parent clean install failed"
+        exit $exit_code
+    fi
+    cd $CURR_DIR
+fi
+
 if [[ -z $1 ]] || [[ $1 == "clean" ]]; then
     MAVEN_PREPERATION_PARAMETERS="-P generate-all-itest-models"
-    MAVEN_EXECUTION_PARAMETERS="-P prepare-postman-itests -P run-all-postman-itests"
+    MAVEN_EXECUTION_PARAMETERS="-P run-all-postman-itests"
 else
     MAVEN_PREPERATION_PARAMETERS="-P generate-specific-itest-model -D model-name=$1"
-    MAVEN_EXECUTION_PARAMETERS="-P prepare-postman-itests -P run-specific-postman-itest -D model-name=$1"
+    MAVEN_EXECUTION_PARAMETERS="-P run-specific-postman-itest -D model-name=$1"
 fi
 
 echo "Building model(s)..."
@@ -162,6 +169,16 @@ fi
 
 # navigate to running directory then stop karaf
 (cd ${RUN_DIR} && ./judo-platform-karaf-offline/bin/stop)
+
+sleep 5
+KARAF_PIDS=`ps -aef | grep karaf | grep -v kill-karafs |  grep -v grep | awk -F" " {'print $2'}`
+
+# To be sure its killed
+if [ "$KARAF_PIDS" != "" ]; then
+  echo "Killing karaf processes: $KARAF_PIDS"
+  kill -9 $KARAF_PIDS
+fi
+
 
 if [[ $rc -ne 0 ]]; then
     exit $rc
