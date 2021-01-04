@@ -51,8 +51,8 @@ itest_list = [
     "CRUD_Object_Operations_collection",
     "CRUD_Object_Operations_newcrud",
     # "CRUD_Object_Operations_single", TODO JNG-1713
-    # "CRUD_Object_Relation_bidirectional_e2eStored", TODO JNG-1751, JNG-1789
-    # "CRUD_Object_Relation_bidirectional_m2mMapped", TODO JNG-1751, JNG-1789
+    # "CRUD_Object_Relation_bidirectional_e2eStored", TODO JNG-1751
+    # "CRUD_Object_Relation_bidirectional_m2mMapped", TODO JNG-1751
     "CRUD_Object_Relation_e2eComposition",
     "CRUD_Object_Relation_e2eDerived",
     "CRUD_Object_Relation_e2eDerivedAggregation",
