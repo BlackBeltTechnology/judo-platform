@@ -1,5 +1,6 @@
+import re
 from argparse import ArgumentParser
-from os import makedirs, environ
+from os import makedirs, environ, listdir
 from os.path import join, normpath, dirname, realpath
 from shlex import split
 from shutil import rmtree, copytree, copy
@@ -159,6 +160,10 @@ if arg_list.thread and int(arg_list.thread) < 1:
     print(f"invalid number of threads: {arg_list.thread}")
     exit(-1)
 
+if arg_list.northwind and arg_list.cache:
+    print("Norhtwind model cannot be loaded from cache")
+    exit(-1)
+
 print("\nPostman Integration Test\n")
 check_version_of("mvn")
 check_version_of("node")
@@ -171,8 +176,7 @@ environ["JUDO_PLATFORM_KEYCLOAK_MANAGEMENT_ENABLED"] = "false"
 environ["JUDO_PLATFORM_USER_MANAGER_ENABLED"] = "false"
 environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "https://sso.judo.technology/auth"
 environ["JUDO_PLATFORM_KEYCLOAK_DEFAULT_PASSWORD_POLICY"] = "SAME_EMAIL"
-environ["JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET"] = \
-    "c85830cff937442bf5993cb8f6279122cf619685802557db881c8a16825c92b33474697015ae9c50fd441c9d950d2f4c70b2ec01c17e218c93625a456997ce4c"
+environ["JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET"] = "c85830cff937442bf5993cb8f6279122cf619685802557db881c8a16825c92b33474697015ae9c50fd441c9d950d2f4c70b2ec01c17e218c93625a456997ce4c"
 environ["JUDO_PLATFORM_CXF_LOGGING_ENABLED"] = "true"
 environ["JUDO_PLATFORM_CXF_METRICS_ENABLED"] = "true"
 
@@ -193,8 +197,20 @@ def extract_karaf():
         print("Unable to crate .karaf directory")
         exit(-1)
 
-    karaf_tar_gz = normpath(join(file_directory, "..", "judo-platform-karaf-offline", "target",
-                                 "judo-platform-karaf-offline-2.0.1-SNAPSHOT.tar.gz"))
+    karaf_target = normpath(join(file_directory, "..", "judo-platform-karaf-offline", "target"))
+    karaf_tar_gz = None
+    target_file_regexp = re.compile("judo-platform-karaf-offline-.*?\\.tar\\.gz")
+    karaf_target_list = listdir(karaf_target)
+    i = 0
+    while i < len(listdir(karaf_target)) and not karaf_tar_gz:
+        if target_file_regexp.match(karaf_target_list[i]):
+            karaf_tar_gz = join(karaf_target, karaf_target_list[i])
+        i += 1
+
+    if karaf_tar_gz is None:
+        print("Karaf package cannot be found")
+        exit(-1)
+
     unpack = Popen(split(f"tar xvvzf {karaf_tar_gz} -C {karaf_directory} --strip-components=1"))
     if wait_for_process("Unpacking karaf", unpack, 20): exit(-1)
 
@@ -218,21 +234,18 @@ def build_all_model():
     for model_name in itest_list:
         model_names += f"name={model_name},"
     model_names.removesuffix(",")
-    maven_package = Popen(split(
-        f"mvn install -Pcopy-and-package -Dmodel-names-list={model_names} -f {join(file_directory, 'pom.xml')}"))
+    maven_package = Popen(split(f"mvn install -Pcopy-and-package -Dmodel-names-list={model_names} -f {join(file_directory, 'pom.xml')}"))
     if wait_for_process("Package all itest models", maven_package, 60): exit(-1)
 
 
 def build_spec_model():
     print("\nBuild specific model...")
 
-    maven_build = Popen(split(
-        f"mvn clean install -P generate-specific-itest-model -D model-name={arg_list.model} -f {join(file_directory, 'pom.xml')}"))
+    maven_build = Popen(split(f"mvn clean install -P generate-specific-itest-model -D model-name={arg_list.model} -f {join(file_directory, 'pom.xml')}"))
     if wait_for_process(f"Build {arg_list.model} itest model", maven_build, 60): exit(-1)
 
     # pack model
-    maven_package = Popen(split(
-        f"mvn install -Pcopy-and-package -Dmodel-names-list=name={arg_list.model} -f {join(file_directory, 'pom.xml')}"))
+    maven_package = Popen(split(f"mvn install -Pcopy-and-package -Dmodel-names-list=name={arg_list.model} -f {join(file_directory, 'pom.xml')}"))
     if wait_for_process("Package all itest models", maven_package, 60): exit(-1)
 
 
@@ -351,30 +364,14 @@ def run(collection_name: str) -> bool:
 def itest_runner(to_deploy: [str]) -> bool:
     print(f"\nRunning itest with {arg_list.iteration} iteration(s) and {arg_list.thread} thread(s)")
 
+    if to_deploy == ["northwind"]:
+        to_deploy = ["Northwind"]  # model name is northwind, but collection name is Northwind
+
     rmtree(itest_report_directory, ignore_errors=True)
     success = True
     for itest in to_deploy:
         if not run(itest): success = False
     return success
-
-
-def run_northwind_itest():
-    print("\nRunning northwind itest...")
-
-    environ["JUDO_STARTUP_FEATURE"] = "judo-platform-example-northwind-esm"
-    if not (arg_list.clean or arg_list.kclean): extract_karaf()
-
-    karaf_start_background(["northwind"])
-    rmtree(itest_report_directory, ignore_errors=True)
-    print(f"\nRunning itest with {arg_list.iteration} iteration(s) and {arg_list.thread} thread(s)")
-    n_result = run("Northwind")
-    karaf_stop_background()
-    if not n_result:
-        print(f"\nITEST FAILED")
-        print("Check itests/reports for further information")
-        exit(-1)
-    print(f"\nITEST SUCCEEDED")
-    exit(0)
 
 
 # 2. project build
@@ -383,9 +380,6 @@ if arg_list.clean: parent_clean_install()
 if arg_list.clean or arg_list.kclean:
     extract_karaf()
     rmtree(itest_report_directory, ignore_errors=True)
-
-# extra: northwind
-if arg_list.northwind: run_northwind_itest()
 
 # 3. model build
 if (arg_list.all or arg_list.model) and not arg_list.cache:
@@ -396,10 +390,21 @@ if (arg_list.all or arg_list.model) and not arg_list.cache:
     copy_package_to_deploy()
 
 # 4. deploy
-if arg_list.deploy and (arg_list.model or arg_list.all or arg_list.cache):
+if arg_list.deploy and (arg_list.model or arg_list.all or arg_list.northwind or arg_list.cache):
+    if arg_list.northwind:
+        environ["JUDO_STARTUP_FEATURE"] = "judo-platform-example-northwind-esm"
+        extract_karaf()
     karaf_start()
-elif arg_list.itest and (arg_list.model or arg_list.all):
-    models = [arg_list.model] if arg_list.model else itest_list
+elif arg_list.itest and (arg_list.model or arg_list.all or arg_list.northwind):
+    if arg_list.model:
+        models = [arg_list.model]
+    elif arg_list.all:
+        models = itest_list
+    else:
+        environ["JUDO_STARTUP_FEATURE"] = "judo-platform-example-northwind-esm"
+        extract_karaf()
+        models = ["northwind"]
+
     karaf_start_background(models)
 
     # 5. run itests

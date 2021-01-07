@@ -45,12 +45,12 @@ build:
     - script:
       name: Run integration test
       code: |-
-        ./judo-platform-itest/postman-integration-test.sh
+        python3 ./judo-platform-itest/postman-integration-test.py -kai
 
     - script:
       name: Run Northwind integration test
       code: |-
-        ./judo-platform-itest/run-northwind-itest.sh
+        python3 ./judo-platform-itest/postman-integration-test.py -ni
 
     - wercker/maven:
       goals: deploy
@@ -137,12 +137,12 @@ release:
     - script:
       name: Run integration test
       code: |-
-        ./judo-platform-itest/postman-integration-test.sh
+        python3 ./judo-platform-itest/postman-integration-test.py -kai
 
     - script:
       name: Run Northwind integration test
       code: |-
-        ./judo-platform-itest/run-northwind-itest.sh
+        python3 ./judo-platform-itest/postman-integration-test.py -ni
 
     - wercker/maven:
       goals: deploy
