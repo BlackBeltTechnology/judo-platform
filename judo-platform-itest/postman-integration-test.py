@@ -1,6 +1,5 @@
-import argparse
-import os
-from os import makedirs
+from argparse import ArgumentParser
+from os import makedirs, environ
 from os.path import join, normpath, dirname, realpath
 from shlex import split
 from shutil import rmtree, copytree, copy
@@ -14,6 +13,8 @@ itest_directory = join(file_directory, "itests")
 itest_collection_directory = join(itest_directory, "collections")
 itest_report_directory = join(itest_directory, "reports")
 
+tick_mark = u"\u2713"
+cross_mark = u"\u292C"
 animation_index = 0
 animation_symbols = [
     "|    |",
@@ -33,6 +34,22 @@ animation_symbols = [
     "|=   |",
     "|    |",
 ]
+
+
+def loading(loading_message: str, loading_speed_sec=0.1):
+    global animation_index
+    print(f"{animation_symbols[animation_index]} {loading_message}\r", end="", flush=True)
+    animation_index = (animation_index + 1) % len(animation_symbols)
+    sleep(loading_speed_sec)
+
+
+line = ""
+for _ in range(100): line += " "
+
+
+def clean_line():
+    print(line + "\r", end="", flush=True)
+
 
 itest_list = [
     "CRUD_Object",
@@ -73,41 +90,61 @@ itest_list = [
 def wait_for_process(title: str, process: Popen, timeout_sec: float) -> int:
     try:
         return process.wait(timeout=timeout_sec)
+    except KeyboardInterrupt:
+        print(f"\n{title}: process ({process.pid}) interrupted")
+        process.kill()
+        return -1
     except TimeoutExpired:
-        print(f"{title}: process ({process.pid}) timed out")
+        print(f"\n{title}: process ({process.pid}) timed out")
         process.kill()
         return -1
 
 
 def check_version_of(executable: str):
+    print(f"Checking version of {executable}...\r", end="", flush=True)
     vp = Popen(split(f"{executable} -v"), stdout=PIPE, stderr=PIPE)
     try:
         stdout, _ = vp.communicate(timeout=5)
         if vp.returncode:
-            print(f"{executable} is not installed\nBefore running itests {executable} must be installed")
+            print(f" {cross_mark} Checking version of {executable}...")
+            print(f"{executable} is not installed\nBefore running itests {executable} must be installed\n")
             exit(-1)
         else:
+            print(f" {tick_mark} Checking version of {executable}...")
             print(f"{executable} version:", stdout.decode("utf-8"))
+    except KeyboardInterrupt:
+        print(f"{executable}: process ({vp.pid}) interrupted")
+        vp.kill()
+        return -1
     except TimeoutExpired:
+        print(f" {cross_mark} Checking version of {executable}...")
         print(f"Process ({vp.pid}) to get version of {executable} timed out")
         vp.kill()
         exit(-1)
 
 
 # 1. setup
-arg = argparse.ArgumentParser(description="Postman Integration Test Runner")
-group = arg.add_mutually_exclusive_group()
-group.add_argument("-c", "--clean", action="store_true", help="Clean build parent project and clean .karaf directory")
-group.add_argument("-k", "--kclean", action="store_true", help="Clean .karaf directory")
-group2 = arg.add_mutually_exclusive_group()
-group2.add_argument("-d", "--deploy", action="store_true", help="Do not run itest, only deploy model with full log")
-group2.add_argument("-i", "--itest", action="store_true", help="Deploy and run itest")
-group3 = arg.add_mutually_exclusive_group()
-group3.add_argument("-m", "--model", action="store", help="Build only given model")
-group3.add_argument("-a", "--all", action="store_true", help="Build all models")
-group3.add_argument("-n", "--northwind", action="store_true", help="Test Northwind. Not supported yet!")
+arg = ArgumentParser(description="Postman Integration Test Runner")
+
+build_group = arg.add_mutually_exclusive_group()
+build_group.add_argument("--cache", action="store_true", help="Use previusly built model(s). " +
+                                                              "WARNING: if requested models are different it leads to invalid testing")
+build_group_2 = build_group.add_mutually_exclusive_group()
+build_group_2.add_argument("-c", "--clean", action="store_true", help="Clean build parent project and clean .karaf directory")
+build_group_2.add_argument("-k", "--kclean", action="store_true", help="Clean .karaf directory")
+
+test_group = arg.add_mutually_exclusive_group()
+test_group.add_argument("-d", "--deploy", action="store_true", help="Do not run itest, only deploy model with full log")
+test_group.add_argument("-i", "--itest", action="store_true", help="Deploy and run itest")
+
+model_group = arg.add_mutually_exclusive_group()
+model_group.add_argument("-m", "--model", action="store", help="Build only given model")
+model_group.add_argument("-a", "--all", action="store_true", help="Build all models")
+model_group.add_argument("-n", "--northwind", action="store_true", help="Test Northwind. Not supported yet!")
+
 arg.add_argument("--iteration", default=1, action="store", help=f"Set the number of iterations in tests. Default is 1")
 arg.add_argument("--thread", default=1, action="store", help=f"Set the number of threads in tests. Default is 1")
+
 arg_list = arg.parse_args()
 
 if arg_list.model and arg_list.model not in itest_list:
@@ -122,33 +159,33 @@ if arg_list.thread and int(arg_list.thread) < 1:
     print(f"invalid number of threads: {arg_list.thread}")
     exit(-1)
 
-print("Postman integration test\n")
+print("\nPostman Integration Test\n")
 check_version_of("mvn")
 check_version_of("node")
 check_version_of("npm")
 check_version_of("newman")
 
-os.environ["JUDO_STARTUP_FEATURE"] = "judo-platform-all"
-
-os.environ["JUDO_PLATFORM_MODEL_PIPELINE"] = "all-in-bundle"
-
-os.environ["JUDO_PLATFORM_KEYCLOAK_MANAGEMENT_ENABLED"] = "false"
-os.environ["JUDO_PLATFORM_USER_MANAGER_ENABLED"] = "false"
-os.environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "https://sso.judo.technology/auth"
-os.environ["JUDO_PLATFORM_KEYCLOAK_DEFAULT_PASSWORD_POLICY"] = "SAME_EMAIL"
-os.environ["JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET"] = \
+environ["JUDO_STARTUP_FEATURE"] = "judo-platform-all"
+environ["JUDO_PLATFORM_MODEL_PIPELINE"] = "all-in-bundle"
+environ["JUDO_PLATFORM_KEYCLOAK_MANAGEMENT_ENABLED"] = "false"
+environ["JUDO_PLATFORM_USER_MANAGER_ENABLED"] = "false"
+environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "https://sso.judo.technology/auth"
+environ["JUDO_PLATFORM_KEYCLOAK_DEFAULT_PASSWORD_POLICY"] = "SAME_EMAIL"
+environ["JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET"] = \
     "c85830cff937442bf5993cb8f6279122cf619685802557db881c8a16825c92b33474697015ae9c50fd441c9d950d2f4c70b2ec01c17e218c93625a456997ce4c"
-os.environ["JUDO_PLATFORM_CXF_LOGGING_ENABLED"] = "true"
-os.environ["JUDO_PLATFORM_CXF_METRICS_ENABLED"] = "true"
+environ["JUDO_PLATFORM_CXF_LOGGING_ENABLED"] = "true"
+environ["JUDO_PLATFORM_CXF_METRICS_ENABLED"] = "true"
 
 
 def parent_clean_install():
+    print("\nClean install parent project...")
     bp = Popen(split(f"mvn clean install -f {normpath(join(file_directory, '..', 'pom.xml'))}"))
-    if wait_for_process("Build parent project", bp, 180): exit(-1)
+    if wait_for_process("Build parent project", bp, 300): exit(-1)
 
 
 def extract_karaf():
-    # recreate .karaf dir
+    print("\nUnpack karaf and copy to itest project...")
+
     rmtree(karaf_directory, ignore_errors=True)
     try:
         makedirs(karaf_directory)
@@ -156,13 +193,11 @@ def extract_karaf():
         print("Unable to crate .karaf directory")
         exit(-1)
 
-    # extract ...tar.gz to .karaf
     karaf_tar_gz = normpath(join(file_directory, "..", "judo-platform-karaf-offline", "target",
                                  "judo-platform-karaf-offline-2.0.1-SNAPSHOT.tar.gz"))
     unpack = Popen(split(f"tar xvvzf {karaf_tar_gz} -C {karaf_directory} --strip-components=1"))
-    if wait_for_process("Unpacking karaf", unpack, 10): exit(-1)
+    if wait_for_process("Unpacking karaf", unpack, 20): exit(-1)
 
-    # copy assembly/etc to .karaf/etc
     assembly_etc = normpath(join(file_directory, "..", "judo-platform-karaf-offline", "target", "assembly", "etc"))
     karaf_etc = join(karaf_directory, 'etc')
     rmtree(karaf_etc, ignore_errors=True)
@@ -174,20 +209,23 @@ def extract_karaf():
 
 
 def build_all_model():
-    maven_build = Popen(split(f"mvn clean install -P generate-all-itest-models -f {join(file_directory, 'pom.xml')}"))
-    if wait_for_process("Build all itest models", maven_build, 300): exit(-1)
+    print("\nBuild all itest models...")
 
-    # pack models
+    maven_build = Popen(split(f"mvn clean install -P generate-all-itest-models -f {join(file_directory, 'pom.xml')}"))
+    if wait_for_process("Build all itest models", maven_build, 600): exit(-1)
+
     model_names = ""
     for model_name in itest_list:
         model_names += f"name={model_name},"
     model_names.removesuffix(",")
     maven_package = Popen(split(
         f"mvn install -Pcopy-and-package -Dmodel-names-list={model_names} -f {join(file_directory, 'pom.xml')}"))
-    if wait_for_process("Package all itest models", maven_package, 20): exit(-1)
+    if wait_for_process("Package all itest models", maven_package, 60): exit(-1)
 
 
 def build_spec_model():
+    print("\nBuild specific model...")
+
     maven_build = Popen(split(
         f"mvn clean install -P generate-specific-itest-model -D model-name={arg_list.model} -f {join(file_directory, 'pom.xml')}"))
     if wait_for_process(f"Build {arg_list.model} itest model", maven_build, 60): exit(-1)
@@ -195,10 +233,12 @@ def build_spec_model():
     # pack model
     maven_package = Popen(split(
         f"mvn install -Pcopy-and-package -Dmodel-names-list=name={arg_list.model} -f {join(file_directory, 'pom.xml')}"))
-    if wait_for_process("Package all itest models", maven_package, 20): exit(-1)
+    if wait_for_process("Package all itest models", maven_package, 60): exit(-1)
 
 
 def copy_package_to_deploy():
+    print("\nCopy packed model(s) into .karaf/deploy...\r", end="", flush=True)
+
     packed_models = join(file_directory, "target", "judo-platform-itest-2.0.1-SNAPSHOT.jar")
     deploy_directory = join(karaf_directory, "deploy")
     rmtree(deploy_directory, ignore_errors=True)
@@ -206,29 +246,45 @@ def copy_package_to_deploy():
         makedirs(deploy_directory)
         copy(packed_models, deploy_directory)
     except:
+        clean_line()
+        print(f" {cross_mark} Copy packed model(s) into .karaf/deploy")
         print("Unable to copy packed model to deploy directory")
         exit(-1)
 
+    clean_line()
+    print(f" {tick_mark} Copy packed model(s) into .karaf/deploy")
+
 
 def karaf_start():
+    print("\nStarting karaf...\r", end="", flush=True)
+
     karaf_run = Popen(split(f"{join(karaf_directory, 'bin', 'karaf')} run clean debug"))
-    try:
-        karaf_run.wait(3600)
-    except TimeoutExpired:
-        print("karaf timed out")
-        karaf_run.kill()
-    except KeyboardInterrupt:
-        print("karaf stopped")
-        karaf_run.kill()
+    if wait_for_process("Karaf", karaf_run, 3600): exit(-1)
 
 
 def karaf_stop_background():
-    karaf_stop = Popen(join(karaf_directory, 'bin', 'stop'))
-    if wait_for_process("Stopping karaf", karaf_stop, 10): exit(-1)
+    print("\nStopping karaf...\r", end="", flush=True)
+
+    karaf_stop = Popen(join(karaf_directory, 'bin', 'stop'), stdout=PIPE, stderr=PIPE)
+    if wait_for_process("Stopping karaf", karaf_stop, 10):
+        print(f"\n {cross_mark} Unable to stop karaf")
+        stdout, stderr = karaf_stop.communicate()
+        print(stdout.decode('utf-8'), stderr.decode('utf-8'))
+        exit(-1)
+    print(f" {tick_mark} Stopping karaf")
 
 
 def karaf_start_background(to_deploy: [str]):
-    Popen(split(f"{join(karaf_directory, 'bin', 'start')} clean debug"))
+    print("\nStarting karaf in background...\r", end="", flush=True)
+
+    karaf_start_p = Popen(split(f"{join(karaf_directory, 'bin', 'start')} clean debug"), stdout=PIPE, stderr=PIPE)
+    if wait_for_process("Karaf", karaf_start_p, 10):
+        print(f"\n {cross_mark} Unable to start karaf in background")
+        stdout, stderr = karaf_start_p.communicate()
+        print(stdout.decode('utf-8'), stderr.decode('utf-8'))
+        exit(-1)
+
+    print(f" {tick_mark} Starting karaf in background\n")
 
     done = 0
     try_count = 0
@@ -237,21 +293,23 @@ def karaf_start_background(to_deploy: [str]):
         done = 0
         for cname in to_deploy:
             try:
-                if urlopen(f"http://localhost:8181/api-spec/{cname}").status == 200:
-                    done += 1
+                if urlopen(f"http://localhost:8181/api-spec/{cname}").status == 200: done += 1
             except:
                 pass
         try_count += 1
-        print(f"deploying models... {max_try - try_count} \r", end="", flush=True)
-        sleep(1)
+        try_remaining = max_try - try_count
+        for i in range(10): loading(f"deploying models... {try_remaining} ")
+    clean_line()
 
     if len(to_deploy) == done:
-        print("\ndone!")
-        for i in range(30):
-            print(f"wait for proper karaf startup... {30 - i} \r", end="", flush=True)
-            sleep(1)
+        print(f" {tick_mark} deploying models")
+        for i in range(1, 201):
+            loading(f"wait for proper karaf startup... {(200 - i) // 10} ")
+        clean_line()
     else:
-        print("\nkaraf deploy failed. check .karaf/data/log/karaf.log for further information")
+        print(f" {cross_mark} deploying models")
+        print("Model(s) couldn't be deployed in the given time.\n"
+              "Check .karaf/data/log/karaf.log for further information")
         karaf_stop_background()
         exit(-1)
 
@@ -261,8 +319,8 @@ def run(collection_name: str) -> bool:
     files = []
     processes = []
     failed_threads = []
-    os.makedirs(join(itest_report_directory, collection_name))
-    print(f"collection run started: {collection_name}    \r", end="", flush=True)
+    makedirs(join(itest_report_directory, collection_name))
+    print(f"collection run started: {collection_name}\r", end="", flush=True)
     for i in range(int(arg_list.thread)):
         file = open(join(itest_report_directory, collection_name, f"{collection_name}_t{i}.txt"), "wb")
         files.append(file)
@@ -276,14 +334,14 @@ def run(collection_name: str) -> bool:
                 if p.returncode:
                     failed_threads.append(t)
                 processes.remove(tp)
-        print(f"{animation_symbols[animation_index]} collection run started: {collection_name}\r", end="", flush=True)
-        animation_index = (animation_index + 1) % len(animation_symbols)
-        sleep(0.1)
+        loading(f"collection run started: {collection_name}...")
     for files in files:
         files.close()
     completed = not len(failed_threads)
-    mark = u"\u2713" if completed else u"\u292C"
-    print(f" {mark} collection run {'completed' if completed else 'failed'}: {collection_name}        ", flush=True)
+    clean_line()
+    print(
+        f" {tick_mark if completed else cross_mark} collection run {'completed' if completed else 'failed'}: {collection_name}",
+        flush=True)
     if not completed and int(arg_list.thread) > 1:
         failed_threads.sort()
         print(f"\t failed threads: {failed_threads}", flush=True)
@@ -291,6 +349,8 @@ def run(collection_name: str) -> bool:
 
 
 def itest_runner(to_deploy: [str]) -> bool:
+    print(f"\nRunning itest with {arg_list.iteration} iteration(s) and {arg_list.thread} thread(s)")
+
     rmtree(itest_report_directory, ignore_errors=True)
     success = True
     for itest in to_deploy:
@@ -299,49 +359,56 @@ def itest_runner(to_deploy: [str]) -> bool:
 
 
 def run_northwind_itest():
-    os.environ["JUDO_STARTUP_FEATURE"] = "judo-platform-example-northwind-esm"
-    if not (arg_list.clean or arg_list.kclean):
-        extract_karaf()
+    print("\nRunning northwind itest...")
+
+    environ["JUDO_STARTUP_FEATURE"] = "judo-platform-example-northwind-esm"
+    if not (arg_list.clean or arg_list.kclean): extract_karaf()
+
     karaf_start_background(["northwind"])
     rmtree(itest_report_directory, ignore_errors=True)
+    print(f"\nRunning itest with {arg_list.iteration} iteration(s) and {arg_list.thread} thread(s)")
     n_result = run("Northwind")
     karaf_stop_background()
     if not n_result:
-        print("ITEST FAILED")
+        print(f"\nITEST FAILED")
+        print("Check itests/reports for further information")
         exit(-1)
-    print("ITEST SUCCEEDED")
+    print(f"\nITEST SUCCEEDED")
     exit(0)
 
 
-# 2. build
+# 2. project build
 if arg_list.clean: parent_clean_install()
 
-if arg_list.clean or arg_list.kclean: extract_karaf()
+if arg_list.clean or arg_list.kclean:
+    extract_karaf()
+    rmtree(itest_report_directory, ignore_errors=True)
 
 # extra: northwind
 if arg_list.northwind: run_northwind_itest()
 
-# 2. build cont.
-if arg_list.all or arg_list.model:
+# 3. model build
+if (arg_list.all or arg_list.model) and not arg_list.cache:
     if arg_list.all:
         build_all_model()
     elif arg_list.model:
         build_spec_model()
     copy_package_to_deploy()
 
-# 3. deploy
-if arg_list.deploy:
+# 4. deploy
+if arg_list.deploy and (arg_list.model or arg_list.all or arg_list.cache):
     karaf_start()
-elif arg_list.itest:
+elif arg_list.itest and (arg_list.model or arg_list.all):
     models = [arg_list.model] if arg_list.model else itest_list
     karaf_start_background(models)
 
-    # 4. run itests
+    # 5. run itests
     result = itest_runner(models)
 
     karaf_stop_background()
 
     if not result:
-        print("ITEST FAILED")
+        print(f"\nITEST FAILED")
+        print("Check itests/reports for further information")
         exit(-1)
-    print("ITEST SUCCEEDED")
+    print(f"\nITEST SUCCEEDED")
