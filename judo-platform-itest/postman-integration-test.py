@@ -179,11 +179,16 @@ environ["JUDO_PLATFORM_KEYCLOAK_DEFAULT_PASSWORD_POLICY"] = "SAME_EMAIL"
 environ["JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET"] = "c85830cff937442bf5993cb8f6279122cf619685802557db881c8a16825c92b33474697015ae9c50fd441c9d950d2f4c70b2ec01c17e218c93625a456997ce4c"
 environ["JUDO_PLATFORM_CXF_LOGGING_ENABLED"] = "true"
 environ["JUDO_PLATFORM_CXF_METRICS_ENABLED"] = "true"
-
+try:
+    _ = environ["CI"]
+    ci = True
+    maven_xml = "-s " + join(environ["WERCKER_ROOT"], ".maven.xml")
+except:
+    ci = False
 
 def parent_clean_install():
     print("\nClean install parent project...")
-    bp = Popen(split(f"mvn clean install -f {normpath(join(file_directory, '..', 'pom.xml'))}"))
+    bp = Popen(split(f"mvn clean install -f {normpath(join(file_directory, '..', 'pom.xml'))} {maven_xml if ci else ''}"))
     if wait_for_process("Build parent project", bp, 300): exit(-1)
 
 
@@ -227,25 +232,25 @@ def extract_karaf():
 def build_all_model():
     print("\nBuild all itest models...")
 
-    maven_build = Popen(split(f"mvn clean install -P generate-all-itest-models -f {join(file_directory, 'pom.xml')}"))
+    maven_build = Popen(split(f"mvn clean install -P generate-all-itest-models -f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"))
     if wait_for_process("Build all itest models", maven_build, 600): exit(-1)
 
     model_names = ""
     for model_name in itest_list:
         model_names += f"name={model_name},"
     model_names.removesuffix(",")
-    maven_package = Popen(split(f"mvn install -Pcopy-and-package -Dmodel-names-list={model_names} -f {join(file_directory, 'pom.xml')}"))
+    maven_package = Popen(split(f"mvn install -Pcopy-and-package -Dmodel-names-list={model_names} -f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"))
     if wait_for_process("Package all itest models", maven_package, 60): exit(-1)
 
 
 def build_spec_model():
     print("\nBuild specific model...")
 
-    maven_build = Popen(split(f"mvn clean install -P generate-specific-itest-model -D model-name={arg_list.model} -f {join(file_directory, 'pom.xml')}"))
+    maven_build = Popen(split(f"mvn clean install -P generate-specific-itest-model -D model-name={arg_list.model} -f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"))
     if wait_for_process(f"Build {arg_list.model} itest model", maven_build, 60): exit(-1)
 
     # pack model
-    maven_package = Popen(split(f"mvn install -Pcopy-and-package -Dmodel-names-list=name={arg_list.model} -f {join(file_directory, 'pom.xml')}"))
+    maven_package = Popen(split(f"mvn install -Pcopy-and-package -Dmodel-names-list=name={arg_list.model} -f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"))
     if wait_for_process("Package all itest models", maven_package, 60): exit(-1)
 
 
