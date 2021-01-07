@@ -161,7 +161,7 @@ if arg_list.thread and int(arg_list.thread) < 1:
     exit(-1)
 
 if arg_list.northwind and arg_list.cache:
-    print("Norhtwind model cannot be loaded from cache")
+    print("Northwind model cannot be loaded from cache")
     exit(-1)
 
 print("\nPostman Integration Test\n")
@@ -169,6 +169,7 @@ check_version_of("mvn")
 check_version_of("node")
 check_version_of("npm")
 check_version_of("newman")
+sleep(2)
 
 environ["JUDO_STARTUP_FEATURE"] = "judo-platform-all"
 environ["JUDO_PLATFORM_MODEL_PIPELINE"] = "all-in-bundle"
