@@ -43,14 +43,14 @@ build:
          npm install -g newman
 
     - script:
-      name: Run integration test
-      code: |-
-        python3 ./judo-platform-itest/postman-integration-test.py -kai
-
-    - script:
       name: Run Northwind integration test
       code: |-
         python3 ./judo-platform-itest/postman-integration-test.py -kni
+
+    - script:
+      name: Run integration test
+      code: |-
+        python3 ./judo-platform-itest/postman-integration-test.py -kai
 
     - wercker/maven:
       goals: deploy
@@ -135,14 +135,14 @@ release:
          npm install -g newman
 
     - script:
+      name: Run Northwind integration test
+      code: |-
+        python3 ./judo-platform-itest/postman-integration-test.py -kni
+
+    - script:
       name: Run integration test
       code: |-
         python3 ./judo-platform-itest/postman-integration-test.py -kai
-
-    - script:
-      name: Run Northwind integration test
-      code: |-
-        python3 ./judo-platform-itest/postman-integration-test.py -ni
 
     - wercker/maven:
       goals: deploy
