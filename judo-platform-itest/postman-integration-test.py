@@ -90,7 +90,8 @@ itest_list = [
 
 def wait_for_process(title: str, process: Popen, timeout_sec: float) -> int:
     try:
-        return process.wait(timeout=timeout_sec)
+        process.communicate(timeout=timeout_sec)
+        return process.returncode
     except KeyboardInterrupt:
         print(f"\n{title}: process ({process.pid}) interrupted")
         process.kill()
@@ -184,13 +185,15 @@ try:
     _ = environ["CI"]
     ci = True
     maven_xml = "-s " + join(environ["WERCKER_ROOT"], ".maven.xml")
+    print("Maven environment variables found. .maven.xml is now used with mvn")
 except:
     ci = False
+
 
 def parent_clean_install():
     print("\nClean install parent project...")
     bp = Popen(split(f"mvn clean install -f {normpath(join(file_directory, '..', 'pom.xml'))} {maven_xml if ci else ''}"))
-    if wait_for_process("Build parent project", bp, 300): exit(-1)
+    if wait_for_process("Build parent project", bp, 600): exit(-1)
 
 
 def extract_karaf():
@@ -218,7 +221,7 @@ def extract_karaf():
         exit(-1)
 
     unpack = Popen(split(f"tar xvvzf {karaf_tar_gz} -C {karaf_directory} --strip-components=1"))
-    if wait_for_process("Unpacking karaf", unpack, 20): exit(-1)
+    if wait_for_process("Unpacking karaf", unpack, 60): exit(-1)
 
     assembly_etc = normpath(join(file_directory, "..", "judo-platform-karaf-offline", "target", "assembly", "etc"))
     karaf_etc = join(karaf_directory, 'etc')
@@ -247,11 +250,12 @@ def build_all_model():
 def build_spec_model():
     print("\nBuild specific model...")
 
-    maven_build = Popen(split(f"mvn clean install -P generate-specific-itest-model -D model-name={arg_list.model} -f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"))
-    if wait_for_process(f"Build {arg_list.model} itest model", maven_build, 60): exit(-1)
+    maven_build = Popen(split(f"mvn clean install -P generate-specific-itest-model -D model-name={arg_list.model} "
+                              f"-f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"))
+    if wait_for_process(f"Build {arg_list.model} itest model", maven_build, 120): exit(-1)
 
-    # pack model
-    maven_package = Popen(split(f"mvn install -Pcopy-and-package -Dmodel-names-list=name={arg_list.model} -f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"))
+    maven_package = Popen(split(f"mvn install -Pcopy-and-package -Dmodel-names-list=name={arg_list.model} "
+                                f"-f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"))
     if wait_for_process("Package all itest models", maven_package, 60): exit(-1)
 
 
@@ -322,8 +326,9 @@ def karaf_start_background(to_deploy: [str]):
 
     if len(to_deploy) == done:
         print(f" {tick_mark} deploying models")
-        for i in range(1, 201):
-            loading(f"wait for proper karaf startup... {(200 - i) // 10} ")
+        wait_sec = 30
+        for i in range(1, wait_sec*10+1):
+            loading(f"wait for stable karaf... {(wait_sec*10 - i) // 10} ")
         clean_line()
     else:
         print(f" {cross_mark} deploying models")
@@ -343,9 +348,8 @@ def run(collection_name: str) -> bool:
     for i in range(int(arg_list.thread)):
         file = open(join(itest_report_directory, collection_name, f"{collection_name}_t{i}.txt"), "wb")
         files.append(file)
-        processes.append((i, Popen(split(
-            f"newman run {join(itest_collection_directory, collection_name + '.postman_collection.json')} -n {arg_list.iteration} --timeout 180000"),
-            stdout=file, stderr=file)))
+        processes.append((i, Popen(split(f"newman run {join(itest_collection_directory, collection_name + '.postman_collection.json')} "
+                                         f"-n {arg_list.iteration} --timeout 180000"), stdout=file, stderr=file)))
     while processes:
         for tp in processes:
             t, p = tp
@@ -381,11 +385,14 @@ def itest_runner(to_deploy: [str]) -> bool:
 
 
 # 2. project build
-if arg_list.clean: parent_clean_install()
-
-if arg_list.clean or arg_list.kclean:
-    extract_karaf()
+if arg_list.clean:
     rmtree(itest_report_directory, ignore_errors=True)
+    rmtree(karaf_directory, ignore_errors=True)
+    parent_clean_install()
+
+if arg_list.kclean:
+    rmtree(itest_report_directory, ignore_errors=True)
+    extract_karaf()
 
 # 3. model build
 if (arg_list.all or arg_list.model) and not arg_list.cache:
@@ -399,7 +406,7 @@ if (arg_list.all or arg_list.model) and not arg_list.cache:
 if arg_list.deploy and (arg_list.model or arg_list.all or arg_list.northwind or arg_list.cache):
     if arg_list.northwind:
         environ["JUDO_STARTUP_FEATURE"] = "judo-platform-example-northwind-esm"
-        extract_karaf()
+        if not arg_list.kclean: extract_karaf()
     karaf_start()
 elif arg_list.itest and (arg_list.model or arg_list.all or arg_list.northwind):
     if arg_list.model:
@@ -408,7 +415,7 @@ elif arg_list.itest and (arg_list.model or arg_list.all or arg_list.northwind):
         models = itest_list
     else:
         environ["JUDO_STARTUP_FEATURE"] = "judo-platform-example-northwind-esm"
-        extract_karaf()
+        if not arg_list.kclean: extract_karaf()
         models = ["northwind"]
 
     karaf_start_background(models)
