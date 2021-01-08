@@ -117,7 +117,7 @@ def check_version_of(executable: str):
     except KeyboardInterrupt:
         print(f"{executable}: process ({vp.pid}) interrupted", flush=True)
         vp.kill()
-        return -1
+        exit(-1)
     except TimeoutExpired:
         print(f" {cross_mark} Checking version of {executable}...", flush=True)
         print(f"Process ({vp.pid}) to get version of {executable} timed out", flush=True)
@@ -192,7 +192,7 @@ except:
 
 def parent_clean_install():
     print("\nClean install parent project...", flush=True)
-    bp = Popen(split(f"mvn clean install -f {normpath(join(file_directory, '..', 'pom.xml'))} {maven_xml if ci else ''}"))
+    bp = Popen(split(f"mvn clean install -Dmaven.test.skip -f {normpath(join(file_directory, '..', 'pom.xml'))} {maven_xml if ci else ''}"))
     if wait_for_process("Build parent project", bp, 600): exit(-1)
 
 
@@ -220,7 +220,7 @@ def extract_karaf():
         print("Karaf package cannot be found", flush=True)
         exit(-1)
 
-    unpack = Popen(split(f"tar xvvzf {karaf_tar_gz} -C {karaf_directory} --strip-components=1"))
+    unpack = Popen(split(f"tar xvvzf {karaf_tar_gz} -C {karaf_directory} --strip-components=1"), stdin=None)
     if wait_for_process("Unpacking karaf", unpack, 60): exit(-1)
 
     assembly_etc = normpath(join(file_directory, "..", "judo-platform-karaf-offline", "target", "assembly", "etc"))
@@ -262,7 +262,20 @@ def build_spec_model():
 def copy_package_to_deploy():
     print("\nCopy packed model(s) into .karaf/deploy...\r", end="", flush=True)
 
-    packed_models = join(file_directory, "target", "judo-platform-itest-2.0.1-SNAPSHOT.jar")
+    build_target = normpath(join(file_directory, "target"))
+    packed_models = None
+    packed_models_regexp = re.compile("judo-platform-itest-.*?\\.jar")
+    build_target_list = listdir(build_target)
+    i = 0
+    while i < len(listdir(build_target)) and not packed_models:
+        if packed_models_regexp.match(build_target_list[i]):
+            packed_models = join(build_target, build_target_list[i])
+        i += 1
+
+    if packed_models is None:
+        print("Packed models cannot be found", flush=True)
+        exit(-1)
+
     deploy_directory = join(karaf_directory, "deploy")
     rmtree(deploy_directory, ignore_errors=True)
     try:
