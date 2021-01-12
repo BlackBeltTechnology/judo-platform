@@ -170,7 +170,6 @@ check_version_of("mvn")
 check_version_of("node")
 check_version_of("npm")
 check_version_of("newman")
-sleep(2)
 
 environ["JUDO_STARTUP_FEATURE"] = "judo-platform-all"
 environ["JUDO_PLATFORM_MODEL_PIPELINE"] = "all-in-bundle"
@@ -264,7 +263,7 @@ def copy_package_to_deploy():
 
     build_target = normpath(join(file_directory, "target"))
     packed_models = None
-    packed_models_regexp = re.compile("judo-platform-itest-.*?\\.jar")
+    packed_models_regexp = re.compile("judo-platform-itest-.*?\\.jar$")
     build_target_list = listdir(build_target)
     i = 0
     while i < len(listdir(build_target)) and not packed_models:
