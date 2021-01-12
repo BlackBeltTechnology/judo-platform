@@ -220,6 +220,7 @@ def extract_karaf():
         print("Karaf package cannot be found", flush=True)
         exit(-1)
 
+    print("karaf tar.gz path: " + karaf_tar_gz, flush=True)
     karaf_unpack = f"tar xvvzf {karaf_tar_gz} -C {karaf_directory} --strip-components=1"
     if wait_for_process(karaf_unpack, 60): exit(-1)
 
