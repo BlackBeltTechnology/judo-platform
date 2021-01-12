@@ -1,4 +1,5 @@
 import re
+import subprocess
 from argparse import ArgumentParser
 from os import makedirs, environ, listdir
 from os.path import join, normpath, dirname, realpath
@@ -88,17 +89,16 @@ itest_list = [
 ]
 
 
-def wait_for_process(title: str, process: Popen, timeout_sec: float) -> int:
+def wait_for_process(command_str: str, timeout_sec: float, suppress_output: bool = False) -> int:
+    wire = PIPE if suppress_output else None
     try:
-        process.communicate(timeout=timeout_sec)
+        process = subprocess.run(split(command_str), timeout=timeout_sec, stdout=wire, stderr=wire)
         return process.returncode
     except KeyboardInterrupt:
-        print(f"\n{title}: process ({process.pid}) interrupted", flush=True)
-        process.kill()
+        print(f"\n{command_str}:\n  process interrupted", flush=True)
         return -1
     except TimeoutExpired:
-        print(f"\n{title}: process ({process.pid}) timed out", flush=True)
-        process.kill()
+        print(f"\n{command_str}:\n  process timed out", flush=True)
         return -1
 
 
@@ -192,8 +192,8 @@ except:
 
 def parent_clean_install():
     print("\nClean install parent project...", flush=True)
-    bp = Popen(split(f"mvn clean install -Dmaven.test.skip -f {normpath(join(file_directory, '..', 'pom.xml'))} {maven_xml if ci else ''}"))
-    if wait_for_process("Build parent project", bp, 600): exit(-1)
+    parent_build = f"mvn clean install -Dmaven.test.skip -f {normpath(join(file_directory, '..', 'pom.xml'))} {maven_xml if ci else ''}"
+    if wait_for_process(parent_build, 600): exit(-1)
 
 
 def extract_karaf():
@@ -220,8 +220,8 @@ def extract_karaf():
         print("Karaf package cannot be found", flush=True)
         exit(-1)
 
-    unpack = Popen(split(f"tar xvvzf {karaf_tar_gz} -C {karaf_directory} --strip-components=1"), stdin=None)
-    if wait_for_process("Unpacking karaf", unpack, 60): exit(-1)
+    karaf_unpack = f"tar xvvzf {karaf_tar_gz} -C {karaf_directory} --strip-components=1"
+    if wait_for_process(karaf_unpack, 60): exit(-1)
 
     assembly_etc = normpath(join(file_directory, "..", "judo-platform-karaf-offline", "target", "assembly", "etc"))
     karaf_etc = join(karaf_directory, 'etc')
@@ -236,27 +236,26 @@ def extract_karaf():
 def build_all_model():
     print("\nBuild all itest models...", flush=True)
 
-    maven_build = Popen(split(f"mvn clean install -P generate-all-itest-models -f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"))
-    if wait_for_process("Build all itest models", maven_build, 600): exit(-1)
+    build_all = f"mvn clean install -P generate-all-itest-models -f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"
+    if wait_for_process(build_all, 600): exit(-1)
 
     model_names = ""
     for model_name in itest_list:
         model_names += f"name={model_name},"
     model_names = model_names[:-1]
-    maven_package = Popen(split(f"mvn install -Pcopy-and-package -Dmodel-names-list={model_names} -f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"))
-    if wait_for_process("Package all itest models", maven_package, 60): exit(-1)
+
+    package_all = f"mvn install -Pcopy-and-package -Dmodel-names-list={model_names} -f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"
+    if wait_for_process(package_all, 60): exit(-1)
 
 
 def build_spec_model():
     print("\nBuild specific model...", flush=True)
 
-    maven_build = Popen(split(f"mvn clean install -P generate-specific-itest-model -D model-name={arg_list.model} "
-                              f"-f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"))
-    if wait_for_process(f"Build {arg_list.model} itest model", maven_build, 120): exit(-1)
+    build_spec = f"mvn clean install -P generate-specific-itest-model -D model-name={arg_list.model} -f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"
+    if wait_for_process(build_spec, 120): exit(-1)
 
-    maven_package = Popen(split(f"mvn install -Pcopy-and-package -Dmodel-names-list=name={arg_list.model} "
-                                f"-f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"))
-    if wait_for_process("Package all itest models", maven_package, 60): exit(-1)
+    package_spec = f"mvn install -Pcopy-and-package -Dmodel-names-list=name={arg_list.model} -f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"
+    if wait_for_process(package_spec, 60): exit(-1)
 
 
 def copy_package_to_deploy():
@@ -294,18 +293,16 @@ def copy_package_to_deploy():
 def karaf_start():
     print("\nStarting karaf...\r", end="", flush=True)
 
-    karaf_run = Popen(split(f"{join(karaf_directory, 'bin', 'karaf')} run clean debug"))
-    if wait_for_process("Karaf", karaf_run, 3600): exit(-1)
+    start_karaf = f"{join(karaf_directory, 'bin', 'karaf')} run clean debug"
+    if wait_for_process(start_karaf, 3600): exit(-1)
 
 
 def karaf_stop_background():
     print("\nStopping karaf...\r", end="", flush=True)
 
-    karaf_stop = Popen(join(karaf_directory, 'bin', 'stop'), stdout=PIPE, stderr=PIPE)
-    if wait_for_process("Stopping karaf", karaf_stop, 10):
+    stop_karaf = join(karaf_directory, 'bin', 'stop')
+    if wait_for_process(stop_karaf, 10, suppress_output=True):
         print(f"\n {cross_mark} Unable to stop karaf", flush=True)
-        stdout, stderr = karaf_stop.communicate()
-        print(stdout.decode('utf-8'), stderr.decode('utf-8'), flush=True)
         exit(-1)
     print(f" {tick_mark} Stopping karaf", flush=True)
 
@@ -313,11 +310,9 @@ def karaf_stop_background():
 def karaf_start_background(to_deploy: [str]):
     print("\nStarting karaf in background...\r", end="", flush=True)
 
-    karaf_start_p = Popen(split(f"{join(karaf_directory, 'bin', 'start')} clean debug"), stdout=PIPE, stderr=PIPE)
-    if wait_for_process("Karaf", karaf_start_p, 10):
+    start_karaf_b = f"{join(karaf_directory, 'bin', 'start')} clean debug"
+    if wait_for_process(start_karaf_b, 10, suppress_output=True):
         print(f"\n {cross_mark} Unable to start karaf in background", flush=True)
-        stdout, stderr = karaf_start_p.communicate()
-        print(stdout.decode('utf-8'), stderr.decode('utf-8'), flush=True)
         exit(-1)
 
     print(f" {tick_mark} Starting karaf in background\n", flush=True)
@@ -340,8 +335,8 @@ def karaf_start_background(to_deploy: [str]):
     if len(to_deploy) == done:
         print(f" {tick_mark} deploying models", flush=True)
         wait_sec = 30
-        for i in range(1, wait_sec*10+1):
-            loading(f"wait for stable karaf... {(wait_sec*10 - i) // 10} ")
+        for i in range(1, wait_sec * 10 + 1):
+            loading(f"wait for stable karaf... {(wait_sec * 10 - i) // 10} ")
         clean_line()
     else:
         print(f" {cross_mark} deploying models", flush=True)
