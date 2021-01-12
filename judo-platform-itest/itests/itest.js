@@ -95,6 +95,7 @@ var itestList = [
     "CRUD_Object_Relation_m2mMappedComposition",
     "CRUD_Object_Relation_m2mMappedDerivedAssociation",
     "CRUD_Object_TargetDefined",
+    // CRUD_Special_FilterExpression", TODO JNG-...
     "CRUD_Special_MeasureFilter",
     "CRUD_Special_PartialUpdate",
     "CRUD_Special_QuerySortAndFilter",
