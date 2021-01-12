@@ -208,7 +208,7 @@ def extract_karaf():
 
     karaf_target = normpath(join(file_directory, "..", "judo-platform-karaf-offline", "target"))
     karaf_tar_gz = None
-    target_file_regexp = re.compile("judo-platform-karaf-offline-.*?\\.tar\\.gz")
+    target_file_regexp = re.compile("judo-platform-karaf-offline-.*?\\.tar\\.gz$")
     karaf_target_list = listdir(karaf_target)
     i = 0
     while i < len(listdir(karaf_target)) and not karaf_tar_gz:
