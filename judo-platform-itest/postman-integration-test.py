@@ -183,7 +183,7 @@ try:
     _ = environ["CI"]
     ci = True
     maven_xml = "-s " + join(environ["WERCKER_ROOT"], ".maven.xml")
-    print("Maven environment variables found. .maven.xml is now used with mvn", flush=True)
+    print("CI environment variables found. .maven.xml is now used with mvn", flush=True)
 except:
     ci = False
 
