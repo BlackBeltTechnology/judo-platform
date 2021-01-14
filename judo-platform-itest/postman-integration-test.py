@@ -56,9 +56,9 @@ def clean_line():
 
 
 disabled_itests = [
-    "CRUD_Object_Operations_single", # TODO JNG-1713
-    "CRUD_Object_Relation_bidirectional_e2eStored", # TODO JNG-1751
-    "CRUD_Object_Relation_bidirectional_m2mMapped", # TODO JNG-1751
+    "CRUD_Object_Operations_single",  # TODO JNG-1713
+    "CRUD_Object_Relation_bidirectional_e2eStored",  # TODO JNG-1751
+    "CRUD_Object_Relation_bidirectional_m2mMapped",  # TODO JNG-1751
 ]
 
 
@@ -85,7 +85,8 @@ def check_version_of(executable: str):
         stdout, _ = version_check_process.communicate(timeout=5)
         if version_check_process.returncode:
             print(f" {cross_mark} Checking version of {executable}", flush=True)
-            print(f"{executable} is not installed\nBefore running itests {executable} must be installed\n", flush=True)
+            print(f"{executable} is not installed\n"
+                  f"Before running itests {executable} must be installed\n", flush=True)
             exit(-1)
         else:
             print(f" {tick_mark} Checking version of {executable}", flush=True)
@@ -136,8 +137,10 @@ environ["JUDO_PLATFORM_CXF_METRICS_ENABLED"] = "true"
 try:
     _ = environ["CI"]
     ci = True
-    maven_xml = "-s " + join(environ["WERCKER_ROOT"], ".maven.xml")
-    print("CI environment variables found. .maven.xml is now used with mvn", flush=True)
+    maven_xml = join(environ["WERCKER_ROOT"], ".maven.xml")
+    maven_xml_option = "-s " + maven_xml
+    print(f"CI environment variables found. .maven.xml is now used with mvn:\n"
+          f"{maven_xml}", flush=True)
 except:
     ci = False
 
@@ -149,7 +152,7 @@ def extract_karaf():
     try:
         makedirs(karaf_directory)
     except:
-        print("Unable to create .karaf directory", flush=True)
+        print(f" {cross_mark} Unable to create .karaf directory", flush=True)
         exit(-1)
 
     karaf_target = normpath(join(file_directory, "..", "judo-platform-karaf-offline", "target"))
@@ -163,10 +166,9 @@ def extract_karaf():
         i += 1
 
     if karaf_tar_gz is None:
-        print("Karaf package cannot be found", flush=True)
+        print(f" {cross_mark} Karaf package cannot be found", flush=True)
         exit(-1)
 
-    print("karaf tar.gz path: " + karaf_tar_gz, flush=True)
     unpack = f"tar xvvzf {karaf_tar_gz} -C {karaf_directory} --strip-components=1"
     if wait_for_process(unpack, 60): exit(-1)
 
@@ -176,7 +178,7 @@ def extract_karaf():
     try:
         copytree(assembly_etc, karaf_etc)
     except:
-        print("Unable to copy assembly/etc to .karaf directory", flush=True)
+        print(f" {cross_mark} Unable to copy assembly/etc to .karaf directory", flush=True)
         exit(-1)
 
 
@@ -184,7 +186,8 @@ def search_models(model_location) -> [str]:
     esm_model_regex = compile(".*?-esm\\.model$")
     try:
         target_test_classes_paths = listdir(model_location)
-    except: return []
+    except:
+        return []
     _models = []
     for path in target_test_classes_paths:
         if esm_model_regex.match(path):
@@ -203,14 +206,14 @@ def search_jar_with_models(jar_dir_path) -> [str]:
             break
 
     if not jar_file:
-        print(f"No jar found in {jar_dir_path}", flush=True)
+        print(f" {cross_mark} No jar found in {jar_dir_path}", flush=True)
         return []
 
     jar_content = Popen(shlex.split(f"jar tf {jar_file}"), stdout=PIPE, stderr=PIPE)
     try:
         stdout, _ = jar_content.communicate(timeout=5)
         if jar_content.returncode:
-            print(f"Unable to determine content of {jar_file}", flush=True)
+            print(f" {cross_mark} Unable to determine content of {jar_file}", flush=True)
             exit(-1)
         esm_model_regex = compile(".*?-esm\\.model$")
         _models = []
@@ -220,21 +223,21 @@ def search_jar_with_models(jar_dir_path) -> [str]:
         _models.sort()
         return _models
     except TimeoutExpired:
-        print(f"Unable to determine content of {jar_file}", flush=True)
+        print(f" {cross_mark} Unable to determine content of {jar_file}", flush=True)
         exit(-1)
 
     return []
 
 
-def build_models(model_name:str = "CRUD*") -> [str]:
-    print("\nBuild all itest models...", flush=True)
+def build_models(model_name: str = "CRUD*") -> [str]:
+    print("\nBuild itest models...", flush=True)
 
-    build = f"mvn clean install -P generate-itest-models -D model-name={model_name} -f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"
+    build = f"mvn clean install -P generate-itest-models -D model-name={model_name} -f {join(file_directory, 'pom.xml')} {maven_xml_option if ci else ''}"
     if wait_for_process(build, 600): exit(-1)
 
     _models = search_models(join(file_directory, "target", "test-classes", "model"))
     if not _models:
-        print("No models found in target")
+        print(f"\n {cross_mark} No models found in target")
         exit(-1)
 
     model_names = ""
@@ -242,7 +245,7 @@ def build_models(model_name:str = "CRUD*") -> [str]:
         model_names += f"name={model_name},"
     model_names = model_names[:-1]
 
-    pack = f"mvn install -Pcopy-and-package -Dmodel-names-list={model_names} -f {join(file_directory, 'pom.xml')} {maven_xml if ci else ''}"
+    pack = f"mvn install -Pcopy-and-package -Dmodel-names-list={model_names} -f {join(file_directory, 'pom.xml')} {maven_xml_option if ci else ''}"
     if wait_for_process(pack, 60): exit(-1)
 
     _models.sort()
@@ -263,7 +266,7 @@ def copy_package_to_deploy():
         i += 1
 
     if packed_models is None:
-        print("Packed models cannot be found", flush=True)
+        print(f" {cross_mark} Packed models cannot be found", flush=True)
         exit(-1)
 
     rmtree(deploy_directory, ignore_errors=True)
@@ -272,8 +275,8 @@ def copy_package_to_deploy():
         copy(packed_models, deploy_directory)
     except:
         clean_line()
-        print(f" {cross_mark} Copy packed model(s) into .karaf/deploy", flush=True)
-        print("Unable to copy packed model to deploy directory", flush=True)
+        print(f" {cross_mark} Copy packed model(s) into .karaf/deploy\n"
+              f"Unable to copy packed model to deploy directory", flush=True)
         exit(-1)
 
     clean_line()
@@ -298,20 +301,20 @@ def karaf_stop_background():
 
 
 def karaf_start_background():
-    print("\nStarting karaf in background...\r", end="", flush=True)
-
     if not models:
-        print(f" {cross_mark} Starting karaf in background", flush=True)
-        print("    There are no deployed models")
+        print(f" {cross_mark} There are no models deployed")
         exit(-1)
+
+    print("\nStarting karaf in background initiated...\r", end="", flush=True)
 
     start_background = f"{join(karaf_directory, 'bin', 'start')} clean debug"
     if wait_for_process(start_background, 10, suppress_output=True):
         print(f"\n {cross_mark} Unable to start karaf in background", flush=True)
         exit(-1)
 
-    print(f" {tick_mark} Starting karaf in background\n", flush=True)
+    print(f" {tick_mark} Starting karaf in background initiated\n", flush=True)
 
+    print("Deployed models:")
     i = 0
     for model_name in models:
         i += 1
@@ -324,7 +327,7 @@ def karaf_start_background():
     while not done and try_count < max_try:
         try_count += 1
         try_remaining = max_try - try_count
-        for _ in range(10): loading(f"deploying models... {try_remaining} ")
+        for _ in range(10): loading(f"starting karaf... {try_remaining} ")
         try:
             if urlopen(f"http://localhost:8181/system/health?tags=*").status == 200: done = True
         except:
@@ -332,31 +335,32 @@ def karaf_start_background():
 
     clean_line()
     if done:
-        print(f" {tick_mark} deploying models", flush=True)
+        print(f" {tick_mark} karaf started", flush=True)
     else:
-        print(f" {cross_mark} deploying models", flush=True)
-        print("Model(s) couldn't be deployed in the given time.\nCheck .karaf/data/log/karaf.log for further information", flush=True)
+        print(f" {cross_mark} starting karaf failed", flush=True)
+        print("Model(s) couldn't be deployed in the given time.\n"
+              "Check .karaf/data/log/karaf.log for further information", flush=True)
         karaf_stop_background()
         exit(-1)
 
 
 def run_itest(collection_name: str) -> bool:
     if collection_name in disabled_itests:
-        print(f" {tick_mark} collection disabled: {collection_name}", flush=True)
+        print(f" - collection disabled: {collection_name}", flush=True)
         return True
 
-    global animation_index
     report_files = []
     running_itests = []
     failed_threads = []
     makedirs(join(itest_report_directory, collection_name))
+
     print(f"collection run started: {collection_name}\r", end="", flush=True)
     for i in range(int(arg_list.test_threads)):
         report_file = open(join(itest_report_directory, collection_name, f"{collection_name}_t{i}.txt"), "wb")
         report_files.append(report_file)
         running_itests.append((i, Popen(shlex.split(
-            f"newman run {join(itest_collection_directory, collection_name + '.postman_collection.json')} -n {arg_list.test_iterations} --timeout 180000"),
-            stdout=report_file, stderr=report_file)))
+            f"newman run {join(itest_collection_directory, collection_name + '.postman_collection.json')} -n {arg_list.test_iterations} --timeout 180000"), stdout=report_file, stderr=report_file)))
+
     while running_itests:
         for running_itest in running_itests:
             itest_threads, itest_process = running_itest
@@ -366,11 +370,10 @@ def run_itest(collection_name: str) -> bool:
                 running_itests.remove(running_itest)
         loading(f"collection run started: {collection_name}...")
     for report_file in report_files: report_file.close()
+
     completed = not failed_threads
     clean_line()
-    print(
-        f" {tick_mark if completed else cross_mark} collection run {'completed' if completed else 'failed'}: {collection_name}",
-        flush=True)
+    print(f" {tick_mark if completed else cross_mark} collection run {'completed' if completed else 'failed'}: {collection_name}", flush=True)
     if not completed and int(arg_list.test_threads) > 1:
         failed_threads.sort()
         print(f"    failed threads: {failed_threads}", flush=True)
@@ -378,6 +381,10 @@ def run_itest(collection_name: str) -> bool:
 
 
 def itest_runner() -> bool:
+    if not models:
+        print(f" {cross_mark} There are no models to run tests on")
+        exit(-1)
+
     print(f"\nRunning itest with {arg_list.test_iterations} iteration(s) and {arg_list.test_threads} thread(s)",
           flush=True)
 
@@ -403,6 +410,7 @@ if not (arg_list.no_build or arg_list.northwind):
         models = build_models()
 elif not (arg_list.northwind or arg_list.no_deploy):
     models = search_jar_with_models(target_directory)
+    if not models: exit(-1)
 
 if not arg_list.keep_karaf:
     extract_karaf()
@@ -411,6 +419,7 @@ if not (arg_list.no_deploy or arg_list.northwind):
     copy_package_to_deploy()
 elif not (arg_list.northwind or arg_list.without_karaf):
     models = search_jar_with_models(deploy_directory)
+    if not models: exit(-1)
 
 if not arg_list.without_karaf:
     if arg_list.ignore_test:
@@ -425,7 +434,7 @@ if not arg_list.ignore_test:
         karaf_stop_background()
 
     if not result:
-        print("\nITEST FAILED", flush=True)
-        print("Check itests/reports for further information", flush=True)
+        print("\nITEST FAILED\n"
+              "Check itests/reports for further information", flush=True)
         exit(-1)
     print("\nITEST SUCCEEDED", flush=True)
