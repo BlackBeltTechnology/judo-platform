@@ -55,7 +55,7 @@ build:
     - wercker/maven:
       goals: deploy
       settings: .maven.xml
-      maven_opts: -Dtycho.mode=maven -DdeployOnly -Dgithub_release=true -Dgithub.prerelease=true -Dgithub.commitish=${WERCKER_GIT_COMMIT}
+      maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true
       profiles: ${DEPLOY_PROFILES}
       cache_repo: true
 
@@ -65,6 +65,21 @@ build:
       username: ${JUDONG_NEXUS_USERNAME}
       password: ${JUDONG_NEXUS_PASSWORD}
       proc:     "6"
+
+    - script:
+      name: get github release attributes
+      code: |-
+        export GITHUB_RELEASE_BODY=$(cat ./.release/.releasetemplate | jq -aRs . | sed 's/"//g')
+        export GITHUB_RELEASE_TITLE=$(echo "$VERSION_NUMBER" | jq -aRs . | sed 's/"//g')
+        echo "Release title: $GITHUB_RELEASE_TITLE"
+        echo "Release notes: $GITHUB_RELEASE_BODY"
+
+    - github-create-release:
+      token: $GITHUB_ACCESS_TOKEN
+      tag: $VERSION_NUMBER
+      title: $GITHUB_RELEASE_TITLE
+      body: $GITHUB_RELEASE_BODY
+      prerelease: true
 
 # Based on http://vincent.demeester.fr/posts/2012-07-23-maven-release-gitflow/
 release:
@@ -125,7 +140,7 @@ release:
       goals: clean deploy
       profiles: ${RELEASE_PROFILES}
       settings: .maven.xml
-      maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true
+      maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -Djib.baseImageCache=${WERCKER_CACHE_DIR}/jib
       cache_repo: true
 
     - script:
@@ -147,7 +162,7 @@ release:
     - wercker/maven:
       goals: deploy
       settings: .maven.xml
-      maven_opts: -Dtycho.mode=maven -DdeployOnly -Dgithub_release=true -Dgithub.prerelease=false -Dgithub.commitish=${WERCKER_GIT_COMMIT} -Djib.baseImageCache=${WERCKER_CACHE_DIR}/jib
+      maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true
       profiles: ${DEPLOY_PROFILES}
       cache_repo: true
 
@@ -218,3 +233,18 @@ release:
       code: |-
         git push origin --all
         git push origin --tags
+
+    - script:
+      name: get github release attributes
+      code: |-
+        export GITHUB_RELEASE_BODY=$(cat ./.release/.releasetemplate | jq -aRs . | sed 's/"//g')
+        export GITHUB_RELEASE_TITLE=$(echo "$VERSION_NUMBER" | jq -aRs . | sed 's/"//g')
+        echo "Release title: $GITHUB_RELEASE_TITLE"
+        echo "Release notes: $GITHUB_RELEASE_BODY"
+
+    - github-create-release:
+      token: $GITHUB_ACCESS_TOKEN
+      tag: $VERSION_NUMBER
+      title: $GITHUB_RELEASE_TITLE
+      body: $GITHUB_RELEASE_BODY
+

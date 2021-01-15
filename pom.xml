@@ -10,38 +10,6 @@
 
     <description>Judo Platform</description>
 
-    <url>http://github.com/${project-repositoryId}</url>
-
-    <issueManagement>
-        <url>https://github.com/${project-repositoryId}/issues</url>
-        <system>GitHub Issues</system>
-    </issueManagement>
-
-    <scm>
-        <connection>scm:git:git@github.com:${project-repositoryId}.git</connection>
-        <developerConnection>scm:git:ssh://${git.username}@github.com:${project-repositoryId}.git
-        </developerConnection>
-        <url>http://github.com/${project-repositoryId}</url>
-    </scm>
-
-    <developers>
-        <developer>
-            <id>borcsokj</id>
-            <name>Börcsök József</name>
-            <email>jozsef.borcsok@blackbelt.hu</email>
-            <url>https://github.com/borcsokj</url>
-            <organization>BlackBelt Technology</organization>
-            <organizationUrl>http://www.blackbelt.hu</organizationUrl>
-        </developer>
-        <developer>
-            <id>robson</id>
-            <name>Róbert Csákány</name>
-            <email>robert.csakany@blackbelt.hu</email>
-            <url>https://github.com/robertcsakany</url>
-            <organization>BlackBelt Technology</organization>
-            <organizationUrl>http://www.blackbelt.hu</organizationUrl>
-        </developer>
-    </developers>
 
     <properties>
         <project-shortname>judo-platform</project-shortname>
@@ -92,13 +60,54 @@
         <osgi-configuration-mapper-version>1.0.0</osgi-configuration-mapper-version>
 
         <judo-framework-version>2.0.0.20201013_134603_d407007_develop</judo-framework-version>
-        <judo-tatami-version>1.1.0.20210111_145300_f8468899_develop</judo-tatami-version>
-        <judo-services-version>1.1.0.20210111_153959_808d9e40_develop</judo-services-version>
+        <judo-tatami-version>1.1.0.20210115_100612_831a0305_develop</judo-tatami-version>
+        <judo-services-version>1.1.0.20210115_140253_d12dd54c_develop</judo-services-version>
         <judo-meta-esm-version>1.1.0.20210108_155126_e049565_develop</judo-meta-esm-version>
         <judo-application-listener-version>1.0.0.20201125_151027_d2a1689_develop</judo-application-listener-version>
 
         <pax-exam-version>4.13.3</pax-exam-version>
     </properties>
+
+    <url>http://github.com/${project-repositoryId}</url>
+
+    <issueManagement>
+        <url>https://github.com/${project-repositoryId}/issues</url>
+        <system>GitHub Issues</system>
+    </issueManagement>
+
+    <scm>
+        <connection>scm:git:git@github.com:${project-repositoryId}.git</connection>
+        <developerConnection>scm:git:ssh://${git.username}@github.com:${project-repositoryId}.git
+        </developerConnection>
+        <url>http://github.com/${project-repositoryId}</url>
+    </scm>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://opensource.org/licenses/Apache-2.0</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>borcsokj</id>
+            <name>Börcsök József</name>
+            <email>jozsef.borcsok@blackbelt.hu</email>
+            <url>https://github.com/borcsokj</url>
+            <organization>BlackBelt Technology</organization>
+            <organizationUrl>http://www.blackbelt.hu</organizationUrl>
+        </developer>
+        <developer>
+            <id>robson</id>
+            <name>Róbert Csákány</name>
+            <email>robert.csakany@blackbelt.hu</email>
+            <url>https://github.com/robertcsakany</url>
+            <organization>BlackBelt Technology</organization>
+            <organizationUrl>http://www.blackbelt.hu</organizationUrl>
+        </developer>
+    </developers>
 
     <build>
         <pluginManagement>
@@ -251,77 +260,37 @@
         </profile>
 
         <profile>
-            <id>release-github</id>
+            <id>generate-github-release-body</id>
+            <activation>
+                <property>
+                    <name>github_release</name>
+                    <value>true</value>
+                </property>
+            </activation>
             <build>
                 <plugins>
                     <plugin>
-                        <groupId>de.jutzig</groupId>
-                        <artifactId>github-release-plugin</artifactId>
-                        <version>1.3.0</version>
-                        <inherited>false</inherited>
-                        <configuration>
-                            <repositoryId>${project-repositoryId}</repositoryId>
-                            <description>
-                                **Branch:** ${env.WERCKER_GIT_BRANCH}
-                                **P2 Update Site:** ${env.JUDONG_P2_UPSTREAM}/repository/p2/${project-shortname}/${project.version}
-                                **Maven repository:** ${env.JUDONG_MAVEN_UPSTREAM_SNAPSHOT}/#browse/browse:maven-judo-release:hu%2Fblackbelt%2Feclipse%2F${project-shortname}
-                                **Wercker:** https://app.wercker.com/${project-repositoryId}/runs/build/${env.WERCKER_RUN_ID}
-                            </description>
-                            <releaseName>${project.version}</releaseName>
-                            <prerelease>true</prerelease>
-                            <tag>${project.version}</tag>
-                            <deleteRelease>true</deleteRelease>
-                            <commitish>${env.WERCKER_GIT_COMMIT}</commitish>
-                            <!--
-                            <fileSets>
-                                <fileSet>
-                                    <directory>${basedir}</directory>
-                                    <includes>
-                                        <include>**/target/*.jar</include>
-                                        <include>**/target/*.kar</include>
-                                        <include>**/target/*.zip</include>
-                                        <include>**/target/*.tar</include>
-                                        <include>**/target/*.tar.gz</include>
-                                        <include>${project-shortname}-karaf-features/target/feature/feature.xml</include>
-                                    </includes>
-                                </fileSet>
-                            </fileSets> -->
-                        </configuration>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-resources-plugin</artifactId>
+                        <version>3.2.0</version>
                         <executions>
                             <execution>
-                                <id>release-to-github</id>
-                                <phase>deploy</phase>
+                                <id>template-github-release-body</id>
+                                <phase>process-resources</phase>
                                 <goals>
-                                    <goal>release</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-
-        <profile>
-            <id>release-p2-judong</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>wagon-maven-plugin</artifactId>
-                        <version>2.0.0</version>
-                        <executions>
-                            <execution>
-                                <id>upload-respoitory</id>
-                                <phase>deploy</phase>
-                                <goals>
-                                    <goal>upload</goal>
+                                    <goal>copy-resources</goal>
                                 </goals>
                                 <configuration>
-                                    <serverId>judong-nexus-distribution</serverId>
-                                    <fromDir>${basedir}/site/target/repository</fromDir>
-                                    <includes>*/**</includes>
-                                    <url>dav:${env.JUDONG_P2_UPSTREAM}</url>
-                                    <toDir>${project-shortname}/${project.version}</toDir>
+                                    <outputDirectory>${basedir}/.release</outputDirectory>
+                                    <resources>
+                                        <resource>
+                                            <directory>${project.basedir}</directory>
+                                            <filtering>true</filtering>
+                                            <includes>
+                                                <include>.releasetemplate</include>
+                                            </includes>
+                                        </resource>
+                                    </resources>
                                 </configuration>
                             </execution>
                         </executions>
