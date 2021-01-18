@@ -4,146 +4,101 @@
 
 = POSTMAN INTEGRATION TEST
 
-== Preparation
+== Introduction
+*Postman Integration Test Runner* (itest runner later) is a tool used to build ESM models written in Java with builders and run Postman tests fully automated.
 
-* Model builders can be found in _./src/test/java_ folder
-** built models can be found in _./target/test-classes_ folder
-* Postman collections (itests) for each model can be found in _./itests/collections_ folder
-* Postman template (for itests) collection can be found in _./itests/_ folder
+== Requirements
+In order to use itest runner, the following programs should be installed:
+(Older versions might work as well, but the listed ones were tested)
 
-== Build and deploy offline
+. python: v3 or higher
+. maven: v3.6.0 or higher
+. node: v10 or higher
+. npm: v6.14.10 or higher
+. newman: v5.1.2 or higher
 
-"clean" can be used as the last argument for each command to recompile the parent project without having to navigate back and forth
-
-=== Classic
-
-Classic model deployment: build model, copy to karaf then start, full karaf log can be seen during deployment With "clean" as the last argument, parent project will be recompiled
-
-==== Build and deploy all models
-
+== Default usage
+When itest runner is started without any additional options, all ESM models are built that can be found in _src/test/java_ directory with _CRUD_ prefix and all postman tests will be ran with their collections.
 ----
-    $ ./deploy_itest_models.sh clean(OPTIONAL)
+$ python postman-integration-test.py
 ----
 
-==== Build and deploy specific model
+== Options
+Itest runner's behaviour can be modified with use of the following options:
 
+[options="header",cols="27, 73"]
+|===
+|option|description
+|-h, --help|Get help
+|-m, --model PATTERN|Specify models. All models with names matching the pattern will be used. E.g.: CRUD*.
+Instead of pattern, list of comma (,) separated model names can be used as well.
+|-n, --northwind|ESM Northwind model will be used instead of built ESM models.
+|-B, --no-build|Ignore building models. Use already in target directory (if exists).
+|-D, --no-deploy|Ignore deploying models. Use already in deploy directory (if exists).
+|-k, --keep-karaf|Ignore unpacking karaf.
+|-T, --ignore-tests|Ignore running postman tests. Start karaf in foreground with full log.
+|-f, --force-tests|Ignore if tests are disabled.
+|-K, --without-karaf|Ignore starting karaf.
+|-ti, --test-iterations ITERATIONS|Set the number of iterations of each postman test. Default is 1.
+|-tt, --test-threads THREADS|Set the number of threads on which each postman test ran. Default is 1.
+|-t, --threads THREADS|Set the number of threads on which all postman tests ran. Not supported yet.
+|===
+
+NOTE: Multiple abbreviated options can be merged into one option after a single hyphen (-).
+Parameterized option can be merged as well if it's in the last place.
+E.g.: -B -D => -BD, -B -m MODEL => -Bm MODEL
+
+=== Examples
+
+* use specific model
 ----
-    $ ./deploy_itest_models.sh [MODEL_NAME] clean(OPTIONAL)
-----
-
-==== Stop karaf
-
-`ctrl` + `c` (`command` + `c` on Mac)
-
-==== Karaf log
-
-----
-    $ ./karaf.sh -log # or -l
-----
-
-=== Ultra
-
-Enhanced model deployment: build model, copy to karaf then progress of deployment is shown to the user in a simplified way With "clean" as the last argument, parent project will be recompiled
-
-If only one model is deployed, swagger ui is automatically opens in current/default browser
-
-On failing, karaf is stopped automatically and log is printed
-
-==== Build and deploy all models
-
-----
-    $ ./deploy_itest_models_ultra.sh clean(OPTIONAL)
-----
-
-==== Build and deploy specific models
-
-----
-    $ ./deploy_itest_models_ultra.sh [MODEL_NAME] clean(OPTIONAL)
+$ python postman-integration-test.py -m CRUD_Object
 ----
 
-==== Stop karaf
-
+* use specific models
 ----
-    $ ./karaf.sh -stop # or -s
-----
-
-WARNING: On successful deploy, karaf is not stopped automatically
-
-==== Karaf log
-
-----
-    $ ./karaf.sh -log # or -l
+$ python postman-integration-test.py -m CRUD_Object,CRUD_Object_Attribute
 ----
 
-== Build and run itests
-
-With "clean" as the last argument, parent project will be recompiled (except northwind-itest)
-
-=== Build and run all models and itests
-
+* use models with given pattern
 ----
-    $ ./postman-integration-test.sh clean(OPTIONAL)
+$ python postman-integration-test.py -m CRUD_Special*
 ----
 
-=== Build and run a specific model and itest
-
+* test northwind model
 ----
-    $ ./postman-integration-test.sh [MODEL_NAME] clean(OPTIONAL)
-----
-
-=== Run northwind itest
-
-----
-    $ ./run-northwind-itest.sh
+$ python postman-integration-test.py -n
 ----
 
-== Add new itest
-
-=== Add model builder
-
-. add java file with _CRUD_ prefix that implements _ITest_ (implementing is not required)
-. create a model builder test method
-. the end of the test method must contain a call of _ITest.build_ method
-
+* build all models without starting karaf and ignore tests
 ----
-// namespaceElements (ArrayList) contains required model elements like Entities etc.
-ITest.build(MODEL_NAME, namespaceElements, log);
-
-// model won't be saved but there will be a syntactic and semantic test
-ITest.build(MODEL_NAME, namespaceElements, log, false);
+$ python postman-integration-test.py -TK
 ----
 
-=== Add postman collection
-
-. create postman collection test in postman app
-. export postman collection into _./itests/collections_ folder
-. add model's name to itestList in _itest/itest.js_
-
-=== Connect to itest runner
-
-==== Add new line to scripts in _./package.json_
-
+* use previously built models for testing (all models)
 ----
-"[MODEL_NAME]" : "node ./itests/itest.js [MODEL_NAME]"
+$ python postman-integration-test.py -Bk
 ----
 
-==== Then concat the following to *all* script:
+== Add or disable itests
 
-----
-"&& npm run [MODEL_NAME]"
-----
+* ESM model builders can be found in _src/test/java/hu/blackbelt/runtime/judo/platform/itest_ directory
+* postman collection (for postman tests) can be found in itests/collections
+* Model builders, models, and their tests share the same name. E.g.: CRUD_Test.java, CRUD_Test, CRUD_Test.postman_collection.json
 
-== Disable postman test
+=== Add itest
 
-Comment out the model name from itestList in _./itests/itest.js_
+. add (new) model builder test class: _[MODEL_NAME].java_.
+Model's name shall contain the _CRUD_ prefix.
+(Examples can be found in _src/test/java_)
+. the test method responsible for creating test model shall contain _ITest.build_ method call in order to build the model and run tatami transformation to make it available to deploy.
+. add (new) postman collection (test): _[MODEL_NAME].postman_collection.json_.
 
-== EXTRAS
+=== Disable itest
 
-=== Unnecessary postman specific id-s and variable collection can be removed with this regexp search
+There are two ways to disable a test:
 
-----
-(\n\s*"(id|_postman_id)": ".*?",?)|(\n\s*"variable": \[(\n.*)*\],?)
-----
-
-WARNING: There will be commas left over (that brake tests).
-Use code cleanup to remove those.
+. Do not save built model: when calling ITest.build method, set _saveModel_ parameter false.
+In this case the model will be built and tested whether it is valid, but it won't be saved which means when searching for models during testing, it won't be seen.
+. In _postman-integration-test.py_ add model's name to _disabled_itests_ list.
+The result will be the same as the previous strategy, but in this case the model will be transformed and deployed to karaf, but the tests will be ignored (unless it is forced not to).
