@@ -77,32 +77,40 @@ def wait_for_process(command_str: str, timeout_sec: float, suppress_output: bool
         return -1
 
 
-def check_version_of(executable: str):
-    print(f"Checking version of {executable}...\r", end="", flush=True)
-    version_check_process = Popen(shlex.split(f"{executable} -v"), stdout=PIPE, stderr=PIPE)
+def get_version_of(executable: str) -> bool:
+    print(f"Get version of {executable}...\r", end="", flush=True)
+    try:
+        version_check_process = Popen(shlex.split(f"{executable} --version"), stdout=PIPE, stderr=PIPE)
+    except:
+        clean_line()
+        print(f"{cross_mark} Get version of {executable}", flush=True)
+        print(f"{executable} is not installed\n", flush=True)
+        return False
+
     try:
         stdout, _ = version_check_process.communicate(timeout=5)
         clean_line()
         if version_check_process.returncode:
-            print(f"{cross_mark} Checking version of {executable}", flush=True)
-            print(f"{executable} is not installed\n"
-                  f"Before running itests {executable} must be installed\n", flush=True)
-            exit(-1)
+            print(f"{cross_mark} Get version of {executable}", flush=True)
+            if stdout: print(f"{stdout}", flush=True)
+            return False
         else:
-            print(f"{tick_mark} Checking version of {executable}: {stdout.decode('utf-8')}", flush=True)
+            print(f"{tick_mark} Get version of {executable}: {stdout.decode('utf-8')}", flush=True)
     except KeyboardInterrupt:
         print(f"\n{executable}: process ({version_check_process.pid}) interrupted", flush=True)
         version_check_process.kill()
         exit(-1)
     except TimeoutExpired:
-        print(f"\n{cross_mark} Checking version of {executable}", flush=True)
+        print(f"\n{cross_mark} Get version of {executable}", flush=True)
         print(f"Process ({version_check_process.pid}) to get version of {executable} timed out", flush=True)
         version_check_process.kill()
         exit(-1)
+    return True
 
 
 arg = ArgumentParser(description="Postman Integration Test Runner")
 
+arg.add_argument("-v", "--version", action="store_true", help="Check version of required executables.")
 model_group = arg.add_mutually_exclusive_group()
 model_group.add_argument("-m", "--model", metavar="PATTERN", action="store",
                          help="Specify models. All models with names matching the pattern will be used. E.g.: CRUD*. "
@@ -124,10 +132,13 @@ arg.add_argument("-tt", "--test-threads", metavar="THREADS", action="store", des
 arg_list = arg.parse_args()
 
 print("\nPostman Integration Test\n", flush=True)
-check_version_of("mvn")
-check_version_of("node")
-check_version_of("npm")
-check_version_of("newman")
+
+if arg_list.version:
+    all_ok = True
+    all_ok = get_version_of("mvn") and all_ok
+    all_ok = get_version_of("newman") and all_ok
+    if not all_ok: exit(-1)
+    exit(0)
 
 environ["JUDO_STARTUP_FEATURE"] = "judo-platform-all"
 environ["JUDO_PLATFORM_MODEL_PIPELINE"] = "all-in-bundle"
