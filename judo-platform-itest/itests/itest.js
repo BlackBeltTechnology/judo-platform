@@ -77,7 +77,7 @@ var itestList = [
     "CRUD_Object_Inheritance_normal",
     "CRUD_Object_MappingFilter",
     "CRUD_Object_Operation_initializer",
-//    "CRUD_Object_Operations_collection",
+    "CRUD_Object_Operations_collection",
     "CRUD_Object_Operations_newcrud",
 //    "CRUD_Object_Operations_single", TODO JNG-1713
 //    "CRUD_Object_Relation_bidirectional_e2eStored", TODO JNG-1751
