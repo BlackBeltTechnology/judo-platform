@@ -1,6 +1,7 @@
 import os
 import shlex
 from argparse import ArgumentParser
+from http.client import HTTPResponse
 from os import makedirs, environ, listdir
 from os.path import join, normpath, dirname, realpath
 from re import compile
@@ -14,6 +15,7 @@ itest_directory = join(file_directory, "itests")
 target_directory = join(file_directory, "target")
 karaf_directory = join(file_directory, ".karaf")
 deploy_directory = join(karaf_directory, "deploy")
+karaf_log_directory = join(karaf_directory, "data", "log")
 itest_report_directory = join(itest_directory, "reports")
 itest_collection_directory = join(itest_directory, "collections")
 
@@ -40,9 +42,9 @@ animation_symbols = [
 ]
 
 
-def loading(loading_message: str, loading_speed_sec=0.1):
+def loading(loading_message: str, loading_speed_sec=0.1, end="\r"):
     global animation_index
-    print(f"{animation_symbols[animation_index]} {loading_message}\r", end="", flush=True)
+    print(f"{animation_symbols[animation_index]} {loading_message}{end}", end="", flush=True)
     animation_index = (animation_index + 1) % len(animation_symbols)
     sleep(loading_speed_sec)
 
@@ -56,8 +58,7 @@ def clean_line():
 disabled_itests = [
     "CRUD_Object_Operations_single",  # TODO JNG-1713
     "CRUD_Object_Relation_bidirectional_e2eStored",  # TODO JNG-1751
-    "CRUD_Object_Relation_bidirectional_m2mMapped",  # TODO JNG-1751
-    "CRUD_Object_Operations_collection"  # TODO investigate
+    "CRUD_Object_Relation_bidirectional_m2mMapped"  # TODO JNG-1751
 ]
 
 
@@ -140,7 +141,7 @@ if arg_list.version:
     if not all_ok: exit(-1)
     exit(0)
 
-environ["JUDO_STARTUP_FEATURE"] = "judo-platform-all"
+environ["JUDO_STARTUP_FEATURE"] = "judo-platform-default"
 environ["JUDO_PLATFORM_MODEL_PIPELINE"] = "all-in-bundle"
 environ["JUDO_PLATFORM_KEYCLOAK_MANAGEMENT_ENABLED"] = "false"
 environ["JUDO_PLATFORM_USER_MANAGER_ENABLED"] = "false"
@@ -362,22 +363,46 @@ def karaf_start_background():
     done = False
     try_count = 0
     max_try = 120
+    model_count = len(models)
+    count = 0
+    progress_bar = ""
+    percentage = ""
+
     while not done and try_count < max_try:
         try_count += 1
         try_remaining = max_try - try_count
-        for _ in range(10): loading(f"starting karaf... {try_remaining} ")
+        for _ in range(10): loading(f"starting karaf... {try_remaining} {progress_bar} {percentage} ")
         try:
-            if urlopen(f"http://localhost:8181/system/health?tags=*").status == 200: done = True
-        except:
-            pass
+            response:HTTPResponse = urlopen("http://localhost:8181/system/health?tags=*")
+            if response.status == 200:
+                response_body = response.read().decode('utf-8')
+                count = 0
+                for model in models:
+                    model_response:HTTPResponse = urlopen(f"http://localhost:8181/system/health?tags={model}")
+                    model_response_body = model_response.read().decode('utf-8')
+                    if model in response_body and model_response.status == 200 and model in model_response_body:
+                        count += 1
+                done = model_count == count
+        except: pass
 
+        progress_bar = "["
+        for _ in range(count): progress_bar += "="
+        for _ in range(model_count - count): progress_bar += " "
+        progress_bar += "]"
+        percentage = "{:.2f} %".format(count / model_count * 100)
     clean_line()
     if done:
-        print(f"{tick_mark} karaf started", flush=True)
+        print(f"{tick_mark} karaf started {progress_bar} {percentage}", flush=True)
     else:
-        print(f"{cross_mark} starting karaf failed", flush=True)
+        print(f"{cross_mark} starting karaf failed {progress_bar} {percentage}", flush=True)
+        with open(join(karaf_log_directory, "failed.html"), "wb") as failed_html:
+            try:
+                response:HTTPResponse = urlopen("http://localhost:8181/system/health?tags=*")
+                failed_html.write(response.read())
+                additional_info = "and .karaf/data/log/failed.html "
+            except: print("Unable to save health check response")
         print("Model(s) couldn't be deployed in the given time.\n"
-              "Check .karaf/data/log/karaf.log for further information", flush=True)
+              f"Check .karaf/data/log/karaf.log {additional_info if additional_info else ''}for further information", flush=True)
         karaf_stop_background()
         exit(-1)
 
@@ -439,6 +464,9 @@ rmtree(itest_report_directory, ignore_errors=True)
 models = []
 if arg_list.northwind:
     environ["JUDO_STARTUP_FEATURE"] = "judo-platform-example-northwind-esm"
+    environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "https://sso.judo.technology/auth"
+    environ["JUDO_PLATFORM_KEYCLOAK_MANAGEMENT_ENABLED"] = "false"
+    environ["JUDO_PLATFORM_USER_MANAGER_ENABLED"] = "false"
     models = ["northwind"]
 
 if not (arg_list.no_build or arg_list.northwind):
