@@ -127,7 +127,7 @@ arg.add_argument("-ti", "--test-iterations", metavar="ITERATIONS", action="store
                  help="Set the number of iterations of each postman test. Default is 1.")
 arg.add_argument("-tt", "--test-threads", metavar="THREADS", action="store", dest="test_threads", default=1,
                  help="Set the number of threads on which each postman test ran. Default is 1.")
-# arg.add_argument("-t", "--threads", metavar="THREADS", action="store") # todo support, add help
+# arg.add_argument("-t", "--threads", metavar="THREADS", action="store") # todo support JNG-2264, add help
 
 arg_list = arg.parse_args()
 

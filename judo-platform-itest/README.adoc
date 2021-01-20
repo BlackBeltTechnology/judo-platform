@@ -18,7 +18,7 @@ In order to use itest runner, the following programs should be installed:
 == Default usage
 When itest runner is started without any additional options, all ESM models are built that can be found in _src/test/java_ directory with _CRUD_ prefix and all postman tests will be ran with their collections.
 ----
-$ python postman-integration-test.py
+$ python3 postman-integration-test.py
 ----
 
 == Options
@@ -40,7 +40,7 @@ Instead of pattern, list of comma (,) separated model names can be used as well.
 |-K, --without-karaf|Ignore starting karaf.
 |-ti, --test-iterations ITERATIONS|Set the number of iterations of each postman test. Default is 1.
 |-tt, --test-threads THREADS|Set the number of threads on which each postman test ran. Default is 1.
-|-t, --threads THREADS|Set the number of threads on which all postman tests ran. Not supported yet.
+|-t, --threads THREADS|Set the number of threads on which all postman tests ran. Not supported yet (JNG-2264).
 |===
 
 NOTE: Multiple abbreviated options can be merged into one option after a single hyphen (-).
@@ -51,32 +51,32 @@ E.g.: -B -D => -BD, -B -m MODEL => -Bm MODEL
 
 * use specific model
 ----
-$ python postman-integration-test.py -m CRUD_Object
+$ python3 postman-integration-test.py -m CRUD_Object
 ----
 
 * use specific models
 ----
-$ python postman-integration-test.py -m CRUD_Object,CRUD_Object_Attribute
+$ python3 postman-integration-test.py -m CRUD_Object,CRUD_Object_Attribute
 ----
 
 * use models with given pattern
 ----
-$ python postman-integration-test.py -m CRUD_Special*
+$ python3 postman-integration-test.py -m CRUD_Special*
 ----
 
 * test northwind model
 ----
-$ python postman-integration-test.py -n
+$ python3 postman-integration-test.py -n
 ----
 
 * build all models without starting karaf and ignore tests
 ----
-$ python postman-integration-test.py -TK
+$ python3 postman-integration-test.py -TK
 ----
 
 * use previously built models for testing (all models)
 ----
-$ python postman-integration-test.py -Bk
+$ python3 postman-integration-test.py -Bk
 ----
 
 == Add or disable itests
