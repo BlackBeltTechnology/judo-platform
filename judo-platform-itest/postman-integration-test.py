@@ -58,7 +58,8 @@ def clean_line():
 disabled_itests = [
     "CRUD_Object_Operations_single",  # TODO JNG-1713
     "CRUD_Object_Relation_bidirectional_e2eStored",  # TODO JNG-1751
-    "CRUD_Object_Relation_bidirectional_m2mMapped"  # TODO JNG-1751
+    "CRUD_Object_Relation_bidirectional_m2mMapped",  # TODO JNG-1751
+    "CRUD_Special_FilterExpression" # TODO running keycloak required
 ]
 
 
@@ -362,7 +363,9 @@ def karaf_start_background():
 
     done = False
     try_count = 0
-    max_try = 120
+    delay_multiplier = 3
+    max_try = (120 if ci else 300) // delay_multiplier
+    loading_time = 10 * delay_multiplier
     model_count = len(models)
     count = 0
     progress_bar = ""
@@ -371,7 +374,7 @@ def karaf_start_background():
     while not done and try_count < max_try:
         try_count += 1
         try_remaining = max_try - try_count
-        for _ in range(10): loading(f"starting karaf... {try_remaining} {progress_bar} {percentage} ")
+        for _ in range(loading_time): loading(f"starting karaf... {try_remaining} {progress_bar} {percentage} ")
         try:
             response:HTTPResponse = urlopen("http://localhost:8181/system/health?tags=*")
             if response.status == 200:
