@@ -7,6 +7,7 @@ ignore-file: .gitignore
 
 build:
   steps:
+
     - blackbelttechnology/import-gpg-keys@1.0.4:
       secretkeys: $GPG_SECRET_KEYS
       ownertrust: $GPG_OWNERTRUST
@@ -35,15 +36,21 @@ build:
       maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -Djib.baseImageCache=${WERCKER_CACHE_DIR}/jib
       cache_repo: true
 
-#    - script:
-#      name: Run integration test
-#      code: |-
-#        ./judo-platform-itest/postman-integration-test.sh
+    - script:
+      name: install nodejs, npm and newman
+      code: |-
+         curl -sL https://deb.nodesource.com/setup_14.x | bash - && apt-get install -y nodejs
+         npm install -g newman
 
     - script:
       name: Run Northwind integration test
       code: |-
-        ./judo-platform-itest/run-northwind-itest.sh
+        python3 ./judo-platform-itest/postman-integration-test.py -n
+
+    - script:
+      name: Run integration test
+      code: |-
+        python3 ./judo-platform-itest/postman-integration-test.py
 
     - wercker/maven:
       goals: deploy
@@ -77,6 +84,9 @@ build:
 # Based on http://vincent.demeester.fr/posts/2012-07-23-maven-release-gitflow/
 release:
   steps:
+    - install-packages:
+      packages: curl python3
+
     - blackbelttechnology/import-gpg-keys@1.0.4:
       secretkeys: $GPG_SECRET_KEYS
       ownertrust: $GPG_OWNERTRUST
@@ -133,15 +143,21 @@ release:
       maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -Djib.baseImageCache=${WERCKER_CACHE_DIR}/jib
       cache_repo: true
 
-#    - script:
-#      name: Run integration test
-#      code: |-
-#        ./judo-platform-itest/postman-integration-test.sh
+    - script:
+      name: install nodejs, npm and newman
+      code: |-
+         curl -sL https://deb.nodesource.com/setup_14.x | bash - && apt-get install -y nodejs
+         npm install -g newman
 
     - script:
       name: Run Northwind integration test
       code: |-
-        ./judo-platform-itest/run-northwind-itest.sh
+        python3 ./judo-platform-itest/postman-integration-test.py -n
+
+    - script:
+      name: Run integration test
+      code: |-
+        python3 ./judo-platform-itest/postman-integration-test.py
 
     - wercker/maven:
       goals: deploy
