@@ -177,7 +177,7 @@ def extract_karaf():
     karaf_tar_gz_regexp = compile("judo-platform-karaf-offline-.*?\\.tar\\.gz$")
     karaf_target_list = listdir(karaf_target)
     i = 0
-    while i < len(listdir(karaf_target)) and not karaf_tar_gz:
+    while i < len(karaf_target_list) and not karaf_tar_gz:
         if karaf_tar_gz_regexp.match(karaf_target_list[i]):
             karaf_tar_gz = join(karaf_target, karaf_target_list[i])
         i += 1
@@ -390,6 +390,7 @@ def karaf_start_background():
         for _ in range(model_count - count): progress_bar += " "
         progress_bar += "]"
         percentage = "{:.2f} %".format(count / model_count * 100)
+
     clean_line()
     if done:
         print(f"{tick_mark} karaf started {progress_bar} {percentage}", flush=True)
