@@ -177,11 +177,10 @@ def extract_karaf():
     karaf_tar_gz = None
     karaf_tar_gz_regexp = compile("judo-platform-karaf-offline-.*?\\.tar\\.gz$")
     karaf_target_list = listdir(karaf_target)
-    i = 0
-    while i < len(karaf_target_list) and not karaf_tar_gz:
-        if karaf_tar_gz_regexp.match(karaf_target_list[i]):
-            karaf_tar_gz = join(karaf_target, karaf_target_list[i])
-        i += 1
+    for file in karaf_target_list:
+        if karaf_tar_gz_regexp.match(file):
+            karaf_tar_gz = join(karaf_target, file)
+            break
 
     if karaf_tar_gz is None:
         clean_line()
@@ -289,15 +288,14 @@ def build_models(model_name: str = "CRUD*") -> [str]:
 def copy_package_to_deploy():
     print("\nCopy packed model(s) into .karaf/deploy...\r", end="", flush=True)
 
-    build_target = normpath(join(file_directory, "target"))
+    build_target = join(file_directory, "target")
     packed_models = None
     packed_models_regexp = compile("judo-platform-itest-.*?\\.jar$")
     build_target_list = listdir(build_target)
-    i = 0
-    while i < len(listdir(build_target)) and not packed_models:
-        if packed_models_regexp.match(build_target_list[i]):
-            packed_models = join(build_target, build_target_list[i])
-        i += 1
+    for file in build_target_list:
+        if packed_models_regexp.match(file):
+            packed_models = join(build_target, file)
+            break
 
     if packed_models is None:
         clean_line()
@@ -376,12 +374,12 @@ def karaf_start_background():
         try_remaining = max_try - try_count
         for _ in range(loading_time): loading(f"starting karaf... {try_remaining} {progress_bar} {percentage} ")
         try:
-            response:HTTPResponse = urlopen("http://localhost:8181/system/health?tags=*")
+            response:HTTPResponse = urlopen("http://localhost:8181/system/health?tags=*", timeout=5)
             if response.status == 200:
                 response_body = response.read().decode('utf-8')
                 count = 0
                 for model in models:
-                    model_response:HTTPResponse = urlopen(f"http://localhost:8181/system/health?tags={model}")
+                    model_response:HTTPResponse = urlopen(f"http://localhost:8181/system/health?tags={model}", timeout=5)
                     model_response_body = model_response.read().decode('utf-8')
                     if model in response_body and model_response.status == 200 and model in model_response_body:
                         count += 1
@@ -401,7 +399,7 @@ def karaf_start_background():
         print(f"{cross_mark} starting karaf failed {progress_bar} {percentage}", flush=True)
         with open(join(karaf_log_directory, "failed.html"), "wb") as failed_html:
             try:
-                response:HTTPResponse = urlopen("http://localhost:8181/system/health?tags=*")
+                response:HTTPResponse = urlopen("http://localhost:8181/system/health?tags=*", timeout=5)
                 failed_html.write(response.read())
                 additional_info = "and .karaf/data/log/failed.html "
             except: print("Unable to save health check response")
