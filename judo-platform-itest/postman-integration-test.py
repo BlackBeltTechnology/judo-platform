@@ -233,7 +233,7 @@ def search_models(model_location) -> [str]:
 
 
 def search_jar_with_models(jar_dir_path) -> [str]:
-    jar_file_regex = compile("judo-platform-itest-.*?\\.jar$")
+    jar_file_regex = compile("judo-platform-itest-models-.*?\\.jar$")
     karaf_deploy_dir_files = listdir(jar_dir_path)
     jar_file = None
     for file in karaf_deploy_dir_files:
