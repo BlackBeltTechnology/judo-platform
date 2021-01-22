@@ -52,7 +52,7 @@ def loading(loading_message: str, loading_speed_sec=0.1, end="\r"):
 def clean_line():
     line = ""
     for _ in range(get_terminal_size((100, 100)).columns): line += " "
-    print(f"{line}\r", end="", flush=True)
+    print(f"\r{line}\r", end="", flush=True)
 
 
 disabled_itests = [
@@ -365,32 +365,32 @@ def karaf_start_background():
     max_try = (120 if ci else 300) // delay_multiplier
     loading_time = 10 * delay_multiplier
     model_count = len(models)
-    count = 0
     progress_bar = ""
     percentage = ""
+    in_progress = list(models)
 
-    while not done and try_count < max_try:
+    while not done and try_count <= max_try:
         try_count += 1
         try_remaining = max_try - try_count
+        clean_line()
         for _ in range(loading_time): loading(f"starting karaf... {try_remaining} {progress_bar} {percentage} ")
-        try:
-            response:HTTPResponse = urlopen("http://localhost:8181/system/health?tags=*", timeout=5)
-            if response.status == 200:
-                response_body = response.read().decode('utf-8')
-                count = 0
-                for model in models:
-                    model_response:HTTPResponse = urlopen(f"http://localhost:8181/system/health?tags={model}", timeout=5)
-                    model_response_body = model_response.read().decode('utf-8')
-                    if model in response_body and model_response.status == 200 and model in model_response_body:
-                        count += 1
-                done = model_count == count
-        except: pass
+        clean_line()
+        for model in in_progress:
+            loading("health check...", loading_speed_sec=0)
+            try:
+                model_response:HTTPResponse = urlopen(f"http://localhost:8181/system/health?tags={model}", timeout=5)
+                if model_response.status == 200 and model in model_response.read().decode('utf-8'):
+                    in_progress.remove(model)
+            except: pass
 
+        in_progress_length = len(in_progress)
         progress_bar = "["
-        for _ in range(count): progress_bar += "="
-        for _ in range(model_count - count): progress_bar += " "
+        for _ in range(model_count - in_progress_length): progress_bar += "="
+        for _ in range(in_progress_length): progress_bar += " "
         progress_bar += "]"
-        percentage = "{:.2f} %".format(count / model_count * 100)
+        percentage = "{:.2f} %".format((model_count - in_progress_length) / model_count * 100)
+
+        done = in_progress_length == 0
 
     clean_line()
     if done:
@@ -399,8 +399,7 @@ def karaf_start_background():
         print(f"{cross_mark} starting karaf failed {progress_bar} {percentage}", flush=True)
         with open(join(karaf_log_directory, "failed.html"), "wb") as failed_html:
             try:
-                response:HTTPResponse = urlopen("http://localhost:8181/system/health?tags=*", timeout=5)
-                failed_html.write(response.read())
+                failed_html.write(urlopen("http://localhost:8181/system/health?tags=*", timeout=5).read())
                 additional_info = "and .karaf/data/log/failed.html "
             except: print("Unable to save health check response")
         print("Model(s) couldn't be deployed in the given time.\n"
@@ -448,6 +447,8 @@ def run_itest(collection_name: str) -> bool:
 def itest_runner() -> bool:
     if not models:
         print(f"{cross_mark} There are no models to run tests on")
+        if not arg_list.without_karaf:
+            karaf_stop_background()
         exit(-1)
 
     print(f"\nRunning itest with {arg_list.test_iterations} iteration(s) and {arg_list.test_threads} thread(s)",
