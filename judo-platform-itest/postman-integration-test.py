@@ -362,7 +362,7 @@ def karaf_start_background():
     done = False
     try_count = 0
     delay_multiplier = 3
-    max_try = (120 if ci else 300) // delay_multiplier
+    max_try = (300 if ci else 120) // delay_multiplier
     loading_time = 10 * delay_multiplier
     model_count = len(models)
     count = 0
