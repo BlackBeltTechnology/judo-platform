@@ -52,7 +52,7 @@ def loading(loading_message: str, loading_speed_sec=0.1, end="\r"):
 def clean_line():
     line = ""
     for _ in range(get_terminal_size((100, 100)).columns): line += " "
-    print(f"{line}\r", end="", flush=True)
+    print(f"\r{line}\r", end="", flush=True)
 
 
 disabled_itests = [
@@ -212,12 +212,11 @@ def extract_karaf():
 
 def search_models(model_location) -> [str]:
     esm_model_regex = compile(".*?-esm\\.model$")
-    target_test_classes_paths = []
     try:
         target_test_classes_paths = listdir(model_location)
     except:
-        print(f"\n{cross_mark} No models found in {model_location}")
-        exit(-1)
+        print(f"{cross_mark} {model_location} directory does not exist or unable to read")
+        return []
 
     _models = []
     for path in target_test_classes_paths:
@@ -225,16 +224,20 @@ def search_models(model_location) -> [str]:
             _models.append(os.path.split(path)[1].replace("-esm.model", ""))
 
     if not _models:
-        print(f"\n{cross_mark} No models found in {model_location}")
-        exit(-1)
+        print(f"{cross_mark} No models found in {model_location}")
+        return []
 
     _models.sort()
     return _models
 
 
 def search_jar_with_models(jar_dir_path) -> [str]:
-    jar_file_regex = compile("judo-platform-itest-models-.*?\\.jar$")
-    karaf_deploy_dir_files = listdir(jar_dir_path)
+    jar_file_regex = compile("judo-platform-itest-.*?\\.jar$")
+    try:
+        karaf_deploy_dir_files = listdir(jar_dir_path)
+    except:
+        print(f"{cross_mark} {jar_dir_path} directory does not exist or unable to read")
+        return []
     jar_file = None
     for file in karaf_deploy_dir_files:
         if jar_file_regex.match(file):
@@ -243,14 +246,14 @@ def search_jar_with_models(jar_dir_path) -> [str]:
 
     if not jar_file:
         print(f"{cross_mark} No jar found in {jar_dir_path}", flush=True)
-        exit(-1)
+        return []
 
     jar_content = Popen(shlex.split(f"jar tf {jar_file}"), stdout=PIPE, stderr=PIPE)
     try:
         stdout, _ = jar_content.communicate(timeout=5)
         if jar_content.returncode:
             print(f"{cross_mark} Unable to determine content of {jar_file}", flush=True)
-            exit(-1)
+            return []
         esm_model_regex = compile(".*?-esm\\.model$")
         _models = []
         for model_path in stdout.decode('utf-8').splitlines(keepends=False):
@@ -260,9 +263,9 @@ def search_jar_with_models(jar_dir_path) -> [str]:
         return _models
     except TimeoutExpired:
         print(f"{cross_mark} Unable to determine content of {jar_file}", flush=True)
-        exit(-1)
+        return []
     except:
-        exit(-1)
+        return []
 
 
 def build_models(model_name: str = "CRUD*") -> [str]:
@@ -271,7 +274,11 @@ def build_models(model_name: str = "CRUD*") -> [str]:
     build = f"mvn clean install -P generate-itest-models -D model-name={model_name} -f {join(file_directory, 'pom.xml')} {maven_xml_option if ci else ''}"
     if wait_for_process(build, 600): exit(-1)
 
-    _models = search_models(join(file_directory, "target", "test-classes", "model"))
+    model_location = join(file_directory, "target", "test-classes", "model")
+    _models = search_models(model_location)
+    if not _models:
+        print(f"There are no models in {model_location} directory")
+        exit(-1)
 
     model_names = ""
     for model_name in _models:
@@ -362,35 +369,40 @@ def karaf_start_background():
     done = False
     try_count = 0
     delay_multiplier = 3
-    max_try = (300 if ci else 120) // delay_multiplier
+    max_try = (420 if ci else 180) // delay_multiplier
     loading_time = 10 * delay_multiplier
     model_count = len(models)
-    count = 0
     progress_bar = ""
     percentage = ""
+    in_progress = list(models)
 
-    while not done and try_count < max_try:
+    while not done and try_count <= max_try:
         try_count += 1
         try_remaining = max_try - try_count
-        for _ in range(loading_time): loading(f"starting karaf... {try_remaining} {progress_bar} {percentage} ")
-        try:
-            response:HTTPResponse = urlopen("http://localhost:8181/system/health?tags=*", timeout=5)
-            if response.status == 200:
-                response_body = response.read().decode('utf-8')
-                count = 0
-                for model in models:
-                    model_response:HTTPResponse = urlopen(f"http://localhost:8181/system/health?tags={model}", timeout=5)
-                    model_response_body = model_response.read().decode('utf-8')
-                    if model in response_body and model_response.status == 200 and model in model_response_body:
-                        count += 1
-                done = model_count == count
-        except: pass
+        clean_line()
+        for _ in range(loading_time): loading(f"starting karaf... {try_remaining} {progress_bar} {percentage}")
 
+        clean_line()
+        count = 0
+        in_progress_length = len(in_progress)
+        loading("health check... 0%", loading_speed_sec=0)
+        for model in in_progress:
+            try:
+                model_response:HTTPResponse = urlopen(f"http://localhost:8181/system/health?tags={model}", timeout=5)
+                if model_response.status == 200 and model in model_response.read().decode('utf-8'):
+                    in_progress.remove(model)
+            except: pass
+            count += 1
+            loading(f"health check... {round(count / in_progress_length * 100)}%", loading_speed_sec=0)
+
+        in_progress_length = len(in_progress)
         progress_bar = "["
-        for _ in range(count): progress_bar += "="
-        for _ in range(model_count - count): progress_bar += " "
+        for _ in range(model_count - in_progress_length): progress_bar += "="
+        for _ in range(in_progress_length): progress_bar += " "
         progress_bar += "]"
-        percentage = "{:.2f} %".format(count / model_count * 100)
+        percentage = "{:.2f} %".format((model_count - in_progress_length) / model_count * 100)
+
+        done = in_progress_length == 0
 
     clean_line()
     if done:
@@ -399,8 +411,7 @@ def karaf_start_background():
         print(f"{cross_mark} starting karaf failed {progress_bar} {percentage}", flush=True)
         with open(join(karaf_log_directory, "failed.html"), "wb") as failed_html:
             try:
-                response:HTTPResponse = urlopen("http://localhost:8181/system/health?tags=*", timeout=5)
-                failed_html.write(response.read())
+                failed_html.write(urlopen("http://localhost:8181/system/health?tags=*", timeout=5).read())
                 additional_info = "and .karaf/data/log/failed.html "
             except: print("Unable to save health check response")
         print("Model(s) couldn't be deployed in the given time.\n"
@@ -448,6 +459,8 @@ def run_itest(collection_name: str) -> bool:
 def itest_runner() -> bool:
     if not models:
         print(f"{cross_mark} There are no models to run tests on")
+        if not arg_list.without_karaf:
+            karaf_stop_background()
         exit(-1)
 
     print(f"\nRunning itest with {arg_list.test_iterations} iteration(s) and {arg_list.test_threads} thread(s)",
@@ -471,21 +484,22 @@ if arg_list.northwind:
     environ["JUDO_PLATFORM_USER_MANAGER_ENABLED"] = "false"
     models = ["northwind"]
 
-if not (arg_list.no_build or arg_list.northwind):
-    if arg_list.model:
-        models = build_models(arg_list.model)
+if not arg_list.northwind:
+    if not arg_list.no_build:
+        if arg_list.model:
+            models = build_models(arg_list.model)
+        else:
+            models = build_models()
     else:
-        models = build_models()
-elif not (arg_list.northwind or arg_list.no_deploy):
-    models = search_jar_with_models(target_directory)
+        models = search_jar_with_models(target_directory)
 
-if not arg_list.keep_karaf:
-    extract_karaf()
+if not arg_list.keep_karaf: extract_karaf()
 
-if not (arg_list.no_deploy or arg_list.northwind):
-    copy_package_to_deploy()
-elif not (arg_list.northwind or arg_list.without_karaf):
-    models = search_jar_with_models(deploy_directory)
+if not arg_list.northwind:
+    if not arg_list.no_deploy:
+        copy_package_to_deploy()
+    else:
+        models = search_jar_with_models(deploy_directory)
 
 if not arg_list.without_karaf:
     if arg_list.ignore_test:
