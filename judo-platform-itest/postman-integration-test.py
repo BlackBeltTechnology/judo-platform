@@ -369,7 +369,7 @@ def karaf_start_background():
     done = False
     try_count = 0
     delay_multiplier = 3
-    max_try = (420 if ci else 180) // delay_multiplier
+    max_try = (600 if ci else 180) // delay_multiplier
     loading_time = 10 * delay_multiplier
     model_count = len(models)
     progress_bar = ""
@@ -416,6 +416,11 @@ def karaf_start_background():
             except: print("Unable to save health check response")
         print("Model(s) couldn't be deployed in the given time.\n"
               f"Check .karaf/data/log/karaf.log {additional_info if additional_info else ''}for further information", flush=True)
+        if ci:
+            try:
+                with open(join(karaf_log_directory, "karaf.log"), "rb") as log:
+                    print(log.read().decode())
+            except: print("unable to print karaf.log")
         karaf_stop_background()
         exit(-1)
 
