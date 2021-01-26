@@ -272,7 +272,7 @@ def build_models(model_name: str = "CRUD*") -> [str]:
     print("\nBuild itest models...", flush=True)
 
     build = f"mvn clean install -P generate-itest-models -D model-name={model_name} -f {join(file_directory, 'pom.xml')} {maven_xml_option if ci else ''}"
-    if wait_for_process(build, 600): exit(-1)
+    if wait_for_process(build, 1200): exit(-1)
 
     model_location = join(file_directory, "target", "test-classes", "model")
     _models = search_models(model_location)
