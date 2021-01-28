@@ -292,7 +292,7 @@ def build_models(model_name: str = "CRUD*") -> [str]:
         model_names += f"name={model_name},"
     model_names = model_names[:-1]
 
-    pack = f"mvn install -P pack-models -D model-names-list={model_names} -f {join(file_directory, 'pom.xml')} {maven_xml_option if ci else ''}"
+    pack = f"mvn install -P copy-and-package -D model-names-list={model_names} -f {join(file_directory, 'pom.xml')} {maven_xml_option if ci else ''}"
     if wait_for_process(pack, 60): exit(-1)
 
     _models.sort()
