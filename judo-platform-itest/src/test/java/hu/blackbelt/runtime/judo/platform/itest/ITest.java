@@ -96,7 +96,7 @@ public class ITest {
             validateEsm(new Slf4jLog(log), esmModel, calculateEsmValidationScriptURI());
 
             if (saveModel) {
-                final String MODEL_DESTINATION = "target/test-classes/model";
+                final String MODEL_DESTINATION = "target/classes/model";
                 final String ESM_MODEL_NAME = modelName + "-esm.model";
                 final String PSM_MODEL_NAME = ESM_MODEL_NAME.replace("esm", "psm");
                 final String PSM_MODEL_FILE = MODEL_DESTINATION + "/" + PSM_MODEL_NAME;
@@ -104,7 +104,7 @@ public class ITest {
                 final File MODEL_DESTINATION_DIR = new File(MODEL_DESTINATION);
 
                 if (!MODEL_DESTINATION_DIR.exists()) {
-                    assertTrue(MODEL_DESTINATION_DIR.mkdir(), "Directory cannot be created for models");
+                    assertTrue(MODEL_DESTINATION_DIR.mkdirs(), MODEL_DESTINATION_DIR.getAbsolutePath() + " cannot be created for models");
                 }
 
                 final List<String> DIALECT_LIST = new ArrayList<>(Arrays.asList("hsqldb", "oracle"));

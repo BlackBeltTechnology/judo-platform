@@ -42,21 +42,29 @@ build:
          curl -sL https://deb.nodesource.com/setup_14.x | bash - && apt-get install -y nodejs
          npm install -g newman
 
-    - script:
-      name: Run Northwind integration test
-      code: |-
-        python3 ./judo-platform-itest/postman-integration-test.py -n
+# TODO activate
+#    - script:
+#      name: Run Northwind integration test
+#      code: |-
+#        python3 ./judo-platform-itest/postman-integration-test.py -n
+#
+#    - script:
+#      name: Run integration test
+#      code: |-
+#        python3 ./judo-platform-itest/postman-integration-test.py
 
     - script:
       name: Run integration test
       code: |-
-        python3 ./judo-platform-itest/postman-integration-test.py
+        python3 ./judo-platform-itest/postman-integration-test.py -m CRUD_Object -TK
 
     - wercker/maven:
+      name: deploying itest model package
+      pom: ./judo-platform-itest/pom.xml
       goals: deploy
-      profiles: attach-itest-models
       settings: .maven.xml
-      maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true
+      maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true
+      profiles: ${DEPLOY_PROFILES}
       cache_repo: true
 
     - wercker/maven:
@@ -254,4 +262,3 @@ release:
       tag: $VERSION_NUMBER
       title: $GITHUB_RELEASE_TITLE
       body: $GITHUB_RELEASE_BODY
-
