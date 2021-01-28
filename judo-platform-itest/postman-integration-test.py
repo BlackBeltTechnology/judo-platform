@@ -278,8 +278,10 @@ def search_jar_with_models(jar_dir_path) -> [str]:
 def build_models(model_name: str = "CRUD*") -> [str]:
     print("\nBuild itest models...", flush=True)
 
-    build = f"mvn clean install -P generate-itest-models -D model-name={model_name} -f {join(file_directory, 'pom.xml')} {maven_xml_option if ci else ''}"
-    if wait_for_process(build, 600): exit(-1)
+    pom_xml = join(file_directory, 'pom.xml')
+
+    build = f"mvn clean install -P generate-itest-models -D model-name={model_name} -f {pom_xml} {maven_xml_option if ci else ''}"
+    if wait_for_process(build, 1200): exit(-1)
 
     model_location = join(file_directory, "target", "classes", "model")
     _models = search_models(model_location)
@@ -292,8 +294,12 @@ def build_models(model_name: str = "CRUD*") -> [str]:
         model_names += f"name={model_name},"
     model_names = model_names[:-1]
 
-    pack = f"mvn install -P copy-and-package -D model-names-list={model_names} -f {join(file_directory, 'pom.xml')} {maven_xml_option if ci else ''}"
+    pack = f"mvn install -P pack-models -D model-names-list={model_names} -f {pom_xml} {maven_xml_option if ci else ''}"
     if wait_for_process(pack, 60): exit(-1)
+
+    if ci:
+        deploy = f"mvn deploy -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true -P release-dummy -f {pom_xml} {maven_xml_option if ci else ''}"
+        if wait_for_process(deploy, 120): exit(-1)
 
     _models.sort()
     return _models

@@ -53,19 +53,11 @@ build:
 #      code: |-
 #        python3 ./judo-platform-itest/postman-integration-test.py
 
+#   TODO delete
     - script:
       name: Run integration test
       code: |-
         python3 ./judo-platform-itest/postman-integration-test.py -m CRUD_Object -TK
-
-    - wercker/maven:
-      name: deploying itest model package
-      pom: ./judo-platform-itest/pom.xml
-      goals: deploy
-      settings: .maven.xml
-      maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true
-      profiles: ${DEPLOY_PROFILES}
-      cache_repo: true
 
     - wercker/maven:
       goals: deploy
