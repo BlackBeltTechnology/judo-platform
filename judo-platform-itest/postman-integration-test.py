@@ -1,5 +1,6 @@
 import os
 import shlex
+import socket
 import time
 from argparse import ArgumentParser
 from http.client import HTTPResponse
@@ -20,6 +21,7 @@ deploy_directory = join(karaf_directory, "deploy")
 karaf_log_directory = join(karaf_directory, "data", "log")
 itest_report_directory = join(itest_directory, "reports")
 itest_collection_directory = join(itest_directory, "collections")
+karaf_port = 8181
 
 red_color = "\u001b[31m"
 green_color = "\u001b[32m"
@@ -330,7 +332,27 @@ def copy_package_to_deploy():
     print(f"{tick_mark} Copy packed model(s) into .karaf/deploy", flush=True)
 
 
+def check_port():
+    print(f"\nChecking localhost {karaf_port}...\r", end="", flush=True)
+
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        try:
+            s.connect(("localhost", karaf_port))
+            completed = False
+        except OSError:
+            completed = True
+
+    clean_line()
+    if completed:
+        print(f"{tick_mark} Checking localhost {karaf_port}: port is not used")
+    else:
+        print(f"{cross_mark} {red_color}Checking localhost {karaf_port}: port is already used{reset_color}")
+        exit(-1)
+
+
 def karaf_start():
+    check_port()
+
     print("\nStarting karaf...", flush=True)
 
     start = f"{join(karaf_directory, 'bin', 'karaf')} run clean debug"
@@ -354,6 +376,8 @@ def karaf_start_background():
     if not models:
         print(f"\n{cross_mark}{red_color} There are no models deployed{reset_color}")
         exit(-1)
+
+    check_port()
 
     print("\nStarting karaf in background initiated...\r", end="", flush=True)
 
@@ -395,7 +419,7 @@ def karaf_start_background():
         loading("health check... 0%", loading_speed_sec=0)
         for model in in_progress:
             try:
-                model_response:HTTPResponse = urlopen(f"http://localhost:8181/system/health?tags={model}", timeout=5)
+                model_response:HTTPResponse = urlopen(f"http://localhost:{karaf_port}/system/health?tags={model}", timeout=5)
                 if model_response.status == 200 and model in model_response.read().decode('utf-8'):
                     in_progress.remove(model)
             except: pass
@@ -418,7 +442,7 @@ def karaf_start_background():
         print(f"{cross_mark}{red_color} starting karaf failed {progress_bar} {percentage}{reset_color}", flush=True)
         with open(join(karaf_log_directory, "failed.html"), "wb") as failed_html:
             try:
-                failed_html.write(urlopen("http://localhost:8181/system/health?tags=*", timeout=5).read())
+                failed_html.write(urlopen(f"http://localhost:{karaf_port}/system/health?tags=*", timeout=5).read())
             except: print("Unable to save health check response")
         print("Model(s) couldn't be deployed in the given time.\n"
               f"Check {karaf_log_directory} directory for further information", flush=True)
