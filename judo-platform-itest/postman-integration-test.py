@@ -338,16 +338,16 @@ def check_port():
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         try:
             s.connect(("localhost", karaf_port))
-            completed = False
+            used = True
         except OSError:
-            completed = True
+            used = False
 
     clean_line()
-    if completed:
-        print(f"{tick_mark} Checking localhost {karaf_port}: port is not used")
-    else:
+    if used:
         print(f"{cross_mark} {red_color}Checking localhost {karaf_port}: port is already used{reset_color}")
         exit(-1)
+    else:
+        print(f"{tick_mark} Checking localhost {karaf_port}: port is not used")
 
 
 def karaf_start():
