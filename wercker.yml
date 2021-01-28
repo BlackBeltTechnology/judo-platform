@@ -54,6 +54,13 @@ build:
 
     - wercker/maven:
       goals: deploy
+      profiles: attach-itest-models
+      settings: .maven.xml
+      maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true
+      cache_repo: true
+
+    - wercker/maven:
+      goals: deploy
       settings: .maven.xml
       maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true
       profiles: ${DEPLOY_PROFILES}
