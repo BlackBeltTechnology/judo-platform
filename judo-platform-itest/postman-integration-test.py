@@ -239,7 +239,7 @@ def search_models(model_location) -> [str]:
 
 
 def search_jar_with_models(jar_dir_path) -> [str]:
-    jar_file_regex = compile("judo-platform-itest-.*?\\.jar$")
+    jar_file_regex = compile("judo-platform-itest-models-.*?\\.jar$")
     try:
         karaf_deploy_dir_files = listdir(jar_dir_path)
     except:
@@ -310,7 +310,7 @@ def copy_package_to_deploy():
 
     build_target = join(file_directory, "target")
     packed_models = None
-    packed_models_regexp = compile("judo-platform-itest-.*?\\.jar$")
+    packed_models_regexp = compile("judo-platform-itest-models-.*?\\.jar$")
     build_target_list = listdir(build_target)
     for file in build_target_list:
         if packed_models_regexp.match(file):
