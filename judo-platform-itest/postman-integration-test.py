@@ -91,7 +91,7 @@ def get_version_of(executable: str) -> bool:
         version_check_process = Popen(shlex.split(f"{executable} --version"), stdout=PIPE, stderr=PIPE)
     except:
         clean_line()
-        print(f"{red_color}{cross_mark} Get version of {executable}\n"
+        print(f"{cross_mark}{red_color} Get version of {executable}\n"
               f"{executable} is not installed{reset_color}\n", flush=True)
         return False
 
@@ -99,7 +99,7 @@ def get_version_of(executable: str) -> bool:
         stdout, _ = version_check_process.communicate(timeout=5)
         clean_line()
         if version_check_process.returncode:
-            print(f"{red_color}{cross_mark} Get version of {executable}{reset_color}", flush=True)
+            print(f"{cross_mark}{red_color} Get version of {executable}{reset_color}", flush=True)
             if stdout: print(f"{red_color}{stdout}{reset_color}", flush=True)
             return False
         else:
@@ -109,7 +109,7 @@ def get_version_of(executable: str) -> bool:
         version_check_process.kill()
         exit(-1)
     except TimeoutExpired:
-        print(f"\n{red_color}{cross_mark} Get version of {executable}\n"
+        print(f"\n{cross_mark}{red_color} Get version of {executable}\n"
               f"Process ({version_check_process.pid}) to get version of {executable} timed out{reset_color}", flush=True)
         version_check_process.kill()
         exit(-1)
@@ -177,7 +177,7 @@ def extract_karaf():
         makedirs(karaf_directory)
     except:
         clean_line()
-        print(f"{red_color}{cross_mark} Unable to create .karaf directory{reset_color}", flush=True)
+        print(f"{cross_mark}{red_color} Unable to create .karaf directory{reset_color}", flush=True)
         exit(-1)
 
     karaf_target = normpath(join(file_directory, "..", "judo-platform-karaf-offline", "target"))
@@ -191,13 +191,13 @@ def extract_karaf():
 
     if karaf_tar_gz is None:
         clean_line()
-        print(f"{red_color}{cross_mark} Karaf package cannot be found{reset_color}", flush=True)
+        print(f"{cross_mark}{red_color} Karaf package cannot be found{reset_color}", flush=True)
         exit(-1)
 
     unpack = f"tar xzf {karaf_tar_gz} -C {karaf_directory} --strip-components=1"
     if wait_for_process(unpack, 60, suppress_output=True):
         clean_line()
-        print(f"{red_color}{cross_mark} Unable unpack karaf and copy to itest project{reset_color}", flush=True)
+        print(f"{cross_mark}{red_color} Unable unpack karaf and copy to itest project{reset_color}", flush=True)
         exit(-1)
 
     clean_line()
@@ -213,7 +213,7 @@ def extract_karaf():
         copytree(assembly_etc, karaf_etc)
         print(f"{tick_mark} Copy assembly/etc to .karaf/assembly", flush=True)
     except:
-        print(f"{red_color}{cross_mark} Unable to copy assembly/etc to .karaf directory{reset_color}", flush=True)
+        print(f"{cross_mark}{red_color} Unable to copy assembly/etc to .karaf directory{reset_color}", flush=True)
         exit(-1)
 
 
@@ -222,7 +222,7 @@ def search_models(model_location) -> [str]:
     try:
         target_test_classes_paths = listdir(model_location)
     except:
-        print(f"{red_color}{cross_mark} {model_location} directory does not exist or unable to read{reset_color}")
+        print(f"\n{cross_mark}{red_color} {model_location} directory does not exist or unable to read{reset_color}")
         return []
 
     _models = []
@@ -231,7 +231,7 @@ def search_models(model_location) -> [str]:
             _models.append(os.path.split(path)[1].replace("-esm.model", ""))
 
     if not _models:
-        print(f"{red_color}{cross_mark} No models found in {model_location}{reset_color}")
+        print(f"{cross_mark}{red_color} No models found in {model_location}{reset_color}")
         return []
 
     _models.sort()
@@ -243,7 +243,7 @@ def search_jar_with_models(jar_dir_path) -> [str]:
     try:
         karaf_deploy_dir_files = listdir(jar_dir_path)
     except:
-        print(f"{red_color}{cross_mark} {jar_dir_path} directory does not exist or unable to read{reset_color}")
+        print(f"\n{cross_mark}{red_color} {jar_dir_path} directory does not exist or unable to read{reset_color}")
         return []
     jar_file = None
     for file in karaf_deploy_dir_files:
@@ -252,14 +252,14 @@ def search_jar_with_models(jar_dir_path) -> [str]:
             break
 
     if not jar_file:
-        print(f"{red_color}{cross_mark} No jar found in {jar_dir_path}{reset_color}", flush=True)
+        print(f"\n{cross_mark}{red_color} No jar found in {jar_dir_path}{reset_color}", flush=True)
         return []
 
     jar_content = Popen(shlex.split(f"jar tf {jar_file}"), stdout=PIPE, stderr=PIPE)
     try:
         stdout, _ = jar_content.communicate(timeout=5)
         if jar_content.returncode:
-            print(f"{red_color}{cross_mark} Unable to determine content of {jar_file}{reset_color}", flush=True)
+            print(f"\n{cross_mark}{red_color} Unable to determine content of {jar_file}{reset_color}", flush=True)
             return []
         esm_model_regex = compile(".*?-esm\\.model$")
         _models = []
@@ -269,7 +269,7 @@ def search_jar_with_models(jar_dir_path) -> [str]:
         _models.sort()
         return _models
     except TimeoutExpired:
-        print(f"{red_color}{cross_mark} Unable to determine content of {jar_file}{reset_color}", flush=True)
+        print(f"\n{cross_mark}{red_color} Unable to determine content of {jar_file}{reset_color}", flush=True)
         return []
     except:
         return []
@@ -284,7 +284,7 @@ def build_models(model_name: str = "CRUD*") -> [str]:
     model_location = join(file_directory, "target", "test-classes", "model")
     _models = search_models(model_location)
     if not _models:
-        print(f"{red_color}{cross_mark} There are no models in {model_location} directory{reset_color}")
+        print(f"{cross_mark}{red_color} There are no models in {model_location} directory{reset_color}")
         exit(-1)
 
     model_names = ""
@@ -313,7 +313,7 @@ def copy_package_to_deploy():
 
     if packed_models is None:
         clean_line()
-        print(f"{red_color}{cross_mark} Packed models cannot be found{reset_color}", flush=True)
+        print(f"{cross_mark}{red_color} Packed models cannot be found{reset_color}", flush=True)
         exit(-1)
 
     rmtree(deploy_directory, ignore_errors=True)
@@ -322,7 +322,7 @@ def copy_package_to_deploy():
         copy(packed_models, deploy_directory)
     except:
         clean_line()
-        print(f"{red_color}{cross_mark} Copy packed model(s) into .karaf/deploy\n{reset_color}"
+        print(f"{cross_mark}{red_color} Copy packed model(s) into .karaf/deploy\n{reset_color}"
               f"Unable to copy packed model to deploy directory", flush=True)
         exit(-1)
 
@@ -343,7 +343,7 @@ def karaf_stop_background():
     stop = join(karaf_directory, 'bin', 'stop')
     if wait_for_process(stop, 10, suppress_output=True):
         clean_line()
-        print(f"\n{red_color}{cross_mark} Unable to stop karaf{reset_color}", flush=True)
+        print(f"\n{cross_mark}{red_color} Unable to stop karaf{reset_color}", flush=True)
         exit(-1)
 
     clean_line()
@@ -352,7 +352,7 @@ def karaf_stop_background():
 
 def karaf_start_background():
     if not models:
-        print(f"{red_color}{cross_mark} There are no models deployed{reset_color}")
+        print(f"\n{cross_mark}{red_color} There are no models deployed{reset_color}")
         exit(-1)
 
     print("\nStarting karaf in background initiated...\r", end="", flush=True)
@@ -360,7 +360,7 @@ def karaf_start_background():
     start_background = f"{join(karaf_directory, 'bin', 'start')} clean debug"
     if wait_for_process(start_background, 10, suppress_output=True):
         clean_line()
-        print(f"{red_color}{cross_mark} Unable to start karaf in background{reset_color}", flush=True)
+        print(f"{cross_mark}{red_color} Unable to start karaf in background{reset_color}", flush=True)
         exit(-1)
 
     clean_line()
@@ -383,7 +383,7 @@ def karaf_start_background():
     percentage = ""
     in_progress = list(models)
 
-    while not done and try_count <= max_try:
+    while not done and try_count < max_try:
         try_count += 1
         try_remaining = max_try - try_count
         clean_line()
@@ -415,14 +415,13 @@ def karaf_start_background():
     if done:
         print(f"{tick_mark} karaf started {progress_bar} {percentage}", flush=True)
     else:
-        print(f"{red_color}{cross_mark} starting karaf failed {progress_bar} {percentage}{reset_color}", flush=True)
+        print(f"{cross_mark}{red_color} starting karaf failed {progress_bar} {percentage}{reset_color}", flush=True)
         with open(join(karaf_log_directory, "failed.html"), "wb") as failed_html:
             try:
                 failed_html.write(urlopen("http://localhost:8181/system/health?tags=*", timeout=5).read())
-                additional_info = "and .karaf/data/log/failed.html "
             except: print("Unable to save health check response")
         print("Model(s) couldn't be deployed in the given time.\n"
-              f"Check .karaf/data/log/karaf.log {additional_info if additional_info else ''}for further information", flush=True)
+              f"Check {karaf_log_directory} directory for further information", flush=True)
         karaf_stop_background()
         exit(-1)
 
@@ -479,7 +478,7 @@ def run_itest(index:int, collection_name: str) -> bool:
 
 def itest_runner() -> bool:
     if not models:
-        print(f"{red_color}{cross_mark} There are no models to run tests on{reset_color}")
+        print(f"\n{cross_mark}{red_color} There are no models to run tests on{reset_color}")
         if not arg_list.without_karaf:
             karaf_stop_background()
         exit(-1)
