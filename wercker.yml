@@ -60,8 +60,9 @@ build:
         python3 ./judo-platform-itest/postman-integration-test.py -m CRUD_Object -TK
 
     - wercker/maven:
+      name: deploy itest models
       goals: install deploy
-      pom: ./judo-platform-test/pom.xml
+      pom: ./judo-platform-itest/pom.xml
       settings: .maven.xml
       maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true
       profiles: ${DEPLOY_PROFILES}
