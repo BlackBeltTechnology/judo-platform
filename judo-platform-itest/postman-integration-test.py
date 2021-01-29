@@ -13,6 +13,7 @@ from time import sleep
 from urllib.request import urlopen
 
 file_directory = dirname(realpath(__file__))
+models_directory = join(file_directory, "models")
 itest_directory = join(file_directory, "itests")
 target_directory = join(file_directory, "target")
 karaf_directory = join(file_directory, ".karaf")
@@ -124,7 +125,7 @@ model_group.add_argument("-m", "--model", metavar="PATTERN", action="store",
                          help="Specify models. All models with names matching the pattern will be used. E.g.: CRUD*. "
                               "Instead of pattern, list of comma (,) separated model names can be used as well.")
 model_group.add_argument("-n", "--northwind", action="store_true", help="ESM Northwind model will be used instead of built ESM models.")
-arg.add_argument("-B", "--no-build", action="store_true", dest="no_build", help="Ignore building models. Use already in target directory (if exists).")
+arg.add_argument("-B", "--no-build", action="store_true", dest="no_build", help="Ignore building models. Use already in models directory (if exists).")
 arg.add_argument("-D", "--no-deploy", action="store_true", dest="no_deploy", help="Ignore deploying models. Use already in deploy directory (if exists).")
 arg.add_argument("-k", "--keep-karaf", action="store_true", dest="keep_karaf", help="Ignore unpacking karaf.")
 test_group = arg.add_mutually_exclusive_group()
@@ -220,13 +221,13 @@ def extract_karaf():
 def search_models(model_location) -> [str]:
     esm_model_regex = compile(".*?-esm\\.model$")
     try:
-        target_test_classes_paths = listdir(model_location)
+        target_classes_paths = listdir(model_location)
     except:
         print(f"\n{cross_mark}{red_color} {model_location} directory does not exist or unable to read{reset_color}")
         return []
 
     _models = []
-    for path in target_test_classes_paths:
+    for path in target_classes_paths:
         if esm_model_regex.match(path):
             _models.append(os.path.split(path)[1].replace("-esm.model", ""))
 
@@ -238,22 +239,27 @@ def search_models(model_location) -> [str]:
     return _models
 
 
-def search_jar_with_models(jar_dir_path) -> [str]:
-    jar_file_regex = compile("judo-platform-itest-models-.*?\\.jar$")
+def search_jar(jar_dir_path) -> os.path:
     try:
-        karaf_deploy_dir_files = listdir(jar_dir_path)
+        file_list = listdir(jar_dir_path)
     except:
-        print(f"\n{cross_mark}{red_color} {jar_dir_path} directory does not exist or unable to read{reset_color}")
-        return []
+        return None
+
+    jar_file_regex = compile("judo-platform-itest-models-.*?\\.jar$")
     jar_file = None
-    for file in karaf_deploy_dir_files:
+    for file in file_list:
         if jar_file_regex.match(file):
             jar_file = join(jar_dir_path, file)
             break
+    return jar_file
 
-    if not jar_file:
+
+def search_jar_with_models(jar_dir_path) -> [str]:
+    jar_file = search_jar(jar_dir_path)
+
+    if jar_file is None:
         print(f"\n{cross_mark}{red_color} No jar found in {jar_dir_path}{reset_color}", flush=True)
-        return []
+        exit(-1)
 
     jar_content = Popen(shlex.split(f"jar tf {jar_file}"), stdout=PIPE, stderr=PIPE)
     try:
@@ -275,6 +281,21 @@ def search_jar_with_models(jar_dir_path) -> [str]:
         return []
 
 
+def save_models():
+    print(f"Copy packed model(s) into models directory...\r", end="", flush=True)
+    jar_file = search_jar(target_directory)
+    rmtree(models_directory, ignore_errors=True)
+    try:
+        makedirs(models_directory)
+        copy(jar_file, models_directory)
+        print(f"{tick_mark} Copy packed model(s) into models directory", flush=True)
+    except:
+        clean_line()
+        print(f"{cross_mark}{red_color} Copy packed model(s) into models directory\n"
+              f"Unable to copy packed model to models directory{reset_color}", flush=True)
+        exit(-1)
+
+
 def build_models(model_name: str = "CRUD*") -> [str]:
     print("\nBuild itest models...", flush=True)
 
@@ -283,7 +304,7 @@ def build_models(model_name: str = "CRUD*") -> [str]:
     build = f"mvn clean install -P generate-itest-models -D model-name={model_name} -f {pom_xml} {maven_xml_option if ci else ''}"
     if wait_for_process(build, 1200): exit(-1)
 
-    model_location = join(file_directory, "target", "classes", "model")
+    model_location = join(target_directory, "classes", "model")
     _models = search_models(model_location)
     if not _models:
         print(f"{cross_mark}{red_color} There are no models in {model_location} directory{reset_color}")
@@ -297,9 +318,7 @@ def build_models(model_name: str = "CRUD*") -> [str]:
     pack = f"mvn install -P pack-models -D model-names-list={model_names} -f {pom_xml} {maven_xml_option if ci else ''}"
     if wait_for_process(pack, 60): exit(-1)
 
-    if ci:
-        deploy = f"mvn deploy -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true -P release-dummy -f {pom_xml} {maven_xml_option if ci else ''}"
-        if wait_for_process(deploy, 120): exit(-1)
+    save_models()
 
     _models.sort()
     return _models
@@ -308,7 +327,7 @@ def build_models(model_name: str = "CRUD*") -> [str]:
 def copy_package_to_deploy():
     print("\nCopy packed model(s) into .karaf/deploy...\r", end="", flush=True)
 
-    build_target = join(file_directory, "target")
+    build_target = models_directory
     packed_models = None
     packed_models_regexp = compile("judo-platform-itest-models-.*?\\.jar$")
     build_target_list = listdir(build_target)
@@ -518,7 +537,7 @@ if not arg_list.northwind:
         else:
             models = build_models()
     else:
-        models = search_jar_with_models(target_directory)
+        models = search_jar_with_models(models_directory)
 
 if not arg_list.keep_karaf: extract_karaf()
 
