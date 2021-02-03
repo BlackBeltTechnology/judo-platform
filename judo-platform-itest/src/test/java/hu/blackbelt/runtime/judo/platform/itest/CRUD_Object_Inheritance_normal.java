@@ -89,7 +89,7 @@ public class CRUD_Object_Inheritance_normal {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log);
+        build(MODEL_NAME, namespaceElements, log, false); // todo JNG-2404
 
     }
 
