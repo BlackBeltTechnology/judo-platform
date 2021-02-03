@@ -64,7 +64,6 @@ def clean_line():
 
 
 disabled_itests = [
-    "CRUD_Object_Operations_single",  # TODO investigate
     "CRUD_Object_Relation_bidirectional_e2eStored",  # TODO JNG-1751
     "CRUD_Object_Relation_bidirectional_m2mMapped",  # TODO JNG-1751
     "CRUD_Special_FilterExpression" # TODO running keycloak required
