@@ -123,7 +123,7 @@ arg = ArgumentParser(description="Postman Integration Test Runner")
 arg.add_argument("-v", "--version", action="store_true", help="Check version of required executables.")
 model_group = arg.add_mutually_exclusive_group()
 model_group.add_argument("-m", "--model", metavar="LIST", action="store",
-                         help="Specify models. List of comma (,) separated model names."
+                         help="Specify models. List of comma (,) separated model names. "
                               "When test is ignored, pattern can be used as well. E.g.: CRUD*.")
 model_group.add_argument("-n", "--northwind", action="store_true", help="ESM Northwind model will be used instead of built ESM models.")
 arg.add_argument("-B", "--no-build", action="store_true", dest="no_build", help="Ignore building models. Use already in target directory (if exists).")
