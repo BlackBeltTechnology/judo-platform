@@ -114,7 +114,7 @@ public class CRUD_Object_Inheritance_multiparent {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log);
+        build(MODEL_NAME, namespaceElements, log, false); // todo JNG-2404
     }
 
     private static OneWayRelationMember createStoredAssociationTo(final EntityType target) {

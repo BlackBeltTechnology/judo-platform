@@ -98,7 +98,7 @@ public class CRUD_Object_Operations_collection {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log);
+        build(MODEL_NAME, namespaceElements, log, false); // todo JNG-2404
     }
 
     private static Operation createIncreaseParamNumber(final TransferObjectType ioTarget, final OperationType operationType) {

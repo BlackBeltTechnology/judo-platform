@@ -100,7 +100,7 @@ public class CRUD_Object_Inheritance_abstract {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log);
+        build(MODEL_NAME, namespaceElements, log, false); // todo JNG-2404
     }
 
     private static Operation createAbsOperation(final EntityType target, final OperationType operationType) {
