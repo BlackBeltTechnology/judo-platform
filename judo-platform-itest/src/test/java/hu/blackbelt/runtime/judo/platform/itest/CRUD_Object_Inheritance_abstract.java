@@ -100,7 +100,7 @@ public class CRUD_Object_Inheritance_abstract {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log, false); // todo JNG-2404
+        build(MODEL_NAME, namespaceElements, log);
     }
 
     private static Operation createAbsOperation(final EntityType target, final OperationType operationType) {
@@ -127,7 +127,7 @@ public class CRUD_Object_Inheritance_abstract {
                 .withInput(ioParameter.input)
                 .withOutput(ioParameter.output)
                 .build();
-        if (isInstance) operation.setBody("return input");
+        if (isInstance) operation.setBody("return mutable input");
         return operation;
     }
 
