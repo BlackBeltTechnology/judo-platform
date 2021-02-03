@@ -1030,11 +1030,9 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
-									"var jsonData = pm.response.json();",
-									"",
 									"pm.test(\"Returned item is valid\", function () {",
-									"    pm.expect(jsonData.__signedIdentifier).to.not.eql(undefined);",
-									"    pm.expect(jsonData.__identifier).to.not.eql(undefined);",
+									"    pm.expect(pm.response.json().__identifier).to.eql(pm.collectionVariables.get(\"entity_c\"));",
+									"    pm.collectionVariables.set(\"entity_c_signed\", pm.response.json().__signedIdentifier);",
 									"});",
 									""
 								],
