@@ -26,10 +26,11 @@ import static java.util.Collections.singletonList;
 @Slf4j
 public class CRUD_Object_Operations_collection {
 
+    private static final String MODEL_NAME = "CRUD_Object_Operations_collection";
+
     @Test
     @DisplayName("Test CRUD_Object_Operations_collection")
     public void testCRUDObjectOperations() {
-        final String MODEL_NAME = "CRUD_Object_Operations_collection";
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(INTEGER));
 
@@ -98,7 +99,7 @@ public class CRUD_Object_Operations_collection {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log, false); // todo JNG-2404
+        build(MODEL_NAME, namespaceElements, log);
     }
 
     private static Operation createIncreaseParamNumber(final TransferObjectType ioTarget, final OperationType operationType) {
@@ -113,10 +114,11 @@ public class CRUD_Object_Operations_collection {
                 .withOperationType(operationType)
                 .withInput(ioParameter.input)
                 .withBody(format("" +
-                                         "if(input!any()!isDefined()) {\n" +
-                                         "    input!any().%1$s = input!any().%1$s + 1\n" +
+                                         "var " + MODEL_NAME + "::" + ioTarget.getName() + "[] i = mutable input\n" +
+                                         "if(i!any()!isDefined()) {\n" +
+                                         "    i!any().%1$s = i!any().%1$s + 1\n" +
                                          "}\n" +
-                                         "return input\n", INTEGER_ATTRIBUTE_NAME))
+                                         "return i\n", INTEGER_ATTRIBUTE_NAME))
                 .withOutput(ioParameter.output)
                 .build();
     }
@@ -132,7 +134,7 @@ public class CRUD_Object_Operations_collection {
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
                 .withInput(ioParameter.input)
-                .withBody("return input")
+                .withBody("return mutable input")
                 .withOutput(ioParameter.output)
                 .build();
     }
