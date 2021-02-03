@@ -142,7 +142,7 @@ public class CRUD_Object_Inheritance_diamond {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log, false); // todo JNG-2404
+        build(MODEL_NAME, namespaceElements, log);
     }
 
     private static OneWayRelationMember createStoredAssociationTo(EntityType target) {
@@ -176,7 +176,7 @@ public class CRUD_Object_Inheritance_diamond {
                 .withStateful(false)
                 .withCustomImplementation(false)
                 .withInput(ioParameter.input)
-                .withBody("return input")
+                .withBody("return mutable input")
                 .withOutput(ioParameter.output)
                 .build();
     }

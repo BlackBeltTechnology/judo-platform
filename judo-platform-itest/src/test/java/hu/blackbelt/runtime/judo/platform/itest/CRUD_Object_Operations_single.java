@@ -132,7 +132,7 @@ public class CRUD_Object_Operations_single {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log, false); // todo JNG-2404
+        build(MODEL_NAME, namespaceElements, log);
     }
 
     private static Operation createEmptyAssignmentOperation(
@@ -172,9 +172,10 @@ public class CRUD_Object_Operations_single {
                 .withOperationType(operationType)
                 .withInput(ioParameter.input)
                 .withBody(format("" +
-                                         "input.%1$s = input.%1$s + 1\n" +
+                                         "var " + MODEL_NAME + "::" + io.getName() + " i = mutable input\n" +
+                                         "i.%1$s = i.%1$s + 1\n" +
                                          "\n" +
-                                         "return input\n",
+                                         "return i\n",
                                  isRequired ? INTEGER_ATTRIBUTE_NAME : NON_REQUIRED_ATTR_NAME))
                 .withOutput(ioParameter.output)
                 .build();
@@ -192,7 +193,7 @@ public class CRUD_Object_Operations_single {
                 .withCustomImplementation(false)
                 .withOperationType(operationType)
                 .withInput(ioParameter.input)
-                .withBody("return input")
+                .withBody("return mutable input")
                 .withOutput(ioParameter.output)
                 .build();
     }

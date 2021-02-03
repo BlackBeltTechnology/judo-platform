@@ -64,7 +64,7 @@ public class CRUD_Object_Inheritance_normal {
                                         .withCustomImplementation(false)
                                         .withOperationType(INSTANCE)
                                         .withInput(ioParameter.input)
-                                        .withBody("return input")
+                                        .withBody("return mutable input")
                                         .withOutput(ioParameter.output)
                                         .build())
                 .build();
@@ -89,7 +89,7 @@ public class CRUD_Object_Inheritance_normal {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log, false); // todo JNG-2404
+        build(MODEL_NAME, namespaceElements, log);
 
     }
 

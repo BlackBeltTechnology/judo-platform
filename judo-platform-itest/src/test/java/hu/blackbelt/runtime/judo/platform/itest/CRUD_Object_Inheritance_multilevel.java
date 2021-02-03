@@ -122,7 +122,7 @@ public class CRUD_Object_Inheritance_multilevel {
                 .build();
         namespaceElements.add(accessPoint);
 
-        build(MODEL_NAME, namespaceElements, log, false); // todo JNG-2404
+        build(MODEL_NAME, namespaceElements, log);
     }
 
     private static OneWayRelationMember createStoredAssociationTo(final EntityType target) {
@@ -146,7 +146,7 @@ public class CRUD_Object_Inheritance_multilevel {
                 .withCustomImplementation(false)
                 .withOperationType(OperationType.INSTANCE)
                 .withInput(ioParameter.input)
-                .withBody("return input")
+                .withBody("return mutable input")
                 .withOutput(ioParameter.output)
                 .build();
     }
