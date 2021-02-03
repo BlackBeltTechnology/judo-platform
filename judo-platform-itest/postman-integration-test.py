@@ -64,7 +64,7 @@ def clean_line():
 
 
 disabled_itests = [
-    "CRUD_Object_Operations_single",  # TODO ...
+    "CRUD_Object_Operations_single",  # TODO investigate
     "CRUD_Object_Relation_bidirectional_e2eStored",  # TODO JNG-1751
     "CRUD_Object_Relation_bidirectional_m2mMapped",  # TODO JNG-1751
     "CRUD_Special_FilterExpression" # TODO running keycloak required
@@ -122,9 +122,9 @@ arg = ArgumentParser(description="Postman Integration Test Runner")
 
 arg.add_argument("-v", "--version", action="store_true", help="Check version of required executables.")
 model_group = arg.add_mutually_exclusive_group()
-model_group.add_argument("-m", "--model", metavar="PATTERN", action="store",
-                         help="Specify models. All models with names matching the pattern will be used. E.g.: CRUD*. "
-                              "Instead of pattern, list of comma (,) separated model names can be used as well.")
+model_group.add_argument("-m", "--model", metavar="LIST", action="store",
+                         help="Specify models. List of comma (,) separated model names."
+                              "When test is ignored, pattern can be used as well. E.g.: CRUD*.")
 model_group.add_argument("-n", "--northwind", action="store_true", help="ESM Northwind model will be used instead of built ESM models.")
 arg.add_argument("-B", "--no-build", action="store_true", dest="no_build", help="Ignore building models. Use already in target directory (if exists).")
 arg.add_argument("-D", "--no-deploy", action="store_true", dest="no_deploy", help="Ignore deploying models. Use already in deploy directory (if exists).")
