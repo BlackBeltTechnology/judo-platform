@@ -127,7 +127,7 @@ public class CRUD_Object_Inheritance_abstract {
                 .withInput(ioParameter.input)
                 .withOutput(ioParameter.output)
                 .build();
-        if (isInstance) operation.setBody("return input");
+        if (isInstance) operation.setBody("return mutable input");
         return operation;
     }
 

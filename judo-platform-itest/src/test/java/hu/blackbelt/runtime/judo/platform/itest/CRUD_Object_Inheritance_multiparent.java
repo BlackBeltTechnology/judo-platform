@@ -149,7 +149,7 @@ public class CRUD_Object_Inheritance_multiparent {
                 .withCustomImplementation(false)
                 .withOperationType(INSTANCE)
                 .withInput(ioParameter.input)
-                .withBody("return input")
+                .withBody("return mutable input")
                 .withOutput(ioParameter.output)
                 .build();
     }

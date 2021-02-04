@@ -64,7 +64,7 @@ public class CRUD_Object_Inheritance_normal {
                                         .withCustomImplementation(false)
                                         .withOperationType(INSTANCE)
                                         .withInput(ioParameter.input)
-                                        .withBody("return input")
+                                        .withBody("return mutable input")
                                         .withOutput(ioParameter.output)
                                         .build())
                 .build();

@@ -146,7 +146,7 @@ public class CRUD_Object_Inheritance_multilevel {
                 .withCustomImplementation(false)
                 .withOperationType(OperationType.INSTANCE)
                 .withInput(ioParameter.input)
-                .withBody("return input")
+                .withBody("return mutable input")
                 .withOutput(ioParameter.output)
                 .build();
     }

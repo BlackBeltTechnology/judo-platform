@@ -176,7 +176,7 @@ public class CRUD_Object_Inheritance_diamond {
                 .withStateful(false)
                 .withCustomImplementation(false)
                 .withInput(ioParameter.input)
-                .withBody("return input")
+                .withBody("return mutable input")
                 .withOutput(ioParameter.output)
                 .build();
     }
