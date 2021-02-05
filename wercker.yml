@@ -36,10 +36,10 @@ build:
         npm install -g newman
 
     - wercker/maven:
-      name: unpack karaf
+      name: maven clean install
       goals: clean install
-      pom: ./judo-platform-karaf-offline/pom.xml
       settings: .maven.xml
+      maven_opts: -Dmaven.test.skip
       cache_repo: true
 
     - script:
@@ -152,10 +152,10 @@ release:
         npm install -g newman
 
     - wercker/maven:
-      name: unpack karaf
+      name: maven clean install
       goals: clean install
-      pom: ./judo-platform-karaf-offline/pom.xml
       settings: .maven.xml
+      maven_opts: -Dmaven.test.skip
       cache_repo: true
 
     - script:
