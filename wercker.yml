@@ -62,16 +62,7 @@ build:
     - wercker/maven:
       goals: deploy
       settings: .maven.xml
-      maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true
-      profiles: ${DEPLOY_PROFILES}
-      cache_repo: true
-
-    - wercker/maven:
-      name: deploy itest models
-      goals: install deploy
-      pom: judo-platform-itest/pom.xml
-      settings: .maven.xml
-      maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true
+      maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true -Dpack-phase=deploy
       profiles: ${DEPLOY_PROFILES}
       cache_repo: true
 
