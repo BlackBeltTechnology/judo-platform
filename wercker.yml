@@ -36,26 +36,24 @@ build:
         npm install -g newman
 
     - wercker/maven:
+      name: unpack karaf
       goals: clean install
+      pom: ./judo-platform-karaf-offline/pom.xml
       settings: .maven.xml
-      maven_opts: -Dmaven.test.skip
-
-#    - script:
-#        name: Run Northwind integration test
-#        code: |-
-#          python3 ./judo-platform-itest/postman-integration-test.py -n
-#
-#    - script:
-#      name: Run integration test
-#      code: |-
-#        python3 ./judo-platform-itest/postman-integration-test.py
+      cache_repo: true
 
     - script:
-      name: Run integration test
+      name: run Northwind integration test
       code: |-
-        python3 ./judo-platform-itest/postman-integration-test.py -TKm CRUD_Object
+        python3 ./judo-platform-itest/postman-integration-test.py -n
+
+    - script:
+      name: run general integration test
+      code: |-
+        python3 ./judo-platform-itest/postman-integration-test.py
 
     - wercker/maven:
+      name: maven clean deploy
       goals: clean deploy
       profiles: ${BUILD_PROFILES}
       settings: .maven.xml
@@ -63,6 +61,7 @@ build:
       cache_repo: true
 
     - wercker/maven:
+      name: maven deploy
       goals: deploy
       settings: .maven.xml
       maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true
@@ -146,30 +145,39 @@ release:
       settings: .maven.xml
       cache_repo: true
 
+    - script:
+      name: install nodejs, npm and newman
+      code: |-
+        curl -sL https://deb.nodesource.com/setup_14.x | bash - && apt-get install -y nodejs
+        npm install -g newman
+
     - wercker/maven:
+      name: unpack karaf
+      goals: clean install
+      pom: ./judo-platform-karaf-offline/pom.xml
+      settings: .maven.xml
+      cache_repo: true
+
+    - script:
+      name: run Northwind integration test
+      code: |-
+        python3 ./judo-platform-itest/postman-integration-test.py -n
+
+    - script:
+      name: run general integration test
+      code: |-
+        python3 ./judo-platform-itest/postman-integration-test.py
+
+    - wercker/maven:
+      name: maven clean deploy
       goals: clean deploy
       profiles: ${RELEASE_PROFILES}
       settings: .maven.xml
       maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -Djib.baseImageCache=${WERCKER_CACHE_DIR}/jib
       cache_repo: true
 
-    - script:
-      name: install nodejs, npm and newman
-      code: |-
-         curl -sL https://deb.nodesource.com/setup_14.x | bash - && apt-get install -y nodejs
-         npm install -g newman
-
-    - script:
-      name: Run Northwind integration test
-      code: |-
-        python3 ./judo-platform-itest/postman-integration-test.py -n
-
-    - script:
-      name: Run integration test
-      code: |-
-        python3 ./judo-platform-itest/postman-integration-test.py
-
     - wercker/maven:
+      name: maven deploy
       goals: deploy
       settings: .maven.xml
       maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true
