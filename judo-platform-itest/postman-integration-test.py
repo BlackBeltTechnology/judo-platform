@@ -285,15 +285,26 @@ def search_jar_with_models(jar_dir_path) -> [str]:
 def save_models():
     print(f"Copy packed model(s) into models directory...\r", end="", flush=True)
     jar_file = search_jar(target_directory)
+    if not jar_file:
+        print(f"{cross_mark}{red_color} Copy packed model(s) into models directory\n"
+              f"Unable to locate jar file in target directory{reset_color}", flush=True)
+        exit(-1)
+
     rmtree(models_directory, ignore_errors=True)
     try:
         makedirs(models_directory)
+    except:
+        clean_line()
+        print(f"{cross_mark}{red_color} Copy packed model(s) into models directory\n"
+              f"Unable to create models directory{reset_color}", flush=True)
+        exit(-1)
+    try:
         copy(jar_file, models_directory)
         print(f"{tick_mark} Copy packed model(s) into models directory", flush=True)
     except:
         clean_line()
         print(f"{cross_mark}{red_color} Copy packed model(s) into models directory\n"
-              f"Unable to copy packed model to models directory{reset_color}", flush=True)
+              f"Unable to copy packed model(s) to models directory{reset_color}", flush=True)
         exit(-1)
 
 
