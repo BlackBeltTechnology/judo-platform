@@ -10,18 +10,17 @@
     </parent>
 
     <artifactId>judo-platform-itest</artifactId>
-    <packaging>bundle</packaging>
+    <packaging>jar</packaging>
 
     <properties>
         <model-name>CRUD*</model-name>
         <model-names-list>name=${model-name}</model-names-list>
-        <pack-phase>package</pack-phase>
     </properties>
 
     <build>
         <resources>
             <resource>
-                <directory>${basedir}/models</directory>
+                <directory>${project.basedir}/models</directory>
             </resource>
         </resources>
         <plugins>
@@ -44,6 +43,15 @@
                 </configuration>
             </plugin>
         </plugins>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-deploy-plugin</artifactId>
+                    <version>2.8.2</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
     </build>
 
     <dependencies>
@@ -126,7 +134,10 @@
                         <extensions>true</extensions>
                         <executions>
                             <execution>
-                                <phase>${pack-phase}</phase>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>bundle</goal>
+                                </goals>
                             </execution>
                         </executions>
                         <configuration>
@@ -134,7 +145,7 @@
                                 <Judo-Models>${model-names-list}</Judo-Models>
                                 <Include-Resource>
                                     {maven-resources},
-                                    ${basedir}/target/classes
+                                    ${project.basedir}/target/classes
                                 </Include-Resource>
                             </instructions>
                             <finalName>${project.name}-models-${project.version}</finalName>

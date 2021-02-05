@@ -29,6 +29,32 @@ build:
       settings: .maven.xml
       cache_repo: true
 
+    - script:
+        name: install nodejs, npm and newman
+        code: |-
+          curl -sL https://deb.nodesource.com/setup_14.x | bash - && apt-get install -y nodejs
+          npm install -g newman
+
+    - wercker/maven:
+      goals: clean install
+      settings: .maven.xml
+      maven_opts: -Dmaven.test.skip
+
+#    - script:
+#        name: Run Northwind integration test
+#        code: |-
+#          python3 ./judo-platform-itest/postman-integration-test.py -n
+#
+#    - script:
+#      name: Run integration test
+#      code: |-
+#        python3 ./judo-platform-itest/postman-integration-test.py
+
+    - script:
+      name: Run integration test
+      code: |-
+        python3 ./judo-platform-itest/postman-integration-test.py -TKm CRUD_Object
+
     - wercker/maven:
       goals: clean deploy
       profiles: ${BUILD_PROFILES}
@@ -36,33 +62,10 @@ build:
       maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -Djib.baseImageCache=${WERCKER_CACHE_DIR}/jib
       cache_repo: true
 
-    - script:
-      name: install nodejs, npm and newman
-      code: |-
-         curl -sL https://deb.nodesource.com/setup_14.x | bash - && apt-get install -y nodejs
-         npm install -g newman
-
-# TODO activate
-#    - script:
-#      name: Run Northwind integration test
-#      code: |-
-#        python3 ./judo-platform-itest/postman-integration-test.py -n
-#
-#    - script:
-#      name: Run integration test
-#      code: |-
-#        python3 ./judo-platform-itest/postman-integration-test.py
-
-#   TODO delete
-    - script:
-      name: Run integration test
-      code: |-
-        python3 ./judo-platform-itest/postman-integration-test.py -m CRUD_Object -TK
-
     - wercker/maven:
       goals: deploy
       settings: .maven.xml
-      maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true -Dpack-phase=deploy
+      maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true
       profiles: ${DEPLOY_PROFILES}
       cache_repo: true
 
