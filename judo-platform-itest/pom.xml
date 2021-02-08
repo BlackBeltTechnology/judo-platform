@@ -14,12 +14,15 @@
 
     <properties>
         <model-name>CRUD*</model-name>
-        <package-classes>${basedir}/target/classes/model</package-classes>
-        <built-model-destination>${basedir}/target/test-classes/model</built-model-destination>
         <model-names-list>name=${model-name}</model-names-list>
     </properties>
 
     <build>
+        <resources>
+            <resource>
+                <directory>${project.basedir}/models</directory>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.felix</groupId>
@@ -110,35 +113,12 @@
         </profile>
 
         <profile>
-            <id>copy-and-package</id>
+            <id>pack-models</id>
             <activation>
                 <activeByDefault>false</activeByDefault>
             </activation>
             <build>
                 <plugins>
-                    <plugin>
-                        <artifactId>maven-resources-plugin</artifactId>
-                        <version>3.1.0</version>
-                        <executions>
-                            <execution>
-                                <id>copy-model-resources</id>
-                                <phase>generate-sources</phase>
-                                <goals>
-                                    <goal>copy-resources</goal>
-                                </goals>
-                                <configuration>
-                                    <outputDirectory>${package-classes}</outputDirectory>
-                                    <resources>
-                                        <resource>
-                                            <directory>${built-model-destination}</directory>
-                                            <filtering>false</filtering>
-                                        </resource>
-                                    </resources>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-
                     <plugin>
                         <groupId>org.apache.felix</groupId>
                         <artifactId>maven-bundle-plugin</artifactId>
@@ -148,13 +128,15 @@
                                 <Judo-Models>${model-names-list}</Judo-Models>
                                 <Include-Resource>
                                     {maven-resources},
-                                    target/classes
+                                    ${project.basedir}/target/classes
                                 </Include-Resource>
                             </instructions>
+                            <finalName>${project.name}-models-${project.version}</finalName>
                         </configuration>
                     </plugin>
                 </plugins>
             </build>
         </profile>
+
     </profiles>
 </project>
