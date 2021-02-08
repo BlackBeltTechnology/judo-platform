@@ -28,7 +28,21 @@
 							"script": {
 								"exec": [
 									"pm.test(\"Cannot create instance TransferEntity_A with invalid attribute value (mapping filter)\", function () {",
-									"    pm.response.to.have.status(500);",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"Invalid value of integerAttr due to mapping filter\", function () {",
+									"    pm.expect(getErrorIndexOf(\"integerAttr\", \"CONVERSION_FAILED\")).to.not.eql(-1);",
 									"});",
 									""
 								],
@@ -233,7 +247,21 @@
 							"script": {
 								"exec": [
 									"pm.test(\"Cannot update TransferEntity_A with invalid attribute value (mapping filter)\", function () {",
-									"    pm.response.to.have.status(500);",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"Invalid value of integerAttr due to mapping filter\", function () {",
+									"    pm.expect(getErrorIndexOf(\"integerAttr\", \"CONVERSION_FAILED\")).to.not.eql(-1);",
 									"});",
 									""
 								],
@@ -485,8 +513,7 @@
 					},
 					"response": []
 				}
-			],
-			"protocolProfileBehavior": {}
+			]
 		},
 		{
 			"name": "Conversion",
@@ -1292,9 +1319,7 @@
 					},
 					"response": []
 				}
-			],
-			"protocolProfileBehavior": {}
+			]
 		}
-	],
-	"protocolProfileBehavior": {}
+	]
 }
