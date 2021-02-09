@@ -1,0 +1,1229 @@
+{
+	"info": {
+		"name": "CRUD_Special_ErrorCodes",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create B_1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"var objectName = \"entity_b_1\";",
+							"",
+							"pm.expect(jsonData.__identifier).to.not.eql(undefined);",
+							"pm.expect(jsonData.__signedIdentifier).to.not.eql(undefined);",
+							"",
+							"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+							"",
+							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 15,\n    \"doubleAttr\": 3.14\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/Actor/accessToB/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"Actor",
+						"accessToB",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create B_2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"var objectName = \"entity_b_2\";",
+							"",
+							"pm.expect(jsonData.__identifier).to.not.eql(undefined);",
+							"pm.expect(jsonData.__signedIdentifier).to.not.eql(undefined);",
+							"",
+							"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+							"",
+							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"pear\",\n    \"integerAttr\": 51,\n    \"doubleAttr\": 4.13\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/Actor/accessToB/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"Actor",
+						"accessToB",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create A",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"var objectName = \"entity_a\";",
+							"",
+							"pm.expect(jsonData.__identifier).to.not.eql(undefined);",
+							"pm.expect(jsonData.__signedIdentifier).to.not.eql(undefined);",
+							"",
+							"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+							"",
+							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"bs\": [\n        {\n            \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n        },\n        {\n            \"__signedIdentifier\": \"{{entity_b_2_signed}}\"\n        }\n    ],\n    \"b\": {\n        \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/Actor/accessToA/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"Actor",
+						"accessToA",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "MAX_LENGTH_VALIDATION_FAILED",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(location, code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"MAX_LENGTH_VALIDATION_FAILED (stringAttr)\", function () {",
+							"    pm.expect(getErrorIndexOf(\"stringAttr\", \"MAX_LENGTH_VALIDATION_FAILED\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"999999999999999999999999999\",\n    \"integerAttr\": 15,\n    \"doubleAttr\": 3.14\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/Actor/accessToB/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"Actor",
+						"accessToB",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PRECISION_VALIDATION_FAILED",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(location, code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"PRECISION_VALIDATION_FAILED (integerAttr)\", function () {",
+							"    pm.expect(getErrorIndexOf(\"integerAttr\", \"PRECISION_VALIDATION_FAILED\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 999999,\n    \"doubleAttr\": 3.14\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/Actor/accessToB/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"Actor",
+						"accessToB",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SCALE_VALIDATION_FAILED",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(location, code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"SCALE_VALIDATION_FAILED (doubleAttr)\", function () {",
+							"    pm.expect(getErrorIndexOf(\"doubleAttr\", \"SCALE_VALIDATION_FAILED\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 15,\n    \"doubleAttr\": 3.144648462435\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/Actor/accessToB/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"Actor",
+						"accessToB",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CONVERSION_FAILED",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(location, code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"CONVERSION_FAILED (integerAttr)\", function () {",
+							"    pm.expect(getErrorIndexOf(\"integerAttr\", \"CONVERSION_FAILED\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 15.5,\n    \"doubleAttr\": 3.14\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/Actor/accessToB/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"Actor",
+						"accessToB",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "MISSING_REQUIRED_ATTRIBUTE",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(location, code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"MISSING_REQUIRED_ATTRIBUTE (doubleAttr)\", function () {",
+							"    pm.expect(getErrorIndexOf(\"doubleAttr\", \"MISSING_REQUIRED_ATTRIBUTE\")).to.not.eql(-1);",
+							"});",
+							"",
+							"pm.test(\"MISSING_REQUIRED_ATTRIBUTE (integerAttr)\", function () {",
+							"    pm.expect(getErrorIndexOf(\"integerAttr\", \"MISSING_REQUIRED_ATTRIBUTE\")).to.not.eql(-1);",
+							"});",
+							"",
+							"pm.test(\"MISSING_REQUIRED_ATTRIBUTE (stringAttr)\", function () {",
+							"    pm.expect(getErrorIndexOf(\"stringAttr\", \"MISSING_REQUIRED_ATTRIBUTE\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/Actor/accessToB/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"Actor",
+						"accessToB",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "MISSING_REQUIRED_RELATION",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(location, code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"MISSING_REQUIRED_RELATION (b)\", function () {",
+							"    pm.expect(getErrorIndexOf(\"b\", \"MISSING_REQUIRED_RELATION\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"bs\": [\n        {\n            \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n        },\n        {\n            \"__signedIdentifier\": \"{{entity_b_2_signed}}\"\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/Actor/accessToA/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"Actor",
+						"accessToA",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TOO_FEW_ITEMS",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(location, code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"TOO_FEW_ITEMS (bs)\", function () {",
+							"    pm.expect(getErrorIndexOf(\"bs\", \"TOO_FEW_ITEMS\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"bs\": [\n        {\n            \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n        }\n    ],\n    \"b\": {\n        \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/Actor/accessToA/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"Actor",
+						"accessToA",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TOO_MANY_ITEMS",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(location, code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"TOO_MANY_ITEMS (bs)\", function () {",
+							"    pm.expect(getErrorIndexOf(\"bs\", \"TOO_MANY_ITEMS\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"bs\": [\n        {\n            \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n        },\n        {\n            \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n        },\n        {\n            \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n        }\n    ],\n    \"b\": {\n        \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/Actor/accessToA/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"Actor",
+						"accessToA",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "NULL_ITEM_IS_NOT_SUPPORTED",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(location, code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"NULL_ITEM_IS_NOT_SUPPORTED (bs)\", function () {",
+							"    pm.expect(getErrorIndexOf(\"bs\", \"NULL_ITEM_IS_NOT_SUPPORTED\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"bs\": [\n        {\n            \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n        },\n        null\n    ],\n    \"b\": {\n        \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/Actor/accessToA/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"Actor",
+						"accessToA",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "INVALID_CONTENT",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(location, code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"INVALID_CONTENT (b)\", function () {",
+							"    pm.expect(getErrorIndexOf(\"b\", \"INVALID_CONTENT\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"bs\": [\n        {\n            \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n        },\n        {\n            \"__signedIdentifier\": \"{{entity_b_2_signed}}\"\n        }\n    ],\n    \"b\": [\n        {\n            \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/Actor/accessToA/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"Actor",
+						"accessToA",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "MISSING_IDENTIFIER_OF_BOUND_OPERATION",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && errorContainer[i].code != code) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"MISSING_IDENTIFIER_OF_BOUND_OPERATION\", function () {",
+							"    pm.expect(getErrorIndexOf(\"MISSING_IDENTIFIER_OF_BOUND_OPERATION\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n    {\n        \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n    },\n    {\n        \"__signedIdentifier\": \"{{entity_b_2_signed}}\"\n    }\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/A/testOperation",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"A",
+						"testOperation"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "MISSING_REQUIRED_PARAMETER",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(location, code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"MISSING_REQUIRED_PARAMETER\", function () {",
+							"    pm.expect(getErrorIndexOf(\"\", \"MISSING_REQUIRED_PARAMETER\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{entity_a_signed}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/A/testOperationSingle",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"A",
+						"testOperationSingle"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TOO_FEW_PARAMETERS",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(location, code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"TOO_FEW_PARAMETERS\", function () {",
+							"    pm.expect(getErrorIndexOf(\"input\", \"TOO_FEW_PARAMETERS\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{entity_a_signed}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n    {\n        \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n    }\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/A/testOperation",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"A",
+						"testOperation"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TOO_MANY_PARAMETERS",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(location, code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"TOO_MANY_PARAMETERS\", function () {",
+							"    pm.expect(getErrorIndexOf(\"input\", \"TOO_MANY_PARAMETERS\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{entity_a_signed}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n    {\n        \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n    },\n    {\n        \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n    },\n    {\n        \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n    }\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/A/testOperation",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"A",
+						"testOperation"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "NULL_PARAMETER_ITEM_IS_NOT_SUPPORTED",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"// get index of error in response with location and code",
+							"// return -1 if not exist",
+							"function getErrorIndexOf(location, code) {",
+							"    let errorContainer = pm.response.json();",
+							"    let length = errorContainer.length;",
+							"    let i = 0",
+							"    while (i < length && (errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+							"    return i < length ? i : -1;",
+							"}",
+							"",
+							"pm.test(\"NULL_PARAMETER_ITEM_IS_NOT_SUPPORTED\", function () {",
+							"    pm.expect(getErrorIndexOf(\"input[1]\", \"NULL_PARAMETER_ITEM_IS_NOT_SUPPORTED\")).to.not.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"value": "{{entity_a_signed}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n    {\n        \"__signedIdentifier\": \"{{entity_b_1_signed}}\"\n    },\n    null\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/A/testOperation",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"A",
+						"testOperation"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Bs from Actor2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"// returns -1 if object not exists",
+							"function getIndex(collectionVariable) {",
+							"    var objectID = pm.collectionVariables.get(collectionVariable);",
+							"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+							"    var l = jsonData.length;",
+							"    var i = 0;",
+							"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+							"    return i < l ? i : -1;",
+							"};",
+							"",
+							"var eb1 = getIndex(\"entity_b_1\");",
+							"var eb2 = getIndex(\"entity_b_2\");",
+							"",
+							"pm.test(\"entity_b_1 is present\", function () {",
+							"    pm.expect(eb1).to.not.eql(-1);",
+							"    pm.expect(jsonData[eb1].__signedIdentifier).to.not.eql(undefined);",
+							"    pm.collectionVariables.set(\"entity_b_1_signed\", jsonData[eb1].__signedIdentifier)",
+							"});",
+							"",
+							"pm.test(\"entity_b_2 is present\", function () {",
+							"    pm.expect(eb2).to.not.eql(-1);",
+							"    pm.expect(jsonData[eb2].__signedIdentifier).to.not.eql(undefined);",
+							"    pm.collectionVariables.set(\"entity_b_2_signed\", jsonData[eb2].__signedIdentifier)",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/Actor2/accessToB/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"Actor2",
+						"accessToB",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PERMISSION_DENIED",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 403\", function () {",
+							"    pm.response.to.have.status(403);",
+							"});",
+							"",
+							"pm.test(\"PERMISSION_DENIED\", function () {",
+							"    let jsonData = pm.response.json();",
+							"    pm.expect(jsonData.code).to.eql(\"PERMISSION_DENIED\");",
+							"    pm.expect(jsonData.location).to.eql(\"_listAccessToB\");",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "__signedIdentifier",
+						"type": "text",
+						"value": "{{entity_b_1_signed}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"integerAttr\": 20\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/CRUD_Special_ErrorCodes/B/~update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"CRUD_Special_ErrorCodes",
+						"B",
+						"~update"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
