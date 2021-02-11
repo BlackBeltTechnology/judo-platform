@@ -481,6 +481,9 @@ def karaf_start_background():
             except: print("Unable to save health check response")
         print("Model(s) couldn't be deployed in the given time.\n"
               f"Check {karaf_log_directory} directory for further information", flush=True)
+        if ci:
+            with open(join(karaf_log_directory, "karaf.log"), "rb") as karaf_log:
+                print(karaf_log.read().decode())
         karaf_stop_background()
         exit(-1)
 
