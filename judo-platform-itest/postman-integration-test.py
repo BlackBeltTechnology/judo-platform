@@ -187,9 +187,9 @@ def extract_karaf():
     karaf_tar_gz = None
     karaf_tar_gz_regexp = compile("judo-platform-karaf-offline-.*?\\.tar\\.gz$")
     karaf_target_list = listdir(karaf_target)
-    for file in karaf_target_list:
-        if karaf_tar_gz_regexp.match(file):
-            karaf_tar_gz = join(karaf_target, file)
+    for _file in karaf_target_list:
+        if karaf_tar_gz_regexp.match(_file):
+            karaf_tar_gz = join(karaf_target, _file)
             break
 
     if karaf_tar_gz is None:
@@ -249,9 +249,9 @@ def search_jar(jar_dir_path) -> os.path:
 
     jar_file_regex = compile("judo-platform-itest-models-.*?\\.jar$")
     jar_file = None
-    for file in file_list:
-        if jar_file_regex.match(file):
-            jar_file = join(jar_dir_path, file)
+    for _file in file_list:
+        if jar_file_regex.match(_file):
+            jar_file = join(jar_dir_path, _file)
             break
     return jar_file
 
@@ -344,9 +344,9 @@ def copy_package_to_deploy():
     packed_models = None
     packed_models_regexp = compile("judo-platform-itest-models-.*?\\.jar$")
     build_target_list = listdir(build_target)
-    for file in build_target_list:
-        if packed_models_regexp.match(file):
-            packed_models = join(build_target, file)
+    for _file in build_target_list:
+        if packed_models_regexp.match(_file):
+            packed_models = join(build_target, _file)
             break
 
     if packed_models is None:
@@ -482,6 +482,9 @@ def karaf_start_background():
             except: print("Unable to save health check response")
         print("Model(s) couldn't be deployed in the given time.\n"
               f"Check {karaf_log_directory} directory for further information", flush=True)
+        if ci:
+            with open(join(karaf_log_directory, "karaf.log"), "rb") as karaf_log:
+                print(karaf_log.read().decode())
         karaf_stop_background()
         exit(-1)
 
@@ -513,12 +516,14 @@ def run_itest(index:int, collection_name: str) -> bool:
         running_itests.append((i, Popen(shlex.split(
             f"newman run {join(itest_collection_directory, collection_name + '.postman_collection.json')} -n {arg_list.test_iterations} --timeout 120000"), stdout=report_file, stderr=report_file)))
 
+    global failed_itests
     while running_itests:
         for running_itest in running_itests:
             itest_threads, itest_process = running_itest
             if itest_process.poll() is not None:
                 if itest_process.returncode:
                     failed_threads.append(itest_threads)
+                    failed_itests.append(join(itest_report_directory, collection_name, f"{collection_name}_t{itest_threads}.txt"))
                 running_itests.remove(running_itest)
         loading(f"{index}. collection run started: {collection_name}...")
     duration_sec = time.time() - start_time
@@ -591,6 +596,7 @@ if not arg_list.without_karaf:
 if not arg_list.ignore_test:
     if arg_list.model: models = str(arg_list.model).split(",")
 
+    failed_itests = []
     itest_start_sec = time.time()
     result = itest_runner()
     itest_duration_sec = time.time() - itest_start_sec
@@ -601,5 +607,10 @@ if not arg_list.ignore_test:
     if not result:
         print(f"\n{red_color}TEST FAILED {time_format(itest_duration_sec)}{reset_color}\n"
               "Check itests/reports for further information", flush=True)
+        if ci:
+            failed_itests.sort()
+            for file in failed_itests:
+                print(f"{cross_mark} {red_color}{file}:{reset_color}\n")
+                with open(file, "rb") as f: print(f.read().decode())
         exit(-1)
     print(f"\n{green_color}TEST SUCCEEDED {time_format(itest_duration_sec)}{reset_color}", flush=True)
