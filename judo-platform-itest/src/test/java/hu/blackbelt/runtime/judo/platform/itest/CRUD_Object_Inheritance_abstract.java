@@ -108,7 +108,7 @@ public class CRUD_Object_Inheritance_abstract {
         final Operation operation = OperationBuilder.create()
                 .withName("absOperation")
                 .withBinding(isInstance ? "absOperation" : "")
-                .withStateful(false)
+                .withStateful(true)
                 .withCustomImplementation(false)
                 .withBody("")
                 .withOperationType(operationType)
