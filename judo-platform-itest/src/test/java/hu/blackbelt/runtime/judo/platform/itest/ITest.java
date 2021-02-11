@@ -19,6 +19,9 @@ import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.NumericTypeBuilder;
 import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
+import hu.blackbelt.judo.meta.esm.ui.util.builder.TransferObjectFormBuilder;
+import hu.blackbelt.judo.meta.esm.ui.util.builder.TransferObjectTableBuilder;
+import hu.blackbelt.judo.meta.esm.ui.util.builder.TransferObjectViewBuilder;
 import hu.blackbelt.judo.meta.psm.runtime.PsmModel;
 import hu.blackbelt.judo.meta.psm.runtime.PsmModel.PsmValidationException;
 import hu.blackbelt.judo.tatami.core.workflow.engine.WorkFlowEngine;
@@ -41,6 +44,7 @@ import java.util.*;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.calculateEsmValidationScriptURI;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.validateEsm;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveArgumentsBuilder;
+import static hu.blackbelt.judo.meta.esm.runtime.EsmUtils.addFeaturesToRepresentations;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.psm.runtime.PsmModel.SaveArguments.psmSaveArgumentsBuilder;
 import static hu.blackbelt.judo.tatami.core.workflow.engine.WorkFlowEngineBuilder.aNewWorkFlowEngine;
@@ -81,6 +85,16 @@ public class ITest {
      */
     @NonNull
     static void build(final String modelName, final List<NamespaceElement> namespaceElements, final Logger log, boolean saveModel) {
+        for (NamespaceElement namespaceElement: namespaceElements) {
+            if (namespaceElement instanceof TransferObjectType) {
+                final TransferObjectType to = (TransferObjectType) namespaceElement;
+                to.setView(TransferObjectViewBuilder.create().withName(to.getName() + "View").build());
+                to.setTable(TransferObjectTableBuilder.create().withName(to.getName() + "Table").build());
+                to.setForm(TransferObjectFormBuilder.create().withName(to.getName() + "Form").build());
+                addFeaturesToRepresentations(to);
+            }
+        }
+
         final Model model = ModelBuilder.create()
                 .withName(modelName)
                 .withElements(namespaceElements)
