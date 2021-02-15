@@ -290,15 +290,54 @@ public class ITest {
      *
      * @param mapping new MappedTransferObject's mapping
      * @param parents new MappedTransferObject's parents (mixin, optional)
+     * @param name    new MappedTransferObject's name (if null, mapping targets name is used with "Transfer" prefix)
+     * @return Returns TransferObjectTypeBuilder for new MappedTransferObject with mapping to an EntityType
+     */
+    @NonNull
+    static TransferObjectTypeBuilder createMappedTransferObject(final EntityType mapping, final String name, final TransferObjectType... parents) {
+        return TransferObjectTypeBuilder.create()
+                .withName(name == null ? "Transfer" + mapping.getName() : name)
+                .withGeneralizations(
+                        stream(parents).map(e -> GeneralizationBuilder.create().withTarget(e).build()).collect(toSet()))
+                .withMapping(MappingBuilder.create().withTarget(mapping).build());
+    }
+
+    /**
+     * Create TransferObjectTypeBuilder for new MappedTransferObject
+     *
+     * @param mapping new MappedTransferObject's mapping
+     * @param parents new MappedTransferObject's parents (mixin, optional)
      * @return Returns TransferObjectTypeBuilder for new MappedTransferObject with mapping to an EntityType
      */
     @NonNull
     static TransferObjectTypeBuilder createMappedTransferObject(final EntityType mapping, final TransferObjectType... parents) {
-        return TransferObjectTypeBuilder.create()
-                .withName("Transfer" + mapping.getName())
-                .withGeneralizations(
-                        stream(parents).map(e -> GeneralizationBuilder.create().withTarget(e).build()).collect(toSet()))
-                .withMapping(MappingBuilder.create().withTarget(mapping).build());
+        return createMappedTransferObject(mapping, null, parents);
+    }
+
+    /**
+     * Create TransferObjectTypeBuilder for new MappedTransferObject
+     *
+     * @param mapTarget new MappedTransferObject's mapping
+     * @param parents   new MappedTransferObject's parents (mixin, optional)
+     * @param name      new MappedTransferObject's name (if null, mapping targets name is used with "Transfer" prefix)
+     * @return Returns TransferObjectTypeBuilder for new MappedTransferObject with mapping to an EntityType and its attributes
+     */
+    @NonNull
+    static TransferObjectTypeBuilder createMappedTransferObjectWithMappedAttributes(final EntityType mapTarget,
+                                                                                    final String name,
+                                                                                    final TransferObjectType... parents) {
+        return createMappedTransferObject(mapTarget, name, parents)
+                .withAttributes(
+                        mapTarget.getAttributes().stream()
+                                .map(attribute -> DataMemberBuilder.create()
+                                        .withName(attribute.getName())
+                                        .withBinding(attribute)
+                                        .withRequired(attribute.isRequired())
+                                        .withMemberType(MAPPED)
+                                        .withDataType(attribute.getDataType())
+                                        .withGetterExpression(attribute.getDefaultExpression())
+                                        .build())
+                                .collect(toSet()));
     }
 
     /**
@@ -311,18 +350,7 @@ public class ITest {
     @NonNull
     static TransferObjectTypeBuilder createMappedTransferObjectWithMappedAttributes(final EntityType mapTarget,
                                                                                     final TransferObjectType... parents) {
-        return createMappedTransferObject(mapTarget, parents)
-                .withAttributes(
-                        mapTarget.getAttributes().stream()
-                                .map(attribute -> DataMemberBuilder.create()
-                                        .withName(attribute.getName())
-                                        .withBinding(attribute)
-                                        .withRequired(attribute.isRequired())
-                                        .withMemberType(MAPPED)
-                                        .withDataType(attribute.getDataType())
-                                        .withGetterExpression(attribute.getDefaultExpression())
-                                        .build())
-                                .collect(toSet()));
+        return createMappedTransferObjectWithMappedAttributes(mapTarget, null, parents);
     }
 
     // TRANSFER OBJECT CREATORS
