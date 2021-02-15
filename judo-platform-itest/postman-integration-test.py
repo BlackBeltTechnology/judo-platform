@@ -13,6 +13,16 @@ from subprocess import PIPE, Popen, TimeoutExpired
 from time import sleep
 from urllib.request import urlopen
 
+environ["JUDO_STARTUP_FEATURE"] = "judo-platform-default" # judo-platform-example-northwind-esm for northwind test
+environ["JUDO_PLATFORM_MODEL_PIPELINE"] = "all-in-bundle"
+environ["JUDO_PLATFORM_KEYCLOAK_MANAGEMENT_ENABLED"] = "false"
+environ["JUDO_PLATFORM_USER_MANAGER_ENABLED"] = "false"
+environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "https://sso.judo.technology/auth"
+environ["JUDO_PLATFORM_KEYCLOAK_DEFAULT_PASSWORD_POLICY"] = "SAME_EMAIL"
+environ["JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET"] = "c85830cff937442bf5993cb8f6279122cf619685802557db881c8a16825c92b33474697015ae9c50fd441c9d950d2f4c70b2ec01c17e218c93625a456997ce4c"
+environ["JUDO_PLATFORM_CXF_LOGGING_ENABLED"] = "true"
+environ["JUDO_PLATFORM_CXF_METRICS_ENABLED"] = "true"
+
 file_directory = dirname(realpath(__file__))
 models_directory = join(file_directory, "models")
 itest_directory = join(file_directory, "itests")
@@ -152,15 +162,6 @@ if arg_list.version:
     if not all_ok: exit(-1)
     exit(0)
 
-environ["JUDO_STARTUP_FEATURE"] = "judo-platform-default"
-environ["JUDO_PLATFORM_MODEL_PIPELINE"] = "all-in-bundle"
-environ["JUDO_PLATFORM_KEYCLOAK_MANAGEMENT_ENABLED"] = "false"
-environ["JUDO_PLATFORM_USER_MANAGER_ENABLED"] = "false"
-environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "https://sso.judo.technology/auth"
-environ["JUDO_PLATFORM_KEYCLOAK_DEFAULT_PASSWORD_POLICY"] = "SAME_EMAIL"
-environ["JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET"] = "c85830cff937442bf5993cb8f6279122cf619685802557db881c8a16825c92b33474697015ae9c50fd441c9d950d2f4c70b2ec01c17e218c93625a456997ce4c"
-environ["JUDO_PLATFORM_CXF_LOGGING_ENABLED"] = "true"
-environ["JUDO_PLATFORM_CXF_METRICS_ENABLED"] = "true"
 try:
     _ = environ["CI"]
     ci = True
@@ -565,9 +566,6 @@ rmtree(itest_report_directory, ignore_errors=True)
 models = []
 if arg_list.northwind:
     environ["JUDO_STARTUP_FEATURE"] = "judo-platform-example-northwind-esm"
-    environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "https://sso.judo.technology/auth"
-    environ["JUDO_PLATFORM_KEYCLOAK_MANAGEMENT_ENABLED"] = "false"
-    environ["JUDO_PLATFORM_USER_MANAGER_ENABLED"] = "false"
     models = ["northwind"]
 
 if not arg_list.northwind:
