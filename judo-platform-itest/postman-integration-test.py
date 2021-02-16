@@ -205,9 +205,10 @@ def extract_karaf():
     clean_line()
     print(f"{tick_mark} Unpack karaf and copy to itest project", flush=True)
 
-    print("Copy assembly/etc to .karaf/assembly...\r", end="", flush=True)
-
     assembly_etc = normpath(join(file_directory, "..", "judo-platform-karaf-offline", "target", "assembly", "etc"))
+    override_etc = normpath(join(file_directory, "..", "override", "etc"))
+
+    print("Copy assembly/etc to .karaf/etc...\r", end="", flush=True)
     karaf_etc = join(karaf_directory, 'etc')
     rmtree(karaf_etc, ignore_errors=True)
     clean_line()
@@ -218,6 +219,25 @@ def extract_karaf():
         print(f"{cross_mark}{red_color} Unable to copy assembly/etc to .karaf directory{reset_color}", flush=True)
         exit(-1)
 
+    print("Copy override/etc to .karaf/etc...\r", end="", flush=True)
+    try:
+        recursive_copy(override_etc, karaf_etc)
+        print(f"{tick_mark} Copy override/etc to .karaf/assembly", flush=True)
+    except:
+        print(f"{cross_mark}{red_color} Unable to copy override/etc to .karaf directory{reset_color}", flush=True)
+        exit(-1)
+
+def recursive_copy(src, dst):
+    os.chdir(src)
+    for item in os.listdir():
+
+        if os.path.isfile(item):
+            copy(item, dst)
+
+        elif os.path.isdir(item):
+            new_dst = os.path.join(dst, item)
+            os.mkdir(new_dst)
+            recursive_copy(os.path.abspath(item), new_dst)
 
 def search_models(model_location) -> [str]:
     esm_model_regex = compile(".*?-esm\\.model$")
