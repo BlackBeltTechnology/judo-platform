@@ -220,11 +220,12 @@ public class ITest {
      * Create mapped DataMember
      *
      * @param binding DataMember's binding
-     * @param name    DataMember's name. if null or empty, binding's name will be used with "mapped_" prefix
+     * @param name    DataMember's name. if empty, binding's name will be used with "mapped_" prefix
      * @return Returns new mapped DataMember
      */
-    static DataMember createMappedAttribute(@NonNull DataMember binding, String name) {
-        final String usedName = (name == null || name.isEmpty()) ? "mapped_" + binding.getName() : name;
+    @NonNull
+    static DataMember createMappedAttribute(DataMember binding, String name) {
+        final String usedName = (name.isEmpty()) ? "mapped_" + binding.getName() : name;
         return DataMemberBuilder.create()
                 .withName(usedName)
                 .withMemberType(MAPPED)
@@ -290,13 +291,13 @@ public class ITest {
      *
      * @param mapping new MappedTransferObject's mapping
      * @param parents new MappedTransferObject's parents (mixin, optional)
-     * @param name    new MappedTransferObject's name (if null, mapping targets name is used with "Transfer" prefix)
+     * @param name    new MappedTransferObject's name (if empty, mapping targets name is used with "Transfer" prefix)
      * @return Returns TransferObjectTypeBuilder for new MappedTransferObject with mapping to an EntityType
      */
     @NonNull
     static TransferObjectTypeBuilder createMappedTransferObject(final EntityType mapping, final String name, final TransferObjectType... parents) {
         return TransferObjectTypeBuilder.create()
-                .withName(name == null ? "Transfer" + mapping.getName() : name)
+                .withName(name.isEmpty() ? "Transfer" + mapping.getName() : name)
                 .withGeneralizations(
                         stream(parents).map(e -> GeneralizationBuilder.create().withTarget(e).build()).collect(toSet()))
                 .withMapping(MappingBuilder.create().withTarget(mapping).build());
@@ -311,7 +312,7 @@ public class ITest {
      */
     @NonNull
     static TransferObjectTypeBuilder createMappedTransferObject(final EntityType mapping, final TransferObjectType... parents) {
-        return createMappedTransferObject(mapping, null, parents);
+        return createMappedTransferObject(mapping, "", parents);
     }
 
     /**
@@ -319,7 +320,7 @@ public class ITest {
      *
      * @param mapTarget new MappedTransferObject's mapping
      * @param parents   new MappedTransferObject's parents (mixin, optional)
-     * @param name      new MappedTransferObject's name (if null, mapping targets name is used with "Transfer" prefix)
+     * @param name      new MappedTransferObject's name (if empty, mapping targets name is used with "Transfer" prefix)
      * @return Returns TransferObjectTypeBuilder for new MappedTransferObject with mapping to an EntityType and its attributes
      */
     @NonNull
@@ -350,7 +351,7 @@ public class ITest {
     @NonNull
     static TransferObjectTypeBuilder createMappedTransferObjectWithMappedAttributes(final EntityType mapTarget,
                                                                                     final TransferObjectType... parents) {
-        return createMappedTransferObjectWithMappedAttributes(mapTarget, null, parents);
+        return createMappedTransferObjectWithMappedAttributes(mapTarget, "", parents);
     }
 
     // TRANSFER OBJECT CREATORS
@@ -362,12 +363,13 @@ public class ITest {
     /**
      * Create relation defined access to target TransferObjectType
      *
-     * @param target Access' target
-     * @param crud   Optional CRUD operations (Create, Update, Delete)
+     * @param target           Access' target
+     * @param getterExpression Access' getterExpressions
+     * @param crud             Optional CRUD operations (Create, Update, Delete)
      * @return Returns new relation defined access to target TransferObjectType with optional CRUD operations
      */
     @NonNull
-    static Access createRelationDefinedAccessTo(final TransferObjectType target, final Crud... crud) {
+    static Access createRelationDefinedAccessTo(final TransferObjectType target, final String getterExpression, final Crud... crud) {
         final Collection<Crud> crudSet = ImmutableSet.copyOf(crud);
         return AccessBuilder.create()
                 .withName(ACCESS_PREFIX + target.getName())
@@ -378,7 +380,37 @@ public class ITest {
                 .withUpdateable(crudSet.contains(UPDATE))
                 .withDeleteable(crudSet.contains(DELETE))
                 .withTargetDefinedCRUD(false)
+                .withGetterExpression(getterExpression)
                 .build();
+    }
+
+    /**
+     * Create relation defined access to target TransferObjectType
+     *
+     * @param target Access' target
+     * @param crud   Optional CRUD operations (Create, Update, Delete)
+     * @return Returns new relation defined access to target TransferObjectType with optional CRUD operations
+     */
+    @NonNull
+    static Access createRelationDefinedAccessTo(final TransferObjectType target, final Crud... crud) {
+        return createRelationDefinedAccessTo(target, "", crud);
+    }
+
+    /**
+     * Create relation defined accesses to target TransferObjectType
+     *
+     * @param target           Access' targets
+     * @param getterExpression Access' getterExpressions
+     * @param crud             Optional CRUD operations (Create, Update, Delete) for all targets
+     * @return Returns new relation defined accesses to target TransferObjectTypes with optional CRUD operations
+     */
+    @NonNull
+    static Collection<Access> createRelationDefinedAccessTo(final Collection<TransferObjectType> target,
+                                                            final String getterExpression,
+                                                            final Crud... crud) {
+        return target.stream()
+                .map(t -> createRelationDefinedAccessTo(t, getterExpression, crud))
+                .collect(toSet());
     }
 
     /**
@@ -390,9 +422,7 @@ public class ITest {
      */
     @NonNull
     static Collection<Access> createRelationDefinedAccessTo(final Collection<TransferObjectType> target, final Crud... crud) {
-        return target.stream()
-                .map(t -> createRelationDefinedAccessTo(t, crud))
-                .collect(toSet());
+        return createRelationDefinedAccessTo(target, "", crud);
     }
 
     /**

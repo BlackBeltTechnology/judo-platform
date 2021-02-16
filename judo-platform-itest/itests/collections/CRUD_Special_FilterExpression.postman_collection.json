@@ -5,361 +5,856 @@
 	},
 	"item": [
 		{
-			"name": "Get metadata AdminActor",
-			"event": [
+			"name": "Preparation",
+			"item": [
 				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							"",
-							"pm.test(\"Response contains CORS headers\", function () {",
-							"    response.to.have.header(\"Access-Control-Allow-Origin\", \"http://www.example.com\");",
-							"    response.to.have.header(\"Access-Control-Allow-Credentials\", \"true\");",
-							"    response.to.have.header(\"Access-Control-Expose-Headers\", \"X-Exchange-Id\");",
-							"    pm.expect(response.headers.get(\"X-Exchange-Id\")).to.not.empty;",
-							"});",
-							"",
-							"pm.environment.set(\"AdminAuthTokenEndpoint\", jsonData[\"security\"][0].tokenEndpoint);",
-							"pm.environment.set(\"AdminAuthClientID\", jsonData[\"security\"][0].clientId);",
-							"pm.environment.set(\"AdminOpenIDConfigurationUrl\", jsonData[\"security\"][0].openIdConfigurationUrl);",
-							""
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"auth": {
-					"type": "noauth"
-				},
-				"method": "GET",
-				"header": [
-					{
-						"key": "Origin",
-						"value": "http://www.example.com",
-						"type": "text"
-					}
-				],
-				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/AdminActor/~meta",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8181",
-					"path": [
-						"api",
-						"CRUD_Special_FilterExpression",
-						"AdminActor",
-						"~meta"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "AdminActor authentication",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							"",
-							"pm.environment.set(\"AdminAuthInternalAPToken\", jsonData.access_token);",
-							""
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"auth": {
-					"type": "noauth"
-				},
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"name": "Content-Type",
-						"type": "text",
-						"value": "application/x-www-form-urlencoded"
-					}
-				],
-				"body": {
-					"mode": "urlencoded",
-					"urlencoded": [
+					"name": "Get metadata AdminActor",
+					"event": [
 						{
-							"key": "grant_type",
-							"value": "password",
-							"type": "text"
-						},
-						{
-							"key": "client_id",
-							"value": "{{AdminAuthClientID}}",
-							"type": "text"
-						},
-						{
-							"key": "username",
-							"value": "test.admin@example.com",
-							"type": "text"
-						},
-						{
-							"key": "password",
-							"value": "test.admin@example.com",
-							"type": "text"
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = pm.response;",
+									"var jsonData = response.json();",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response contains CORS headers\", function () {",
+									"    response.to.have.header(\"Access-Control-Allow-Origin\", \"http://www.example.com\");",
+									"    response.to.have.header(\"Access-Control-Allow-Credentials\", \"true\");",
+									"    response.to.have.header(\"Access-Control-Expose-Headers\", \"X-Exchange-Id\");",
+									"    pm.expect(response.headers.get(\"X-Exchange-Id\")).to.not.empty;",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"AdminAuthTokenEndpoint\", jsonData[\"security\"][0].tokenEndpoint);",
+									"pm.collectionVariables.set(\"AdminAuthClientID\", jsonData[\"security\"][0].clientId);",
+									"pm.collectionVariables.set(\"AdminOpenIDConfigurationUrl\", jsonData[\"security\"][0].openIdConfigurationUrl);",
+									""
+								],
+								"type": "text/javascript"
+							}
 						}
-					]
-				},
-				"url": {
-					"raw": "{{AdminAuthTokenEndpoint}}",
-					"host": [
-						"{{AdminAuthTokenEndpoint}}"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Get AdminActor principal",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							"",
-							"pm.test(\"Test authenticated user's principal\", function () {",
-							"    pm.expect(jsonData.email).to.eql(\"test.admin@example.com\");",
-							"    pm.expect(jsonData).to.include.all.keys(\"__signedIdentifier\", \"__identifier\");",
-							"});",
-							"",
-							"pm.environment.set(\"AdminAuthInternalUser ID\", jsonData.__identifier);",
-							"pm.environment.set(\"AdminAuthInternalUser SignedID\", jsonData.__signedIdentifier);",
-							""
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "{{AdminAuthInternalAPToken}}",
-							"type": "string"
-						}
-					]
-				},
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/AdminActor/~principal",
-					"protocol": "http",
-					"host": [
-						"localhost"
 					],
-					"port": "8181",
-					"path": [
-						"api",
-						"CRUD_Special_FilterExpression",
-						"AdminActor",
-						"~principal"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "Get metadata UserActor",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							"",
-							"pm.test(\"Response contains CORS headers\", function () {",
-							"    response.to.have.header(\"Access-Control-Allow-Origin\", \"http://www.example.com\");",
-							"    response.to.have.header(\"Access-Control-Allow-Credentials\", \"true\");",
-							"    response.to.have.header(\"Access-Control-Expose-Headers\", \"X-Exchange-Id\");",
-							"    pm.expect(response.headers.get(\"X-Exchange-Id\")).to.not.empty;",
-							"});",
-							"",
-							"pm.environment.set(\"UserAuthTokenEndpoint\", jsonData[\"security\"][0].tokenEndpoint);",
-							"pm.environment.set(\"UserAuthClientID\", jsonData[\"security\"][0].clientId);",
-							"pm.environment.set(\"UserOpenIDConfigurationUrl\", jsonData[\"security\"][0].openIdConfigurationUrl);",
-							""
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Origin",
+								"value": "http://www.example.com",
+								"type": "text"
+							}
 						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"auth": {
-					"type": "noauth"
-				},
-				"method": "GET",
-				"header": [
-					{
-						"key": "Origin",
-						"value": "http://www.example.com",
-						"type": "text"
-					}
-				],
-				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/UserActor/~meta",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8181",
-					"path": [
-						"api",
-						"CRUD_Special_FilterExpression",
-						"UserActor",
-						"~meta"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "UserActor authentication",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"var response = pm.response;",
-							"var jsonData = response.json();",
-							"",
-							"pm.test(\"Status code is 200\", function () {",
-							"    response.to.have.status(200);",
-							"});",
-							"",
-							"pm.environment.set(\"UserAuthInternalAPToken\", jsonData.access_token);",
-							""
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"auth": {
-					"type": "noauth"
-				},
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"name": "Content-Type",
-						"type": "text",
-						"value": "application/x-www-form-urlencoded"
-					}
-				],
-				"body": {
-					"mode": "urlencoded",
-					"urlencoded": [
-						{
-							"key": "grant_type",
-							"value": "password",
-							"type": "text"
-						},
-						{
-							"key": "client_id",
-							"value": "{{UserAuthClientID}}",
-							"type": "text"
-						},
-						{
-							"key": "username",
-							"value": "test.user2@example.com",
-							"type": "text"
-						},
-						{
-							"key": "password",
-							"value": "test.user2@example.com",
-							"type": "text"
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/AdminActor/~meta",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Special_FilterExpression",
+								"AdminActor",
+								"~meta"
+							]
 						}
-					]
+					},
+					"response": []
 				},
-				"url": {
-					"raw": "{{AuthTokenEndpoint}}",
-					"host": [
-						"{{AuthTokenEndpoint}}"
-					]
+				{
+					"name": "AdminActor authentication",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = pm.response;",
+									"var jsonData = response.json();",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"AdminAuthInternalAPToken\", jsonData.access_token);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"type": "text",
+								"value": "application/x-www-form-urlencoded"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "grant_type",
+									"value": "password",
+									"type": "text"
+								},
+								{
+									"key": "client_id",
+									"value": "{{AdminAuthClientID}}",
+									"type": "text"
+								},
+								{
+									"key": "username",
+									"value": "test.admin@example.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "test.admin@example.com",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{AdminAuthTokenEndpoint}}",
+							"host": [
+								"{{AdminAuthTokenEndpoint}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get AdminActor principal",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = pm.response;",
+									"var jsonData = response.json();",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Test authenticated user's principal\", function () {",
+									"    pm.expect(jsonData.email).to.eql(\"test.admin@example.com\");",
+									"    pm.expect(jsonData).to.include.all.keys(\"__signedIdentifier\", \"__identifier\");",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"AdminAuthInternalUser ID\", jsonData.__identifier);",
+									"pm.collectionVariables.set(\"AdminAuthInternalUser SignedID\", jsonData.__signedIdentifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{AdminAuthInternalAPToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/AdminActor/~principal",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Special_FilterExpression",
+								"AdminActor",
+								"~principal"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get metadata UserActor",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = pm.response;",
+									"var jsonData = response.json();",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response contains CORS headers\", function () {",
+									"    response.to.have.header(\"Access-Control-Allow-Origin\", \"http://www.example.com\");",
+									"    response.to.have.header(\"Access-Control-Allow-Credentials\", \"true\");",
+									"    response.to.have.header(\"Access-Control-Expose-Headers\", \"X-Exchange-Id\");",
+									"    pm.expect(response.headers.get(\"X-Exchange-Id\")).to.not.empty;",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"UserAuthTokenEndpoint\", jsonData[\"security\"][0].tokenEndpoint);",
+									"pm.collectionVariables.set(\"UserAuthClientID\", jsonData[\"security\"][0].clientId);",
+									"pm.collectionVariables.set(\"UserOpenIDConfigurationUrl\", jsonData[\"security\"][0].openIdConfigurationUrl);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Origin",
+								"value": "http://www.example.com",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/UserActor/~meta",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Special_FilterExpression",
+								"UserActor",
+								"~meta"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UserActor authentication (user2)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = pm.response;",
+									"var jsonData = response.json();",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"User2AuthInternalAPToken\", jsonData.access_token);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"type": "text",
+								"value": "application/x-www-form-urlencoded"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "grant_type",
+									"value": "password",
+									"type": "text"
+								},
+								{
+									"key": "client_id",
+									"value": "{{UserAuthClientID}}",
+									"type": "text"
+								},
+								{
+									"key": "username",
+									"value": "test.user2@example.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "test.user2@example.com",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{UserAuthTokenEndpoint}}",
+							"host": [
+								"{{UserAuthTokenEndpoint}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get UserActor principal",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is not within 200 and 299\", function () {",
+									"    pm.expect(pm.response.code).to.not.be.within(200,299);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{User2AuthInternalAPToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/UserActor/~principal",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Special_FilterExpression",
+								"UserActor",
+								"~principal"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UserActor authentication (user)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = pm.response;",
+									"var jsonData = response.json();",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    response.to.have.status(200);",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"UserAuthInternalAPToken\", jsonData.access_token);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"type": "text",
+								"value": "application/x-www-form-urlencoded"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "grant_type",
+									"value": "password",
+									"type": "text"
+								},
+								{
+									"key": "client_id",
+									"value": "{{UserAuthClientID}}",
+									"type": "text"
+								},
+								{
+									"key": "username",
+									"value": "test.user@example.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "test.user@example.com",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{UserAuthTokenEndpoint}}",
+							"host": [
+								"{{UserAuthTokenEndpoint}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get UserActor principal",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response = pm.response;",
+									"var jsonData = response.json();",
+									"",
+									"pm.test(\"Status code is 200\", function () {",
+									"    response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Test authenticated user's principal\", function () {",
+									"    pm.expect(jsonData.email).to.eql(\"test.user@example.com\");",
+									"    pm.expect(jsonData).to.include.all.keys(\"__signedIdentifier\", \"__identifier\");",
+									"});",
+									"",
+									"pm.collectionVariables.set(\"UserAuthInternalUser ID\", jsonData.__identifier);",
+									"pm.collectionVariables.set(\"UserAuthInternalUser SignedID\", jsonData.__signedIdentifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{UserAuthInternalAPToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/UserActor/~principal",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Special_FilterExpression",
+								"UserActor",
+								"~principal"
+							]
+						}
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		},
 		{
-			"name": "Get UserActor principal",
-			"event": [
+			"name": "Negative test cases",
+			"item": [
 				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Status code is not within 200 and 299\", function () {",
-							"    pm.expect(pm.response.code).to.not.be.within(200,299);",
-							"});",
-							""
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
+					"name": "AUTHENTICATION_REQUIRED",
+					"event": [
 						{
-							"key": "token",
-							"value": "{{UserAuthInternalAPToken}}",
-							"type": "string"
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
+									"});",
+									"",
+									"pm.test(\"AUTHENTICATION_REQUIRED\", function () {",
+									"    let jsonData = pm.response.json();",
+									"    pm.expect(jsonData.level).to.eql(\"ERROR\");",
+									"    pm.expect(jsonData.code).to.eql(\"AUTHENTICATION_REQUIRED\");",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
 						}
-					]
-				},
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/UserActor/~principal",
-					"protocol": "http",
-					"host": [
-						"localhost"
 					],
-					"port": "8181",
-					"path": [
-						"api",
-						"CRUD_Special_FilterExpression",
-						"UserActor",
-						"~principal"
-					]
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/AdminActor/accessToUser/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Special_FilterExpression",
+								"AdminActor",
+								"accessToUser",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ACCESS_TOKEN_EXPIRED",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
+									"});",
+									"",
+									"pm.test(\"ACCESS_TOKEN_EXPIRED\", function () {",
+									"    let jsonData = pm.response.json();",
+									"    pm.expect(jsonData.level).to.eql(\"ERROR\");",
+									"    pm.expect(jsonData.code).to.eql(\"ACCESS_TOKEN_EXPIRED\");",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{AdminAuthInternalAPToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/AdminActor/accessToUser/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Special_FilterExpression",
+								"AdminActor",
+								"accessToUser",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "AUTHENTICATED_ENTITY_NOT_FOUND",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 403\", function () {",
+									"    pm.response.to.have.status(403);",
+									"});",
+									"",
+									"pm.test(\"AUTHENTICATED_ENTITY_NOT_FOUND\", function () {",
+									"    let jsonData = pm.response.json();",
+									"    pm.expect(jsonData.level).to.eql(\"ERROR\");",
+									"    pm.expect(jsonData.code).to.eql(\"AUTHENTICATED_ENTITY_NOT_FOUND\");",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{User2AuthInternalAPToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/AdminActor/accessToUser/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Special_FilterExpression",
+								"AdminActor",
+								"accessToUser",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ACCESS_DENIED",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 403\", function () {",
+									"    pm.response.to.have.status(403);",
+									"});",
+									"",
+									"pm.test(\"ACCESS_DENIED\", function () {",
+									"    let jsonData = pm.response.json();",
+									"    pm.expect(jsonData.level).to.eql(\"ERROR\");",
+									"    pm.expect(jsonData.code).to.eql(\"ACCESS_DENIED\");",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{AdminAuthInternalAPToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/UserActor/accessToUser/~list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Special_FilterExpression",
+								"UserActor",
+								"accessToUser",
+								"~list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create admin t-shirt",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"var objectName = \"t_shirt_admin\";",
+									"",
+									"pm.expect(jsonData.__identifier).to.not.eql(undefined);",
+									"pm.expect(jsonData.__signedIdentifier).to.not.eql(undefined);",
+									"",
+									"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+									"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+									"",
+									"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{AdminAuthInternalAPToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"t_shirtTitle\": \"admin\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/AdminActor/accessToT_shirt/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Special_FilterExpression",
+								"AdminActor",
+								"accessToT_shirt",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ACCESS_DENIED_FOR_INSTANCE_OF_BOUND_OPERATION",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 403\", function () {",
+									"    pm.response.to.have.status(403);",
+									"});",
+									"",
+									"pm.test(\"ACCESS_DENIED_FOR_INSTANCE_OF_BOUND_OPERATION\", function () {",
+									"    let jsonData = pm.response.json();",
+									"    pm.expect(jsonData.level).to.eql(\"ERROR\");",
+									"    pm.expect(jsonData.code).to.eql(\"ACCESS_DENIED_FOR_INSTANCE_OF_BOUND_OPERATION\");",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{UserAuthInternalAPToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "__signedIdentifier",
+								"value": "{{t_shirt_admin_signed}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"t_shirtTitle\": \"user\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/T_shirt/~update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8181",
+							"path": [
+								"api",
+								"CRUD_Special_FilterExpression",
+								"T_shirt",
+								"~update"
+							]
+						}
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
 		}
 	]
 }
