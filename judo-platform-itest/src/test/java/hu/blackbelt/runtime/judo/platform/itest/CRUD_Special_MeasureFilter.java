@@ -108,7 +108,7 @@ public class CRUD_Special_MeasureFilter {
                                 .withTarget(entityA)
                                 .withFilter("self.lengthIn_cm > 1[dm]")
                                 .build())
-                .withAttributes(createMappedAttribute(lengthIn_m, null))
+                .withAttributes(createMappedAttribute(lengthIn_m, ""))
                 .build();
         namespaceElements.add(transferEntityA);
 
