@@ -103,9 +103,6 @@ public class CRUD_Special_ErrorCodes {
                 .withMemberType(STORED)
                 .withRelationKind(AGGREGATION)
                 .withTargetDefinedCRUD(false)
-                .withCreateable(true)
-                .withDeleteable(true)
-                .withUpdateable(true)
                 .withRangeType(DERIVED)
                 .withRangeExpression(MODEL_NAME + "::" + target.getName() + "!filter(e | e." + INTEGER_ATTRIBUTE_NAME + " > 5)")
                 .build();
