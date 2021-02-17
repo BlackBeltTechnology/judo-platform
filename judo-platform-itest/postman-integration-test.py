@@ -22,6 +22,7 @@ environ["JUDO_PLATFORM_KEYCLOAK_DEFAULT_PASSWORD_POLICY"] = "SAME_EMAIL"
 environ["JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET"] = "c85830cff937442bf5993cb8f6279122cf619685802557db881c8a16825c92b33474697015ae9c50fd441c9d950d2f4c70b2ec01c17e218c93625a456997ce4c"
 environ["JUDO_PLATFORM_CXF_LOGGING_ENABLED"] = "true"
 environ["JUDO_PLATFORM_CXF_METRICS_ENABLED"] = "true"
+environ["JUDO_PLATFORM_METRICS_RETURNED"] = "true"
 
 file_directory = dirname(realpath(__file__))
 models_directory = join(file_directory, "models")
