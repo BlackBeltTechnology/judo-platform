@@ -2361,8 +2361,12 @@
 					"listen": "prerequest",
 					"script": {
 						"exec": [
+							"var uuid = require('uuid');",
+							"var discriminator = uuid.v4();",
+							"pm.environment.set(\"Order1Discriminator\", discriminator);",
+							"",
 							"pm.environment.set(\"order1_tax\",0);",
-							"pm.environment.set(\"order1_description\",\"Photo & assoc.\");",
+							"pm.environment.set(\"order1_description\",discriminator);",
 							"pm.environment.set(\"order1_date\", \"2020-02-03T12:48:39.359Z\");",
 							"pm.environment.set(\"order1_shipper\", pm.environment.get(\"DHL SignedID\"));",
 							"",
@@ -2672,7 +2676,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \n}",
+					"raw": "{\n    \"customsDescription\": [{\n        \"value\": \"{{Order1Discriminator}}\",\n        \"operator\": \"equal\"\n    }]\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -4080,7 +4084,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \n}",
+					"raw": "{\n    \"customsDescription\": [{\n        \"value\": \"{{Order1Discriminator}}\",\n        \"operator\": \"equal\"\n    }]\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -4238,7 +4242,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \n}",
+					"raw": "{\n    \"customsDescription\": [{\n        \"value\": \"{{Order1Discriminator}}\",\n        \"operator\": \"equal\"\n    }]\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -4495,7 +4499,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \n}",
+					"raw": "{\n    \"customsDescription\": [{\n        \"value\": \"{{Order1Discriminator}}\",\n        \"operator\": \"equal\"\n    }]\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -4772,7 +4776,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \n}",
+					"raw": "{\n    \"customsDescription\": [{\n        \"value\": \"{{Order1Discriminator}}\",\n        \"operator\": \"equal\"\n    }]\n}",
 					"options": {
 						"raw": {
 							"language": "json"
