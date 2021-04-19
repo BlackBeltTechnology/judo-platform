@@ -1,8 +1,21 @@
 pax-jdbc.xa=${rdbmsDbXa!"false"}
-pax-jdbc.pool=${rdbmsDbPool!"hikari"}
-pax.ignoreVersionCheck=${rdbmsIgnoreVersionCheck!"true"}
+<#if rdbmsDbPool??>pax-jdbc.pool=${rdbmsDbPool}</#if>
+#pax.ignoreVersionCheck=${rdbmsIgnoreVersionCheck!"true"}
 
-<#if (rdbmsDbPool!"hikari") == "dbcp2">
+<#if (rdbmsDbPool!"") == "transx">
+pool.commitBeforeAutocommit=${transxPoolCommitBeforeAutocommit!"false"}
+pool.preparedStatementCacheSize=${transxPoolPreparedStatementCacheSize!"0"}
+pool.transactionIsolationLevel=${transxPoolTransactionIsolationLevel!"-1"}
+pool.minIdle=${transxPoolMinIdle!"-1"}
+pool.maxPoolSize=${transxPoolMaxPoolSize!"-1"}
+pool.aliveBypassWindow=${transxPoolAliveBypassWindow!"500"}
+pool.houseKeepingPeriod=${transxPoolHouseKeepingPeriod!"30000"}
+pool.connectionTimeout=${transxPoolConnectionTimeout!"30000"}
+pool.idleTimeout=${transxPoolIdleTimeout!"600000"}
+pool.maxLifetime=${transxPoolMaxLifetime!"1800000"}
+</#if>
+
+<#if (rdbmsDbPool!"") == "dbcp2">
 # Pool settings. For more details please read:
 # https://ops4j1.jira.com/wiki/display/PAXJDBC/Pooling+and+XA+support+for+DataSourceFactory
 # http://commons.apache.org/proper/commons-dbcp/configuration.html
@@ -33,7 +46,7 @@ pax-jdbc.pool.minEvictableIdleTimeMillis=${dbcpPoolMinEvictableIdleTimeMillis ! 
 pax-jdbc.pool.lifo=${dbcpPoolLifo ! "false"}
 </#if>
 
-<#if (rdbmsDbPool!"hikari") == "hikari">
+<#if (rdbmsDbPool!"") == "hikari">
 pax-jdbc.hikari.connectionTimeout=${hikariConnectionTimeout ! "30000"}
 pax-jdbc.hikari.idleTimeout=${hikariIdleTimeout ! "600000"}
 pax-jdbc.hikari.maxLifetime=${hikariMaxLifetime ! "1800000"}
