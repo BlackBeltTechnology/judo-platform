@@ -5,6 +5,20 @@
     xsi:schemaLocation="http://karaf.apache.org/xmlns/features/v1.5.0 http://karaf.apache.org/xmlns/features/v1.5.0">
 
     <feature name="judo-platform-core" version="${project.version}" description="JUDO Platform - Framework" install="true">
+        <feature>judo-framework-api</feature>
+        <feature>judo-framework-context</feature>
+        <feature>judo-framework-transaction-context</feature>
+        <feature>judo-framework-security-context</feature>
+
+        <feature>judo-framework-i18n</feature>
+        <feature>judo-framework-smtp</feature>
+        <feature>judo-framework-rdbms</feature>
+        <feature>judo-framework-core</feature>
+        <feature>judo-framework-mqtt</feature>
+        <feature>judo-framework-compiler</feature>
+
+        <feature>judo-framework-webconsole-branding</feature>
+
         <feature>judo-tatami-meta-esm</feature>
         <feature>judo-tatami-meta-asm</feature>
         <feature>judo-tatami-meta-psm</feature>
@@ -55,21 +69,6 @@
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.expression.runtime.ExpressionModel</capability>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.tatami.core.TransformationTrace</capability>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentConfigurator</capability>
-    </feature>
-
-    <feature name="judo-platform-webconsole-branding" version="${project.version}" description="JUDO Platform - metrics" install="false">
-        <!--         <feature dependency="true">webconsole</feature> -->
-        <conditional>
-            <condition>webconsole</condition>
-            <bundle dependency="true">mvn:hu.blackbelt.judo.framework/webconsole-branding-resources/${judo-framework-version}</bundle>
-            <bundle dependency="true">mvn:hu.blackbelt.judo.framework/webconsole-branding-plugin/${judo-framework-version}</bundle>
-        </conditional>
-    </feature>
-
-    <feature name="judo-platform-smtp" version="${project.version}" description="JUDO Platform - metrics" install="false">
-        <feature dependency="true">subethamail</feature>
-        <bundle dependency="true">mvn:hu.blackbelt.judo.framework/smtp-api/${judo-framework-version}</bundle>
-        <bundle dependency="true">mvn:hu.blackbelt.judo.framework/smtp-impl/${judo-framework-version}</bundle>
     </feature>
 
     <feature name="judo-platform-metrics" version="${project.version}" description="JUDO Platform - metrics" install="false">
@@ -141,6 +140,8 @@
         <feature>pax-jdbc-pool-hikaricp</feature>
         <feature>pax-jdbc-pool-dbcp2</feature>
         <feature>pax-jdbc-pool-transx</feature>
+
+        <feature>judo-framework-rdbms-hsqldb</feature>
         <feature>judo-services-persistence-hsqldb</feature>
         <feature dependency="true">judo-platform-model-capabilities</feature>
     </feature>
