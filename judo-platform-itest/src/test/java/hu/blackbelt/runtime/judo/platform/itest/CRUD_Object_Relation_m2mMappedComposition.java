@@ -16,8 +16,7 @@ import java.util.ArrayList;
 
 import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
-import static hu.blackbelt.judo.meta.esm.structure.RelationKind.COMPOSITION;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static java.util.Arrays.asList;
@@ -70,7 +69,7 @@ public class CRUD_Object_Relation_m2mMappedComposition {
         final TransferObjectType transferEntityBase = createMappedTransferObject(entityBase)
                 .withRelations(asList(
                         createMappedRelation(compositionToEntityA, transferEntityA, ASSOCIATION),
-                        createMappedRelation(compositionToEntityB, transferEntityB, ASSOCIATION),
+                        createMappedRelation(compositionToEntityB, transferEntityB, AGGREGATION),
                         createMappedRelation(compositionToEntityC, transferEntityC, ASSOCIATION)))
                 .build();
         namespaceElements.add(transferEntityBase);
