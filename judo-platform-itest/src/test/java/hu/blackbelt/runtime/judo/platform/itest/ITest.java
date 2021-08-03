@@ -107,7 +107,7 @@ public class ITest {
                     assertTrue(MODEL_DESTINATION_DIR.mkdirs(), MODEL_DESTINATION_DIR.getAbsolutePath() + " cannot be created for models");
                 }
 
-                final List<String> DIALECT_LIST = new ArrayList<>(Arrays.asList("hsqldb", "oracle"));
+                final List<String> DIALECT_LIST = new ArrayList<>(Arrays.asList("hsqldb", "oracle", "postgresql"));
 
                 TransformationContext transformationContext = new TransformationContext(modelName);
                 transformationContext.put(esmModel);

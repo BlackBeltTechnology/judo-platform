@@ -77,7 +77,8 @@ def clean_line():
 
 
 disabled_itests = [
-    "CRUD_Special_FilterExpression" # TODO running keycloak required
+    "CRUD_Special_FilterExpression", # TODO running keycloak required
+    "CRUD_Special_TimestampPaging" # TODO tests works only with postgresql (currently the default is hsqldb)
 ]
 
 
