@@ -47,6 +47,8 @@ NOTE: Multiple abbreviated options can be merged into one option after a single 
 Parameterized option can be merged as well if it's in the last place.
 E.g.: -B -D => -BD, -B -m MODEL => -Bm MODEL
 
+NOTE: Currently only *Hsqldb* can be used during testing. *PostgreSql* will be added later...
+
 === Examples
 
 * use specific model
@@ -59,7 +61,7 @@ $ python3 postman-integration-test.py -m CRUD_Object
 $ python3 postman-integration-test.py -m CRUD_Object,CRUD_Object_Attribute
 ----
 
-* use models with given pattern
+* use models with given pattern (if tests are ignored)
 ----
 $ python3 postman-integration-test.py -m CRUD_Special*
 ----
@@ -85,7 +87,7 @@ $ python3 postman-integration-test.py -Bk
 * postman collection (for postman tests) can be found in itests/collections
 * Model builders, models, and their tests share the same name. E.g.: CRUD_Test.java, CRUD_Test, CRUD_Test.postman_collection.json
 
-=== Add itest
+== Add itest
 
 . add (new) model builder test class: _[MODEL_NAME].java_.
 Model's name shall contain the _CRUD_ prefix.
@@ -93,7 +95,7 @@ Model's name shall contain the _CRUD_ prefix.
 . the test method responsible for creating test model shall contain _ITest.build_ method call in order to build the model and run tatami transformation to make it available to deploy.
 . add (new) postman collection (test): _[MODEL_NAME].postman_collection.json_.
 
-=== Disable itest
+== Disable itest
 
 There are two ways to disable a test:
 
@@ -101,3 +103,9 @@ There are two ways to disable a test:
 In this case the model will be built and tested whether it is valid, but it won't be saved which means when searching for models during testing, it won't be seen.
 . In _postman-integration-test.py_ add model's name to _disabled_itests_ list.
 The result will be the same as the previous strategy, but in this case the model will be transformed and deployed to karaf, but the tests will be ignored (unless it is forced not to).
+
+== Exceptions
+
+. _CRUD_Special_TimestampPaging_ itest cannot be run with more then one iterations and/or threads because test cases depend on instance creation order and number of instances
+
+. Currently northwind itest (running python executable with -n or --northwind option) cannot be run with more then one threads because the result is inconsistent. There are some cases where tests succeed but not every time.
