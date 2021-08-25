@@ -24,6 +24,7 @@ environ["JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET"] = "c85830cff937442bf5993cb8f62
 environ["JUDO_PLATFORM_CXF_LOGGING_ENABLED"] = "true"
 environ["JUDO_PLATFORM_CXF_METRICS_ENABLED"] = "true"
 environ["JUDO_PLATFORM_METRICS_RETURNED"] = "true"
+environ["JUDO_PLATFORM_JOOQ_ENABLED"] = "true"
 
 file_directory = dirname(realpath(__file__))
 models_directory = join(file_directory, "models")
