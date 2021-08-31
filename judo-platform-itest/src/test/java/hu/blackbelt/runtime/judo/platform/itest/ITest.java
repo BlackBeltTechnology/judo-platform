@@ -107,7 +107,7 @@ public class ITest {
                     assertTrue(MODEL_DESTINATION_DIR.mkdirs(), MODEL_DESTINATION_DIR.getAbsolutePath() + " cannot be created for models");
                 }
 
-                final List<String> DIALECT_LIST = new ArrayList<>(Arrays.asList("hsqldb", "oracle"));
+                final List<String> DIALECT_LIST = new ArrayList<>(Arrays.asList("hsqldb"));
 
                 TransformationContext transformationContext = new TransformationContext(modelName);
                 transformationContext.put(esmModel);
@@ -132,6 +132,9 @@ public class ITest {
                         DefaultWorkflowSetupParameters.defaultWorkflowSetupParameters()
                                 .psmModelSourceURI(new File(PSM_MODEL_FILE).toURI())
                                 .modelName(modelName)
+                                .ignoreAsm2sdk(true)
+                                .ignoreAsm2Openapi(true)
+                                .ignoreEsm2Ui(true)
                                 .dialectList(DIALECT_LIST));
 
                 workReport = defaultWorkflow.startDefaultWorkflow();
