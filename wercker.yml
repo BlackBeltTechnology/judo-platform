@@ -51,13 +51,13 @@ build:
     - script:
       name: run Northwind integration test
       code: |-
-        export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=https://${MYSQL_PORT_8080_TCP_ADDR}
+        export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=https://${KEYCLOAK_PORT_8080_TCP_ADDR}/auth
         python3 ./judo-platform-itest/postman-integration-test.py -n
 
     - script:
       name: run general integration test
       code: |-
-        export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=https://${MYSQL_PORT_8080_TCP_ADDR}
+        export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=https://${KEYCLOAK_PORT_8080_TCP_ADDR}/auth
         python3 ./judo-platform-itest/postman-integration-test.py
 
     - wercker/maven:
