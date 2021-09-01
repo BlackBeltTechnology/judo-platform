@@ -15,10 +15,12 @@ from urllib.request import urlopen
 
 environ["JUDO_STARTUP_FEATURE"] = "judo-platform-default" # judo-platform-example-northwind-esm for northwind test
 environ["JUDO_PLATFORM_MODEL_PIPELINE"] = "all-in-bundle"
-environ["JUDO_PLATFORM_KEYCLOAK_MANAGEMENT_ENABLED"] = "false"
-environ["JUDO_PLATFORM_USER_MANAGER_ENABLED"] = "false"
+#environ["JUDO_PLATFORM_KEYCLOAK_MANAGEMENT_ENABLED"] = "false"
+#environ["JUDO_PLATFORM_USER_MANAGER_ENABLED"] = "false"
 environ["JUDO_PLATFORM_OPTIMISTIC_LOCK_ENABLED"] = "false"
-environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "https://sso.judo.technology/auth"
+#environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "https://sso.judo.technology/auth"
+#environ["JUDO_PLATFORM_KEYCLOAK_USER"] = "judo-test"
+#environ["JUDO_PLATFORM_KEYCLOAK_PASSWORD"] = "DG4*;+3@(AWdH.ew"
 environ["JUDO_PLATFORM_KEYCLOAK_DEFAULT_PASSWORD_POLICY"] = "SAME_EMAIL"
 environ["JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET"] = "c85830cff937442bf5993cb8f6279122cf619685802557db881c8a16825c92b33474697015ae9c50fd441c9d950d2f4c70b2ec01c17e218c93625a456997ce4c"
 environ["JUDO_PLATFORM_CXF_LOGGING_ENABLED"] = "true"
@@ -78,8 +80,8 @@ def clean_line():
 
 
 disabled_itests = [
-    "CRUD_Special_FilterExpression" # TODO running keycloak required
 ]
+#     "CRUD_Special_FilterExpression" # TODO running keycloak required
 
 
 def wait_for_process(command_str: str, timeout_sec: float, suppress_output: bool = False) -> int:
