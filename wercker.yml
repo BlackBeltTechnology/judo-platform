@@ -5,6 +5,12 @@ no-response-timeout: 15
 command-timeout: 60
 ignore-file: .gitignore
 
+services:
+    - id: jboss/keycloak
+      name: keycloak
+      env:
+        KEYCLOAK_USER: admin
+        KEYCLOAK_PASSWORD: judo
 build:
   steps:
 
@@ -45,11 +51,13 @@ build:
     - script:
       name: run Northwind integration test
       code: |-
+        export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://${KEYCLOAK_PORT_8080_TCP_ADDR}:8080/auth
         python3 ./judo-platform-itest/postman-integration-test.py -n
 
     - script:
       name: run general integration test
       code: |-
+        export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://${KEYCLOAK_PORT_8080_TCP_ADDR}:8080/auth
         python3 ./judo-platform-itest/postman-integration-test.py
 
     - wercker/maven:

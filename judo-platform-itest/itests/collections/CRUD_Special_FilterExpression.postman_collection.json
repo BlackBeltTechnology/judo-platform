@@ -1,5 +1,6 @@
 {
 	"info": {
+		"_postman_id": "0faf5213-e82c-4792-a6a2-2bd1b4831e09",
 		"name": "CRUD_Special_FilterExpression",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -522,66 +523,6 @@
 						}
 					],
 					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"type": "text",
-								"value": "application/json"
-							}
-						],
-						"url": {
-							"raw": "http://localhost:8181/api/CRUD_Special_FilterExpression/AdminActor/AdminActor/accessToUser/~list",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8181",
-							"path": [
-								"api",
-								"CRUD_Special_FilterExpression",
-								"AdminActor",
-								"AdminActor",
-								"accessToUser",
-								"~list"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "ACCESS_TOKEN_EXPIRED",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 401\", function () {",
-									"    pm.response.to.have.status(401);",
-									"});",
-									"",
-									"pm.test(\"ACCESS_TOKEN_EXPIRED\", function () {",
-									"    let jsonData = pm.response.json();",
-									"    pm.expect(jsonData.level).to.eql(\"ERROR\");",
-									"    pm.expect(jsonData.code).to.eql(\"ACCESS_TOKEN_EXPIRED\");",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{AdminAuthInternalAPToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
 						"header": [
 							{
