@@ -22,6 +22,7 @@ environ["JUDO_PLATFORM_CXF_LOGGING_ENABLED"] = "true"
 environ["JUDO_PLATFORM_CXF_METRICS_ENABLED"] = "true"
 environ["JUDO_PLATFORM_METRICS_RETURNED"] = "true"
 environ["JUDO_PLATFORM_JOOQ_ENABLED"] = "true"
+environ["JUDO_PLATFORM_FILESTORE"] = "filesystem"
 
 file_directory = dirname(realpath(__file__))
 models_directory = join(file_directory, "models")
@@ -530,7 +531,7 @@ def run_itest(index:int, collection_name: str) -> bool:
         report_file = open(join(itest_report_directory, collection_name, f"{collection_name}_t{i}.txt"), "wb")
         report_files.append(report_file)
         running_itests.append((i, Popen(shlex.split(
-            f"newman run {join(itest_collection_directory, collection_name + '.postman_collection.json')} -n {arg_list.test_iterations} --timeout 120000"), stdout=report_file, stderr=report_file)))
+            f"newman run {join(itest_collection_directory, collection_name + '.postman_collection.json')} --working-dir {itest_collection_directory} -n {arg_list.test_iterations} --timeout 120000"), stdout=report_file, stderr=report_file)))
 
     global failed_itests
     while running_itests:
