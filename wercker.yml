@@ -49,6 +49,14 @@ build:
       maven_opts: -Dmaven.test.skip
       cache_repo: true
 
+    - wercker/maven:
+      name: docker deploy
+      goals: jib:build
+      settings: .maven.xml
+      maven_opts: 
+      pom: judo-platform-docker/pom.xml
+      cache_repo: true
+
     - script:
       name: run Northwind integration test
       code: |-
@@ -165,6 +173,14 @@ release:
       goals: clean install
       settings: .maven.xml
       maven_opts: -Dmaven.test.skip
+      cache_repo: true
+
+    - wercker/maven:
+      name: docker deploy
+      goals: jib:build
+      settings: .maven.xml
+      maven_opts: 
+      pom: judo-platform-docker/pom.xml
       cache_repo: true
 
     - script:
