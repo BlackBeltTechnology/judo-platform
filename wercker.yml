@@ -49,11 +49,19 @@ build:
       maven_opts: -Dmaven.test.skip
       cache_repo: true
 
+
     - wercker/maven:
-      name: docker deploy
-      goals: jib:build
+      name: Update maven parent version in docker
+      goals: versions:update-parent
+      maven_opts: -DparentVersion=${VERSION_NUMBER}
       settings: .maven.xml
-      maven_opts: 
+      pom: judo-platform-docker/pom.xml
+      cache_repo: true
+
+    - wercker/maven:
+      name: Deploy docker
+      goals: install jib:build
+      settings: .maven.xml
       pom: judo-platform-docker/pom.xml
       cache_repo: true
 
@@ -176,10 +184,17 @@ release:
       cache_repo: true
 
     - wercker/maven:
-      name: docker deploy
-      goals: jib:build
+      name: Update maven parent version in docker
+      goals: versions:update-parent
+      maven_opts: -DparentVersion=${VERSION_FROM_POM_BASE_VERSION}
       settings: .maven.xml
-      maven_opts: 
+      pom: judo-platform-docker/pom.xml
+      cache_repo: true
+
+    - wercker/maven:
+      name: Deploy docker
+      goals: install jib:build
+      settings: .maven.xml
       pom: judo-platform-docker/pom.xml
       cache_repo: true
 
