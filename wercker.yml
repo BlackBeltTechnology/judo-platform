@@ -30,12 +30,6 @@ build:
         export VERSION_NUMBER=${VERSION_FROM_POM_BASE_VERSION}.$(date +%Y%m%d_%H%M%S)_${VERSION_FROM_GIT_TAG_SHORT_SHA1}_${VERSION_FROM_GIT_TAG_CURRENT_BRANCH_VALID_NAME//[(\)]}
         echo "Building version: ${VERSION_NUMBER}"
 
-    - wercker/maven:
-      goals: versions:set
-      maven_opts: -Dtycho.mode=maven -DnewVersion=${VERSION_NUMBER}
-      settings: .maven.xml
-      cache_repo: true
-
     - script:
       name: install nodejs, npm and newman
       code: |-
@@ -46,22 +40,14 @@ build:
       name: maven clean install
       goals: clean install
       settings: .maven.xml
-      maven_opts: -Dmaven.test.skip
-      cache_repo: true
-
-
-    - wercker/maven:
-      name: Update maven parent version in docker
-      goals: versions:update-parent
-      maven_opts: -DparentVersion=${VERSION_NUMBER}
-      settings: .maven.xml
-      pom: judo-platform-docker/pom.xml
+      maven_opts: -Dmaven.test.skip -Drevision=${VERSION_NUMBER}
       cache_repo: true
 
     - wercker/maven:
       name: Deploy docker
       goals: install jib:build
       settings: .maven.xml
+      maven_opts: -Drevision=${VERSION_NUMBER}
       pom: judo-platform-docker/pom.xml
       cache_repo: true
 
@@ -78,27 +64,12 @@ build:
         python3 ./judo-platform-itest/postman-integration-test.py
 
     - wercker/maven:
-      name: maven clean deploy
-      goals: clean deploy
-      profiles: ${BUILD_PROFILES}
-      settings: .maven.xml
-      maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -Djib.baseImageCache=${WERCKER_CACHE_DIR}/jib
-      cache_repo: true
-
-    - wercker/maven:
       name: maven deploy
       goals: deploy
       settings: .maven.xml
       maven_opts: -Dtycho.mode=maven -DdeployOnly -DskipTests=true -Dgithub_release=true
       profiles: ${DEPLOY_PROFILES}
       cache_repo: true
-
-    - blackbelttechnology/parallel-upload@1.0.2:
-      url:      ${JUDONG_P2_UPSTREAM}/judo-tatami/${VERSION_NUMBER}
-      path:     ${WERCKER_SOURCE_DIR}/judo-tatami-eclipse-site/target/repository
-      username: ${JUDONG_NEXUS_USERNAME}
-      password: ${JUDONG_NEXUS_PASSWORD}
-      proc:     "6"
 
     - script:
       name: get github release attributes
@@ -163,12 +134,6 @@ release:
       name: create release branch from current commit
       code: |-
         git checkout -b release/v$VERSION_FROM_POM_BASE_VERSION wercker_$WERCKER_RUN_ID
-    # Set version and deploy with steps
-    - wercker/maven:
-      goals: versions:set
-      maven_opts: -Dtycho.mode=maven -DnewVersion=${VERSION_FROM_POM_BASE_VERSION} -DgenerateBackupPoms=false
-      settings: .maven.xml
-      cache_repo: true
 
     - script:
       name: install nodejs, npm and newman
@@ -180,22 +145,14 @@ release:
       name: maven clean install
       goals: clean install
       settings: .maven.xml
-      maven_opts: -Dmaven.test.skip
-      cache_repo: true
-
-    - wercker/maven:
-      name: Update maven parent version in docker
-      goals: versions:update-parent
-      maven_opts: -DparentVersion=${VERSION_FROM_POM_BASE_VERSION}
-      settings: .maven.xml
-      pom: judo-platform-docker/pom.xml
+      maven_opts: -Dmaven.test.skip -Drevision=${VERSION_NUMBER}
       cache_repo: true
 
     - wercker/maven:
       name: Deploy docker
       goals: install jib:build
       settings: .maven.xml
-      pom: judo-platform-docker/pom.xml
+      pom: judo-platform-docker/pom.xml -Drevision=${VERSION_NUMBER}
       cache_repo: true
 
     - script:
@@ -207,14 +164,6 @@ release:
       name: run general integration test
       code: |-
         python3 ./judo-platform-itest/postman-integration-test.py
-
-    - wercker/maven:
-      name: maven clean deploy
-      goals: clean deploy
-      profiles: ${RELEASE_PROFILES}
-      settings: .maven.xml
-      maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -Djib.baseImageCache=${WERCKER_CACHE_DIR}/jib
-      cache_repo: true
 
     - wercker/maven:
       name: maven deploy
