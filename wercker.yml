@@ -1,6 +1,6 @@
 box:
   id: eu.gcr.io/judo-ng/judo-compiler
-  tag: 3.6.1-jdk11
+  tag: 3.8.2-jdk11
 no-response-timeout: 15
 command-timeout: 60
 ignore-file: .gitignore
@@ -14,7 +14,27 @@ services:
         KEYCLOAK_PASSWORD: judo
 build:
   steps:
+#    - script:
+#      name: aauthenticate to gcloud
+#      code:|-
+        
+#  - script:
+#      name: setup maven local repo
+#      code: |
+#        export MAVEN_OPTS="-Dmaven.repo.local=${WERCKER_CACHE_DIR}/.m2"
+#        mvn -version
+#        echo "------"
+#        du -hs ${WERCKER_CACHE_DIR}
+#        echo "------"
+#        du -hs ${WERCKER_CACHE_DIR}/* | sort -h
 
+    - wercker/maven:
+      name: maven setup
+      goals: --version
+      settings: .maven.xml
+      cache_repo: true
+
+        
     - blackbelttechnology/import-gpg-keys@1.0.4:
       secretkeys: $GPG_SECRET_KEYS
       ownertrust: $GPG_OWNERTRUST
