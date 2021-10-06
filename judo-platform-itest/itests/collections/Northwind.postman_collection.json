@@ -2211,6 +2211,7 @@
 							"        delete shippersWithoutId[idx][\"__signedIdentifier\"];",
 							"        delete shippersWithoutId[idx][\"__updateable\"];",
 							"        delete shippersWithoutId[idx][\"__deleteable\"];",
+							"        delete shippersWithoutId[idx][\"__immutable\"];",
 							"        if (shippersWithoutId[idx][\"__identifier\"] == expectedDHL[\"__identifier\"]) {",
 							"            pm.expect(JSON.stringify(shippersWithoutId[idx], Object.keys(shippersWithoutId[idx]).sort())).to.eq(JSON.stringify(expectedDHL, Object.keys(expectedDHL).sort()));",
 							"        } else if (shippersWithoutId[idx][\"__identifier\"] == expectedFedEX[\"__identifier\"]) {",
@@ -2318,6 +2319,7 @@
 							"        delete productsWithoutId[idx][\"photo\"];",
 							"        delete productsWithoutId[idx][\"__updateable\"];",
 							"        delete productsWithoutId[idx][\"__deleteable\"];",
+							"        delete productsWithoutId[idx][\"__immutable\"];",
 							"        if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro32[\"__identifier\"]) {",
 							"            pm.expect(JSON.stringify(productsWithoutId[idx], Object.keys(productsWithoutId[idx]).sort())).to.eq(JSON.stringify(expectedSanDiskPro32, Object.keys(expectedSanDiskPro32).sort()));",
 							"        } else if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro64[\"__identifier\"]) {",
@@ -2372,6 +2374,89 @@
 						"OrderItem",
 						"product",
 						"~range"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get category of product (returned by range)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 403\", function () {",
+							"    response.to.have.status(403);",
+							"});",
+							"",
+							"pm.test(\"Test code and level\", function () {",
+							"    pm.expect(jsonData.code).to.eql(\"BOUND_OPERATION_INSTANCE_IS_IMMUTABLE\");",
+							"    pm.expect(jsonData.level).to.eql(\"ERROR\");",
+							"});",
+							"",
+							"pm.environment.unset(\"productId\");",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.environment.set(\"productId\",pm.environment.get(\"ALL_PRODUCTS\")[0].__signedIdentifier);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"value": "{{productId}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/services/ProductInfo/category/~get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"AuthInternalUser",
+						"services",
+						"ProductInfo",
+						"category",
+						"~get"
 					]
 				}
 			},
@@ -2990,6 +3075,7 @@
 							"        delete productsWithoutId[idx][\"__signedIdentifier\"];",
 							"        delete productsWithoutId[idx][\"__updateable\"];",
 							"        delete productsWithoutId[idx][\"__deleteable\"];",
+							"        delete productsWithoutId[idx][\"__immutable\"];",
 							"        if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro32[\"__identifier\"]) {",
 							"            foundSanDiskPro32 = true;",
 							"            pm.expect(JSON.stringify(productsWithoutId[idx], Object.keys(productsWithoutId[idx]).sort())).to.eq(JSON.stringify(expectedSanDiskPro32, Object.keys(expectedSanDiskPro32).sort()));",
