@@ -1,2 +1,2 @@
 #!/bin/sh
-wercker --verbose --environment wercker.env build
+wercker --verbose --environment wercker.env build --working-dir ~/.wercker 
