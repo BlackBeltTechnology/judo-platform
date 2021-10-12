@@ -130,7 +130,7 @@
 							"pm.test(\"Response contains CORS headers\", function () {",
 							"    response.to.have.header(\"Access-Control-Allow-Origin\", \"http://www.example.com\");",
 							"    response.to.have.header(\"Access-Control-Allow-Credentials\", \"true\");",
-							"    response.to.have.header(\"Access-Control-Expose-Headers\", \"X-Exchange-Id\");",
+							"    response.to.have.header(\"Access-Control-Expose-Headers\", \"X-Exchange-Id, X-Fault\");",
 							"    pm.expect(response.headers.get(\"X-Exchange-Id\")).to.not.empty;",
 							"});",
 							"",
@@ -4870,9 +4870,18 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Status code is 200\", function () {",
-							"    pm.response.to.have.status(200);",
-							"});"
+							"pm.test(\"Status code is 422\", function () {",
+							"    pm.response.to.have.status(422);",
+							"});",
+							"",
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Test response is business fault\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"northwind.services.AlreadyShipped\");",
+							"    pm.expect(jsonData[\"northwind.services.AlreadyShipped\"].message).to.eql(\"Order is already shipped\");",
+							"});",
+							""
 						],
 						"type": "text/javascript"
 					}
