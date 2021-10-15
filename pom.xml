@@ -44,7 +44,7 @@
         <javassist-karaf-features-version>1.0.1</javassist-karaf-features-version>
         <sling-karaf-features-version>1.0.2</sling-karaf-features-version>
         <subethamail-karaf-features-version>1.0.0</subethamail-karaf-features-version>
-        <jdbc-karaf-features-version>1.0.1</jdbc-karaf-features-version>
+        <jdbc-karaf-features-version>1.0.2</jdbc-karaf-features-version>
         <jclouds-version>2.1.0</jclouds-version>
         <jooq-karaf-features-version>3.13.2.20200520_141429_01018e7_develop</jooq-karaf-features-version>
         <tinybundles-karaf-features-version>1.0.0</tinybundles-karaf-features-version>
@@ -139,6 +139,33 @@
 
             </plugins>
         </pluginManagement>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <version>1.1.0</version>
+                <configuration>
+                    <updatePomFile>true</updatePomFile>
+                    <flattenMode>resolveCiFriendliesOnly</flattenMode>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>flatten</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>flatten</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>flatten.clean</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>clean</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
     </build>
 
     <profiles>
