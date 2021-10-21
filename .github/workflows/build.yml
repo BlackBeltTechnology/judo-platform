@@ -134,14 +134,15 @@ jobs:
           -Dmaven.test.skip \
           clean install
 
-      - name: Build Docker with Maven
-        run: |-
-          ./mvnw -B -Dstyle.color=always \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts \
-          -Dmaven.test.skip \
-          -f judo-platform-docker/pom.xml \
-          install jib:build
+# TODO: Docker image building (authentication)
+#      - name: Build Docker with Maven
+#        run: |-
+#          ./mvnw -B -Dstyle.color=always \
+#          -Drevision=${{ steps.version.outputs.version }} \
+#          -Psign-artifacts \
+#          -Dmaven.test.skip \
+#          -f judo-platform-docker/pom.xml \
+#          install jib:build
 
       - name: Calculate free port for keycloak
         id: ports
