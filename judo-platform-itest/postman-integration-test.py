@@ -64,9 +64,10 @@ animation_symbols = [
 
 def loading(loading_message: str, loading_speed_sec=0.1):
     global animation_index
-    print(f"{animation_symbols[animation_index]} {loading_message}\r", end="", flush=True)
-    animation_index = (animation_index + 1) % len(animation_symbols)
-    sleep(loading_speed_sec)
+    if not ci:
+        print(f"{animation_symbols[animation_index]} {loading_message}\r", end="", flush=True)
+        animation_index = (animation_index + 1) % len(animation_symbols)
+        sleep(loading_speed_sec)
 
 
 def clean_line():
@@ -153,7 +154,7 @@ print("\nPostman Integration Test\n", flush=True)
 if arg_list.version:
     all_ok = True
     all_ok = get_version_of("java") and all_ok
-    all_ok = get_version_of("mvn") and all_ok
+    all_ok = get_version_of("../mvnw") and all_ok
     all_ok = get_version_of("newman") and all_ok
     if not all_ok: exit(-1)
     exit(0)
@@ -161,10 +162,6 @@ if arg_list.version:
 try:
     _ = environ["CI"]
     ci = True
-    maven_xml = join(environ["WERCKER_ROOT"], ".maven.xml")
-    maven_xml_option = "-s " + maven_xml
-    print(f"CI environment variables found. .maven.xml is now used with mvn:\n"
-          f"{maven_xml}", flush=True)
 except:
     ci = False
 
@@ -331,7 +328,7 @@ def build_models(model_name: str = "CRUD*") -> [str]:
 
     pom_xml = join(file_directory, 'pom.xml')
 
-    build = f"mvn clean install -P generate-itest-models -D model-name={model_name} -f {pom_xml} {maven_xml_option if ci else ''}"
+    build = f"../mvnw clean install -P generate-itest-models -D model-name={model_name} -f {pom_xml}"
     if wait_for_process(build, 1200): exit(-1)
 
     model_location = join(target_directory, "classes", "model")
@@ -345,7 +342,7 @@ def build_models(model_name: str = "CRUD*") -> [str]:
         model_names += f"name={model_name},"
     model_names = model_names[:-1]
 
-    pack = f"mvn install -P pack-models -D model-names-list={model_names} -f {pom_xml} {maven_xml_option if ci else ''}"
+    pack = f"../mvnw install -P pack-models -D model-names-list={model_names} -f {pom_xml}"
     if wait_for_process(pack, 60): exit(-1)
 
     save_models()

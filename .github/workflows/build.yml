@@ -173,7 +173,7 @@ jobs:
             -e KEYCLOAK_PASSWORD=judo \
             -d jboss/keycloak:12.0.4
           
-          # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' stackoverflow.com 443
+          # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
           echo "Wait 30sec to ready"
           timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
 
@@ -189,6 +189,7 @@ jobs:
 
       - name: Stop Keycloak
         id: stop-keycloak-service
+        if: always()
         run: |-
           docker stop keycloak-${{ github.run_id }}-${{ github.run_number }}
 
