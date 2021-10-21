@@ -176,14 +176,12 @@ jobs:
           echo "Wait 30sec to ready"
           timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
 
-      - script:
-        name: Run Northwind integration test
+      - name: Run Northwind integration test
         run: |-
           export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
           python3 ./judo-platform-itest/postman-integration-test.py -n
 
-      - script:
-        name: Run general integration test
+      - name: Run general integration test
         run: |-
           export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
           python3 ./judo-platform-itest/postman-integration-test.py
@@ -193,8 +191,7 @@ jobs:
         run: |-
           docker stop keycloak-${{ github.run_id }}-${{ github.run_number }}
 
-      - script:
-        name: Build and deploy with Maven
+      - name: Build and deploy with Maven
         run: |-
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
