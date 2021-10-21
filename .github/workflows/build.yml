@@ -178,13 +178,13 @@ jobs:
 
       - script:
         name: Run Northwind integration test
-        code: |-
+        run: |-
           export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
           python3 ./judo-platform-itest/postman-integration-test.py -n
 
       - script:
         name: Run general integration test
-        code: |-
+        run: |-
           export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
           python3 ./judo-platform-itest/postman-integration-test.py
 
@@ -195,7 +195,7 @@ jobs:
 
       - script:
         name: Build and deploy with Maven
-        code: |-
+        run: |-
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
