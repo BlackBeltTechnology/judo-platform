@@ -150,10 +150,14 @@ arg_list = arg.parse_args()
 
 print("\nPostman Integration Test\n", flush=True)
 
+
+def getMaven(): 
+   return normpath(join(file_directory, "..", "mvnw"))
+
 if arg_list.version:
     all_ok = True
     all_ok = get_version_of("java") and all_ok
-    all_ok = get_version_of("mvn") and all_ok
+    all_ok = get_version_of(getMaven()) and all_ok
     all_ok = get_version_of("newman") and all_ok
     if not all_ok: exit(-1)
     exit(0)
@@ -161,13 +165,8 @@ if arg_list.version:
 try:
     _ = environ["CI"]
     ci = True
-    maven_xml = join(environ["WERCKER_ROOT"], ".maven.xml")
-    maven_xml_option = "-s " + maven_xml
-    print(f"CI environment variables found. .maven.xml is now used with mvn:\n"
-          f"{maven_xml}", flush=True)
 except:
     ci = False
-
 
 def extract_karaf():
     print("\nUnpack karaf and copy to itest project...\r", end="", flush=True)
@@ -331,7 +330,7 @@ def build_models(model_name: str = "CRUD*") -> [str]:
 
     pom_xml = join(file_directory, 'pom.xml')
 
-    build = f"mvn clean install -P generate-itest-models -D model-name={model_name} -f {pom_xml} {maven_xml_option if ci else ''}"
+    build = getMaven() + f" clean install -P generate-itest-models -D model-name={model_name} -f {pom_xml}"
     if wait_for_process(build, 1200): exit(-1)
 
     model_location = join(target_directory, "classes", "model")
@@ -345,7 +344,7 @@ def build_models(model_name: str = "CRUD*") -> [str]:
         model_names += f"name={model_name},"
     model_names = model_names[:-1]
 
-    pack = f"mvn install -P pack-models -D model-names-list={model_names} -f {pom_xml} {maven_xml_option if ci else ''}"
+    pack = getMaven() + f" install -P pack-models -D model-names-list={model_names} -f {pom_xml}"
     if wait_for_process(pack, 60): exit(-1)
 
     save_models()
