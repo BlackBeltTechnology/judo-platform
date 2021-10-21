@@ -64,10 +64,9 @@ animation_symbols = [
 
 def loading(loading_message: str, loading_speed_sec=0.1):
     global animation_index
-    if not ci:
-        print(f"{animation_symbols[animation_index]} {loading_message}\r", end="", flush=True)
-        animation_index = (animation_index + 1) % len(animation_symbols)
-        sleep(loading_speed_sec)
+    print(f"{animation_symbols[animation_index]} {loading_message}\r", end="", flush=True)
+    animation_index = (animation_index + 1) % len(animation_symbols)
+    sleep(loading_speed_sec)
 
 
 def clean_line():
