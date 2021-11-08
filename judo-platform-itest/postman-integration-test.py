@@ -23,6 +23,7 @@ environ["JUDO_PLATFORM_CXF_METRICS_ENABLED"] = "true"
 environ["JUDO_PLATFORM_METRICS_RETURNED"] = "true"
 environ["JUDO_PLATFORM_JOOQ_ENABLED"] = "true"
 environ["JUDO_PLATFORM_FILESTORE"] = "filesystem"
+environ["KARAF_DEBUG"] = "true"
 
 file_directory = dirname(realpath(__file__))
 models_directory = join(file_directory, "models")
