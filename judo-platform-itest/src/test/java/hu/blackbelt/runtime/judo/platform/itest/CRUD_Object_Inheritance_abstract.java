@@ -123,6 +123,7 @@ public class CRUD_Object_Inheritance_abstract {
         final Operation operation = OperationBuilder.create()
                 .withName("absReturnInput")
                 .withBinding(isInstance ? "absReturnInput" : "")
+                .withCustomImplementation(false)
                 .withOperationType(operationType)
                 .withInput(ioParameter.input)
                 .withOutput(ioParameter.output)
