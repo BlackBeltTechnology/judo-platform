@@ -5,8 +5,7 @@
     <parent>
         <groupId>hu.blackbelt.judo.platform</groupId>
         <artifactId>judo-platform-parent</artifactId>
-        <version>2.0.1-SNAPSHOT</version>
-        <relativePath>../pom.xml</relativePath>
+        <version>${revision}</version>
     </parent>
     <artifactId>judo-platform-karaf-features</artifactId>
     <packaging>feature</packaging>
@@ -137,6 +136,7 @@
                                         <descriptor>mvn:hu.blackbelt.karaf.features/openapi-generator-features/${openapi-generator-karaf-features-version}/xml/features</descriptor>
                                         <descriptor>mvn:hu.blackbelt.osgi.utils/features/${osgi-utils-version}/xml/features</descriptor>
                                         <descriptor>mvn:hu.blackbelt/osgi-email-karaf-features/${osgi-email-version}/xml/features</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.osgi.filestore/features/${filestore-version}/xml/features</descriptor>
                                         <descriptor>mvn:hu.blackbelt/jetty-metrics-karaf-features/${jetty-metrics-version}/xml/features</descriptor>
                                         <descriptor>mvn:hu.blackbelt.epsilon/features/${epsilon-runtime-version}/xml/features</descriptor>
                                         <descriptor>mvn:hu.blackbelt.judo.tatami/judo-tatami-karaf-features/${judo-tatami-version}/xml/features</descriptor>
@@ -144,14 +144,16 @@
                                         <descriptor>file:${project.build.directory}/feature/feature.xml</descriptor>
                                     </descriptors>
                                     <distribution>org.apache.karaf.features:framework</distribution>
-                                    <javase>1.8</javase>
+                                    <javase>11</javase>
                                     <framework>
                                         <feature>framework</feature>
                                         <feature>shell-compat</feature>
                                     </framework>
                                     <features>
                                         <feature>judo-platform-core</feature>
+                                        <!--
                                         <feature>judo-platform-webconsole-branding</feature>
+                                        -->
                                         <feature>judo-platform-smtp</feature>
                                         <feature>judo-platform-cxf-jaxrs</feature>
                                         <feature>judo-platform-metrics</feature>
@@ -214,7 +216,7 @@
                                         <descriptor>file:${project.build.directory}/feature/feature-sdk.xml</descriptor>
                                     </descriptors>
                                     <distribution>org.apache.karaf.features:framework</distribution>
-                                    <javase>1.8</javase>
+                                    <javase>11</javase>
                                     <framework>
                                         <feature>framework</feature>
                                         <feature>shell-compat</feature>
@@ -467,11 +469,19 @@
         </dependency>
         <dependency>
             <groupId>hu.blackbelt</groupId>
-            <artifactId>jetty-metrics-karaf-features</artifactId>
+            <artifactId>osgi-email-karaf-features</artifactId>
             <classifier>features</classifier>
             <type>xml</type>
             <scope>runtime</scope>
-            <version>${jetty-metrics-version}</version>
+            <version>${osgi-email-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.osgi.filestore</groupId>
+            <artifactId>features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${filestore-version}</version>
         </dependency>
     </dependencies>
 

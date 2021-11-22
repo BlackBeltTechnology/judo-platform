@@ -5,6 +5,12 @@
     xsi:schemaLocation="http://karaf.apache.org/xmlns/features/v1.5.0 http://karaf.apache.org/xmlns/features/v1.5.0">
 
     <feature name="judo-platform-core" version="${project.version}" description="JUDO Platform - Framework" install="true">
+        <bundle>mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.reflections/0.9.12_1</bundle>
+        <bundle>mvn:io.swagger/swagger-jaxrs/1.6.3</bundle>
+        <bundle>mvn:io.swagger/swagger-annotations/1.6.3</bundle>
+        <bundle>mvn:io.swagger/swagger-core/1.6.3</bundle>
+        <bundle>mvn:io.swagger/swagger-models/1.6.3</bundle>
+
         <feature>webconsole</feature>
         <feature>judo-tatami-meta-esm</feature>
         <feature>judo-tatami-meta-asm</feature>
@@ -38,6 +44,8 @@
         <feature>judo-services-query</feature>
         <feature>judo-services-persistence</feature>
         <feature>judo-services-swagger-ui</feature>
+        <feature>judo-services-application-index</feature>
+
         <feature>judo-services-dispatcher</feature>
         <feature>judo-services-jackson-objectmapper</feature>
         <feature>judo-services-jaxrs</feature>
@@ -45,6 +53,7 @@
 		<feature>judo-services-karaf-proxy-configurator</feature>
         <feature>judo-services-karaf-bundle-watch-configurator</feature>
         <feature>osgi-email</feature>
+        <feature>filestore-full</feature>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.services.core.DataTypeManager</capability>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.dao.api.DAO</capability>
         <capability>osgi.service;effective:=active;objectClass=org.apache.karaf.bundle.core.BundleWatcher</capability>
@@ -59,15 +68,15 @@
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentConfigurator</capability>
     </feature>
 
+    <!--
     <feature name="judo-platform-webconsole-branding" version="${project.version}" description="JUDO Platform - metrics" install="false">
-        <!--         <feature dependency="true">webconsole</feature> -->
         <conditional>
             <condition>webconsole</condition>
             <bundle dependency="true">mvn:hu.blackbelt.judo.framework/webconsole-branding-resources/${judo-framework-version}</bundle>
             <bundle dependency="true">mvn:hu.blackbelt.judo.framework/webconsole-branding-plugin/${judo-framework-version}</bundle>
         </conditional>
     </feature>
-
+    -->
     <feature name="judo-platform-smtp" version="${project.version}" description="JUDO Platform - metrics" install="false">
         <feature dependency="true">subethamail</feature>
         <bundle dependency="true">mvn:hu.blackbelt.judo.framework/smtp-api/${judo-framework-version}</bundle>
@@ -89,8 +98,8 @@
         <feature dependency="true">eventadmin</feature>
 
         <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.api/2.0.4</bundle>
-        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.core/2.0.8</bundle>
-        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.generalchecks/2.0.6</bundle>
+        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.core/2.0.10</bundle>
+        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.generalchecks/2.0.12</bundle>
         <conditional>
             <condition>webconsole</condition>
             <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.webconsoleplugin/2.0.2</bundle>
@@ -213,6 +222,7 @@
 
 
     <feature name="judo-platform-example-northwind-esm" version="${project.version}" description="JUDO Platform Northwind exmple feature for integration test" install="false">
+        <feature>pax-cdi-weld</feature>
         <feature>judo-platform-core</feature>
         <feature>judo-platform-cxf-jaxrs</feature>
         <feature>judo-platform-configset</feature>
@@ -221,6 +231,8 @@
         <feature>judo-platform-persistence-postgresql</feature>
 
         <feature>judo-tatami-example-northwind-esm</feature>
+        <feature>judo-tatami-example-northwind-esm-sdk</feature>
+        <feature>judo-services-example-northwind-esm</feature>
         <feature>judo-platform-model-deployer</feature>
         <feature>judo-platform-metrics</feature>
         <feature>judo-platform-healthcheck</feature>

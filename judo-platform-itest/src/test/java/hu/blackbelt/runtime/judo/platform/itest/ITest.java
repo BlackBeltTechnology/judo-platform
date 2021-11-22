@@ -111,7 +111,6 @@ public class ITest {
 
                 TransformationContext transformationContext = new TransformationContext(modelName);
                 transformationContext.put(esmModel);
-                transformationContext.put(Esm2PsmWork.ESM_2_PSM_CREATE_TRACE, false);
 
                 Esm2PsmWork esm2PsmWork = new Esm2PsmWork(transformationContext, calculateEsm2PsmTransformationScriptURI());
                 esmModel.saveEsmModel(esmSaveArgumentsBuilder().file(new File(MODEL_DESTINATION, ESM_MODEL_NAME)).build());

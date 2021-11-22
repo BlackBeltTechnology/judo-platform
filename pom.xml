@@ -3,7 +3,7 @@
 
     <groupId>hu.blackbelt.judo.platform</groupId>
     <artifactId>judo-platform-parent</artifactId>
-    <version>2.0.1-SNAPSHOT</version>
+    <version>${revision}</version>
 
     <name>JUDO platform reactor project</name>
     <packaging>pom</packaging>
@@ -12,23 +12,25 @@
 
 
     <properties>
+        <revision>2.0.1-SNAPSHOT</revision>
         <project-shortname>judo-platform</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-platform</project-repositoryId>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <timestamp>${maven.build.timestamp}</timestamp>
         <maven.build.timestamp.format>yyyyMMddHHmmss</maven.build.timestamp.format>
         <src.dir>src/main</src.dir>
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
 
-        <karaf-version>4.2.11</karaf-version>
+        <karaf-version>4.3.3</karaf-version>
         <cxf-version>3.4.4</cxf-version>
         <transx-version>0.5.1</transx-version>
         <keycloak-version>10.0.2</keycloak-version>
         <decanter-version>2.7.0</decanter-version>
         <osgi-utils-version>1.0.11</osgi-utils-version>
-        <osgi-email-version>1.0.0.20210115_022415_09e6b48_develop</osgi-email-version>
-        <epsilon-runtime-version>1.4.0.20210913_165532_89231f4_develop</epsilon-runtime-version>
+        <osgi-email-version>1.0.0.20211001_111701_631a2b0_develop</osgi-email-version>
+        <filestore-version>1.2.1.20211004_171602_f596cdc_develop</filestore-version>
+        <epsilon-runtime-version>1.4.0.20211025_234532_02f4b628_develop</epsilon-runtime-version>
         <google-karaf-features-version>1.0.7</google-karaf-features-version>
         <javax-karaf-features-version>1.0.1</javax-karaf-features-version>
         <bouncycastle-karaf-features-version>1.61.2</bouncycastle-karaf-features-version>
@@ -42,7 +44,7 @@
         <javassist-karaf-features-version>1.0.1</javassist-karaf-features-version>
         <sling-karaf-features-version>1.0.2</sling-karaf-features-version>
         <subethamail-karaf-features-version>1.0.0</subethamail-karaf-features-version>
-        <jdbc-karaf-features-version>1.0.1</jdbc-karaf-features-version>
+        <jdbc-karaf-features-version>1.0.2</jdbc-karaf-features-version>
         <jclouds-version>2.1.0</jclouds-version>
         <jooq-karaf-features-version>3.13.2.20200520_141429_01018e7_develop</jooq-karaf-features-version>
         <tinybundles-karaf-features-version>1.0.0</tinybundles-karaf-features-version>
@@ -57,14 +59,15 @@
         <exec-maven-plugin-version>3.0.0</exec-maven-plugin-version>
         <maven-bundle-plugin-version>5.1.2</maven-bundle-plugin-version>
         <osgi-email-version>1.0.0.20201014_213714_da25ed7_develop</osgi-email-version>
-        <osgi-configuration-mapper-version>1.0.0</osgi-configuration-mapper-version> 
-        <judo-framework-version>2.0.0.20210304_122806_838b2c2_develop</judo-framework-version>
-        <judo-tatami-version>1.1.0.20210914_082102_b7907eb3_feature_JNG_3081_Transient_reference_is_not_returned_with_operation_output</judo-tatami-version>
-        <judo-services-version>1.1.0.20210915_080834_7c4100ca_feature_JNG_3081_Transient_reference_is_not_returned_with_operation_output</judo-services-version>
-        <judo-meta-esm-version>1.1.0.20210714_091942_495d7dc_develop</judo-meta-esm-version>
-        <judo-application-listener-version>1.0.0.20201125_151027_d2a1689_develop</judo-application-listener-version>
+        <osgi-configuration-mapper-version>1.0.0</osgi-configuration-mapper-version>
 
-        <pax-exam-version>4.13.3</pax-exam-version>
+        <judo-framework-version>2.0.0.20211021_104307_08c03b03_develop</judo-framework-version>
+        <judo-tatami-version>1.1.0.20211122_101800_ef6fa851_develop</judo-tatami-version>
+        <judo-services-version>1.1.0.20211122_105229_6f431e76_develop</judo-services-version>
+        <judo-meta-esm-version>1.1.0.20211104_152506_6cf1d154_develop</judo-meta-esm-version>
+        <judo-application-listener-version>1.0.0.20211116_195816_95ef15d3_feature_JNG_3251_AddApplicationIndex</judo-application-listener-version>
+
+        <pax-exam-version>4.13.4</pax-exam-version>
     </properties>
 
     <url>http://github.com/${project-repositoryId}</url>
@@ -76,6 +79,7 @@
 
     <scm>
         <connection>scm:git:git@github.com:${project-repositoryId}.git</connection>
+        <!--suppress UnresolvedMavenProperty -->
         <developerConnection>scm:git:ssh://${git.username}@github.com:${project-repositoryId}.git
         </developerConnection>
         <url>http://github.com/${project-repositoryId}</url>
@@ -137,6 +141,33 @@
 
             </plugins>
         </pluginManagement>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <version>1.1.0</version>
+                <configuration>
+                    <updatePomFile>true</updatePomFile>
+                    <flattenMode>resolveCiFriendliesOnly</flattenMode>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>flatten</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>flatten</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>flatten.clean</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>clean</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
     </build>
 
     <profiles>
@@ -144,7 +175,7 @@
             <id>modules</id>
             <activation>
                 <property>
-                    <name>github_release</name>
+                    <name>skipModules</name>
                     <value>!true</value>
                 </property>
             </activation>
@@ -154,6 +185,12 @@
 <!--                <module>judo-platform-karaf-kar</module> -->
                 <module>judo-platform-karaf-offline</module>
 <!--                <module>judo-platform-docker</module> -->
+            </modules>
+        </profile>
+
+        <profile>
+            <id>itest</id>
+            <modules>
                 <module>judo-platform-itest</module>
             </modules>
         </profile>
@@ -190,29 +227,31 @@
         </profile>
 
         <profile>
-            <id>release-dummy</id>
-            <distributionManagement>
-                <snapshotRepository>
-                    <id>dummy-distribution</id>
-                    <url>file:///tmp/maven-snapshot/</url>
-                </snapshotRepository>
-                <repository>
-                    <id>dummy-distribution</id>
-                    <url>file:///tmp/maven-release/</url>
-                </repository>
-            </distributionManagement>
-        </profile>
+			<id>release-dummy</id>
+			<distributionManagement>
+				<snapshotRepository>
+					<id>dummy-distribution</id>
+					<url>file:///tmp/${project.groupId}-${project.artifactId}-${project.version}/maven-snapshot/</url>
+				</snapshotRepository>
+				<repository>
+					<id>dummy-distribution</id>
+					<url>file:///tmp/${project.groupId}-${project.artifactId}-${project.version}/maven-release/</url>
+				</repository>
+			</distributionManagement>
+		</profile>
 
         <profile>
             <id>release-judong</id>
             <distributionManagement>
                 <snapshotRepository>
                     <id>judong-nexus-distribution</id>
-                    <url>${env.JUDONG_MAVEN_UPSTREAM_SNAPSHOT}</url>
+                    <!--suppress UnresolvedMavenProperty -->
+                    <url>https://nexus.judo.technology/repository/maven-judong-snapshots/</url>
                 </snapshotRepository>
                 <repository>
                     <id>judong-nexus-distribution</id>
-                    <url>${env.JUDONG_MAVEN_UPSTREAM_RELEASE}</url>
+                    <!--suppress UnresolvedMavenProperty -->
+                    <url>https://nexus.judo.technology/repository/maven-judong-snapshots/</url>
                 </repository>
             </distributionManagement>
         </profile>
@@ -257,46 +296,5 @@
                 </repository>
             </distributionManagement>
         </profile>
-
-        <profile>
-            <id>generate-github-release-body</id>
-            <activation>
-                <property>
-                    <name>github_release</name>
-                    <value>true</value>
-                </property>
-            </activation>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-resources-plugin</artifactId>
-                        <version>3.2.0</version>
-                        <executions>
-                            <execution>
-                                <id>template-github-release-body</id>
-                                <phase>process-resources</phase>
-                                <goals>
-                                    <goal>copy-resources</goal>
-                                </goals>
-                                <configuration>
-                                    <outputDirectory>${basedir}/.release</outputDirectory>
-                                    <resources>
-                                        <resource>
-                                            <directory>${project.basedir}</directory>
-                                            <filtering>true</filtering>
-                                            <includes>
-                                                <include>.releasetemplate</include>
-                                            </includes>
-                                        </resource>
-                                    </resources>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-
     </profiles>
 </project>

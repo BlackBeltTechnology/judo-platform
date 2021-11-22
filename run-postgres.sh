@@ -24,5 +24,5 @@ docker run -d \
      -e POSTGRES_USER=judo \
      -e POSTGRES_PASSWORD=judo \
      -p 5432:5432 \
-     postgres \
+     postgres:14 \
      postgres -N 40

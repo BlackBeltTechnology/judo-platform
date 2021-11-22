@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "c9299c26-9223-42f5-90dc-36ff3364612b",
+		"_postman_id": "9a02559e-7df8-4e8c-bb91-db9354561b5a",
 		"name": "Northwind",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -130,7 +130,7 @@
 							"pm.test(\"Response contains CORS headers\", function () {",
 							"    response.to.have.header(\"Access-Control-Allow-Origin\", \"http://www.example.com\");",
 							"    response.to.have.header(\"Access-Control-Allow-Credentials\", \"true\");",
-							"    response.to.have.header(\"Access-Control-Expose-Headers\", \"X-Exchange-Id\");",
+							"    response.to.have.header(\"Access-Control-Expose-Headers\", \"X-Exchange-Id, X-Fault\");",
 							"    pm.expect(response.headers.get(\"X-Exchange-Id\")).to.not.empty;",
 							"});",
 							"",
@@ -818,6 +818,220 @@
 			"response": []
 		},
 		{
+			"name": "Get upload token for Nikon D3300",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"token\");",
+							"});",
+							"",
+							"pm.environment.set(\"nikonD3300PhotoUploadToken\", jsonData.token);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/ExternalUser/services/ProductInfo/photo/~upload-token",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"ExternalUser",
+						"services",
+						"ProductInfo",
+						"photo",
+						"~upload-token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CORS preflight request for file upload",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Preflight response contains CORS headers\", function () {",
+							"    response.to.have.header(\"Access-Control-Allow-Origin\", \"http://www.example.com\");",
+							"    response.to.have.header(\"Access-Control-Allow-Credentials\", \"true\");",
+							"    response.to.have.header(\"Access-Control-Allow-Methods\", \"POST\");",
+							"    response.to.have.header(\"Access-Control-Allow-Headers\", \"Origin\");",
+							"    response.to.have.header(\"Access-Control-Max-Age\", \"-1\");",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "OPTIONS",
+				"header": [
+					{
+						"key": "Origin",
+						"value": "http://www.example.com",
+						"type": "text"
+					},
+					{
+						"key": "Access-Control-Request-Method",
+						"value": "POST",
+						"type": "text"
+					},
+					{
+						"key": "Access-Control-Request-Headers",
+						"value": "Origin",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/northwind/upload",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"northwind",
+						"upload"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Nikon D3300 photo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"files\");",
+							"    pm.expect(jsonData.files.length).to.eq(1);",
+							"    pm.expect(jsonData.files[0]).to.include.all.keys(\"id\", \"name\", \"size\", \"token\");",
+							"});",
+							"",
+							"pm.test(\"Test result\", function () {",
+							"    pm.expect(jsonData.finished).to.eq(\"ok\");",
+							"});",
+							"",
+							"pm.test(\"Response contains CORS headers\", function () {",
+							"    response.to.have.header(\"Access-Control-Allow-Origin\", \"http://www.example.com\");",
+							"    response.to.have.header(\"Access-Control-Allow-Credentials\", \"true\");",
+							"    response.to.have.header(\"Access-Control-Expose-Headers\", \"Content-Type\");",
+							"    pm.expect(response.headers.get(\"Content-Type\")).to.not.empty;",
+							"});",
+							"",
+							"pm.environment.set(\"nikonD3300PhotoDownloadToken\", jsonData.files[0].token);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Token",
+						"value": "{{nikonD3300PhotoUploadToken}}",
+						"type": "text"
+					},
+					{
+						"key": "Origin",
+						"value": "http://www.example.com",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "photo",
+							"type": "file",
+							"src": "NikonD3300.jpg"
+						}
+					],
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/northwind/upload",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"northwind",
+						"upload"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Create product: Nikon D3300",
 			"event": [
 				{
@@ -884,7 +1098,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\"productName\": \"{{cameraProdName}}\",\n\t\"unitPrice\": \"{{cameraProdPrice}}\"\n}",
+					"raw": "{\n\t\"productName\": \"{{cameraProdName}}\",\n\t\"unitPrice\": \"{{cameraProdPrice}}\",\n    \"photo\": \"{{nikonD3300PhotoDownloadToken}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -907,6 +1121,133 @@
 						"~update",
 						"products",
 						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CORS preflight request for file download",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Preflight response contains CORS headers\", function () {",
+							"    response.to.have.header(\"Access-Control-Allow-Origin\", \"http://www.example.com\");",
+							"    response.to.have.header(\"Access-Control-Allow-Credentials\", \"true\");",
+							"    response.to.have.header(\"Access-Control-Allow-Methods\", \"GET\");",
+							"    response.to.have.header(\"Access-Control-Allow-Headers\", \"Origin\");",
+							"    response.to.have.header(\"Access-Control-Max-Age\", \"-1\");",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "OPTIONS",
+				"header": [
+					{
+						"key": "Origin",
+						"type": "text",
+						"value": "http://www.example.com"
+					},
+					{
+						"key": "Access-Control-Request-Method",
+						"type": "text",
+						"value": "GET"
+					},
+					{
+						"key": "Access-Control-Request-Headers",
+						"type": "text",
+						"value": "Origin"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/northwind/download",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"northwind",
+						"download"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Download Nikon D3300 photo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response contains CORS headers\", function () {",
+							"    response.to.have.header(\"Access-Control-Allow-Origin\", \"http://www.example.com\");",
+							"    response.to.have.header(\"Access-Control-Allow-Credentials\", \"true\");",
+							"    response.to.have.header(\"Access-Control-Expose-Headers\", \"Content-Disposition,Content-Type\");",
+							"    pm.expect(response.headers.get(\"Content-Type\")).to.not.empty;",
+							"});",
+							"",
+							"pm.environment.unset(\"token\");"
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.environment.set(\"token\", pm.environment.get(\"NikonD3300 Object\").photo);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-Token",
+						"value": "{{token}}",
+						"type": "text"
+					},
+					{
+						"key": "Origin",
+						"value": "http://www.example.com",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8181/northwind/download",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"northwind",
+						"download"
 					]
 				}
 			},
@@ -1318,12 +1659,15 @@
 							"var camerasWithoutId = JSON.parse(JSON.stringify(jsonData));",
 							"var expectedNikonD3300 = JSON.parse(JSON.stringify(pm.environment.get(\"NikonD3300 Object\")));",
 							"delete expectedNikonD3300[\"__signedIdentifier\"];",
+							"delete expectedNikonD3300[\"photo\"];",
 							"var expectedNikonD5300 = JSON.parse(JSON.stringify(pm.environment.get(\"NikonD5300 Object\")));",
 							"delete expectedNikonD5300[\"__signedIdentifier\"];",
+							"delete expectedNikonD5300[\"photo\"];",
 							"",
 							"pm.test(\"Test results\", function () {",
 							"    for (idx = 0; idx < camerasWithoutId.length; idx++) {",
 							"        delete camerasWithoutId[idx][\"__signedIdentifier\"];",
+							"        delete camerasWithoutId[idx][\"photo\"];",
 							"        if (camerasWithoutId[idx][\"__identifier\"] == expectedNikonD3300[\"__identifier\"]) {",
 							"            pm.expect(JSON.stringify(camerasWithoutId[idx], Object.keys(camerasWithoutId[idx]).sort())).to.eq(JSON.stringify(expectedNikonD3300, Object.keys(expectedNikonD3300).sort()));",
 							"        } else if (camerasWithoutId[idx][\"__identifier\"] == expectedNikonD5300[\"__identifier\"]) {",
@@ -1401,14 +1745,18 @@
 							"var memoryCardsWithoutId = JSON.parse(JSON.stringify(jsonData));",
 							"var expectedSanDiskPro32 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro32 Object\")));",
 							"delete expectedSanDiskPro32[\"__signedIdentifier\"];",
+							"delete expectedSanDiskPro32[\"photo\"];",
 							"var expectedSanDiskPro64 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro64 Object\")));",
 							"delete expectedSanDiskPro64[\"__signedIdentifier\"];",
+							"delete expectedSanDiskPro64[\"photo\"];",
 							"var expectedSanDiskPro128 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro128 Object\")));",
 							"delete expectedSanDiskPro128[\"__signedIdentifier\"];",
+							"delete expectedSanDiskPro128[\"photo\"];",
 							"",
 							"pm.test(\"Test results\", function () {",
 							"    for (idx = 0; idx < memoryCardsWithoutId.length; idx++) {",
 							"        delete memoryCardsWithoutId[idx][\"__signedIdentifier\"];",
+							"        delete memoryCardsWithoutId[idx][\"photo\"];",
 							"        if (memoryCardsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro32[\"__identifier\"]) {",
 							"            pm.expect(JSON.stringify(memoryCardsWithoutId[idx], Object.keys(memoryCardsWithoutId[idx]).sort())).to.eq(JSON.stringify(expectedSanDiskPro32, Object.keys(expectedSanDiskPro32).sort()));",
 							"        } else if (memoryCardsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro64[\"__identifier\"]) {",
@@ -1488,18 +1836,24 @@
 							"var productsWithoutId = JSON.parse(JSON.stringify(jsonData));",
 							"var expectedNikonD3300 = JSON.parse(JSON.stringify(pm.environment.get(\"NikonD3300 Object\")));",
 							"delete expectedNikonD3300[\"__signedIdentifier\"];",
+							"delete expectedNikonD3300[\"photo\"];",
 							"var expectedNikonD5300 = JSON.parse(JSON.stringify(pm.environment.get(\"NikonD5300 Object\")));",
 							"delete expectedNikonD5300[\"__signedIdentifier\"];",
+							"delete expectedNikonD5300[\"photo\"];",
 							"var expectedSanDiskPro32 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro32 Object\")));",
 							"delete expectedSanDiskPro32[\"__signedIdentifier\"];",
+							"delete expectedSanDiskPro32[\"photo\"];",
 							"var expectedSanDiskPro64 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro64 Object\")));",
 							"delete expectedSanDiskPro64[\"__signedIdentifier\"];",
+							"delete expectedSanDiskPro64[\"photo\"];",
 							"var expectedSanDiskPro128 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro128 Object\")));",
 							"delete expectedSanDiskPro128[\"__signedIdentifier\"];",
+							"delete expectedSanDiskPro128[\"photo\"];",
 							"",
 							"pm.test(\"Test results\", function () {",
 							"    for (idx = 0; idx < productsWithoutId.length; idx++) {",
 							"        delete productsWithoutId[idx][\"__signedIdentifier\"];",
+							"        delete productsWithoutId[idx][\"photo\"];",
 							"        if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro32[\"__identifier\"]) {",
 							"            pm.expect(JSON.stringify(productsWithoutId[idx], Object.keys(productsWithoutId[idx]).sort())).to.eq(JSON.stringify(expectedSanDiskPro32, Object.keys(expectedSanDiskPro32).sort()));",
 							"        } else if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro64[\"__identifier\"]) {",
@@ -1857,6 +2211,7 @@
 							"        delete shippersWithoutId[idx][\"__signedIdentifier\"];",
 							"        delete shippersWithoutId[idx][\"__updateable\"];",
 							"        delete shippersWithoutId[idx][\"__deleteable\"];",
+							"        delete shippersWithoutId[idx][\"__immutable\"];",
 							"        if (shippersWithoutId[idx][\"__identifier\"] == expectedDHL[\"__identifier\"]) {",
 							"            pm.expect(JSON.stringify(shippersWithoutId[idx], Object.keys(shippersWithoutId[idx]).sort())).to.eq(JSON.stringify(expectedDHL, Object.keys(expectedDHL).sort()));",
 							"        } else if (shippersWithoutId[idx][\"__identifier\"] == expectedFedEX[\"__identifier\"]) {",
@@ -1934,30 +2289,37 @@
 							"var productsWithoutId = JSON.parse(JSON.stringify(jsonData));",
 							"var expectedNikonD3300 = JSON.parse(JSON.stringify(pm.environment.get(\"NikonD3300 Object\")));",
 							"delete expectedNikonD3300[\"__signedIdentifier\"];",
+							"delete expectedNikonD3300[\"photo\"];",
 							"delete expectedNikonD3300[\"__updateable\"];",
 							"delete expectedNikonD3300[\"__deleteable\"];",
 							"var expectedNikonD5300 = JSON.parse(JSON.stringify(pm.environment.get(\"NikonD5300 Object\")));",
 							"delete expectedNikonD5300[\"__signedIdentifier\"];",
+							"delete expectedNikonD5300[\"photo\"];",
 							"delete expectedNikonD5300[\"__updateable\"];",
 							"delete expectedNikonD5300[\"__deleteable\"];",
 							"var expectedSanDiskPro32 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro32 Object\")));",
 							"delete expectedSanDiskPro32[\"__signedIdentifier\"];",
+							"delete expectedSanDiskPro32[\"photo\"];",
 							"delete expectedSanDiskPro32[\"__updateable\"];",
 							"delete expectedSanDiskPro32[\"__deleteable\"];",
 							"var expectedSanDiskPro64 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro64 Object\")));",
 							"delete expectedSanDiskPro64[\"__signedIdentifier\"];",
+							"delete expectedSanDiskPro64[\"photo\"];",
 							"delete expectedSanDiskPro64[\"__updateable\"];",
 							"delete expectedSanDiskPro64[\"__deleteable\"];",
 							"var expectedSanDiskPro128 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro128 Object\")));",
 							"delete expectedSanDiskPro128[\"__signedIdentifier\"];",
+							"delete expectedSanDiskPro128[\"photo\"];",
 							"delete expectedSanDiskPro128[\"__updateable\"];",
 							"delete expectedSanDiskPro128[\"__deleteable\"];",
 							"",
 							"pm.test(\"Test results\", function () {",
 							"    for (idx = 0; idx < productsWithoutId.length; idx++) {",
 							"        delete productsWithoutId[idx][\"__signedIdentifier\"];",
+							"        delete productsWithoutId[idx][\"photo\"];",
 							"        delete productsWithoutId[idx][\"__updateable\"];",
 							"        delete productsWithoutId[idx][\"__deleteable\"];",
+							"        delete productsWithoutId[idx][\"__immutable\"];",
 							"        if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro32[\"__identifier\"]) {",
 							"            pm.expect(JSON.stringify(productsWithoutId[idx], Object.keys(productsWithoutId[idx]).sort())).to.eq(JSON.stringify(expectedSanDiskPro32, Object.keys(expectedSanDiskPro32).sort()));",
 							"        } else if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro64[\"__identifier\"]) {",
@@ -2012,6 +2374,89 @@
 						"OrderItem",
 						"product",
 						"~range"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get category of product (returned by range)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 403\", function () {",
+							"    response.to.have.status(403);",
+							"});",
+							"",
+							"pm.test(\"Test code and level\", function () {",
+							"    pm.expect(jsonData.code).to.eql(\"BOUND_OPERATION_INSTANCE_IS_IMMUTABLE\");",
+							"    pm.expect(jsonData.level).to.eql(\"ERROR\");",
+							"});",
+							"",
+							"pm.environment.unset(\"productId\");",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.environment.set(\"productId\",pm.environment.get(\"ALL_PRODUCTS\")[0].__signedIdentifier);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"value": "{{productId}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8181/api/northwind/AuthInternalUser/services/ProductInfo/category/~get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8181",
+					"path": [
+						"api",
+						"northwind",
+						"AuthInternalUser",
+						"services",
+						"ProductInfo",
+						"category",
+						"~get"
 					]
 				}
 			},
@@ -2246,9 +2691,9 @@
 							"    pm.expect(jsonData.shipperName).to.eql(pm.environment.get(\"shipper_name_for_test\"));",
 							"});",
 							"",
-							"pm.test(\"Test Order Date\", function () {",
-							"    pm.expect(jsonData.orderDate).to.eql(pm.environment.get(\"order1_date\"));",
-							"});",
+							"//pm.test(\"Test Order Date\", function () {",
+							"//    pm.expect(jsonData.orderDate).to.eql(pm.environment.get(\"order1_date\"));",
+							"//});",
 							"",
 							"pm.test(\"Test Custom Description\", function () {",
 							"    pm.expect(jsonData.customsDescription).to.eql(pm.environment.get(\"order1_description\"));",
@@ -2422,9 +2867,9 @@
 							"    pm.expect(jsonData.shipperName).to.eql(pm.environment.get(\"shipper_name_for_test\"));",
 							"});",
 							"",
-							"pm.test(\"Test Order Date\", function () {",
-							"    pm.expect(jsonData.orderDate).to.eql(pm.environment.get(\"order1_date\"));",
-							"});",
+							"//pm.test(\"Test Order Date\", function () {",
+							"//    pm.expect(jsonData.orderDate).to.eql(pm.environment.get(\"order1_date\"));",
+							"//});",
 							"",
 							"pm.test(\"Test Custom Description\", function () {",
 							"    pm.expect(jsonData.customsDescription).to.eql(pm.environment.get(\"order1_description\"));",
@@ -2630,6 +3075,7 @@
 							"        delete productsWithoutId[idx][\"__signedIdentifier\"];",
 							"        delete productsWithoutId[idx][\"__updateable\"];",
 							"        delete productsWithoutId[idx][\"__deleteable\"];",
+							"        delete productsWithoutId[idx][\"__immutable\"];",
 							"        if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro32[\"__identifier\"]) {",
 							"            foundSanDiskPro32 = true;",
 							"            pm.expect(JSON.stringify(productsWithoutId[idx], Object.keys(productsWithoutId[idx]).sort())).to.eq(JSON.stringify(expectedSanDiskPro32, Object.keys(expectedSanDiskPro32).sort()));",
@@ -4424,9 +4870,22 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							"pm.test(\"Status code is 200\", function () {",
-							"    pm.response.to.have.status(200);",
-							"});"
+							"pm.test(\"Status code is 422\", function () {",
+							"    pm.response.to.have.status(422);",
+							"});",
+							"",
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Test response is business fault\", function () {",
+							"    pm.expect(jsonData).to.include.all.keys(\"northwind.services.AlreadyShipped\");",
+							"    pm.expect(jsonData[\"northwind.services.AlreadyShipped\"].message).to.eql(\"Order is already shipped\");",
+							"});",
+							"",
+							"pm.test(\"Test business fault code\", function () {",
+							"    pm.expect(jsonData.code).to.eql(\"ALREADY_SHIPPED\");",
+							"});",
+							""
 						],
 						"type": "text/javascript"
 					}
