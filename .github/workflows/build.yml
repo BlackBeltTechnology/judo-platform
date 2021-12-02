@@ -201,6 +201,15 @@ jobs:
           -Dmaven.test.skip \
           deploy
 
+      - name: Sonar Metrics
+        if: steps.context.outputs.branch == 'feature/JNG-3307-report-sonar-metrics'
+        continue-on-error: true
+        run: |-
+          ./mvnw -B -Dstyle.color=always \
+          -Dsonar.projectKey=judo-platform \
+          -Dsonar.host.url=https://sonar.judo.technology \
+          -Dsonar.login=${{ secrets.SONAR_JUDO_PLATFORM_LOGIN }} \
+          sonar:sonar
 
 #      - name: Release P2
 #        run: |-
