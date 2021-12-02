@@ -60,6 +60,7 @@
         <maven-bundle-plugin-version>5.1.2</maven-bundle-plugin-version>
         <osgi-email-version>1.0.0.20201014_213714_da25ed7_develop</osgi-email-version>
         <osgi-configuration-mapper-version>1.0.0</osgi-configuration-mapper-version>
+        <sonar-maven-plugin-version>3.7.0.1746</sonar-maven-plugin-version>
 
         <judo-framework-version>2.0.0.20211021_104307_08c03b03_develop</judo-framework-version>
         <judo-tatami-version>1.1.0.20211130_083312_d9fdda59_develop</judo-tatami-version>
@@ -68,6 +69,11 @@
         <judo-application-listener-version>1.0.0.20211116_195816_95ef15d3_feature_JNG_3251_AddApplicationIndex</judo-application-listener-version>
 
         <pax-exam-version>4.13.4</pax-exam-version>
+
+        <!-- Code Quality-->
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <sonar.language>java</sonar.language>
+        <sonar.java.source>${maven.compiler.source}</sonar.java.source>
     </properties>
 
     <url>http://github.com/${project-repositoryId}</url>
@@ -138,7 +144,11 @@
                     <artifactId>maven-deploy-plugin</artifactId>
                     <version>2.8.2</version>
                 </plugin>
-
+                <plugin>
+                    <groupId>org.sonarsource.scanner.maven</groupId>
+                    <artifactId>sonar-maven-plugin</artifactId>
+                    <version>${sonar-maven-plugin-version}</version>
+                </plugin>
             </plugins>
         </pluginManagement>
         <plugins>
