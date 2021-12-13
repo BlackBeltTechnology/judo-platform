@@ -62,11 +62,10 @@ animation_symbols = [
 ]
 
 
-def loading(loading_message: str, loading_speed_sec=0.1):
+def loading(loading_message: str):
     global animation_index
     print(f"{animation_symbols[animation_index]} {loading_message}\r", end="", flush=True)
     animation_index = (animation_index + 1) % len(animation_symbols)
-    sleep(loading_speed_sec)
 
 
 def clean_line():
@@ -483,11 +482,12 @@ def karaf_start_background():
         clean_line()
         for _ in range(loading_time):
             loading(f"starting karaf... {try_remaining} {progress_bar} {percentage}")
+            sleep(0.1)
 
         clean_line()
         count = 0
         in_progress_length = len(in_progress)
-        loading("health check... 0%", loading_speed_sec=0)
+        loading("health check... 0%")
         for model in in_progress:
             try:
                 model_response: HTTPResponse = \
@@ -497,7 +497,7 @@ def karaf_start_background():
             except:
                 pass
             count += 1
-            loading(f"health check... {round(count / in_progress_length * 100)}%", loading_speed_sec=0)
+            loading(f"health check... {round(count / in_progress_length * 100)}%")
 
         in_progress_length = len(in_progress)
         progress_bar = "["
@@ -570,6 +570,7 @@ def run_itest(index: int, collection_name: str) -> bool:
                         join(itest_report_directory, collection_name, f"{collection_name}_t{itest_threads}.txt"))
                 running_itests.remove(running_itest)
         loading(f"{index}. collection run started: {collection_name}...")
+        sleep(0.1)
     duration_sec = time.time() - start_time
     for report_file in report_files:
         report_file.close()
