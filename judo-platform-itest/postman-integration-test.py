@@ -156,6 +156,7 @@ arg.add_argument("-tt", "--test-threads", metavar="THREADS", action="store", des
 # arg.add_argument("-t", "--threads", metavar="THREADS", action="store") # todo support JNG-2264, add help
 
 arg_list = arg.parse_args()
+karaf_port = int(arg_list.karaf_port)
 
 print("\nPostman Integration Test\n", flush=True)
 
@@ -401,21 +402,21 @@ def copy_package_to_deploy():
 
 
 def check_port():
-    print(f"\nChecking localhost {arg_list.karaf_port}...\r", end="", flush=True)
+    print(f"\nChecking localhost {karaf_port}...\r", end="", flush=True)
 
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         try:
-            s.connect(("localhost", arg_list.karaf_port))
+            s.connect(("localhost", karaf_port))
             used = True
         except OSError:
             used = False
 
     clean_line()
     if used:
-        print(f"{cross_mark} {red_color}Checking localhost {arg_list.karaf_port}: port is already used{reset_color}")
+        print(f"{cross_mark} {red_color}Checking localhost {karaf_port}: port is already used{reset_color}")
         exit(-1)
     else:
-        print(f"{tick_mark} Checking localhost {arg_list.karaf_port}: port is not used")
+        print(f"{tick_mark} Checking localhost {karaf_port}: port is not used")
 
 
 def karaf_start():
@@ -491,7 +492,7 @@ def karaf_start_background():
         for model in in_progress:
             try:
                 model_response: HTTPResponse = \
-                    urlopen(f"http://localhost:{arg_list.karaf_port}/system/health?tags={model}", timeout=5)
+                    urlopen(f"http://localhost:{karaf_port}/system/health?tags={model}", timeout=5)
                 if model_response.status == 200 and model in model_response.read().decode('utf-8'):
                     in_progress.remove(model)
             except:
@@ -518,7 +519,7 @@ def karaf_start_background():
         with open(join(karaf_log_directory, "failed.html"), "wb") as failed_html:
             try:
                 failed_html.write(
-                    urlopen(f"http://localhost:{arg_list.karaf_port}/system/health?tags=*", timeout=5).read())
+                    urlopen(f"http://localhost:{karaf_port}/system/health?tags=*", timeout=5).read())
             except:
                 print("Unable to save health check response")
         print("Model(s) couldn't be deployed in the given time.\n"
@@ -555,8 +556,11 @@ def run_itest(index: int, collection_name: str) -> bool:
         report_file = open(join(itest_report_directory, collection_name, f"{collection_name}_t{i}.txt"), "wb")
         report_files.append(report_file)
         running_itests.append((i, Popen(shlex.split(
-            f"newman run {join(itest_collection_directory, collection_name + '.postman_collection.json')} --working-dir"
-            f" {itest_collection_directory} -n {arg_list.test_iterations} --timeout 120000"),
+            f"newman run {join(itest_collection_directory, collection_name + '.postman_collection.json')} "
+            f"--working-dir {itest_collection_directory} "
+            f"-e {join(itest_directory, 'UrlVariable.postman_environment.json')} "
+            f"-n {arg_list.test_iterations} "
+            f"--timeout 120000"),
             stdout=report_file, stderr=report_file)))
 
     global failed_itests
