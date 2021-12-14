@@ -148,7 +148,7 @@ jobs:
         id: ports
         run: |-
           getAvailablePort () {
-            return $(netstat -aln | awk '
+            netstat -aln | awk '
               $6 == "LISTEN" {
                 if ($4 ~ "[.:][0-9]+$") {
                   split($4, a, /[:.]/);
@@ -161,10 +161,10 @@ jobs:
                 if (i == 65000) {exit 1};
                 print i
               }
-            ')
+            '
           }
-          echo "::set-output name=keycloak_port::$(getAvailablePort())"
-          echo "::set-output name=integration_test_port::$(getAvailablePort())"
+          echo "::set-output name=keycloak_port::$(getAvailablePort)"
+          echo "::set-output name=integration_test_port::$(getAvailablePort)"
 
       - name: Start Keycloak
         id: start-keycloak-service
