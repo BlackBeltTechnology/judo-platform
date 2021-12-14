@@ -7,7 +7,7 @@ from http.client import HTTPResponse
 from math import floor
 from os import makedirs, environ, listdir
 from os.path import join, normpath, dirname, realpath
-from re import compile
+from re import compile, sub
 from shutil import rmtree, copytree, copy, get_terminal_size
 from subprocess import PIPE, Popen, TimeoutExpired
 from time import sleep
@@ -433,13 +433,16 @@ def set_karaf_port():
     try:
         config_path = join(karaf_directory, "etc", "org.ops4j.pax.web.cfg")
         with open(config_path, "r") as config_file:
-            content = config_file.read().replace("8181", str(karaf_port))
+            content = sub(r"(org\.osgi\.service\.http\.port=)\d+",
+                          r"\g<1>" + str(karaf_port),
+                          config_file.read())
         with open(config_path, "w") as config_file:
             config_file.write(content)
     except Exception as e:
         clean_line()
         print(f"{cross_mark}{red_color} Karaf port configuration failed")
         print(f"{e}{reset_color}")
+        exit(-1)
 
     clean_line()
     print(f"{tick_mark} Karaf port configuration finished. Active port: {karaf_port}")
@@ -634,7 +637,9 @@ def itest_runner() -> bool:
     configured_env_path = join(itest_directory, 'UrlVariables_configured.postman_environment.json')
     copy(join(itest_directory, 'UrlVariables.postman_environment.json'), configured_env_path)
     with open(configured_env_path, "r") as configured_env_file:
-        content = configured_env_file.read().replace("8181", str(karaf_port))
+        content = sub(r'("key":\s?"karaf_port",\n?\s*"value":\s?")\d+(")',
+                      r"\g<1>" + str(karaf_port) + r"\g<2>",
+                      configured_env_file.read())
     with open(configured_env_path, "w") as configured_env_file:
         configured_env_file.write(content)
 
