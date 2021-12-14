@@ -419,8 +419,26 @@ def check_port():
         print(f"{tick_mark} Checking localhost {karaf_port}: port is not used")
 
 
+def set_karaf_port():
+    # .karaf/etc/org.ops4j.pax.web.cfg
+    print("\nKaraf port configuration started...\r", end="", flush=True)
+
+    try:
+        config = join(karaf_directory, "etc", "org.ops4j.pax.web.cfg")
+        with open(config, "r") as config_file:
+            content = config_file.read().replace("8181", str(karaf_port))
+        with open(config, "w") as config_file:
+            config_file.write(content)
+    except Exception as e:
+        print(f"{cross_mark}{red_color} Karaf port configuration failed")
+        print(f"{e}{reset_color}")
+
+    print(f"{tick_mark} Karaf port configuration finished. Active port: {karaf_port}{reset_color}", end="", flush=True)
+
+
 def karaf_start():
     check_port()
+    set_karaf_port()
 
     print("\nStarting karaf...", flush=True)
 
@@ -448,6 +466,7 @@ def karaf_start_background():
         exit(-1)
 
     check_port()
+    set_karaf_port()
 
     print("\nStarting karaf in background initiated...\r", end="", flush=True)
 
@@ -558,7 +577,7 @@ def run_itest(index: int, collection_name: str) -> bool:
         running_itests.append((i, Popen(shlex.split(
             f"newman run {join(itest_collection_directory, collection_name + '.postman_collection.json')} "
             f"--working-dir {itest_collection_directory} "
-            f"-e {join(itest_directory, 'UrlVariable.postman_environment.json')} "
+            f"-e {join(itest_directory, 'UrlVariables_configured.postman_environment.json')} "
             f"-n {arg_list.test_iterations} "
             f"--timeout 120000"),
             stdout=report_file, stderr=report_file)))
@@ -603,6 +622,13 @@ def itest_runner() -> bool:
 
     print(f"\nRunning itest with {arg_list.test_iterations} iteration(s) and {arg_list.test_threads} thread(s)",
           flush=True)
+
+    updated_env_file = join(itest_directory, 'UrlVariables_configured.postman_environment.json')
+    copy(join(itest_directory, 'UrlVariables.postman_environment.json'), updated_env_file)
+    with open(updated_env_file, "r") as _configured_env_file:
+        content = _configured_env_file.read().replace("8181", str(karaf_port))
+    with open(updated_env_file, "w") as _configured_env_file:
+        _configured_env_file.write(content)
 
     # model name is northwind, but collection name is Northwind
     _models = ["Northwind"] if models == ["northwind"] else models
