@@ -431,10 +431,10 @@ def set_karaf_port():
     print("Karaf port configuration started...\r", end="", flush=True)
 
     try:
-        config = join(karaf_directory, "etc", "org.ops4j.pax.web.cfg")
-        with open(config, "r") as config_file:
+        config_path = join(karaf_directory, "etc", "org.ops4j.pax.web.cfg")
+        with open(config_path, "r") as config_file:
             content = config_file.read().replace("8181", str(karaf_port))
-        with open(config, "w") as config_file:
+        with open(config_path, "w") as config_file:
             config_file.write(content)
     except Exception as e:
         clean_line()
@@ -541,7 +541,7 @@ def karaf_start_background():
 
     clean_line()
     if done:
-        print(f"{tick_mark} karaf started {progress_bar} {percentage}")
+        print(f"{tick_mark} karaf started {progress_bar} {percentage}\n")
     else:
         print(f"{cross_mark}{red_color} starting karaf failed {progress_bar} {percentage}")
         with open(join(karaf_log_directory, "failed.html"), "w") as failed_html:
@@ -631,12 +631,12 @@ def itest_runner() -> bool:
 
     print(f"Running itest with {arg_list.test_iterations} iteration(s) and {arg_list.test_threads} thread(s)")
 
-    updated_env_file = join(itest_directory, 'UrlVariables_configured.postman_environment.json')
-    copy(join(itest_directory, 'UrlVariables.postman_environment.json'), updated_env_file)
-    with open(updated_env_file, "r") as _configured_env_file:
-        content = _configured_env_file.read().replace("8181", str(karaf_port))
-    with open(updated_env_file, "w") as _configured_env_file:
-        _configured_env_file.write(content)
+    configured_env_path = join(itest_directory, 'UrlVariables_configured.postman_environment.json')
+    copy(join(itest_directory, 'UrlVariables.postman_environment.json'), configured_env_path)
+    with open(configured_env_path, "r") as configured_env_file:
+        content = configured_env_file.read().replace("8181", str(karaf_port))
+    with open(configured_env_path, "w") as configured_env_file:
+        configured_env_file.write(content)
 
     # model name is northwind, but collection name is Northwind
     _models = ["Northwind"] if models == ["northwind"] else models
