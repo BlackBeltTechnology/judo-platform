@@ -177,15 +177,34 @@ jobs:
           echo "Wait 30sec to ready"
           timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
 
+      - name: Calculate free port for integration test
+        id: port-for-integration-test
+        run: |-
+          PORT=$(netstat -aln | awk '
+            $6 == "LISTEN" {
+              if ($4 ~ "[.:][0-9]+$") {
+                split($4, a, /[:.]/);
+                port = a[length(a)];
+                p[port] = 1
+              }
+            }
+            END {
+              for (i = 10000; i < 65000 && p[i]; i++){};
+              if (i == 65000) {exit 1};
+              print i
+            }
+          ')
+          echo "::set-output name=port::${PORT}"
+
       - name: Run Northwind integration test
         run: |-
           export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
-          python3 ./judo-platform-itest/postman-integration-test.py -n
+          python3 ./judo-platform-itest/postman-integration-test.py -n -p ${{ steps.port-for-integration-test.outputs.port }}
 
       - name: Run general integration test
         run: |-
           export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
-          python3 ./judo-platform-itest/postman-integration-test.py
+          python3 ./judo-platform-itest/postman-integration-test.py -p ${{ steps.port-for-integration-test.outputs.port }}
 
       - name: Stop Keycloak
         id: stop-keycloak-service
