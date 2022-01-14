@@ -28,8 +28,8 @@ import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static java.util.Arrays.asList;
 
 @Slf4j
-public class CRUD_Special_FilterExpression {
-    private static final String MODEL_NAME = "CRUD_Special_FilterExpression";
+public class CRUD_Special_FilteredAccess {
+    private static final String MODEL_NAME = "CRUD_Special_FilteredAccess";
 
     @Test
     void testFilterExpression() {
@@ -121,9 +121,9 @@ public class CRUD_Special_FilterExpression {
                                 .withCustomImplementation(false)
                                 .withOperationType(STATIC)
                                 .withBody("" +
-                                                  "var CRUD_Special_FilterExpression::Admin test_admin = new CRUD_Special_FilterExpression::Admin(email = 'test.admin@example.com', active = true);\n" +
-                                                  "var CRUD_Special_FilterExpression::User test_user = new CRUD_Special_FilterExpression::User(email = 'test.user@example.com', active = true);\n" +
-                                                  "var CRUD_Special_FilterExpression::User test_user2 = new CRUD_Special_FilterExpression::User(email = 'test.user2@example.com', active = false);\n")
+                                                  "var CRUD_Special_FilteredAccess::Admin test_admin = new CRUD_Special_FilteredAccess::Admin(email = 'test.admin@example.com', active = true);\n" +
+                                                  "var CRUD_Special_FilteredAccess::User test_user = new CRUD_Special_FilteredAccess::User(email = 'test.user@example.com', active = true);\n" +
+                                                  "var CRUD_Special_FilteredAccess::User test_user2 = new CRUD_Special_FilteredAccess::User(email = 'test.user2@example.com', active = false);\n")
                                 .build())
                 .build();
         admin.setMappedEntity(adminEmployee);
@@ -155,7 +155,7 @@ public class CRUD_Special_FilterExpression {
                 .withRealm("sandbox")
                 .withAccesses(
                         createRelationDefinedAccessTo(user),
-                        createRelationDefinedAccessTo(t_shirt, "CRUD_Special_FilterExpression::T-shirt!filter(s | s.t_shirtTitle == user)", CREATE, UPDATE, DELETE))
+                        createRelationDefinedAccessTo(t_shirt, "CRUD_Special_FilteredAccess::T-shirt!filter(s | s.t_shirtTitle == user)", CREATE, UPDATE, DELETE))
                 .build();
 
         final List<NamespaceElement> namespaceElements = new ArrayList<>(asList(
