@@ -1,0 +1,521 @@
+{
+	"info": {
+		"_postman_id": "8d2f430f-a2a0-4d60-811e-827ae6637d9d",
+		"name": "CRUD_Special_TimeTestsForTime",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create Rolex",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.expect(jsonData.__identifier).to.not.eql(undefined);",
+							"pm.expect(jsonData.__signedIdentifier).to.not.eql(undefined);",
+							"",
+							"var objectName = \"1Rolex\";",
+							"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+							"",
+							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.collectionVariables.set(\"time1\", \"15:07:01.111\");",
+							"pm.collectionVariables.set(\"time2\", \"15:07:01.110\");",
+							"pm.collectionVariables.set(\"time3\", \"15:07:01.100\");",
+							"pm.collectionVariables.set(\"time4\", \"15:07:01\");",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"1Rolex\",\n    \"time\": \"{{time1}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_TimeTestsForTime/Actor/Actor/accessToWatch/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"CRUD_Special_TimeTestsForTime",
+						"Actor",
+						"Actor",
+						"accessToWatch",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Omega",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.expect(jsonData.__identifier).to.not.eql(undefined);",
+							"pm.expect(jsonData.__signedIdentifier).to.not.eql(undefined);",
+							"",
+							"var objectName = \"2Omega\";",
+							"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+							"",
+							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"2Omega\",\n    \"time\": \"{{time2}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_TimeTestsForTime/Actor/Actor/accessToWatch/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"CRUD_Special_TimeTestsForTime",
+						"Actor",
+						"Actor",
+						"accessToWatch",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Bulgari",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.expect(jsonData.__identifier).to.not.eql(undefined);",
+							"pm.expect(jsonData.__signedIdentifier).to.not.eql(undefined);",
+							"",
+							"var objectName = \"3Bulgari\";",
+							"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+							"",
+							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"3Bulgari\",\n    \"time\": \"{{time3}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_TimeTestsForTime/Actor/Actor/accessToWatch/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"CRUD_Special_TimeTestsForTime",
+						"Actor",
+						"Actor",
+						"accessToWatch",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Hamilton",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.expect(jsonData.__identifier).to.not.eql(undefined);",
+							"pm.expect(jsonData.__signedIdentifier).to.not.eql(undefined);",
+							"",
+							"var objectName = \"4Hamilton\";",
+							"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+							"",
+							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"4Hamilton\",\n    \"time\": \"{{time4}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_TimeTestsForTime/Actor/Actor/accessToWatch/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"CRUD_Special_TimeTestsForTime",
+						"Actor",
+						"Actor",
+						"accessToWatch",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Watches 1to2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"// returns -1 if object not exists",
+							"function getIndex(collectionVariable) {",
+							"    var objectID = pm.collectionVariables.get(collectionVariable);",
+							"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+							"    var l = jsonData.length;",
+							"    var i = 0;",
+							"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+							"    return i < l ? i : -1;",
+							"};",
+							"",
+							"var rolex = getIndex(\"1Rolex\");",
+							"var omega = getIndex(\"2Omega\");",
+							"var bulgari = getIndex(\"3Bulgari\");",
+							"var hamilton = getIndex(\"4Hamilton\");",
+							"",
+							"pm.test(\"4Hamilton is present\", function () {",
+							"    pm.expect(hamilton).to.not.eql(-1);",
+							"    pm.expect(jsonData[hamilton].__signedIdentifier).to.not.eql(undefined);",
+							"    pm.collectionVariables.set(\"4Hamilton_signed\", jsonData[hamilton].__signedIdentifier)",
+							"});",
+							"",
+							"pm.test(\"3Bulgari is present\", function () {",
+							"    pm.expect(bulgari).to.not.eql(-1);",
+							"    pm.expect(jsonData[bulgari].__signedIdentifier).to.not.eql(undefined);",
+							"    pm.collectionVariables.set(\"3Bulgari_signed\", jsonData[bulgari].__signedIdentifier)",
+							"});",
+							"",
+							"pm.test(\"2Omega is not present\", function () {",
+							"    pm.expect(omega).to.eql(-1);",
+							"});",
+							"",
+							"pm.test(\"1Rolex is not present\", function () {",
+							"    pm.expect(rolex).to.eql(-1);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"time\",\n            \"descending\": false\n        }\n    ],\n    \"_seek\": {\n        \"limit\": 2,\n        \"reverse\": false\n    }\n}\n"
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_TimeTestsForTime/Actor/Actor/accessToWatch/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"CRUD_Special_TimeTestsForTime",
+						"Actor",
+						"Actor",
+						"accessToWatch",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Watches 3to4",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"// returns -1 if object not exists",
+							"function getIndex(collectionVariable) {",
+							"    var objectID = pm.collectionVariables.get(collectionVariable);",
+							"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+							"    var l = jsonData.length;",
+							"    var i = 0;",
+							"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+							"    return i < l ? i : -1;",
+							"};",
+							"",
+							"var rolex = getIndex(\"1Rolex\");",
+							"var omega = getIndex(\"2Omega\");",
+							"var bulgari = getIndex(\"3Bulgari\");",
+							"var hamilton = getIndex(\"4Hamilton\");",
+							"",
+							"pm.test(\"4Hamilton is not present\", function () {",
+							"    pm.expect(hamilton).to.eql(-1);",
+							"});",
+							"",
+							"pm.test(\"3Bulgari is not present\", function () {",
+							"    pm.expect(bulgari).to.eql(-1);",
+							"});",
+							"",
+							"pm.test(\"2Omega is present\", function () {",
+							"    pm.expect(omega).to.not.eql(-1);",
+							"    pm.expect(jsonData[omega].__signedIdentifier).to.not.eql(undefined);",
+							"    pm.collectionVariables.set(\"2Omega_signed\", jsonData[omega].__signedIdentifier)",
+							"});",
+							"",
+							"pm.test(\"1Rolex is present\", function () {",
+							"    pm.expect(rolex).to.not.eql(-1);",
+							"    pm.expect(jsonData[rolex].__signedIdentifier).to.not.eql(undefined);",
+							"    pm.collectionVariables.set(\"1Rolex_signed\", jsonData[rolex].__signedIdentifier)",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"time\",\n            \"descending\": false\n        }\n    ],\n    \"_seek\": {\n        \"lastItem\": {\n            \"__signedIdentifier\": \"{{3Bulgari_signed}}\",\n            \"time\": \"{{time3}}\"\n        },\n        \"limit\": 2,\n        \"reverse\": false\n    }\n}\n"
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_TimeTestsForTime/Actor/Actor/accessToWatch/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"CRUD_Special_TimeTestsForTime",
+						"Actor",
+						"Actor",
+						"accessToWatch",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "time1",
+			"value": ""
+		},
+		{
+			"key": "1Rolex",
+			"value": ""
+		},
+		{
+			"key": "1Rolex_signed",
+			"value": ""
+		},
+		{
+			"key": "time2",
+			"value": ""
+		},
+		{
+			"key": "time3",
+			"value": ""
+		},
+		{
+			"key": "time4",
+			"value": ""
+		},
+		{
+			"key": "2Omega",
+			"value": ""
+		},
+		{
+			"key": "2Omega_signed",
+			"value": ""
+		},
+		{
+			"key": "3Bulgari",
+			"value": ""
+		},
+		{
+			"key": "3Bulgari_signed",
+			"value": ""
+		},
+		{
+			"key": "4Hamilton",
+			"value": ""
+		},
+		{
+			"key": "4Hamilton_signed",
+			"value": ""
+		}
+	]
+}
