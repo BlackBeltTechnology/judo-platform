@@ -16,6 +16,15 @@ In order to use itest runner, the following programs should be installed:
 . maven: v3.6.0 or higher
 . newman: v5.1.2 or higher
 
+The integration tests uses athentication mechanism which requires to run keycloak. The recommended way to achive it to run
+it from docker.
+
+```
+docker run -d --name keycloak -p 8080:8080 -e KEYCLOAK_USER=admin -e KEYCLOAK_PASSWORD=judo quay.io/keycloak/keycloak:12.0.1
+```
+
+The setup of keycloak or other options to run is described in the Administrator guide / Setup keycloak. 
+
 == Default usage
 When itest runner is started without any additional options, all ESM models are built that can be found in _src/test/java_ directory with _CRUD_ prefix and all postman tests will be ran with their collections.
 ----
