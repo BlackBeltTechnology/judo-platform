@@ -59,7 +59,7 @@ public class CRUD_Object_Inheritance_diamond {
                                 .build()))
                 .withRelations(createStoredAssociationTo(entityE))
                 .withOperations(asList(
-                        createEmptyOperation("this.grandParentAttr = \"emptyGrandParent\"", false),
+                        createEmptyOperation("this.grandParentAttr = 'emptyGrandParent'", false),
                         createReturnInput(entityE)))
                 .build();
         namespaceElements.add(entityGrandParent);
@@ -83,8 +83,8 @@ public class CRUD_Object_Inheritance_diamond {
                 .withRelations(createStoredAssociationTo(entityF))
                 .withOperations(asList(
                         createEmptyOperation("" +
-                                                     "this.grandParentAttr = \"emptyParentB\"\n" +
-                                                     "this.parentBAttr = \"emptyParentB\"", true),
+                                                     "this.grandParentAttr = 'emptyParentB'\n" +
+                                                     "this.parentBAttr = 'emptyParentB'", true),
                         createReturnInput(entityF)))
                 .build();
         namespaceElements.add(entityParentB);
@@ -108,8 +108,8 @@ public class CRUD_Object_Inheritance_diamond {
                 .withRelations(createStoredAssociationTo(entityG))
                 .withOperations(asList(
                         createEmptyOperation("" +
-                                                     "this.grandParentAttr = \"emptyParentC\"\n" +
-                                                     "this.parentCAttr = \"emptyParentC\"", true),
+                                                     "this.grandParentAttr = 'emptyParentC'\n" +
+                                                     "this.parentCAttr = 'emptyParentC'", true),
                         createReturnInput(entityG)))
                 .build();
         namespaceElements.add(entityParentC);
@@ -118,9 +118,9 @@ public class CRUD_Object_Inheritance_diamond {
         // ENTITY_CHILD /////////////////////////
         final EntityType entityChild = createEntity("Entity_Child", entityParentB, entityParentC)
                 .withOperations(createEmptyOperation("" +
-                                                             "this.grandParentAttr = \"ampey\"\n" +
-                                                             "this.parentBAttr = \"ampey\"\n" +
-                                                             "this.parentCAttr = \"ampey\"\n", true))
+                                                             "this.grandParentAttr = 'ampey'\n" +
+                                                             "this.parentBAttr = 'ampey'\n" +
+                                                             "this.parentCAttr = 'ampey'\n", true))
                 .build();
         namespaceElements.add(entityChild);
 
