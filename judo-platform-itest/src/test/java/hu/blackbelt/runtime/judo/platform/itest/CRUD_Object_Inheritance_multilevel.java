@@ -60,7 +60,7 @@ public class CRUD_Object_Inheritance_multilevel {
                 .withRelations(createStoredAssociationTo(entityD))
                 .withOperations(asList(
                         createReturnInput(entityD),
-                        createEmptyOperation("this.grandParentAttr = \"emptyGrandParent\"", false)))
+                        createEmptyOperation("this.grandParentAttr = 'emptyGrandParent'", false)))
                 .build();
         entityGrandParent.setMapping(MappingBuilder.create().withTarget(entityGrandParent).build());
         namespaceElements.add(entityGrandParent);
@@ -87,8 +87,8 @@ public class CRUD_Object_Inheritance_multilevel {
                 .withOperations(asList(
                         createReturnInput(entityE),
                         createEmptyOperation("" +
-                                                     "this.grandParentAttr = \"emptyParent\"\n" +
-                                                     "this.parentAttr = \"emptyParent\"\n", true)))
+                                                     "this.grandParentAttr = 'emptyParent'\n" +
+                                                     "this.parentAttr = 'emptyParent'\n", true)))
                 .build();
         entityParent.setMapping(MappingBuilder.create().withTarget(entityParent).build());
         namespaceElements.add(entityParent);
@@ -99,8 +99,8 @@ public class CRUD_Object_Inheritance_multilevel {
                 .withName("Entity_Child")
                 .withGeneralizations(GeneralizationBuilder.create().withTarget(entityParent).build())
                 .withOperations(createEmptyOperation("" +
-                                                             "this.grandParentAttr = \"ampey\"\n" +
-                                                             "this.parentAttr = \"ampey\"\n", true))
+                                                             "this.grandParentAttr = 'ampey'\n" +
+                                                             "this.parentAttr = 'ampey'\n", true))
                 .build();
         entityChild.setMapping(MappingBuilder.create().withTarget(entityChild).build());
         namespaceElements.add(entityChild);
