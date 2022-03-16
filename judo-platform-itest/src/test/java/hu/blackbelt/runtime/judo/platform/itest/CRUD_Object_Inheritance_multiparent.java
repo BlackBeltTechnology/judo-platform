@@ -60,7 +60,7 @@ public class CRUD_Object_Inheritance_multiparent {
                                 .build()))
                 .withRelations(createStoredAssociationTo(entityD))
                 .withOperations(asList(
-                        createEmptyOperation("this.parent1Attr = \"empty\"", false),
+                        createEmptyOperation("this.parent1Attr = 'empty'", false),
                         createReturnInput(entityD)))
                 .build();
         namespaceElements.add(entityParent1);
@@ -83,7 +83,7 @@ public class CRUD_Object_Inheritance_multiparent {
                                 .build()))
                 .withRelations(createStoredAssociationTo(entityE))
                 .withOperations(asList(
-                        createEmptyOperation("this.parent2Attr = \"empty\"", false),
+                        createEmptyOperation("this.parent2Attr = 'empty'", false),
                         createReturnInput(entityE)))
                 .build();
         namespaceElements.add(entityParent2);
@@ -92,8 +92,8 @@ public class CRUD_Object_Inheritance_multiparent {
         // ENTITY_CHILD /////////////////////////
         final EntityType entityChild = createEntity("Entity_Child", entityParent1, entityParent2)
                 .withOperations(createEmptyOperation("" +
-                                                             "this.parent1Attr = \"ampey1\"\n" +
-                                                             "this.parent2Attr = \"ampey2\"\n", true))
+                                                             "this.parent1Attr = 'ampey1'\n" +
+                                                             "this.parent2Attr = 'ampey2'\n", true))
                 .build();
         namespaceElements.add(entityChild);
 
