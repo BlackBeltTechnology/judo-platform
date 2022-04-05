@@ -13,6 +13,7 @@ import org.osgi.framework.InvalidSyntaxException;
 import org.osgi.service.cm.ConfigurationAdmin;
 
 import javax.inject.Inject;
+import java.io.File;
 import java.io.IOException;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -73,7 +74,13 @@ public class PlatformTemplatedConfigSetTest {
                 cleanCaches(),
 
                 systemPackage("org.w3c.dom.traversal;uses:=\"org.w3c.dom\";version=\"0.0.0.1\""),
-
+                frameworkProperty("org.osgi.framework.system.capabilities.extra").value(
+                        "osgi.ee;osgi.ee=JavaSE;version=11," +
+                        "osgi.ee;osgi.ee=JavaSE;version=1.8," +
+                        "osgi.ee;osgi.ee=JavaSE;version=1.6," +
+                        "osgi.ee;osgi.ee=JavaSE;version=1.5," +
+                        "osgi.ee;osgi.ee=JavaSE;version=1.4," +
+                        "osgi.ee;osgi.ee=JavaSE;version=1.3"),
                 /* Base container with XML support */
                 mavenBundle("org.apache.servicemix.specs", "org.apache.servicemix.specs.activation-api-1.2.1", "1.2.1_3"),
                 mavenBundle("org.apache.servicemix.specs", "org.apache.servicemix.specs.stax-api-1.0", "2.9.0"),
@@ -95,7 +102,9 @@ public class PlatformTemplatedConfigSetTest {
                 junitBundles(),
 
                 // Dependencies
-                mavenBundle("com.google.guava", "guava", "27.0-jre"),
+                mavenBundle("com.google.guava", "failureaccess", "1.0.1"),
+                mavenBundle("com.google.guava", "guava", "27.1-jre"),
+                mavenBundle("org.apache.servicemix.bundles", "org.apache.servicemix.bundles.jsr305", "3.0.2_1"),
                 mavenBundle("org.apache.servicemix.bundles", "org.apache.servicemix.bundles.freemarker", "2.3.30_1"),
 
                 mavenBundle("hu.blackbelt", "osgi-configuration-mapper").versionAsInProject(),
