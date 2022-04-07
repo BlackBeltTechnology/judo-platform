@@ -7,8 +7,11 @@ import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
@@ -29,7 +32,7 @@ import static java.util.Collections.singletonList;
 public class CRUD_Object_Operations_Registration {
 
     private static final String MODEL_NAME = "CRUD_Object_Operations_Registration"; //isnt this maybe the SimpleOrderManagement?
-    private static final String NON_REQUIRED_ATTR_NAME = "required"; //non_required to required i think bc its obligatory to fill the boxes. We even need this one?
+    private static final String REQUIRED = "required"; //non_required to required i think bc its obligatory to fill the boxes. We even need this one?
 
     @Test
     @DisplayName("Test CRUD_Object_Operations_Registration")
@@ -40,7 +43,7 @@ public class CRUD_Object_Operations_Registration {
         //EntityA
         final EntityType entityA = createEntity("EntityA")
                 .withAttributes(DataMemberBuilder.create()
-                        .withName(STRING_ATTR_NAME)     //withName - what this means?
+                        .withName("entityA")     //withName - what this means?
                         .withDataType(STRING)
                         .withMemberType(STORED)     //meaning this? stored in db maybe?
                         .withRequired(true)         //i guess this is condition that we must give parameters to the test in simpleOrderManagement
@@ -54,7 +57,7 @@ public class CRUD_Object_Operations_Registration {
         //EntityB
         final EntityType entityB = createEntity("EntityB")
                 .withAttributes(DataMemberBuilder.create()
-                        .withName(STRING_ATTR_NAME)
+                        .withName("entityB")
                         .withDataType(STRING)
                         .withMemberType(STORED)
                         .withRequired(true)
@@ -62,28 +65,19 @@ public class CRUD_Object_Operations_Registration {
                 .build();
         namespaceElements.add(entityB);
 
-        final TransferObjectType EntityBTO = createMappedTransferObjectWithMappedAttributes(entityB).build(); //i think i'll need this one bc i need to map 2 enitites (i mean about the createMapped thing)
+        final TransferObjectType EntityBTO = createMappedTransferObjectWithMappedAttributes(entityB).build();
         namespaceElements.add(EntityBTO);
 
-        /*
-
-        final Operation entityCEmptyAssignmentOperation = createEmptyAssignmentOperation(INSTANCE, entityB);    //operation
-
-        planetTO.getRelations().add(                //planetTO aggregation with creatures
-                OneWayRelationMemberBuilder.create().withName("creatures")
-                        .withLower(0)
-                        .withUpper(-1)
-                        .withCreateable(true)
-                        .withUpdateable(true)
-                        .withDeleteable(true)
-                        .withRelationKind(RelationKind.AGGREGATION)         //aggregation
-                        .withMemberType(MemberType.MAPPED)
-                        .withBinding(planet.getRelations().get(0))
-                        .withTarget(creatureTO)
-                        .withTargetDefinedCRUD(false)
+        entityA.getRelations().add(
+                OneWayRelationMemberBuilder.create().withName("entityB")
+                        .withRelationKind(RelationKind.AGGREGATION)
                         .build()
         );
 
+
+
+        /*
+        final Operation entityCEmptyAssignmentOperation = createEmptyAssignmentOperation(INSTANCE, entityB);    //operation
          */
 
     }
