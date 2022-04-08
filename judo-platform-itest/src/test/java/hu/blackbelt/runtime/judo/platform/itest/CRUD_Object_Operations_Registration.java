@@ -1,67 +1,110 @@
 package hu.blackbelt.runtime.judo.platform.itest;
 
-import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
-import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.operation.Operation;
-import hu.blackbelt.judo.meta.esm.operation.OperationType;
-import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
 import hu.blackbelt.judo.meta.esm.structure.RelationKind;
 import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
+import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
-import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
-import static hu.blackbelt.judo.meta.esm.operation.OperationType.*;
-import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.TRANSIENT;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
-import static java.lang.String.format;
 import static java.util.Arrays.asList;
-import static java.util.Collections.singletonList;
 
 @Slf4j
 public class CRUD_Object_Operations_Registration {
 
-    private static final String MODEL_NAME = "CRUD_Object_Operations_Registration"; //isnt this maybe the SimpleOrderManagement?
+    private static final String MODEL_NAME = "CRUD_Object_Operations_Registration";
     private static final String REQUIRED = "required"; //non_required to required i think bc its obligatory to fill the boxes. We even need this one?
+
+    //enums - because of the gender types
+    private static final String ENUM_TYPE_NAME = "EnumType";
+    private static final String ENUM_ATTRIBUTE_NAME = "storedEnum";
+    private static final String DERIVED_ENUM_ATTRIBUTE_NAME = "derivedEnum";
+
+    private static final EnumerationType ENUM_TYPE = initEnumerationType(2); //good question if this means that
 
     @Test
     @DisplayName("Test CRUD_Object_Operations_Registration")
     public void testCRUDObjectOperations() {
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING)); //string? isnt this the type of the parameters we need?
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(STRING, ENUM_TYPE)); //string? isnt this the type of the parameters we need?
 
-        //EntityA
+        //EntityA (newUser)
         final EntityType entityA = createEntity("EntityA")
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("entityA")     //withName - what this means?
-                        .withDataType(STRING)
-                        .withMemberType(STORED)     //meaning this? stored in db maybe?
-                        .withRequired(true)         //i guess this is condition that we must give parameters to the test in simpleOrderManagement
-                        .build())
+                .withAttributes(
+                        newDataMemberBuilder()
+                                .withName("name")
+                                .withDataType(STRING)
+                                .withMemberType(TRANSIENT)
+                                .withRequired(true)
+                                .build(),
+                        newDataMemberBuilder()
+                                .withName("email")
+                                .withDataType(STRING)
+                                .withMemberType(TRANSIENT)
+                                .withRequired(true)
+                                .build(),
+                        newDataMemberBuilder()
+                                .withName("gender")
+                                .withDataType()                                             // TODO enum type
+                                .withMemberType(TRANSIENT)
+                                .withRequired(true)
+                                .build(),
+                        newDataMemberBuilder()
+                                .withName("city")
+                                .withDataType(STRING)
+                                .withMemberType(TRANSIENT)
+                                .withRequired(true)
+                                .build(),
+                        newDataMemberBuilder()
+                                .withName("postalCode")
+                                .withDataType(STRING)
+                                .withMemberType(TRANSIENT)
+                                .withRequired(true)
+                                .build(),
+                        newDataMemberBuilder()
+                                .withName("addressLine1")
+                                .withDataType(STRING)
+                                .withMemberType(TRANSIENT)
+                                .withRequired(true)
+                                .build(),
+                        newDataMemberBuilder()
+                                .withName("addressLine1")
+                                .withDataType(STRING)
+                                .withMemberType(TRANSIENT)
+                                .withRequired(false)
+                                .build())
                 .build();
         namespaceElements.add(entityA);
 
-        final TransferObjectType EntityATO = createMappedTransferObjectWithMappedAttributes(entityA).build(); //i think i'll need this one bc i need to map 2 enitites (i mean about the createMapped thing)
+        final TransferObjectType EntityATO = createMappedTransferObjectWithMappedAttributes(entityA).build();
         namespaceElements.add(EntityATO);
 
-        //EntityB
+        //EntityB (country)
         final EntityType entityB = createEntity("EntityB")
-                .withAttributes(DataMemberBuilder.create()
-                        .withName("entityB")
-                        .withDataType(STRING)
-                        .withMemberType(STORED)
-                        .withRequired(true)
-                        .build())
+                .withAttributes(
+                        newDataMemberBuilder()
+                                .withName("name")
+                                .withDataType(STRING)
+                                .withMemberType(DERIVED)
+                                .withRequired(false)
+                                .withGetterExpression("self.name")
+                                .build(),
+                        newDataMemberBuilder()
+                                .withName("code")
+                                .withDataType(STRING)
+                                .withMemberType(DERIVED)
+                                .withRequired(false)
+                                .withGetterExpression("self.code")
+                                .build())
                 .build();
         namespaceElements.add(entityB);
 
@@ -73,8 +116,6 @@ public class CRUD_Object_Operations_Registration {
                         .withRelationKind(RelationKind.AGGREGATION)
                         .build()
         );
-
-
 
         /*
         final Operation entityCEmptyAssignmentOperation = createEmptyAssignmentOperation(INSTANCE, entityB);    //operation
