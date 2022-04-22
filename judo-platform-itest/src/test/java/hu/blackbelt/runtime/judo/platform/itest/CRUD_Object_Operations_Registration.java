@@ -7,10 +7,7 @@ import hu.blackbelt.judo.meta.esm.operation.OperationType;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.MemberType;
-import hu.blackbelt.judo.meta.esm.structure.RelationKind;
-import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.MappingBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
@@ -18,6 +15,8 @@ import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuild
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.EnumerationMemberBuilder;
 import hu.blackbelt.judo.meta.esm.type.util.builder.EnumerationTypeBuilder;
+import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
+import hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -31,6 +30,7 @@ import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilder
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.OUTPUT;
+import static hu.blackbelt.runtime.judo.platform.itest.ITest.createMandatoryAttribute;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
 
@@ -38,9 +38,7 @@ import static java.util.Arrays.asList;
 public class CRUD_Object_Operations_Registration {
 
     private static final String MODEL_NAME = "CRUD_Object_Operations_Registration";
-
     private static final String ENUM_TYPE_NAME = "GenderType";
-
 
     @Test
     @DisplayName("Test CRUD_Object_Operations_Registration")
@@ -96,7 +94,7 @@ public class CRUD_Object_Operations_Registration {
                 .build();
         namespaceElements.add(user);
 
-        final TransferObjectType newUserTO = TransferObjectTypeBuilder.create()         //newUserTO
+        final TransferObjectType newUserTO = TransferObjectTypeBuilder.create()
                 .withName("NewUserTO")
                 .withAttributes(
                         DataMemberBuilder.create()
@@ -141,10 +139,16 @@ public class CRUD_Object_Operations_Registration {
                                 .withMemberType(TRANSIENT)
                                 .withRequired(false)
                                 .build())
+                .withTable(UiBuilders.newTransferObjectTableBuilder()
+                        .withName("table")
+                        .build())
+                .withForm(UiBuilders.newTransferObjectFormBuilder()
+                        .withName("form")
+                        .build())
                 .build();
         namespaceElements.add(newUserTO);
 
-        final EntityType countryEntity = createEntity("country")
+        final EntityType country = createEntity("Country")
                 .withAttributes(
                         newDataMemberBuilder()
                                 .withName("name")
@@ -159,7 +163,7 @@ public class CRUD_Object_Operations_Registration {
                                 .withRequired(false)
                                 .build())
                 .build();
-        namespaceElements.add(countryEntity);
+        namespaceElements.add(country);
 
         final TransferObjectType countryTO = TransferObjectTypeBuilder.create()
                 .withName("CountryTO")
@@ -178,33 +182,36 @@ public class CRUD_Object_Operations_Registration {
                                 .withGetterExpression("self.code")
                                 .withRequired(false)
                                 .build())
-                .withMapping(MappingBuilder.create().withTarget(countryEntity).build()) //from TO we mapped the entity
+                .withMapping(MappingBuilder.create().withTarget(country).build())
                 .build();
         namespaceElements.add(countryTO);
 
-        final EntityType registrationEntity = createEntity("Registration")
+        final DataMember registrationWelcomeText = newDataMemberBuilder()
+                .withName("registrationWelcomeText")
+                .withDataType(STRING)
+                .withMemberType(STORED)
+                .withRequired(false)
+                .build();
+
+        final EntityType registration = createEntity("Registration")
                 .withOperations(
                         OperationBuilders.newOperationBuilder()
                                 .withName("initRegistrationTemplate")
-                                .withBinding("")        //error
+                                .withBinding("")
                                 .withStateful(false)
                                 .withCustomImplementation(false)
                                 .withOperationType(INITIALIZER)
-                                .withBody(String.format("if (%1$s::RegistrationTemplate!count() == 0)" +
-                                        "{\n\tnew %1$s::RegistrationTemplate(registrationWelcomeText =" +
-                                        "\"This is a simple registration. Only name and email required.\")\n}", MODEL_NAME))
+                                .withBody(String.format("if (%1$s::Registration!count() == 0){\n" +
+                                        "\tnew %1$s::Registration(registrationWelcomeText =" +
+                                        " \"This is a simple registration. Only name and email required.\")\n" +
+                                        "}", MODEL_NAME))
                                 .build())
-                .withAttributes(
-                        newDataMemberBuilder()
-                                .withName("registrationWelcomeText")
-                                .withDataType(STRING)
-                                .withMemberType(STORED)
-                                .withRequired(false)
-                                .build())
+                .withAttributes(registrationWelcomeText)
                 .build();
-        namespaceElements.add(registrationEntity);
+        namespaceElements.add(registration);
 
-        final TransferObjectType registrationDashboardTO = TransferObjectTypeBuilder.create()
+        final TransferObjectType registrationTO = TransferObjectTypeBuilder.create()
+                .withName("RegistrationTO")
                 .withOperations(
                         OperationBuilders.newOperationBuilder()
                                 .withName("registration")
@@ -223,33 +230,34 @@ public class CRUD_Object_Operations_Registration {
                                         "\t\tname = input.name, \n" +
                                         "\t\temail = input.email,\n" +
                                         "\t\tgender = input.gender,\n" +
-                                        "        country = mutable input.country\n" +
-                                        "\t);\n" +
+                                        "\t\tcity = input.city,\n" +
+                                        "\t\tcountry = mutable input.country,\n" +
+                                        "\t\tpostalCode = input.postalCode,\n" +
+                                        "\t\taddressLine1 = input.addressLine1);\n" +
                                         "}", MODEL_NAME))
                                 .build())
-                .withName("RegistrationDashboardTO")
                 .withAttributes(
                         newDataMemberBuilder()
                                 .withName("registrationWelcomeTextTO")
                                 .withMemberType(MemberType.MAPPED)
                                 .withDataType(STRING)
-                                .withBinding()              //error
+                                .withBinding(registrationWelcomeText)
                                 .withRequired(false)
                                 .build())
-                .withMapping(MappingBuilder.create().withTarget(registrationEntity).build())
+                .withMapping(MappingBuilder.create().withTarget(registration).build())
                 .build();
-        namespaceElements.add(registrationDashboardTO);
+        namespaceElements.add(registrationTO);
 
         final ActorType registrationActor = ActorTypeBuilder.create()
                 .withName(ACTOR)
                 .withAnonymous(true)
                 .withKind(HUMAN)
-                .withAccesses(createRelationDefinedAccessTo(user, CREATE, UPDATE, DELETE))
+                .withAccesses(createRelationDefinedAccessTo(registrationTO, CREATE, UPDATE, DELETE))
                 .build();
         namespaceElements.add(registrationActor);
 
         user.getRelations().add(
-                OneWayRelationMemberBuilder.create().withName("countryEntity")
+                OneWayRelationMemberBuilder.create().withName("country")
                         .withLower(1)
                         .withUpper(1)
                         .withCreateable(true)
@@ -257,24 +265,23 @@ public class CRUD_Object_Operations_Registration {
                         .withDeleteable(true)
                         .withRelationKind(RelationKind.ASSOCIATION)
                         .withMemberType(MemberType.STORED)
-                        .withTarget(countryEntity)
+                        .withTarget(country)
                         .build()
         );
 
         newUserTO.getRelations().add(
-                OneWayRelationMemberBuilder.create().withName("CountryTO")
+                OneWayRelationMemberBuilder.create().withName("country")
                         .withLower(1)
                         .withUpper(1)
                         .withCreateable(true)
                         .withUpdateable(true)
                         .withDeleteable(true)
                         .withRelationKind(RelationKind.AGGREGATION)
-                        .withMemberType(MemberType.TRANSIENT)    //relationType
+                        .withMemberType(MemberType.TRANSIENT)
                         .withTarget(countryTO)
-                        .withDefaultExpression(MODEL_NAME + "::country!filter(c | c.code == \"HU\")!any()")
+                        .withDefaultExpression(MODEL_NAME + "::Country!filter(c | c.code == \"HU\")!any()")
                         .build()
         );
-
         build(MODEL_NAME, namespaceElements, log);
     }
 
