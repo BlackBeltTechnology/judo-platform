@@ -1,0 +1,252 @@
+{
+	"info": {
+		"_postman_id": "d7881c20-9d55-4ae3-abec-9222116bba0e",
+		"name": "CRUD_Special_RegistrationTemplate",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create CountryTO",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"var objectName = \"hungary\";",
+							"",
+							"pm.expect(jsonData.__identifier).to.not.eql(undefined);",
+							"pm.expect(jsonData.__signedIdentifier).to.not.eql(undefined);",
+							"",
+							"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+							"",
+							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\":\"Hungary\",\n    \"code\":\"HU\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_RegistrationTemplate/Actor/Actor/accessToCountryTO/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"CRUD_Special_RegistrationTemplate",
+						"Actor",
+						"Actor",
+						"accessToCountryTO",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get NewUser template",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.test(\"Country is definied\", function () {",
+							"    pm.expect(jsonData.country).to.not.eql(undefined);",
+							"});",
+							"",
+							"pm.test(\"Identifier, code, name check\", function () {",
+							"    pm.expect(jsonData.country.__identifier).to.eql(pm.collectionVariables.get(\"hungary\"));",
+							"    pm.expect(jsonData.country.code).to.eql(\"HU\");",
+							"    pm.expect(jsonData.country.name).to.eql(\"Hungary\");",
+							"});",
+							"",
+							"pm.collectionVariables.set(\"CountryTemplate\", JSON.stringify(jsonData.country, null, 4));",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_RegistrationTemplate/Actor/NewUserTO/~template",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"CRUD_Special_RegistrationTemplate",
+						"Actor",
+						"NewUserTO",
+						"~template"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Call registration operation",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {",
+							"    pm.response.to.have.status(204);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"country\":{{CountryTemplate}},\n  \"gender\": \"Male\",\n  \"city\": \"Szeged\",\n  \"postalCode\": \"6723\",\n  \"name\": \"User\",\n  \"addressLine1\": \"Bajai utca\",\n  \"addressLine2\": \"string\",\n  \"email\": \"user@user.com\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_RegistrationTemplate/Actor/RegistrationTO/registration",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"CRUD_Special_RegistrationTemplate",
+						"Actor",
+						"RegistrationTO",
+						"registration"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Check registered user",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"pm.test(\"Check registered user\", function () {",
+							"",
+							"    var l = jsonData.length;",
+							"    var i = 0;",
+							"    var exists = false;",
+							"",
+							"    while(i<l && !exists){",
+							"",
+							"        exists = jsonData[i].country != undefined && jsonData[i].country.name==\"Hungary\" && ",
+							"                jsonData[i].country.code==\"HU\" &&",
+							"                jsonData[i].gender==\"Male\" &&",
+							"                jsonData[i].city==\"Szeged\" &&",
+							"                jsonData[i].postalCode==\"6723\" &&",
+							"                jsonData[i].name==\"User\" &&",
+							"                jsonData[i].addressLine1==\"Bajai utca\" &&",
+							"                jsonData[i].addressLine2==\"string\" &&",
+							"                jsonData[i].email==\"user@user.com\";",
+							"        i++;",
+							"",
+							"    }",
+							"",
+							"    pm.expect(exists).to.eql(true);",
+							"",
+							"});",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_RegistrationTemplate/Actor/Actor/accessToUser/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"CRUD_Special_RegistrationTemplate",
+						"Actor",
+						"Actor",
+						"accessToUser",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "hungary",
+			"value": ""
+		},
+		{
+			"key": "hungary_signed",
+			"value": ""
+		},
+		{
+			"key": "CountryTemplate",
+			"value": ""
+		}
+	]
+}
