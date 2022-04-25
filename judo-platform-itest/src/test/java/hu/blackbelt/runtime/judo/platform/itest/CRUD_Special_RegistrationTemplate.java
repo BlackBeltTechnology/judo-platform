@@ -143,20 +143,20 @@ public class CRUD_Special_RegistrationTemplate {
                 .build();
         namespaceElements.add(newUserTO);
 
+        DataMember code = newDataMemberBuilder()
+                .withName("code")
+                .withDataType(STRING)
+                .withMemberType(STORED)
+                .withRequired(true)
+                .build();
+        DataMember name = newDataMemberBuilder()
+                .withName("name")
+                .withDataType(STRING)
+                .withMemberType(STORED)
+                .withRequired(true)
+                .build();
         final EntityType country = createEntity("Country")
-                .withAttributes(
-                        newDataMemberBuilder()
-                                .withName("name")
-                                .withDataType(STRING)
-                                .withMemberType(STORED)
-                                .withRequired(false)
-                                .build(),
-                        newDataMemberBuilder()
-                                .withName("code")
-                                .withDataType(STRING)
-                                .withMemberType(STORED)
-                                .withRequired(false)
-                                .build())
+                .withAttributes(name, code)
                 .build();
         namespaceElements.add(country);
 
@@ -166,16 +166,18 @@ public class CRUD_Special_RegistrationTemplate {
                         newDataMemberBuilder()
                                 .withName("name")
                                 .withDataType(STRING)
-                                .withMemberType(DERIVED)
+                                .withMemberType(MemberType.MAPPED)
                                 .withGetterExpression("self.name")
-                                .withRequired(false)
+                                .withRequired(true)
+                                .withBinding(name)
                                 .build(),
                         newDataMemberBuilder()
                                 .withName("code")
                                 .withDataType(STRING)
-                                .withMemberType(DERIVED)
+                                .withMemberType(MemberType.MAPPED)
                                 .withGetterExpression("self.code")
-                                .withRequired(false)
+                                .withRequired(true)
+                                .withBinding(code)
                                 .build())
                 .withMapping(MappingBuilder.create().withTarget(country).build())
                 .build();
@@ -193,7 +195,6 @@ public class CRUD_Special_RegistrationTemplate {
                         OperationBuilders.newOperationBuilder()
                                 .withName("initRegistrationTemplate")
                                 .withBinding("")
-                                .withStateful(false)
                                 .withCustomImplementation(false)
                                 .withOperationType(INITIALIZER)
                                 .withBody(String.format("if (%1$s::Registration!count() == 0){\n" +
@@ -211,7 +212,6 @@ public class CRUD_Special_RegistrationTemplate {
                         OperationBuilders.newOperationBuilder()
                                 .withName("registration")
                                 .withBinding("Registration")
-                                .withStateful(false)
                                 .withCustomImplementation(false)
                                 .withOperationType(STATIC)
                                 .withInput(ParameterBuilder.create()
@@ -228,7 +228,8 @@ public class CRUD_Special_RegistrationTemplate {
                                         "\t\tcity = input.city,\n" +
                                         "\t\tcountry = mutable input.country,\n" +
                                         "\t\tpostalCode = input.postalCode,\n" +
-                                        "\t\taddressLine1 = input.addressLine1);\n" +
+                                        "\t\taddressLine1 = input.addressLine1,\n" +
+                                        "\t\taddressLine2 = input.addressLine2);\n" +
                                         "}", MODEL_NAME))
                                 .build())
                 .withAttributes(
@@ -248,6 +249,8 @@ public class CRUD_Special_RegistrationTemplate {
                 .withAnonymous(true)
                 .withKind(HUMAN)
                 .withAccesses(createRelationDefinedAccessTo(registrationTO, CREATE, UPDATE, DELETE))
+                .withAccesses(createRelationDefinedAccessTo(countryTO, CREATE))
+                .withAccesses(createRelationDefinedAccessTo(user))
                 .build();
         namespaceElements.add(registrationActor);
 
@@ -258,7 +261,7 @@ public class CRUD_Special_RegistrationTemplate {
                         .withCreateable(true)
                         .withUpdateable(true)
                         .withDeleteable(true)
-                        .withRelationKind(RelationKind.ASSOCIATION)
+                        .withRelationKind(RelationKind.AGGREGATION)
                         .withMemberType(MemberType.STORED)
                         .withTarget(country)
                         .build()

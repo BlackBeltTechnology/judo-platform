@@ -75,7 +75,7 @@ def clean_line():
     print(f"\r{line}\r", end="", flush=True)
 
 
-disabled_itests = ["CRUD_Special_RegistrationTemplate"]  # Do not delete this. Disabled itests should be listed here.
+disabled_itests = []  # Do not delete this. Disabled itests should be listed here.
 
 
 def wait_for_process(command_str: str, timeout_sec: float, suppress_output: bool = False) -> int:
