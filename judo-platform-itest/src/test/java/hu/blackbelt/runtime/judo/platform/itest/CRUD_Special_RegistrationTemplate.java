@@ -3,8 +3,6 @@ package hu.blackbelt.runtime.judo.platform.itest;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.operation.OperationType;
-import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilders;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.ParameterBuilder;
 import hu.blackbelt.judo.meta.esm.structure.*;
@@ -15,7 +13,6 @@ import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuild
 import hu.blackbelt.judo.meta.esm.type.EnumerationType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.EnumerationMemberBuilder;
 import hu.blackbelt.judo.meta.esm.type.util.builder.EnumerationTypeBuilder;
-import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
 import hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
@@ -29,19 +26,17 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.IOParameter.OUTPUT;
-import static hu.blackbelt.runtime.judo.platform.itest.ITest.createMandatoryAttribute;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
 
 @Slf4j
-public class CRUD_Object_Operations_Registration {
+public class CRUD_Special_RegistrationTemplate {
 
-    private static final String MODEL_NAME = "CRUD_Object_Operations_Registration";
+    private static final String MODEL_NAME = "CRUD_Special_RegistrationTemplate";
     private static final String ENUM_TYPE_NAME = "GenderType";
 
     @Test
-    @DisplayName("Test CRUD_Object_Operations_Registration")
+    @DisplayName("Test CRUD_Special_RegistrationTemplate")
     public void testSimpleOperationRegistration() {
 
         final EnumerationType Gender = initEnumerationType();
