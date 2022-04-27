@@ -61,12 +61,14 @@ public class ITest {
     static final String ACTOR = "Actor";
     static final String STRING_TYPE_NAME = "String";
     static final String INTEGER_TYPE_NAME = "Integer";
+    static final String DOUBLE_TYPE_NAME = "Double";
     static final String STRING_ATTRIBUTE_NAME = "stringAttr";
     static final String INTEGER_ATTRIBUTE_NAME = "integerAttr";
     static final String ACCESS_PREFIX = "accessTo";
 
     static final StringType STRING = StringTypeBuilder.create().withName(STRING_TYPE_NAME).withMaxLength(255).build();
     static final NumericType INTEGER = NumericTypeBuilder.create().withName(INTEGER_TYPE_NAME).withPrecision(10).withScale(0).build();
+    static final NumericType DOUBLE = NumericTypeBuilder.create().withName(DOUBLE_TYPE_NAME).withPrecision(7).withScale(2).build();
 
     private ITest() {
     }
@@ -325,7 +327,7 @@ public class ITest {
      *
      * @param mapTarget new MappedTransferObject's mapping
      * @param parents   new MappedTransferObject's parents (mixin, optional)
-     * @param name      new MappedTransferObject's name (if empty, mapping targets name is used with "Transfer" prefix)
+     * @param name      new MappedTransferObject's name (if empty, mapping target's name is used with "Transfer" prefix)
      * @return Returns TransferObjectTypeBuilder for new MappedTransferObject with mapping to an EntityType and its attributes
      */
     @NonNull
@@ -335,6 +337,7 @@ public class ITest {
         return createMappedTransferObject(mapTarget, name, parents)
                 .withAttributes(
                         mapTarget.getAttributes().stream()
+                                .filter(df -> df instanceof DataMember && !TRANSIENT.equals(((DataMember) df).getMemberType()))
                                 .map(attribute -> DataMemberBuilder.create()
                                         .withName(attribute.getName())
                                         .withBinding(attribute)
