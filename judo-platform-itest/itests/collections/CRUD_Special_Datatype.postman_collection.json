@@ -1,0 +1,68 @@
+{
+	"info": {
+		"name": "CRUD_Special_Datatype",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create Tester",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"var objectName = \"tester\";",
+							"",
+							"pm.expect(jsonData.__identifier).to.exist;",
+							"pm.expect(jsonData.__signedIdentifier).to.exist;",
+							"",
+							"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+							"",
+							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+							"",
+							"pm.expect(jsonData.attr).to.eql(10.2);",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"attr\": 10.2\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_Datatype/Actor/Actor/accessToTester/~create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"CRUD_Special_Datatype",
+						"Actor",
+						"Actor",
+						"accessToTester",
+						"~create"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
