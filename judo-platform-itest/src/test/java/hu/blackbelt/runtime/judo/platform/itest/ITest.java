@@ -68,7 +68,7 @@ public class ITest {
 
     static final StringType STRING = StringTypeBuilder.create().withName(STRING_TYPE_NAME).withMaxLength(255).build();
     static final NumericType INTEGER = NumericTypeBuilder.create().withName(INTEGER_TYPE_NAME).withPrecision(10).withScale(0).build();
-    static final NumericType DOUBLE = NumericTypeBuilder.create().withName(DOUBLE_TYPE_NAME).withPrecision(7).withScale(2).build();
+    static final NumericType DOUBLE = NumericTypeBuilder.create().withName(DOUBLE_TYPE_NAME).withPrecision(12).withScale(2).build();
 
     private ITest() {
     }
