@@ -8,6 +8,7 @@ import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import hu.blackbelt.judo.meta.esm.ui.TransferObjectForm;
+import hu.blackbelt.judo.meta.esm.ui.util.builder.UiBuilders;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
@@ -18,6 +19,7 @@ import java.util.ArrayList;
 import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.HUMAN;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newTransferObjectTypeBuilder;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static java.util.Arrays.asList;
@@ -34,21 +36,7 @@ public class CRUD_Object_Relation_Range {
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(DOUBLE));
 
-        final EntityType wheel = createEntity("Wheel")
-                .withAttributes(
-                        newDataMemberBuilder()
-                                .withName("width")
-                                .withDataType(DOUBLE)
-                                .withMemberType(STORED)
-                                .withRequired(false)
-                                .build(),
-                        newDataMemberBuilder()
-                                .withName("height")
-                                .withDataType(DOUBLE)
-                                .withMemberType(STORED)
-                                .withRequired(false)
-                                .build())
-                .build();
+        final EntityType wheel = createEntity("Wheel").build();
         namespaceElements.add(wheel);
 
         final TransferObjectType wheelTO = createMappedTransferObjectWithMappedAttributes(wheel, "WheelTO").build();
@@ -71,7 +59,8 @@ public class CRUD_Object_Relation_Range {
                 .build();
         namespaceElements.add(tire);
 
-        final TransferObjectType tireTO = createMappedTransferObjectWithMappedAttributes(tire, "TireTO").build();
+        final TransferObjectType tireTO = createMappedTransferObjectWithMappedAttributes(tire, "TireTO")
+                .build();
         namespaceElements.add(tireTO);
 
         OneWayRelationMember tireAssociationOptional = OneWayRelationMemberBuilder.create().withName("TireAssociationOptional")
@@ -86,10 +75,7 @@ public class CRUD_Object_Relation_Range {
                 .withTarget(tire)
                 .withRangeExpression("Tire!filter(w | w.width < 20.1)")
                 .build();
-
-        wheel.getRelations().add(
-                tireAssociationOptional
-        );
+        wheel.getRelations().add(tireAssociationOptional);
 
         OneWayRelationMember tireAssociationCollection = OneWayRelationMemberBuilder.create().withName("TireAssociationCollection")
                 .withLower(0)
@@ -103,9 +89,7 @@ public class CRUD_Object_Relation_Range {
                 .withTarget(tire)
                 .withRangeExpression("Tire!filter(g | g.height > 10)")
                 .build();
-        wheel.getRelations().add(
-                tireAssociationCollection
-        );
+        wheel.getRelations().add(tireAssociationCollection);
 
         OneWayRelationMember tireAssociationRequired = OneWayRelationMemberBuilder.create().withName("TireAssociationRequired")
                 .withLower(1)
@@ -119,10 +103,7 @@ public class CRUD_Object_Relation_Range {
                 .withTarget(tire)
                 .withRangeExpression("Tire!filter(t | t.height == 20)")
                 .build();
-
-        wheel.getRelations().add(
-                tireAssociationRequired
-        );
+        wheel.getRelations().add(tireAssociationRequired);
 
         wheelTO.getRelations().add(
                 OneWayRelationMemberBuilder.create().withName("TireTOMappedAggregationOptional")
