@@ -74,7 +74,7 @@ public class CRUD_Object_Relation_Range {
         final TransferObjectType tireTO = createMappedTransferObjectWithMappedAttributes(tire, "TireTO").build();
         namespaceElements.add(tireTO);
 
-        OneWayRelationMember wheel_association0_1 = OneWayRelationMemberBuilder.create().withName("Wheel_Association0_1")
+        OneWayRelationMember tireAssociationOptional = OneWayRelationMemberBuilder.create().withName("TireAssociationOptional")
                 .withLower(0)
                 .withUpper(1)
                 .withCreateable(true)
@@ -88,10 +88,10 @@ public class CRUD_Object_Relation_Range {
                 .build();
 
         wheel.getRelations().add(
-                wheel_association0_1
+                tireAssociationOptional
         );
 
-        OneWayRelationMember wheel_association0_unl = OneWayRelationMemberBuilder.create().withName("Wheel_Association0_unl")
+        OneWayRelationMember tireAssociationCollection = OneWayRelationMemberBuilder.create().withName("TireAssociationCollection")
                 .withLower(0)
                 .withUpper(-1)
                 .withCreateable(true)
@@ -104,10 +104,10 @@ public class CRUD_Object_Relation_Range {
                 .withRangeExpression("Tire!filter(g | g.height > 10)")
                 .build();
         wheel.getRelations().add(
-                wheel_association0_unl
+                tireAssociationCollection
         );
 
-        OneWayRelationMember wheel_association1_1 = OneWayRelationMemberBuilder.create().withName("Wheel_Association1_1")
+        OneWayRelationMember tireAssociationRequired = OneWayRelationMemberBuilder.create().withName("TireAssociationRequired")
                 .withLower(1)
                 .withUpper(1)
                 .withCreateable(true)
@@ -121,104 +121,37 @@ public class CRUD_Object_Relation_Range {
                 .build();
 
         wheel.getRelations().add(
-                wheel_association1_1
-        );
-
-        OneWayRelationMember wheel_comp0_unl = OneWayRelationMemberBuilder.create().withName("Wheel_Comp0_unl")
-                .withLower(0)
-                .withUpper(-1)
-                .withCreateable(true)
-                .withUpdateable(true)
-                .withDeleteable(true)
-                .withRelationKind(RelationKind.COMPOSITION)
-                .withMemberType(STORED)
-                .withRangeType(RangeType.DERIVED)
-                .withTarget(tire)
-                .withRangeExpression("Tire!filter(w | w.width < 20.1)")
-                .build();
-
-        wheel.getRelations().add(
-                wheel_comp0_unl
-        );
-
-        OneWayRelationMember wheel_comp1_1 = OneWayRelationMemberBuilder.create().withName("Wheel_Comp1_1")
-                .withLower(1)
-                .withUpper(1)
-                .withCreateable(true)
-                .withUpdateable(true)
-                .withDeleteable(true)
-                .withRelationKind(RelationKind.COMPOSITION)
-                .withMemberType(STORED)
-                .withRangeType(RangeType.DERIVED)
-                .withTarget(tire)
-                .withRangeExpression("Tire!filter(g | g.height > 10)")
-                .build();
-
-        wheel.getRelations().add(
-                wheel_comp1_1
-        );
-
-        OneWayRelationMember wheel_comp0_1 = OneWayRelationMemberBuilder.create().withName("Wheel_Comp0_1")
-                .withLower(0)
-                .withUpper(1)
-                .withCreateable(true)
-                .withUpdateable(true)
-                .withDeleteable(true)
-                .withRelationKind(RelationKind.COMPOSITION)
-                .withMemberType(STORED)
-                .withRangeType(RangeType.DERIVED)
-                .withTarget(tire)
-                .withRangeExpression("Tire!filter(t | t.height == 20)")
-                .build();
-
-        wheel.getRelations().add(
-                wheel_comp0_1
+                tireAssociationRequired
         );
 
         wheelTO.getRelations().add(
-                OneWayRelationMemberBuilder.create().withName("WheelTO_Mapped_Comp0_unl")
-                        .withLower(wheel_comp0_unl.getLower())
-                        .withUpper(wheel_comp0_unl.getUpper())
-                        .withCreateable(true)
-                        .withUpdateable(true)
-                        .withDeleteable(true)
+                OneWayRelationMemberBuilder.create().withName("TireTOMappedAggregationOptional")
+                        .withLower(tireAssociationOptional.getLower())
+                        .withUpper(tireAssociationOptional.getUpper())
                         .withRelationKind(RelationKind.AGGREGATION)
                         .withMemberType(MAPPED)
-                        .withBinding(wheel_comp0_unl)
+                        .withBinding(tireAssociationOptional)
                         .withTarget(tireTO)
-                        .withRangeExpression(wheel_comp0_unl.getRangeExpression())
-                        .withRangeType(wheel_comp0_unl.getRangeType())
+                        .withRangeExpression(tireAssociationOptional.getRangeExpression())
+                        .withRangeType(tireAssociationOptional.getRangeType())
                         .build()
         );
 
         wheelTO.getRelations().add(
-                OneWayRelationMemberBuilder.create().withName("WheelTO_Mapped_Aggr0_1")
-                        .withLower(wheel_association0_1.getLower())
-                        .withUpper(wheel_association0_1.getUpper())
+                OneWayRelationMemberBuilder.create().withName("TireTOMappedAggregationRequired")
+                        .withLower(tireAssociationRequired.getLower())
+                        .withUpper(tireAssociationRequired.getUpper())
                         .withRelationKind(RelationKind.AGGREGATION)
                         .withMemberType(MAPPED)
-                        .withBinding(wheel_association0_1)
+                        .withBinding(tireAssociationRequired)
                         .withTarget(tireTO)
-                        .withRangeExpression(wheel_association0_1.getRangeExpression())
-                        .withRangeType(wheel_association0_1.getRangeType())
+                        .withRangeExpression(tireAssociationRequired.getRangeExpression())
+                        .withRangeType(tireAssociationRequired.getRangeType())
                         .build()
         );
 
         wheelTO.getRelations().add(
-                OneWayRelationMemberBuilder.create().withName("WheelTO_Mapped_Aggr1_1")
-                        .withLower(wheel_association1_1.getLower())
-                        .withUpper(wheel_association1_1.getUpper())
-                        .withRelationKind(RelationKind.AGGREGATION)
-                        .withMemberType(MAPPED)
-                        .withBinding(wheel_association1_1)
-                        .withTarget(tireTO)
-                        .withRangeExpression(wheel_association1_1.getRangeExpression())
-                        .withRangeType(wheel_association1_1.getRangeType())
-                        .build()
-        );
-
-        wheelTO.getRelations().add(
-                OneWayRelationMemberBuilder.create().withName("WheelTO_Transient_Aggr0_1")
+                OneWayRelationMemberBuilder.create().withName("TireTOTransientAggregationOptional")
                         .withLower(0)
                         .withUpper(1)
                         .withRelationKind(RelationKind.AGGREGATION)
@@ -230,7 +163,7 @@ public class CRUD_Object_Relation_Range {
         );
 
         wheelTO.getRelations().add(
-                OneWayRelationMemberBuilder.create().withName("WheelTO_Transient_Aggr1_1")
+                OneWayRelationMemberBuilder.create().withName("TireTOTransientAggregationRequired")
                         .withLower(1)
                         .withUpper(1)
                         .withRelationKind(RelationKind.AGGREGATION)
@@ -242,33 +175,7 @@ public class CRUD_Object_Relation_Range {
         );
 
         wheelTO.getRelations().add(
-                OneWayRelationMemberBuilder.create().withName("WheelTO_Mapped_Comp1_1")
-                        .withLower(wheel_comp1_1.getLower())
-                        .withUpper(wheel_comp1_1.getUpper())
-                        .withRelationKind(RelationKind.AGGREGATION)
-                        .withMemberType(MAPPED)
-                        .withBinding(wheel_comp1_1)
-                        .withTarget(tireTO)
-                        .withRangeExpression(wheel_comp1_1.getRangeExpression())
-                        .withRangeType(wheel_comp1_1.getRangeType())
-                        .build()
-        );
-
-        wheelTO.getRelations().add(
-                OneWayRelationMemberBuilder.create().withName("WheelTO_Mapped_Comp0_1")
-                        .withLower(wheel_comp0_1.getLower())
-                        .withUpper(wheel_comp0_1.getUpper())
-                        .withRelationKind(RelationKind.AGGREGATION)
-                        .withMemberType(MAPPED)
-                        .withBinding(wheel_comp0_1)
-                        .withTarget(tireTO)
-                        .withRangeExpression(wheel_comp0_1.getRangeExpression())
-                        .withRangeType(wheel_comp0_1.getRangeType())
-                        .build()
-        );
-
-        wheelTO.getRelations().add(
-                OneWayRelationMemberBuilder.create().withName("WheelTO_Transient_Aggr0_unl")
+                OneWayRelationMemberBuilder.create().withName("TireTOTransientAggregationCollection")
                         .withLower(0)
                         .withUpper(1)
                         .withRelationKind(RelationKind.AGGREGATION)
@@ -280,15 +187,15 @@ public class CRUD_Object_Relation_Range {
         );
 
         wheelTO.getRelations().add(
-                OneWayRelationMemberBuilder.create().withName("WheelTO_Mapped_Aggr0_unl")
-                        .withLower(wheel_association0_unl.getLower())
-                        .withUpper(wheel_association0_unl.getUpper())
+                OneWayRelationMemberBuilder.create().withName("TireTOMappedAggregationCollection")
+                        .withLower(tireAssociationCollection.getLower())
+                        .withUpper(tireAssociationCollection.getUpper())
                         .withRelationKind(RelationKind.AGGREGATION)
                         .withMemberType(MAPPED)
-                        .withBinding(wheel_association0_unl)
+                        .withBinding(tireAssociationCollection)
                         .withTarget(tireTO)
-                        .withRangeExpression(wheel_association0_unl.getRangeExpression())
-                        .withRangeType(wheel_association0_unl.getRangeType())
+                        .withRangeExpression(tireAssociationCollection.getRangeExpression())
+                        .withRangeType(tireAssociationCollection.getRangeType())
                         .build()
         );
 
