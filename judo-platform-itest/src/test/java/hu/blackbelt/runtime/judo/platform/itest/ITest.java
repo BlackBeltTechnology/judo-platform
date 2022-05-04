@@ -139,6 +139,7 @@ public class ITest {
                                 .ignorePsm2MeasureTrace(true)
                                 .ignoreAsm2OpenapiTrace(true)
                                 .ignoreEsm2PsmTrace(true)
+                                .validateModels(true)
                                 .dialectList(DIALECT_LIST));
 
                 workReport = defaultWorkflow.startDefaultWorkflow();
@@ -337,7 +338,6 @@ public class ITest {
         return createMappedTransferObject(mapTarget, name, parents)
                 .withAttributes(
                         mapTarget.getAttributes().stream()
-                                .filter(df -> df instanceof DataMember && !TRANSIENT.equals(((DataMember) df).getMemberType()))
                                 .map(attribute -> DataMemberBuilder.create()
                                         .withName(attribute.getName())
                                         .withBinding(attribute)
