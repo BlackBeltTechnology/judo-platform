@@ -39,7 +39,7 @@ public class CRUD_Object_Relation_Range {
         final EntityType wheel = createEntity("Wheel").build();
         namespaceElements.add(wheel);
 
-        final TransferObjectType wheelTO = createMappedTransferObjectWithMappedAttributes(wheel, "WheelTO").build();
+        final TransferObjectType wheelTO = createMappedTransferObject(wheel, "WheelTO").build();
         namespaceElements.add(wheelTO);
 
         final EntityType tire = createEntity("Tire")
@@ -59,8 +59,7 @@ public class CRUD_Object_Relation_Range {
                 .build();
         namespaceElements.add(tire);
 
-        final TransferObjectType tireTO = createMappedTransferObjectWithMappedAttributes(tire, "TireTO")
-                .build();
+        final TransferObjectType tireTO = createMappedTransferObjectWithMappedAttributes(tire, "TireTO").build();
         namespaceElements.add(tireTO);
 
         OneWayRelationMember tireAssociationOptional = OneWayRelationMemberBuilder.create().withName("TireAssociationOptional")
