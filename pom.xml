@@ -1,4 +1,5 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>hu.blackbelt.judo.platform</groupId>
@@ -22,6 +23,9 @@
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
 
+        <logback-test-config>${project.basedir}/src/test/resources/logback-test.xml</logback-test-config>
+        <surefire-version>3.0.0-M6</surefire-version>
+
         <karaf-version>4.3.6</karaf-version>
         <cxf-version>3.4.5</cxf-version>
         <transx-version>0.5.1</transx-version>
@@ -30,7 +34,7 @@
         <osgi-utils-version>1.0.12.20220316_214508_c75030f0_develop</osgi-utils-version>
         <osgi-email-version>1.0.0.20220302_084156_fc0274ba_develop</osgi-email-version>
         <osgi-filestore-version>1.2.1.20220316_214612_e47f4e91_develop</osgi-filestore-version>
-        <epsilon-runtime-version>1.4.0.20220316_214617_dcae201c_develop</epsilon-runtime-version>
+        <epsilon-runtime-version>1.4.0.20220522_205914_4b95b3e2_feature_JNG_3769_Improve_logging</epsilon-runtime-version>
         <google-karaf-features-version>1.0.7</google-karaf-features-version>
         <javax-karaf-features-version>1.0.1</javax-karaf-features-version>
         <bouncycastle-karaf-features-version>1.61.2</bouncycastle-karaf-features-version>
@@ -53,8 +57,8 @@
         <jetty-metrics-version>1.0.0.20220301_152725_62b91a57_develop</jetty-metrics-version>
 
         <org-junit-version>5.6.2</org-junit-version>
-        <org-slf4j-version>1.7.25</org-slf4j-version>
-        <maven-surefire-version>3.0.0-M5</maven-surefire-version>
+        <slf4j-version>1.7.36</slf4j-version>
+
         <org-hamcrest-version>2.1</org-hamcrest-version>
         <exec-maven-plugin-version>3.0.0</exec-maven-plugin-version>
         <maven-bundle-plugin-version>5.1.2</maven-bundle-plugin-version>
@@ -63,8 +67,8 @@
         <sonar-maven-plugin-version>3.7.0.1746</sonar-maven-plugin-version>
 
         <judo-framework-version>2.0.0.20220325_152807_8a68406e_develop</judo-framework-version>
-        <judo-tatami-version>1.1.0.20220411_100226_8bf5bb27_develop</judo-tatami-version>
-        <judo-services-version>1.1.0.20220427_100308_f8ed6e54_develop</judo-services-version>
+        <judo-tatami-version>1.1.0.20220522_211714_1534f969_feature_JNG_3769_Improve_logging</judo-tatami-version>
+        <judo-services-version>1.1.0.20220523_020332_ba8f5d59_feature_JNG_3769_Improve_logging</judo-services-version>
         <judo-meta-esm-version>1.1.0.20220405_162202_08801cc6_develop</judo-meta-esm-version>
         <judo-application-listener-version>1.0.0.20220405_162649_313c6287_develop</judo-application-listener-version>
 
@@ -149,6 +153,24 @@
                     <artifactId>sonar-maven-plugin</artifactId>
                     <version>${sonar-maven-plugin-version}</version>
                 </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${surefire-version}</version>
+                    <configuration>
+                        <systemPropertyVariables>
+                            <logback.configurationFile>${logback-test-config}</logback.configurationFile>
+                        </systemPropertyVariables>
+                        <argLine>
+                            -Dfile.encoding=UTF-8
+                            --add-opens java.base/java.net=ALL-UNNAMED
+                            --add-opens java.base/java.lang=ALL-UNNAMED
+                            --add-opens java.base/java.util=ALL-UNNAMED
+                            --add-opens java.base/java.time=ALL-UNNAMED
+                        </argLine>
+                        <trimStackTrace>false</trimStackTrace>
+                    </configuration>
+                </plugin>
             </plugins>
         </pluginManagement>
         <plugins>
@@ -192,9 +214,9 @@
             <modules>
                 <module>judo-platform-config-templates</module>
                 <module>judo-platform-karaf-features</module>
-<!--                <module>judo-platform-karaf-kar</module> -->
+                <!--                <module>judo-platform-karaf-kar</module> -->
                 <module>judo-platform-karaf-offline</module>
-<!--                <module>judo-platform-docker</module> -->
+                <!--                <module>judo-platform-docker</module> -->
             </modules>
         </profile>
 
@@ -237,18 +259,18 @@
         </profile>
 
         <profile>
-			<id>release-dummy</id>
-			<distributionManagement>
-				<snapshotRepository>
-					<id>dummy-distribution</id>
-					<url>file:///tmp/${project.groupId}-${project.artifactId}-${project.version}/maven-snapshot/</url>
-				</snapshotRepository>
-				<repository>
-					<id>dummy-distribution</id>
-					<url>file:///tmp/${project.groupId}-${project.artifactId}-${project.version}/maven-release/</url>
-				</repository>
-			</distributionManagement>
-		</profile>
+            <id>release-dummy</id>
+            <distributionManagement>
+                <snapshotRepository>
+                    <id>dummy-distribution</id>
+                    <url>file:///tmp/${project.groupId}-${project.artifactId}-${project.version}/maven-snapshot/</url>
+                </snapshotRepository>
+                <repository>
+                    <id>dummy-distribution</id>
+                    <url>file:///tmp/${project.groupId}-${project.artifactId}-${project.version}/maven-release/</url>
+                </repository>
+            </distributionManagement>
+        </profile>
 
         <profile>
             <id>release-judong</id>
