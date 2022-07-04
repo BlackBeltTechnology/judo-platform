@@ -56,6 +56,7 @@
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.runtime.core.dao.rdbms.Dialect</capability>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.runtime.core.dao.rdbms.RdbmsParameterMapper</capability>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.runtime.core.dao.rdbms.query.mappers.MapperFactory</capability>
+        <capability>osgi.service;effective:=active;objectClass=java.util.function.Supplier</capability>
     </feature>
 
     <feature name="judo-platform-model-capabilities" version="${project.version}" description="JUDO Platform - registered models" install="false">
@@ -141,16 +142,18 @@
         <feature>pax-jdbc-spec</feature>
         <feature>pax-jdbc</feature>
         <feature>pax-jdbc-config</feature>
+        <feature>pax-jdbc-hsqldb</feature>
 
-        <feature>pax-transx-tm-api</feature>
         <feature>pax-transx-tm-narayana</feature>
         <feature>pax-transx-tm</feature>
         <feature>pax-transx-connector</feature>
         <feature>pax-transx-jdbc</feature>
+        <feature>pax-jdbc-pool-transx</feature>
+
         <feature>pax-jdbc-pool-hikaricp</feature>
         <feature>pax-jdbc-pool-dbcp2</feature>
-        <feature>pax-jdbc-pool-transx</feature>
         <feature>judo-services-persistence-hsqldb</feature>
+        <bundle>mvn:org.hsqldb/hsqldb/2.5.1</bundle>
         <feature dependency="true">judo-platform-model-capabilities</feature>
     </feature>
 
@@ -159,14 +162,14 @@
         <feature>pax-jdbc</feature>
         <feature>pax-jdbc-config</feature>
 
-        <feature>pax-transx-tm-api</feature>
         <feature>pax-transx-tm-narayana</feature>
         <feature>pax-transx-tm</feature>
         <feature>pax-transx-connector</feature>
         <feature>pax-transx-jdbc</feature>
+        <feature>pax-jdbc-pool-transx</feature>
+
         <feature>pax-jdbc-pool-hikaricp</feature>
         <feature>pax-jdbc-pool-dbcp2</feature>
-        <feature>pax-jdbc-pool-transx</feature>
 
         <feature>jdbc-postgresql</feature>
         <feature>judo-services-persistence-postgresql</feature>
