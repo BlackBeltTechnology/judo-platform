@@ -1,20 +1,6 @@
+ignoreVersionCheck=${rdbmsIgnoreVersionCheck!"true"}
 pax-jdbc.xa=${rdbmsDbXa!"false"}
 <#if rdbmsDbPool??>pax-jdbc.pool=${rdbmsDbPool}</#if>
-#pax.ignoreVersionCheck=${rdbmsIgnoreVersionCheck!"true"}
-
-<#if (rdbmsDbPool!"") == "transx">
-pool.commitBeforeAutocommit=${transxPoolCommitBeforeAutocommit!"false"}
-pool.preparedStatementCacheSize=${transxPoolPreparedStatementCacheSize!"0"}
-pool.transactionIsolationLevel=${transxPoolTransactionIsolationLevel!"-1"}
-pool.minIdle=${transxPoolMinIdle!"-1"}
-pool.maxPoolSize=${transxPoolMaxPoolSize!"-1"}
-pool.aliveBypassWindow=${transxPoolAliveBypassWindow!"500"}
-pool.houseKeepingPeriod=${transxPoolHouseKeepingPeriod!"30000"}
-pool.connectionTimeout=${transxPoolConnectionTimeout!"30000"}
-pool.idleTimeout=${transxPoolIdleTimeout!"600000"}
-pool.maxLifetime=${transxPoolMaxLifetime!"1800000"}
-</#if>
-
 <#if (rdbmsDbPool!"") == "dbcp2">
 # Pool settings. For more details please read:
 # https://ops4j1.jira.com/wiki/display/PAXJDBC/Pooling+and+XA+support+for+DataSourceFactory
