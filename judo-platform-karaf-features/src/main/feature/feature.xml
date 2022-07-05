@@ -7,6 +7,7 @@
     <feature name="judo-platform-core" version="${project.version}" description="JUDO Platform - Framework" install="true">
 <!--        <feature dependency="true">wrap</feature>-->
         <bundle><![CDATA[wrap:mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.reflections/0.9.12_1$overwrite=merge&Import-Package=org.osgi.framework,com.google.common.base;resolution:=optional;version="[20.0,28)",com.google.common.cache;resolution:=optional;version="[20.0,28)",com.google.common.collect;resolution:=optional;version="[20.0,28)",com.google.common.io;resolution:=optional;version="[20.0,28)",com.google.gson;resolution:=optional,javassist;resolution:=optional,javassist.expr;resolution:=optional,javassist.bytecode;resolution:=optional,javassist.bytecode.annotation;resolution:=optional,javax.annotation;resolution:=optional,javax.servlet;resolution:=optional,org.apache.commons.vfs2;resolution:=optional,org.dom4j;resolution:=optional,org.dom4j.io;resolution:=optional,org.reflections;resolution:=optional,org.reflections.adapters;resolution:=optional,org.reflections.scanners;resolution:=optional,org.reflections.serializers;resolution:=optional,org.reflections.util;resolution:=optional,org.reflections.vfs;resolution:=optional,org.slf4j;resolution:=optional,com.sun.jdi;resolution:=optional,com.sun.jdi.connect;resolution:=optional,com.sun.jdi.event;resolution:=optional,com.sun.jdi.request;resolution:=optional,com.sun.msv.datatype;resolution:=optional,com.sun.msv.datatype.xsd;resolution:=optional,javax.swing.table;resolution:=optional,javax.swing.tree;resolution:=optional,javax.xml.bind;resolution:=optional,javax.xml.namespace;resolution:=optional,javax.xml.stream;resolution:=optional,javax.xml.stream.events;resolution:=optional,javax.xml.stream.util;resolution:=optional,org.gjt.xpp;resolution:=optional,org.jaxen;resolution:=optional,org.jaxen.dom4j;resolution:=optional,org.jaxen.pattern;resolution:=optional,org.jaxen.saxpath;resolution:=optional,org.relaxng.datatype;resolution:=optional,org.xmlpull.v1;resolution:=optional,sun.misc;resolution:=optional]]></bundle>
+        <feature>http</feature>
         <feature>webconsole</feature>
         <feature>judo-tatami-meta-esm</feature>
         <feature>judo-tatami-meta-asm</feature>
@@ -53,6 +54,9 @@
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.services.core.DataTypeManager</capability>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.dao.api.DAO</capability>
         <capability>osgi.service;effective:=active;objectClass=org.apache.karaf.bundle.core.BundleWatcher</capability>
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.runtime.core.dao.rdbms.Dialect</capability>
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.runtime.core.dao.rdbms.RdbmsParameterMapper</capability>
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.runtime.core.dao.rdbms.query.mappers.MapperFactory</capability>
     </feature>
 
     <feature name="judo-platform-model-capabilities" version="${project.version}" description="JUDO Platform - registered models" install="false">
@@ -80,6 +84,7 @@
     </feature>
 
     <feature name="judo-platform-metrics" version="${project.version}" description="JUDO Platform - metrics" install="false">
+		<feature>http</feature>
         <feature>jetty-metrics</feature>
     </feature>
 
@@ -138,16 +143,18 @@
         <feature>pax-jdbc-spec</feature>
         <feature>pax-jdbc</feature>
         <feature>pax-jdbc-config</feature>
+        <feature>pax-jdbc-hsqldb</feature>
 
-        <feature>pax-transx-tm-api</feature>
         <feature>pax-transx-tm-narayana</feature>
         <feature>pax-transx-tm</feature>
         <feature>pax-transx-connector</feature>
         <feature>pax-transx-jdbc</feature>
+        <feature>pax-jdbc-pool-transx</feature>
+
         <feature>pax-jdbc-pool-hikaricp</feature>
         <feature>pax-jdbc-pool-dbcp2</feature>
-        <feature>pax-jdbc-pool-transx</feature>
         <feature>judo-services-persistence-hsqldb</feature>
+        <bundle>mvn:org.hsqldb/hsqldb/2.5.1</bundle>
         <feature dependency="true">judo-platform-model-capabilities</feature>
     </feature>
 
@@ -156,14 +163,14 @@
         <feature>pax-jdbc</feature>
         <feature>pax-jdbc-config</feature>
 
-        <feature>pax-transx-tm-api</feature>
         <feature>pax-transx-tm-narayana</feature>
         <feature>pax-transx-tm</feature>
         <feature>pax-transx-connector</feature>
         <feature>pax-transx-jdbc</feature>
+        <feature>pax-jdbc-pool-transx</feature>
+
         <feature>pax-jdbc-pool-hikaricp</feature>
         <feature>pax-jdbc-pool-dbcp2</feature>
-        <feature>pax-jdbc-pool-transx</feature>
 
         <feature>jdbc-postgresql</feature>
         <feature>judo-services-persistence-postgresql</feature>
@@ -173,6 +180,7 @@
     <feature name="judo-platform-security-keycloak" version="${project.version}" description="JUDO Platform - CXF with Keycloak JAXRS" install="true">
         <feature dependency="true">judo-platform-model-capabilities</feature>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.keycloak.runtime.KeycloakModel</capability>
+		<feature>http-whiteboard</feature>
         <feature>judo-platform-cxf-jaxrs</feature>
         <feature>keycloak-osgi-adapter</feature>
         <feature>judo-services-security-keycloak</feature>

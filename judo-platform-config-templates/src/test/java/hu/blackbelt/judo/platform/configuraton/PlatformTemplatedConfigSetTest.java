@@ -39,8 +39,8 @@ public class PlatformTemplatedConfigSetTest {
     public static final String JACKSON_PROVIDER = "hu.blackbelt.jaxrs.providers.JacksonProvider";
     public static final String DEFAULT_COERCER_FACTORY = "hu.blackbelt.mapper.impl.DefaultCoercerFactory";
     public static final String HEALTH_CHECK_ACTIVATOR = "hu.blackbelt.judo.services.healthcheck.osgi.HealthCheckActivator";
-    public static final String UUIDIDENTIFIER_PROVIDER = "hu.blackbelt.judo.services.core.UUIDIdentifierProvider";
-    public static final String DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER = "hu.blackbelt.judo.services.persistence.DaoDataSourceToRdbmsDAOTracker";
+    public static final String UUIDIDENTIFIER_PROVIDER = "hu.blackbelt.judo.services.core.osgi.component.UUIDIdentifierProviderComponent";
+    public static final String DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER = "hu.blackbelt.judo.services.dao.rdbms.osgi.RdbmsDaoActivator";
     public static final String VARIABLE_PROVIDER_ACTIVATOR = "hu.blackbelt.judo.services.dispatcher.osgi.VariableProviderActivator";
     public static final String KEYCLOAK_SECURITY_ACTIVATOR = "hu.blackbelt.judo.services.security.keycloak.osgi.KeycloakSecurityActivator";
     public static final String THREAD_CONTEXT_ACTIVATOR = "hu.blackbelt.judo.services.dispatcher.osgi.ThreadContextActivator";
@@ -48,7 +48,7 @@ public class PlatformTemplatedConfigSetTest {
     public static final String ACCESS_MANAGER_SERVICE_ACTIVATOR = "hu.blackbelt.judo.services.accessmanager.osgi.AccessManagerServiceActivator";
     public static final String ESM_2_PSM_TRANSFORMATION_ESM_MODEL_TRACKER = "hu.blackbelt.judo.tatami.esm2psm.osgi.Esm2PsmTransformationEsmModelTracker";
     public static final String KEYCLOAK_CXF_SECURITY_ACTIVATOR = "hu.blackbelt.judo.services.security.keycloak.cxf.osgi.KeycloakCxfSecurityActivator";
-    public static final String DATA_TYPE_MANAGER_ACTIVATOR = "hu.blackbelt.judo.services.datatypemanager.osgi.DataTypeManagerActivator";
+    public static final String DATA_TYPE_MANAGER_ACTIVATOR = "hu.blackbelt.judo.services.datatypemanager.osgi.component.DefaultDataTypeManagerComponent";
     public static final String CXF_ACTIVATOR = "hu.blackbelt.judo.services.cxf.osgi.CxfActivator";
     public static final String JOB_ACTIVATOR = "hu.blackbelt.judo.services.job.osgi.JobActivator";
     public static final String SWAGGER_SERVLET_ACTIVATOR_OPEN_APIMODEL_SERVICE_TRACKER = "hu.blackbelt.judo.services.swagger.ui.SwaggerServletActivatorOpenAPIModelServiceTracker";
