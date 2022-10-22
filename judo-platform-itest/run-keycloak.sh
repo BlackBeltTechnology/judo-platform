@@ -28,9 +28,9 @@ fi
 
 architecture=$( arch )
 echo "Architecture detected: $architecture"
-if [ $architecture == "arm64" -o $architecture == "i386" ]; then
+if [ $architecture == "arm64" ]; then
   keycloak_image="wizzn/keycloak:14"
-elif [ $architecture == "x86_64" ]; then
+elif [ $architecture == "x86_64" -o $architecture == "i386" ]; then
   keycloak_image="quay.io/keycloak/keycloak:16.1.1"
 else
   echo "Cannot determine which keycloak image to use for current architecture" 
