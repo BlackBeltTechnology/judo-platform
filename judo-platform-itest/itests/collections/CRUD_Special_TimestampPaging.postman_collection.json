@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "521f21d8-1c4f-46b2-a540-56d1fb6820d3",
+		"_postman_id": "bae98790-7922-4642-81b1-745a8d5b8974",
 		"name": "CRUD_Special_TimestampPaging",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -427,6 +427,91 @@
 				"body": {
 					"mode": "raw",
 					"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"time\",\n            \"descending\": false\n        }\n    ],\n    \"_seek\": {\n        \"lastItem\": {\n            \"__signedIdentifier\": \"{{3Bulgari_signed}}\",\n            \"time\": \"{{time3}}\"\n        },\n        \"limit\": 2,\n        \"reverse\": false\n    }\n}\n"
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_TimestampPaging/Actor/Actor/accessToWatch/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"CRUD_Special_TimestampPaging",
+						"Actor",
+						"Actor",
+						"accessToWatch",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Watches 3to4 With Offset",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"var jsonData = pm.response.json();",
+							"",
+							"// returns -1 if object not exists",
+							"function getIndex(collectionVariable) {",
+							"    var objectID = pm.collectionVariables.get(collectionVariable);",
+							"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+							"    var l = jsonData.length;",
+							"    var i = 0;",
+							"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+							"    return i < l ? i : -1;",
+							"};",
+							"",
+							"var rolex = getIndex(\"1Rolex\");",
+							"var omega = getIndex(\"2Omega\");",
+							"var bulgari = getIndex(\"3Bulgari\");",
+							"var hamilton = getIndex(\"4Hamilton\");",
+							"",
+							"pm.test(\"4Hamilton is not present\", function () {",
+							"    pm.expect(hamilton).to.eql(-1);",
+							"});",
+							"",
+							"pm.test(\"3Bulgari is not present\", function () {",
+							"    pm.expect(bulgari).to.eql(-1);",
+							"});",
+							"",
+							"pm.test(\"2Omega is present\", function () {",
+							"    pm.expect(omega).to.not.eql(-1);",
+							"    pm.expect(jsonData[omega].__signedIdentifier).to.not.eql(undefined);",
+							"    pm.collectionVariables.set(\"2Omega_signed\", jsonData[omega].__signedIdentifier)",
+							"});",
+							"",
+							"pm.test(\"1Rolex is present\", function () {",
+							"    pm.expect(rolex).to.not.eql(-1);",
+							"    pm.expect(jsonData[rolex].__signedIdentifier).to.not.eql(undefined);",
+							"    pm.collectionVariables.set(\"1Rolex_signed\", jsonData[rolex].__signedIdentifier)",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"time\",\n            \"descending\": false\n        }\n    ],\n    \"_seek\": {\n        \"offset\": 2,\n        \"limit\": 2,\n        \"reverse\": false\n    }\n}\n"
 				},
 				"url": {
 					"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_TimestampPaging/Actor/Actor/accessToWatch/~list",
