@@ -135,7 +135,7 @@ public class ITest {
                                 .psmModelSourceURI(new File(PSM_MODEL_FILE).toURI())
                                 .modelName(modelName)
                                 .ignoreAsm2sdk(true)
-                                .ignoreAsm2Openapi(true)
+                                //.ignoreAsm2Openapi(true) SWAGGER
                                 .ignorePsm2MeasureTrace(true)
                                 .ignoreAsm2OpenapiTrace(true)
                                 .ignoreEsm2PsmTrace(true)
