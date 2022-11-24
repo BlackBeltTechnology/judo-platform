@@ -1,5 +1,6 @@
 {
 	"info": {
+		"_postman_id": "e8a2bad9-f399-44e3-a90c-95ae708e9a23",
 		"name": "CRUD_Special_ErrorCodes",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -124,7 +125,7 @@
 					"response": []
 				},
 				{
-					"name": "Create B_3",
+					"name": "Create B_3 with emailAttr",
 					"event": [
 						{
 							"listen": "test",
@@ -155,7 +156,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"stringAttr\": \"pear\",\n    \"integerAttr\": 2,\n    \"doubleAttr\": 4.13\n}",
+							"raw": "{\n    \"stringAttr\": \"pear\",\n    \"integerAttr\": 2,\n    \"doubleAttr\": 4.13,\n    \"emailAttr\" : \"hello@blackbelt.hu\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -404,6 +405,69 @@
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 13,\n    \"doubleAttr\": 99999999.14\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "REGEX_VALIDATION_FAILD",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"PRECISION_VALIDATION_FAILED (emailAttr)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"emailAttr\", \"PATTERN_VALIDATION_FAILED\")).to.not.eql(-1);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 13,\n    \"doubleAttr\": 999999.14,\n    \"emailAttr\" : \"hello@.com\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"

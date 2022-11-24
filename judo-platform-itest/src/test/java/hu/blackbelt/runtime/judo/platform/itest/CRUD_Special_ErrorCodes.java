@@ -5,9 +5,7 @@ import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.operation.Operation;
 import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
-import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
@@ -26,6 +24,7 @@ import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RangeType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static java.util.Arrays.asList;
@@ -39,16 +38,26 @@ public class CRUD_Special_ErrorCodes {
     public void testErrorCodes() {
 
         final StringType stringType = StringTypeBuilder.create().withName(STRING_TYPE_NAME).withMaxLength(10).build();
+        final StringType emailType = StringTypeBuilder.create().withName("Email").withMaxLength(50).withRegExp("^[A-Za-z0-9\\.\\_\\%\\+\\-]+@[A-Za-z0-9\\.\\-]+\\.[A-Za-z]{2,6}$").build();
         final NumericType doubleType = NumericTypeBuilder.create().withName("Double").withPrecision(10).withScale(2).build();
         final NumericType integerType = NumericTypeBuilder.create().withName(INTEGER_TYPE_NAME).withPrecision(5).withScale(0).build();
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(doubleType, integerType, stringType));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(doubleType, integerType, stringType,emailType));
+
+        //to test the regex validations
+        final DataMember emailAtt = newDataMemberBuilder()
+                .withName("emailAttr")
+                .withMemberType(MemberType.STORED)
+                .withDataType(emailType)
+                .build();
 
         final EntityType entityB = createEntity("B")
                 .withAttributes(
                         createMandatoryAttribute("doubleAttr", doubleType),
                         createMandatoryAttribute(INTEGER_ATTRIBUTE_NAME, integerType),
-                        createMandatoryAttribute(STRING_ATTRIBUTE_NAME, stringType))
+                        createMandatoryAttribute(STRING_ATTRIBUTE_NAME, stringType),
+                        emailAtt //not Mandatory Attribute
+                )
                 .build();
         namespaceElements.add(entityB);
 
@@ -56,9 +65,9 @@ public class CRUD_Special_ErrorCodes {
         final IOParameter ioParameterSingle = createIOParameter(entityB, 1, 1);
         final EntityType entityA = createEntity("A")
                 .withRelations(
-                        createAggregation(entityB, "bs", 2, 2),
-                        createAggregation(entityB, "b", 1, 1),
-                        createAggregation(entityB, "bRange", 0, -1))
+                            createAggregation(entityB, "bs", 2, 2),
+                            createAggregation(entityB, "b", 1, 1),
+                            createAggregation(entityB, "bRange", 0, -1))
                 .withOperations(
                         createReturnInput(ioParameter, "testOperation"),
                         createReturnInput(ioParameterSingle, "testOperationSingle"))
