@@ -38,25 +38,18 @@ public class CRUD_Special_ErrorCodes {
     public void testErrorCodes() {
 
         final StringType stringType = StringTypeBuilder.create().withName(STRING_TYPE_NAME).withMaxLength(10).build();
-        final StringType emailType = StringTypeBuilder.create().withName("Email").withMaxLength(50).withRegExp("^[A-Za-z0-9\\.\\_\\%\\+\\-]+@[A-Za-z0-9\\.\\-]+\\.[A-Za-z]{2,6}$").build();
+        final StringType emailType = StringTypeBuilder.create().withName("Email").withMaxLength(20).withRegExp("^[A-Za-z0-9\\.\\_\\%\\+\\-]+@[A-Za-z0-9\\.\\-]+\\.[A-Za-z]{2,6}$").build();
         final NumericType doubleType = NumericTypeBuilder.create().withName("Double").withPrecision(10).withScale(2).build();
         final NumericType integerType = NumericTypeBuilder.create().withName(INTEGER_TYPE_NAME).withPrecision(5).withScale(0).build();
 
         final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(doubleType, integerType, stringType,emailType));
-
-        //to test the regex validations
-        final DataMember emailAtt = newDataMemberBuilder()
-                .withName("emailAttr")
-                .withMemberType(MemberType.STORED)
-                .withDataType(emailType)
-                .build();
-
+        
         final EntityType entityB = createEntity("B")
                 .withAttributes(
                         createMandatoryAttribute("doubleAttr", doubleType),
                         createMandatoryAttribute(INTEGER_ATTRIBUTE_NAME, integerType),
                         createMandatoryAttribute(STRING_ATTRIBUTE_NAME, stringType),
-                        emailAtt //not Mandatory Attribute
+                        createNotMandatoryAttribute("emailAttr",emailType)
                 )
                 .build();
         namespaceElements.add(entityB);
