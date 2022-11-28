@@ -207,14 +207,14 @@ public class ITest {
     }
 
     /**
-     * Create a not mandatory DataMember
+     * Create a non-mandatory DataMember
      *
      * @param name     new DataMember's name
      * @param dataType new DataMember's datatype
      * @return Returns new DataMember
      */
     @NonNull
-    static DataMember createNotMandatoryAttribute(String name, FlatPrimitiveType dataType) {
+    static DataMember createNonMandatoryAttribute(String name, FlatPrimitiveType dataType) {
         return DataMemberBuilder.create()
                 .withName(name)
                 .withMemberType(STORED)
