@@ -1,5 +1,6 @@
 {
 	"info": {
+		"_postman_id": "c1b64a41-c891-479c-91ec-50e0440b7860",
 		"name": "CRUD_Object_Relation_Range",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -32,6 +33,25 @@
 								],
 								"type": "text/javascript"
 							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"pm.collectionVariables.set(\"tire_width\", 1.1);",
+									"pm.collectionVariables.set(\"tire_height\", 1.2);",
+									"pm.collectionVariables.set(\"tireNegative_width\", 22);",
+									"pm.collectionVariables.set(\"tireNegative_height\", 9);",
+									"pm.collectionVariables.set(\"tirePositiveFirst_width\", 10);",
+									"pm.collectionVariables.set(\"tirePositiveFirst_height\", 20);",
+									"pm.collectionVariables.set(\"tirePositiveSecond_width\", 24);",
+									"pm.collectionVariables.set(\"tirePositiveSecond_height\", 8);",
+									"pm.collectionVariables.set(\"tirePositiveThird_width\", 14);",
+									"pm.collectionVariables.set(\"tirePositiveThird_height\", 20);",
+									""
+								],
+								"type": "text/javascript"
+							}
 						}
 					],
 					"request": {
@@ -45,7 +65,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"width\": 1.1,\n    \"height\":1.2\n}"
+							"raw": "{\n    \"width\": {{tire_width}},\n    \"height\": {{tire_height}}\n}"
 						},
 						"url": {
 							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Actor/accessToTire/~create",
@@ -151,6 +171,15 @@
 								],
 								"type": "text/javascript"
 							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
 						}
 					],
 					"request": {
@@ -164,7 +193,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"width\": 22,\n    \"height\": 9\n}"
+							"raw": "{\n    \"width\": {{tireNegative_width}},\n    \"height\": {{tireNegative_height}}\n}"
 						},
 						"url": {
 							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Actor/accessToTire/~create",
@@ -186,7 +215,7 @@
 					"response": []
 				},
 				{
-					"name": "Create Tire positive",
+					"name": "Create Tire positive #1",
 					"event": [
 						{
 							"listen": "test",
@@ -197,7 +226,7 @@
 									"});",
 									"",
 									"var jsonData = pm.response.json();",
-									"var objectName = \"tirePositive\";",
+									"var objectName = \"tirePositive_1\";",
 									"",
 									"pm.expect(jsonData.__identifier).to.exist;",
 									"pm.expect(jsonData.__signedIdentifier).to.exist;",
@@ -206,6 +235,15 @@
 									"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
 									"",
 									"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
 									""
 								],
 								"type": "text/javascript"
@@ -223,7 +261,143 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"width\": 10,\n    \"height\": 20\n}"
+							"raw": "{\n    \"width\": {{tirePositiveFirst_width}},\n    \"height\": {{tirePositiveFirst_height}}\n}"
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Actor/accessToTire/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_Range",
+								"Actor",
+								"Actor",
+								"accessToTire",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Tire positive #2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"var objectName = \"tirePositive_2\";",
+									"",
+									"pm.expect(jsonData.__identifier).to.exist;",
+									"pm.expect(jsonData.__signedIdentifier).to.exist;",
+									"",
+									"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+									"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+									"",
+									"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"width\": {{tirePositiveSecond_width}},\n    \"height\": {{tirePositiveSecond_height}}\n}"
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Actor/accessToTire/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Object_Relation_Range",
+								"Actor",
+								"Actor",
+								"accessToTire",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Tire positive #3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"var objectName = \"tirePositive_3\";",
+									"",
+									"pm.expect(jsonData.__identifier).to.exist;",
+									"pm.expect(jsonData.__signedIdentifier).to.exist;",
+									"",
+									"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+									"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
+									"",
+									"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"width\": {{tirePositiveThird_width}},\n    \"height\": {{tirePositiveThird_height}}\n}"
 						},
 						"url": {
 							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Actor/accessToTire/~create",
@@ -250,229 +424,1053 @@
 			"name": "----> [0..1] Tire",
 			"item": [
 				{
-					"name": "Get Range TireAssociationOptional",
-					"event": [
+					"name": "Association",
+					"item": [
 						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"function getIndex(collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
-									"    var l = jsonData.length;",
-									"    var i = 0;",
-									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"};",
-									"",
-									"var tirePositive = getIndex(\"tirePositive\");",
-									"var tireNegative = getIndex(\"tireNegative\");",
-									"",
-									"pm.test(\"Range result contains positive instance\", function () {",
-									"    pm.expect(tirePositive).to.not.eql(-1);",
-									"    pm.expect(jsonData[tirePositive].width).to.be.below(20.1);",
-									"});",
-									"",
-									"pm.test(\"Range result does not contain negative instance\", function () {",
-									"    pm.expect(tireNegative).to.eql(-1);",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "X-Judo-SignedIdentifier",
-								"value": "{{wheelExample_signed}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": ""
-						},
-						"url": {
-							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationOptional/~range",
-							"protocol": "http",
-							"host": [
-								"localhost"
+							"name": "Get Range TireAssociationOptional",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].width).to.be.below(20.1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].width).to.be.below(20.1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
 							],
-							"port": "{{karaf_port}}",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_Range",
-								"Actor",
-								"Wheel",
-								"TireAssociationOptional",
-								"~range"
-							]
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationOptional/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"Wheel",
+										"TireAssociationOptional",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireAssociationOptional - filter by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is not present\", function () {",
+											"    pm.expect(tirePositiveThird).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"width\": [\n    {\n      \"value\": 12.1,\n      \"operator\": \"lessThan\"\n    }\n ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationOptional/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"Wheel",
+										"TireAssociationOptional",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireAssociationOptional - order by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Order is valid\", function () {",
+											"    //pm.expect(tirePositiveSecond > tireNegative > tirePositiveThird > tirePositiveFirst).to.be.true;",
+											"    pm.expect(tirePositiveSecond > tireNegative && tireNegative > tirePositiveThird && tirePositiveThird > tirePositiveFirst).to.be.true;",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": true\n        }\n    ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationOptional/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"Wheel",
+										"TireAssociationOptional",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireAssociationOptional - seek by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].__signedIdentifier).to.not.eql(undefined);    ",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].__signedIdentifier).to.not.eql(undefined);  ",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": false\n        }\n    ],\n    \"_seek\": {\n        \"limit\": 2,\n        \"reverse\": false\n    }\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationOptional/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"Wheel",
+										"TireAssociationOptional",
+										"~range"
+									]
+								}
+							},
+							"response": []
 						}
-					},
-					"response": []
+					]
 				},
 				{
-					"name": "Get Range TireTOMappedAggregationOptional",
-					"event": [
+					"name": "Mapped Aggregation",
+					"item": [
 						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"function getIndex(collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
-									"    var l = jsonData.length;",
-									"    var i = 0;",
-									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"};",
-									"",
-									"var tirePositive = getIndex(\"tirePositive\");",
-									"var tireNegative = getIndex(\"tireNegative\")",
-									"",
-									"pm.test(\"Range result contains positive instance\", function () {",
-									"    pm.expect(tirePositive).to.not.eql(-1);",
-									"    pm.expect(jsonData[tirePositive].width).to.be.below(20.1);",
-									"});",
-									"",
-									"pm.test(\"Range result does not contain negative instance\", function () {",
-									"    pm.expect(tireNegative).to.eql(-1);",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "X-Judo-SignedIdentifier",
-								"value": "{{wheelExample_signed}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": ""
-						},
-						"url": {
-							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationOptional/~range",
-							"protocol": "http",
-							"host": [
-								"localhost"
+							"name": "Get Range TireTOMappedAggregationOptional",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].width).to.be.below(20.1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].width).to.be.below(20.1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
 							],
-							"port": "{{karaf_port}}",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_Range",
-								"Actor",
-								"WheelTO",
-								"TireTOMappedAggregationOptional",
-								"~range"
-							]
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationOptional/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOMappedAggregationOptional",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOMappedAggregationOptional - filter by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"width\": [\n    {\n      \"value\": 22,\n      \"operator\": \"lessOrEqual\"\n    }\n ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationOptional/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOMappedAggregationOptional",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOMappedAggregationOptional - order by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Order is valid\", function () {",
+											"    pm.expect(tirePositiveFirst < tirePositiveThird && tirePositiveThird < tireNegative && tireNegative < tirePositiveSecond).to.be.true;",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": false\n        }\n    ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationOptional/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOMappedAggregationOptional",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOMappedAggregationOptional - seek by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].__signedIdentifier).to.not.eql(undefined);    ",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].__signedIdentifier).to.not.eql(undefined);  ",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": false\n        }\n    ],\n    \"_seek\": {\n        \"limit\": 2,\n        \"reverse\": true\n    }\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationOptional/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOMappedAggregationOptional",
+										"~range"
+									]
+								}
+							},
+							"response": []
 						}
-					},
-					"response": []
+					]
 				},
 				{
-					"name": "Get Range TireTOTransientAggregationOptional",
-					"event": [
+					"name": "Transient Aggregation",
+					"item": [
 						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"function getIndex(collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
-									"    var l = jsonData.length;",
-									"    var i = 0;",
-									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"};",
-									"",
-									"var tirePositive = getIndex(\"tirePositive\");",
-									"var tireNegative = getIndex(\"tireNegative\")",
-									"",
-									"pm.test(\"Range result contains positive instance\", function () {",
-									"    pm.expect(tirePositive).to.not.eql(-1);",
-									"    pm.expect(jsonData[tirePositive].height).to.eql(20);",
-									"});",
-									"",
-									"pm.test(\"Range result does not contain negative instance\", function () {",
-									"    pm.expect(tireNegative).to.eql(-1);",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "X-Judo-SignedIdentifier",
-								"value": "{{wheelExample_signed}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": ""
-						},
-						"url": {
-							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationOptional/~range",
-							"protocol": "http",
-							"host": [
-								"localhost"
+							"name": "Get Range TireTOTransientAggregationOptional",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].height).to.eql(20);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].height).to.eql(20);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
 							],
-							"port": "{{karaf_port}}",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_Range",
-								"Actor",
-								"WheelTO",
-								"TireTOTransientAggregationOptional",
-								"~range"
-							]
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationOptional/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOTransientAggregationOptional",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOTransientAggregationOptional - filter by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is not present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is not present\", function () {",
+											"    pm.expect(tirePositiveThird).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"width\": [\n    {\n      \"value\": 14.1,\n      \"operator\": \"greaterThan\"\n    }\n ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationOptional/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOTransientAggregationOptional",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOTransientAggregationOptional - order by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Order is valid\", function () {",
+											"    pm.expect(tirePositiveSecond > tireNegative && tireNegative > tirePositiveThird && tirePositiveThird > tirePositiveFirst).to.be.true;",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": true\n        }\n    ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationOptional/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOTransientAggregationOptional",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOTransientAggregationOptional - seek by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].__signedIdentifier).to.not.eql(undefined);    ",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].__signedIdentifier).to.not.eql(undefined);  ",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": false\n        }\n    ],\n    \"_seek\": {\n        \"limit\": 2,\n        \"reverse\": false\n    }\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationOptional/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOTransientAggregationOptional",
+										"~range"
+									]
+								}
+							},
+							"response": []
 						}
-					},
-					"response": []
+					]
 				}
 			]
 		},
@@ -480,229 +1478,1052 @@
 			"name": "----> [1..1] Tire",
 			"item": [
 				{
-					"name": "Get Range TireAssociationRequired",
-					"event": [
+					"name": "Association",
+					"item": [
 						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"function getIndex(collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
-									"    var l = jsonData.length;",
-									"    var i = 0;",
-									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"};",
-									"",
-									"var tirePositive = getIndex(\"tirePositive\");",
-									"var tireNegative = getIndex(\"tireNegative\")",
-									"",
-									"pm.test(\"Range result contains positive instance\", function () {",
-									"    pm.expect(tirePositive).to.not.eql(-1);",
-									"    pm.expect(jsonData[tirePositive].height).to.eql(20);",
-									"});",
-									"",
-									"pm.test(\"Range result does not contain negative instance\", function () {",
-									"    pm.expect(tireNegative).to.eql(-1);",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "X-Judo-SignedIdentifier",
-								"value": "{{wheelExample_signed}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": ""
-						},
-						"url": {
-							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationRequired/~range",
-							"protocol": "http",
-							"host": [
-								"localhost"
+							"name": "Get Range TireAssociationRequired",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].height).to.eql(20);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].height).to.eql(20);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
 							],
-							"port": "{{karaf_port}}",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_Range",
-								"Actor",
-								"Wheel",
-								"TireAssociationRequired",
-								"~range"
-							]
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationRequired/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"Wheel",
+										"TireAssociationRequired",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireAssociationRequired - filter by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is not present\", function () {",
+											"    pm.expect(tirePositiveThird).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"width\": [\n    {\n      \"value\": 12.1,\n      \"operator\": \"lessThan\"\n    }\n ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationRequired/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"Wheel",
+										"TireAssociationRequired",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireAssociationRequired - order by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Order is valid\", function () {",
+											"    pm.expect(tirePositiveSecond > tireNegative && tireNegative > tirePositiveThird && tirePositiveThird > tirePositiveFirst).to.be.true;",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": true\n        }\n    ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationRequired/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"Wheel",
+										"TireAssociationRequired",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireAssociationRequired - seek by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].__signedIdentifier).to.not.eql(undefined);    ",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].__signedIdentifier).to.not.eql(undefined);  ",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": false\n        }\n    ],\n    \"_seek\": {\n        \"limit\": 2,\n        \"reverse\": false\n    }\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationRequired/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"Wheel",
+										"TireAssociationRequired",
+										"~range"
+									]
+								}
+							},
+							"response": []
 						}
-					},
-					"response": []
+					]
 				},
 				{
-					"name": "Get Range TireTOMappedAggregationRequired",
-					"event": [
+					"name": "Mapped Aggregation",
+					"item": [
 						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"function getIndex(collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
-									"    var l = jsonData.length;",
-									"    var i = 0;",
-									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"};",
-									"",
-									"var tirePositive = getIndex(\"tirePositive\");",
-									"var tireNegative = getIndex(\"tireNegative\")",
-									"",
-									"pm.test(\"Range result contains positive instance\", function () {",
-									"    pm.expect(tirePositive).to.not.eql(-1);",
-									"    pm.expect(jsonData[tirePositive].height).to.eql(20);",
-									"});",
-									"",
-									"pm.test(\"Range result does not contain negative instance\", function () {",
-									"    pm.expect(tireNegative).to.eql(-1);",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "X-Judo-SignedIdentifier",
-								"value": "{{wheelExample_signed}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": ""
-						},
-						"url": {
-							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationRequired/~range",
-							"protocol": "http",
-							"host": [
-								"localhost"
+							"name": "Get Range TireTOMappedAggregationRequired",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].height).to.eql(20);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].height).to.eql(20);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
 							],
-							"port": "{{karaf_port}}",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_Range",
-								"Actor",
-								"WheelTO",
-								"TireTOMappedAggregationRequired",
-								"~range"
-							]
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationRequired/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOMappedAggregationRequired",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOMappedAggregationRequired - filter by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"width\": [\n    {\n      \"value\": 22,\n      \"operator\": \"lessOrEqual\"\n    }\n ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationRequired/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOMappedAggregationRequired",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOMappedAggregationRequired - order by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Order is valid\", function () {",
+											"    pm.expect(tirePositiveFirst < tirePositiveThird && tirePositiveThird < tireNegative && tireNegative < tirePositiveSecond).to.be.true;",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": false\n        }\n    ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationRequired/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOMappedAggregationRequired",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOMappedAggregationRequired - seek by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].__signedIdentifier).to.not.eql(undefined);    ",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].__signedIdentifier).to.not.eql(undefined);  ",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": false\n        }\n    ],\n    \"_seek\": {\n        \"limit\": 2,\n        \"reverse\": true\n    }\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationRequired/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOMappedAggregationRequired",
+										"~range"
+									]
+								}
+							},
+							"response": []
 						}
-					},
-					"response": []
+					]
 				},
 				{
-					"name": "Get Range TireTOTransientAggregationRequired",
-					"event": [
+					"name": "Transient Aggregation",
+					"item": [
 						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"function getIndex(collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
-									"    var l = jsonData.length;",
-									"    var i = 0;",
-									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"};",
-									"",
-									"var tirePositive = getIndex(\"tirePositive\");",
-									"var tireNegative = getIndex(\"tireNegative\")",
-									"",
-									"pm.test(\"Range result contains positive instance\", function () {",
-									"    pm.expect(tirePositive).to.not.eql(-1);",
-									"    pm.expect(jsonData[tirePositive].height).to.eql(20);",
-									"});",
-									"",
-									"pm.test(\"Range result does not contain negative instance\", function () {",
-									"    pm.expect(tireNegative).to.eql(-1);",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "X-Judo-SignedIdentifier",
-								"value": "{{wheelExample_signed}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": ""
-						},
-						"url": {
-							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationRequired/~range",
-							"protocol": "http",
-							"host": [
-								"localhost"
+							"name": "Get Range TireTOTransientAggregationRequired",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].height).to.eql(20);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].height).to.eql(20);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
 							],
-							"port": "{{karaf_port}}",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_Range",
-								"Actor",
-								"WheelTO",
-								"TireTOTransientAggregationRequired",
-								"~range"
-							]
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationRequired/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOTransientAggregationRequired",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOTransientAggregationRequired - filter by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is not present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is not present\", function () {",
+											"    pm.expect(tirePositiveThird).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"width\": [\n    {\n      \"value\": 14.1,\n      \"operator\": \"greaterThan\"\n    }\n ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationRequired/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOTransientAggregationRequired",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOTransientAggregationRequired - order by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Order is valid\", function () {",
+											"    pm.expect(tirePositiveSecond > tireNegative && tireNegative > tirePositiveThird && tirePositiveThird > tirePositiveFirst).to.be.true;",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": true\n        }\n    ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationRequired/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOTransientAggregationRequired",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOTransientAggregationRequired - seek by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].__signedIdentifier).to.not.eql(undefined);    ",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].__signedIdentifier).to.not.eql(undefined);  ",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": false\n        }\n    ],\n    \"_seek\": {\n        \"limit\": 2,\n        \"reverse\": false\n    }\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationRequired/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOTransientAggregationRequired",
+										"~range"
+									]
+								}
+							},
+							"response": []
 						}
-					},
-					"response": []
+					]
 				}
 			]
 		},
@@ -710,229 +2531,1053 @@
 			"name": "----> [0..*] Tire",
 			"item": [
 				{
-					"name": "Get Range TireAssociationCollection",
-					"event": [
+					"name": "Association",
+					"item": [
 						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"function getIndex(collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
-									"    var l = jsonData.length;",
-									"    var i = 0;",
-									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"};",
-									"",
-									"var tirePositive = getIndex(\"tirePositive\");",
-									"var tireNegative = getIndex(\"tireNegative\")",
-									"",
-									"pm.test(\"Range result contains positive instance\", function () {",
-									"    pm.expect(tirePositive).to.not.eql(-1);",
-									"    pm.expect(jsonData[tirePositive].height).to.be.above(10);",
-									"});",
-									"",
-									"pm.test(\"Range result does not contain negative instance\", function () {",
-									"    pm.expect(tireNegative).to.eql(-1);",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "X-Judo-SignedIdentifier",
-								"value": "{{wheelExample_signed}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": ""
-						},
-						"url": {
-							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationCollection/~range",
-							"protocol": "http",
-							"host": [
-								"localhost"
+							"name": "Get Range TireAssociationCollection",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].height).to.be.above(10);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].height).to.be.above(10);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
 							],
-							"port": "{{karaf_port}}",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_Range",
-								"Actor",
-								"Wheel",
-								"TireAssociationCollection",
-								"~range"
-							]
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationCollection/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"Wheel",
+										"TireAssociationCollection",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireAssociationCollection - filter by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is not present\", function () {",
+											"    pm.expect(tirePositiveThird).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"width\": [\n    {\n      \"value\": 12.1,\n      \"operator\": \"lessThan\"\n    }\n ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationCollection/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"Wheel",
+										"TireAssociationCollection",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireAssociationCollection - order by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Order is valid\", function () {",
+											"    //pm.expect(tirePositiveSecond > tireNegative > tirePositiveThird > tirePositiveFirst).to.be.true;",
+											"    pm.expect(tirePositiveSecond > tireNegative && tireNegative > tirePositiveThird && tirePositiveThird > tirePositiveFirst).to.be.true;",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": true\n        }\n    ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationCollection/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"Wheel",
+										"TireAssociationCollection",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireAssociationCollection - seek by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].__signedIdentifier).to.not.eql(undefined);    ",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].__signedIdentifier).to.not.eql(undefined);  ",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": false\n        }\n    ],\n    \"_seek\": {\n        \"limit\": 2,\n        \"reverse\": false\n    }\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/Wheel/TireAssociationCollection/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"Wheel",
+										"TireAssociationCollection",
+										"~range"
+									]
+								}
+							},
+							"response": []
 						}
-					},
-					"response": []
+					]
 				},
 				{
-					"name": "Get Range TireTOMappedAggregationCollection",
-					"event": [
+					"name": "Mapped Aggregation",
+					"item": [
 						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"function getIndex(collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
-									"    var l = jsonData.length;",
-									"    var i = 0;",
-									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"};",
-									"",
-									"var tirePositive = getIndex(\"tirePositive\");",
-									"var tireNegative = getIndex(\"tireNegative\")",
-									"",
-									"pm.test(\"Range result contains positive instance\", function () {",
-									"    pm.expect(tirePositive).to.not.eql(-1);",
-									"    pm.expect(jsonData[tirePositive].height).to.be.above(10);",
-									"});",
-									"",
-									"pm.test(\"Range result does not contain negative instance\", function () {",
-									"    pm.expect(tireNegative).to.eql(-1);",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "X-Judo-SignedIdentifier",
-								"value": "{{wheelExample_signed}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": ""
-						},
-						"url": {
-							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationCollection/~range",
-							"protocol": "http",
-							"host": [
-								"localhost"
+							"name": "Get Range TireTOMappedAggregationCollection",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].height).to.be.above(10);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].height).to.be.above(10);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
 							],
-							"port": "{{karaf_port}}",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_Range",
-								"Actor",
-								"WheelTO",
-								"TireTOMappedAggregationCollection",
-								"~range"
-							]
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationCollection/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOMappedAggregationCollection",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOMappedAggregationCollection - filter by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"width\": [\n    {\n      \"value\": 22,\n      \"operator\": \"lessOrEqual\"\n    }\n ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationCollection/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOMappedAggregationCollection",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOMappedAggregationCollection - order by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Order is valid\", function () {",
+											"    pm.expect(tirePositiveFirst < tirePositiveThird && tirePositiveThird < tireNegative && tireNegative < tirePositiveSecond).to.be.true;",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": false\n        }\n    ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationCollection/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOMappedAggregationCollection",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOMappedAggregationCollection - seek by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].__signedIdentifier).to.not.eql(undefined);    ",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].__signedIdentifier).to.not.eql(undefined);  ",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": false\n        }\n    ],\n    \"_seek\": {\n        \"limit\": 2,\n        \"reverse\": true\n    }\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOMappedAggregationCollection/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOMappedAggregationCollection",
+										"~range"
+									]
+								}
+							},
+							"response": []
 						}
-					},
-					"response": []
+					]
 				},
 				{
-					"name": "Get Range TireTOTransientAggregationCollection",
-					"event": [
+					"name": "Transient Aggregation",
+					"item": [
 						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"var jsonData = pm.response.json();",
-									"",
-									"function getIndex(collectionVariable) {",
-									"    var objectID = pm.collectionVariables.get(collectionVariable);",
-									"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
-									"    var l = jsonData.length;",
-									"    var i = 0;",
-									"    while(i < l && jsonData[i].__identifier != objectID) i++;",
-									"    return i < l ? i : -1;",
-									"};",
-									"",
-									"var tirePositive = getIndex(\"tirePositive\");",
-									"var tireNegative = getIndex(\"tireNegative\")",
-									"",
-									"pm.test(\"Range result contains positive instance\", function () {",
-									"    pm.expect(tirePositive).to.not.eql(-1);",
-									"    pm.expect(jsonData[tirePositive].height).to.eql(20);",
-									"});",
-									"",
-									"pm.test(\"Range result does not contain negative instance\", function () {",
-									"    pm.expect(tireNegative).to.eql(-1);",
-									"});"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "X-Judo-SignedIdentifier",
-								"value": "{{wheelExample_signed}}",
-								"type": "text"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": ""
-						},
-						"url": {
-							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationCollection/~range",
-							"protocol": "http",
-							"host": [
-								"localhost"
+							"name": "Get Range TireTOTransientAggregationCollection",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].height).to.eql(20);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].height).to.eql(20);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
 							],
-							"port": "{{karaf_port}}",
-							"path": [
-								"api",
-								"CRUD_Object_Relation_Range",
-								"Actor",
-								"WheelTO",
-								"TireTOTransientAggregationCollection",
-								"~range"
-							]
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationCollection/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOTransientAggregationCollection",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOTransientAggregationCollection - filter by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is not present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is not present\", function () {",
+											"    pm.expect(tirePositiveThird).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"width\": [\n    {\n      \"value\": 14.1,\n      \"operator\": \"greaterThan\"\n    }\n ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationCollection/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOTransientAggregationCollection",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOTransientAggregationCollection - order by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is present\", function () {",
+											"    pm.expect(tireNegative).to.not.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Order is valid\", function () {",
+											"    pm.expect(tirePositiveSecond > tireNegative && tireNegative > tirePositiveThird && tirePositiveThird > tirePositiveFirst).to.be.true;",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": true\n        }\n    ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationCollection/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOTransientAggregationCollection",
+										"~range"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Range TireTOTransientAggregationCollection - seek by width",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"};",
+											"",
+											"var tirePositiveFirst = getIndex(\"tirePositive_1\");",
+											"var tirePositiveSecond = getIndex(\"tirePositive_2\");",
+											"var tirePositiveThird = getIndex(\"tirePositive_3\");",
+											"var tireNegative = getIndex(\"tireNegative\");",
+											"",
+											"pm.test(\"Range result's tirePositiveFirst is present\", function () {",
+											"    pm.expect(tirePositiveFirst).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveFirst].__signedIdentifier).to.not.eql(undefined);    ",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveSecond is not present\", function () {",
+											"    pm.expect(tirePositiveSecond).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"Range result's tirePositiveThird is present\", function () {",
+											"    pm.expect(tirePositiveThird).to.not.eql(-1);",
+											"    pm.expect(jsonData[tirePositiveThird].__signedIdentifier).to.not.eql(undefined);  ",
+											"});",
+											"",
+											"pm.test(\"Range result's tireNegative is not present\", function () {",
+											"    pm.expect(tireNegative).to.eql(-1);",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{wheelExample_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"_orderBy\": [\n        {\n            \"attribute\": \"width\",\n            \"descending\": false\n        }\n    ],\n    \"_seek\": {\n        \"limit\": 2,\n        \"reverse\": false\n    }\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_Range/Actor/WheelTO/TireTOTransientAggregationCollection/~range",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_Range",
+										"Actor",
+										"WheelTO",
+										"TireTOTransientAggregationCollection",
+										"~range"
+									]
+								}
+							},
+							"response": []
 						}
-					},
-					"response": []
+					]
 				}
 			]
 		}
@@ -1009,6 +3654,86 @@
 		},
 		{
 			"key": "tirePositive_signed",
+			"value": ""
+		},
+		{
+			"key": "tirePositive_1",
+			"value": ""
+		},
+		{
+			"key": "tirePositive_1_signed",
+			"value": ""
+		},
+		{
+			"key": "tirePositive_2",
+			"value": ""
+		},
+		{
+			"key": "tirePositive_2_signed",
+			"value": ""
+		},
+		{
+			"key": "tirePositive_3",
+			"value": ""
+		},
+		{
+			"key": "tirePositive_3_signed",
+			"value": ""
+		},
+		{
+			"key": "testAttribute_width",
+			"value": ""
+		},
+		{
+			"key": "testAttribute_height",
+			"value": ""
+		},
+		{
+			"key": "tirePositiveThird_signed",
+			"value": ""
+		},
+		{
+			"key": "tirePositiveFirst_signed",
+			"value": ""
+		},
+		{
+			"key": "tire_width",
+			"value": ""
+		},
+		{
+			"key": "tire_height",
+			"value": ""
+		},
+		{
+			"key": "tirePositiveFirst_width",
+			"value": ""
+		},
+		{
+			"key": "tirePositiveFirst_height",
+			"value": ""
+		},
+		{
+			"key": "tirePositiveSecond_width",
+			"value": ""
+		},
+		{
+			"key": "tirePositiveSecond_height",
+			"value": ""
+		},
+		{
+			"key": "tirePositiveThird_width",
+			"value": ""
+		},
+		{
+			"key": "tirePositiveThird_height",
+			"value": ""
+		},
+		{
+			"key": "tireNegative_width",
+			"value": ""
+		},
+		{
+			"key": "tireNegative_height",
 			"value": ""
 		}
 	]
