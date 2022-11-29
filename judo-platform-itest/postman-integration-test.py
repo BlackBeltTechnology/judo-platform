@@ -517,10 +517,10 @@ def karaf_start_background():
         try_count += 1
         try_remaining = max_try - try_count
         clean_line()
+        if ci:
+            print(f"starting karaf... {try_remaining}")
         for _ in range(loading_time):
-            if ci:
-                print(f"starting karaf... {try_remaining}")
-            else:
+            if not ci:
                 loading(f"starting karaf... {try_remaining} {progress_bar} {percentage}")
             sleep(0.1)
 
