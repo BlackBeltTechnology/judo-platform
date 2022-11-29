@@ -516,14 +516,20 @@ def karaf_start_background():
         try_count += 1
         try_remaining = max_try - try_count
         clean_line()
+        if ci:
+            print("starting karaf... ", flush=True)
         for _ in range(loading_time):
-            loading(f"starting karaf... {try_remaining} {progress_bar} {percentage}")
+            if not ci:
+                loading(f"starting karaf... {try_remaining} {progress_bar} {percentage}")
             sleep(0.1)
 
         clean_line()
         count = 0
         in_progress_length = len(in_progress)
-        loading("health check... 0%")
+        if ci:
+            print("health check...", flush=True)
+        if not ci:
+            loading("health check... 0%")
         for model in in_progress:
             try:
                 model_response: HTTPResponse = \
@@ -533,7 +539,8 @@ def karaf_start_background():
             except:
                 pass
             count += 1
-            loading(f"health check... {round(count / in_progress_length * 100)}%")
+            if not ci:
+                loading(f"health check... {round(count / in_progress_length * 100)}%")
 
         in_progress_length = len(in_progress)
         progress_bar = "["
@@ -601,6 +608,8 @@ def run_itest(index: int, collection_name: str) -> bool:
             stdout=report_file, stderr=report_file)))
 
     global failed_itests
+    if ci:
+        print(f"{index}. collection run started: {collection_name}...")
     while running_itests:
         for running_itest in running_itests:
             itest_threads, itest_process = running_itest
@@ -610,7 +619,8 @@ def run_itest(index: int, collection_name: str) -> bool:
                     failed_itests.append(
                         join(itest_report_directory, collection_name, f"{collection_name}_t{itest_threads}.txt"))
                 running_itests.remove(running_itest)
-        loading(f"{index}. collection run started: {collection_name}...")
+        if not ci:
+            loading(f"{index}. collection run started: {collection_name}...")
         sleep(0.1)
     duration_sec = time.time() - start_time
     for report_file in report_files:
