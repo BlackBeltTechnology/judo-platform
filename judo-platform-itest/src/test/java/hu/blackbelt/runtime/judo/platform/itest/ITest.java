@@ -135,7 +135,7 @@ public class ITest {
                                 .psmModelSourceURI(new File(PSM_MODEL_FILE).toURI())
                                 .modelName(modelName)
                                 .ignoreAsm2sdk(true)
-                                .ignoreAsm2Openapi(true)
+                                //.ignoreAsm2Openapi(true) SWAGGER
                                 .ignorePsm2MeasureTrace(true)
                                 .ignoreAsm2OpenapiTrace(true)
                                 .ignoreEsm2PsmTrace(true)
@@ -201,6 +201,22 @@ public class ITest {
         return DataMemberBuilder.create()
                 .withName(name)
                 .withRequired(true)
+                .withMemberType(STORED)
+                .withDataType(dataType)
+                .build();
+    }
+
+    /**
+     * Create a non-mandatory DataMember
+     *
+     * @param name     new DataMember's name
+     * @param dataType new DataMember's datatype
+     * @return Returns new DataMember
+     */
+    @NonNull
+    static DataMember createNonMandatoryAttribute(String name, FlatPrimitiveType dataType) {
+        return DataMemberBuilder.create()
+                .withName(name)
                 .withMemberType(STORED)
                 .withDataType(dataType)
                 .build();
