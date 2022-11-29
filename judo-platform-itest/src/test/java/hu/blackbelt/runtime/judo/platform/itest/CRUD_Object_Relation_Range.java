@@ -4,11 +4,14 @@ import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
+import hu.blackbelt.judo.meta.esm.type.StringType;
+import hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.HUMAN;
 import static hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccesspointBuilders.newActorTypeBuilder;
@@ -29,11 +32,14 @@ public class CRUD_Object_Relation_Range {
     @Test
     @DisplayName("Test CRUD_Object_Relation_Range")
     public void testRelationRange() {
-        ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(DOUBLE));
+        StringType stringShort = TypeBuilders.newStringTypeBuilder().withName("StringShort").withMaxLength(5).build();
+
+        ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(List.of(DOUBLE, stringShort));
 
         EntityType tire = createEntity("Tire")
                 .withAttributes(createNonMandatoryAttribute("width", DOUBLE),
-                                createNonMandatoryAttribute("height", DOUBLE))
+                                createNonMandatoryAttribute("height", DOUBLE),
+                                createNonMandatoryAttribute("str", stringShort))
                 .build();
         namespaceElements.add(tire);
 
