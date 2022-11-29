@@ -27,7 +27,6 @@ import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RangeType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
-import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newDataMemberBuilder;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
 import static java.util.Arrays.asList;
@@ -48,7 +47,7 @@ public class CRUD_Special_ErrorCodes {
         final TimestampType timestampType = TimestampTypeBuilder.create().withName("Timestamp").build();
 
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(doubleType, integerType, stringType,emailType,dateType,timestampType));
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(doubleType, integerType, stringType, emailType, dateType, timestampType));
 
         final EntityType entityB = createEntity("B")
                 .withAttributes(
