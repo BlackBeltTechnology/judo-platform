@@ -1,5 +1,6 @@
 {
 	"info": {
+		"_postman_id": "e8a2bad9-f399-44e3-a90c-95ae708e9a23",
 		"name": "CRUD_Special_ErrorCodes",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -66,7 +67,7 @@
 					"response": []
 				},
 				{
-					"name": "Create B_2",
+					"name": "Create B_2 with dateAttr",
 					"event": [
 						{
 							"listen": "test",
@@ -97,7 +98,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"stringAttr\": \"pear\",\n    \"integerAttr\": 51,\n    \"doubleAttr\": 4.13\n}",
+							"raw": "{\n    \"stringAttr\": \"pear\",\n    \"integerAttr\": 51,\n    \"doubleAttr\": 4.13,\n    \"dateAttr\" : \"2022-11-28\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -124,7 +125,7 @@
 					"response": []
 				},
 				{
-					"name": "Create B_3",
+					"name": "Create B_3 with emailAttr",
 					"event": [
 						{
 							"listen": "test",
@@ -155,7 +156,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"stringAttr\": \"pear\",\n    \"integerAttr\": 2,\n    \"doubleAttr\": 4.13\n}",
+							"raw": "{\n    \"stringAttr\": \"pear\",\n    \"integerAttr\": 2,\n    \"doubleAttr\": 4.13,\n    \"emailAttr\" : \"hello@blackbelt.hu\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -306,6 +307,69 @@
 					"response": []
 				},
 				{
+					"name": "MAX_LENGTH_REGEX_VALIDATION_FAILED",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"MAX_LENGTH_VALIDATION_FAILED (emailAttr)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"emailAttr\", \"MAX_LENGTH_VALIDATION_FAILED\")).to.not.eql(-1);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 13,\n    \"doubleAttr\": 99999.14,\n    \"emailAttr\" : \"hello.hello@gblackbelt.hu\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "PRECISION_VALIDATION_FAILED",
 					"event": [
 						{
@@ -341,6 +405,136 @@
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 999999,\n    \"doubleAttr\": 3.14\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PRECISION_VALIDATION_FAILED_ON_DOUBLE",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"PRECISION_VALIDATION_FAILED (doubleAttr)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"doubleAttr\", \"PRECISION_VALIDATION_FAILED\")).to.not.eql(-1);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 13,\n    \"doubleAttr\": 999999999.14\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PRECISION_AND_SCALE_VALIDATION_FAILED_ON_DOUBLE",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"PRECISION_VALIDATION_FAILED (doubleAttr)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"doubleAttr\", \"PRECISION_VALIDATION_FAILED\")).to.not.eql(-1);",
+									"});",
+									"",
+									"pm.test(\"SCALE_VALIDATION_FAILED (doubleAttr)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"doubleAttr\", \"SCALE_VALIDATION_FAILED\")).to.not.eql(-1);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 13,\n    \"doubleAttr\": 99999999.144\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -428,6 +622,132 @@
 					"response": []
 				},
 				{
+					"name": "REGEX_VALIDATION_FAILED",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"PRECISION_VALIDATION_FAILED (emailAttr)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"emailAttr\", \"PATTERN_VALIDATION_FAILED\")).to.not.eql(-1);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 13,\n    \"doubleAttr\": 999999.14,\n    \"emailAttr\" : \"hello.hello@.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ZERO_SIZE_REGEX_VALIDATION_FAILED",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"PRECISION_VALIDATION_FAILED (emailAttr)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"emailAttr\", \"PATTERN_VALIDATION_FAILED\")).to.not.eql(-1);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 13,\n    \"doubleAttr\": 999999.14,\n    \"emailAttr\" : \"\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "CONVERSION_FAILED",
 					"event": [
 						{
@@ -463,6 +783,555 @@
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 15.5,\n    \"doubleAttr\": 3.14\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CONVERSION_FAILED_STRING_TO_NUM",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"CONVERSION_FAILED (integerAttr)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"integerAttr\", \"CONVERSION_FAILED\")).to.not.eql(-1);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": \"wrong5\",\n    \"doubleAttr\": 3.14\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CONVERSION_FAILED_DATETYPE",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"CONVERSION_FAILED (dateAttrt)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"dateAttr\", \"CONVERSION_FAILED\")).to.not.eql(-1);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 5,\n    \"doubleAttr\": 3.14,\n    \"dateAttr\" : \"2022-11-31\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CONVERSION_FAILED_DATETYPE_ZERO_SIZE",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"CONVERSION_FAILED (dateAttrt)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"dateAttr\", \"CONVERSION_FAILED\")).to.not.eql(-1);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 5,\n    \"doubleAttr\": 3.14,\n    \"dateAttr\" : \"\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CONVERSION_FAILED_DATETYPE_WRONG_ORDER",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"CONVERSION_FAILED (dateAttrt)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"dateAttr\", \"CONVERSION_FAILED\")).to.not.eql(-1);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 5,\n    \"doubleAttr\": 3.14,\n    \"dateAttr\" : \"30-11-2022\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CONVERSION_FAILED_DATETYPE_WRONG_PATTERN",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"CONVERSION_FAILED (dateAttrt)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"dateAttr\", \"CONVERSION_FAILED\")).to.not.eql(-1);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 5,\n    \"doubleAttr\": 3.14,\n    \"dateAttr\" : \"20221130\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CONVERSION_FAILED_TIMESTAMPTYPE",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"CONVERSION_FAILED (timestampAttr)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"timestampAttr\", \"CONVERSION_FAILED\")).to.not.eql(-1);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 5,\n    \"doubleAttr\": 3.14,\n    \"timestampAttr\" : \"2022-1-18T11:11:12+02:00\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CONVERSION_FAILED_TIMESTAMPTYPE_ZERO_SIZE",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"CONVERSION_FAILED (timestampAttr)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"timestampAttr\", \"CONVERSION_FAILED\")).to.not.eql(-1);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 5,\n    \"doubleAttr\": 3.14,\n    \"timestampAttr\" : \"\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CONVERSION_FAILED_TIMESTAMPTYPE_WRONG_TIMEZONE",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"CONVERSION_FAILED (timestampAttr)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"timestampAttr\", \"CONVERSION_FAILED\")).to.not.eql(-1);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 5,\n    \"doubleAttr\": 3.14,\n    \"timestampAttr\" : \"2022-11-18T11:11:12+19:00\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "{{karaf_port}}",
+							"path": [
+								"api",
+								"CRUD_Special_ErrorCodes",
+								"Actor",
+								"Actor",
+								"accessToB",
+								"~create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CONVERSION_FAILED_TIMESTAMPTYPE_WRONG_MINUTE",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"// get index of error in response with location and code",
+									"// return -1 if not exist",
+									"function getErrorIndexOf(level, location, code) {",
+									"    let errorContainer = pm.response.json();",
+									"    let length = errorContainer.length;",
+									"    let i = 0",
+									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
+									"    return i < length ? i : -1;",
+									"}",
+									"",
+									"pm.test(\"CONVERSION_FAILED (timestampAttr)\", function () {",
+									"    pm.expect(getErrorIndexOf(\"ERROR\", \"timestampAttr\", \"CONVERSION_FAILED\")).to.not.eql(-1);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 5,\n    \"doubleAttr\": 3.14,\n    \"timestampAttr\" : \"2022-11-18T11:1:12+02:00\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
