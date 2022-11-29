@@ -132,6 +132,8 @@ arg = ArgumentParser(description="Postman Integration Test Runner")
 arg.add_argument("-v", "--version", action="store_true", help="Check version of required executables.")
 arg.add_argument("-p", "--port", metavar="PORT", action="store", dest="karaf_port", default=8181,
                  help="Set port used for karaf. Default is 8181")
+arg.add_argument("-s", "--swagger", action="store_true", dest="generate_swagger",
+                 help="Generate swagger to help test development. (Asm2Openapi will not be ignored during transformation.)")
 model_group = arg.add_mutually_exclusive_group()
 model_group.add_argument("-m", "--model", metavar="LIST", action="store",
                          help="Specify models. List of comma (,) separated model names. "
@@ -352,6 +354,8 @@ def build_models(model_name: str = "CRUD*") -> [str]:
     print("Build itest models...")
 
     pom_xml = join(file_directory, 'pom.xml')
+
+    environ["JUDO_PLATFORM_ITEST_GENERATE_SWAGGER"] = "true"
 
     build = get_maven() + f" clean install -P generate-itest-models -D model-name={model_name} -f {pom_xml}"
     if wait_for_process(build, 1200):

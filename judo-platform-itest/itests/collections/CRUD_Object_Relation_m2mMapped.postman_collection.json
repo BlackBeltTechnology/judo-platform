@@ -227,8 +227,7 @@
 					},
 					"response": []
 				}
-			],
-			"protocolProfileBehavior": {}
+			]
 		},
 		{
 			"name": "----> [0..1] TransferEntity_A",
@@ -687,6 +686,63 @@
 							"response": []
 						},
 						{
+							"name": "Get transferEntity_A relation content with too long value for StringShort",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Relation content is empty\", function () {",
+											"    pm.expect(pm.response.text()).to.eql(\"\");",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"str\": [\n        {\n            \"value\": \"This value is too long for StringShort type\",\n            \"operator\": \"equal\"\n        }\n    ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_m2mMapped/Actor/TransferEntity_Base/transferEntity_A/~get",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_m2mMapped",
+										"Actor",
+										"TransferEntity_Base",
+										"transferEntity_A",
+										"~get"
+									]
+								}
+							},
+							"response": []
+						},
+						{
 							"name": "Delete TransferEntity_A_1",
 							"event": [
 								{
@@ -782,9 +838,7 @@
 							},
 							"response": []
 						}
-					],
-					"protocolProfileBehavior": {},
-					"_postman_isSubFolder": true
+					]
 				},
 				{
 					"name": "Operation",
@@ -1203,12 +1257,9 @@
 							},
 							"response": []
 						}
-					],
-					"protocolProfileBehavior": {},
-					"_postman_isSubFolder": true
+					]
 				}
-			],
-			"protocolProfileBehavior": {}
+			]
 		},
 		{
 			"name": "----> [1..1] TransferEntity_B",
@@ -1605,9 +1656,7 @@
 							},
 							"response": []
 						}
-					],
-					"protocolProfileBehavior": {},
-					"_postman_isSubFolder": true
+					]
 				},
 				{
 					"name": "Operation",
@@ -1929,12 +1978,9 @@
 							},
 							"response": []
 						}
-					],
-					"protocolProfileBehavior": {},
-					"_postman_isSubFolder": true
+					]
 				}
-			],
-			"protocolProfileBehavior": {}
+			]
 		},
 		{
 			"name": "----> [0..*] TransferEntity_C",
@@ -2326,6 +2372,82 @@
 							"response": []
 						},
 						{
+							"name": "List transferEntity_C relation content with too long value for StringShort",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"",
+											"// returns -1 if objectID not exists",
+											"function getIndex(collectionVariable) {",
+											"    var objectID = pm.collectionVariables.get(collectionVariable);",
+											"    if(objectID == undefined) throw new RuntimeException(\"collectionVariable is undefined\");",
+											"    var l = jsonData.length;",
+											"    var i = 0;",
+											"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+											"    return i < l ? i : -1;",
+											"}",
+											"",
+											"var tec1 = getIndex(\"transferentity_c_1\");",
+											"var tec2 = getIndex(\"transferentity_c_2\");",
+											"",
+											"pm.test(\"TransferEntity_C_1 is not present\", function () {",
+											"    pm.expect(tec1).to.eql(-1);",
+											"});",
+											"",
+											"pm.test(\"TransferEntity_C_2 is not present\", function () {",
+											"    pm.expect(tec2).to.eql(-1);",
+											"});",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Judo-SignedIdentifier",
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"str\": [\n        {\n            \"value\": \"This value is too long for StringShort type\",\n            \"operator\": \"equal\"\n        }\n    ]\n}"
+								},
+								"url": {
+									"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_m2mMapped/Actor/TransferEntity_Base/transferEntity_C/~list",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "{{karaf_port}}",
+									"path": [
+										"api",
+										"CRUD_Object_Relation_m2mMapped",
+										"Actor",
+										"TransferEntity_Base",
+										"transferEntity_C",
+										"~list"
+									]
+								}
+							},
+							"response": []
+						},
+						{
 							"name": "Delete TransferEntity_C_1",
 							"event": [
 								{
@@ -2560,9 +2682,7 @@
 							},
 							"response": []
 						}
-					],
-					"protocolProfileBehavior": {},
-					"_postman_isSubFolder": true
+					]
 				},
 				{
 					"name": "Operation",
@@ -3599,13 +3719,9 @@
 							},
 							"response": []
 						}
-					],
-					"protocolProfileBehavior": {},
-					"_postman_isSubFolder": true
+					]
 				}
-			],
-			"protocolProfileBehavior": {}
+			]
 		}
-	],
-	"protocolProfileBehavior": {}
+	]
 }
