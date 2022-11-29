@@ -69,10 +69,11 @@ def loading(loading_message: str):
 
 
 def clean_line():
-    line = ""
-    for _ in range(get_terminal_size((100, 100)).columns):
-        line += " "
-    print(f"\r{line}\r", end="", flush=True)
+    if not ci:
+        line = ""
+        for _ in range(get_terminal_size((100, 100)).columns):
+            line += " "
+        print(f"\r{line}\r", end="", flush=True)
 
 
 disabled_itests = []  # Do not delete this. Disabled itests should be listed here.
@@ -512,15 +513,14 @@ def karaf_start_background():
     percentage = ""
     in_progress = list(models)
 
-    if ci:
-        print("starting karaf... ")
-
     while not done and try_count < max_try:
         try_count += 1
         try_remaining = max_try - try_count
         clean_line()
         for _ in range(loading_time):
-            if not ci:
+            if ci:
+                print(f"starting karaf... {try_remaining}")
+            else:
                 loading(f"starting karaf... {try_remaining} {progress_bar} {percentage}")
             sleep(0.1)
 
@@ -627,8 +627,7 @@ def run_itest(index: int, collection_name: str) -> bool:
         report_file.close()
 
     completed = not failed_threads
-    if not ci:
-        clean_line()
+    clean_line()
     if completed:
         print(f"{tick_mark} {index}. collection run completed: {collection_name} {time_format(duration_sec)}")
     else:
