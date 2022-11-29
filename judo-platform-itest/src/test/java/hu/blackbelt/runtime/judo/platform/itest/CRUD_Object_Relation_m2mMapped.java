@@ -3,25 +3,25 @@ package hu.blackbelt.runtime.judo.platform.itest;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
-import hu.blackbelt.judo.meta.esm.structure.EntityType;
-import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
-import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.*;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
 import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
+import hu.blackbelt.judo.meta.esm.type.StringType;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.UPDATE;
 import static java.util.Arrays.asList;
-import static java.util.Collections.singletonList;
 
 @Slf4j
 public class CRUD_Object_Relation_m2mMapped {
@@ -31,13 +31,20 @@ public class CRUD_Object_Relation_m2mMapped {
     public void testCRUDObjectRelationm2mMapped() {
         final String MODEL_NAME = "CRUD_Object_Relation_m2mMapped";
 
-        ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
+        StringType stringShort = newStringTypeBuilder().withName("StringShort").withMaxLength(5).build();
+        ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(List.of(STRING, stringShort));
 
-        final EntityType entityA = createEntityWithStringAttribute("Entity_A").build();
+        final EntityType entityA = createEntityWithStringAttribute("Entity_A")
+                .withAttributes(createNonMandatoryAttribute("str", stringShort))
+                .build();
         namespaceElements.add(entityA);
-        final EntityType entityB = createEntityWithStringAttribute("Entity_B").build();
+        final EntityType entityB = createEntityWithStringAttribute("Entity_B")
+                .withAttributes(createNonMandatoryAttribute("str", stringShort))
+                .build();
         namespaceElements.add(entityB);
-        final EntityType entityC = createEntityWithStringAttribute("Entity_C").build();
+        final EntityType entityC = createEntityWithStringAttribute("Entity_C")
+                .withAttributes(createNonMandatoryAttribute("str", stringShort))
+                .build();
         namespaceElements.add(entityC);
 
         final OneWayRelationMember storedAssociationToEntityA = createStoredAssociationTo(entityA, 0, 1);
