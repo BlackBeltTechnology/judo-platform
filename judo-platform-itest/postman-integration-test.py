@@ -512,12 +512,13 @@ def karaf_start_background():
     percentage = ""
     in_progress = list(models)
 
+    if ci:
+        print("starting karaf... ")
+
     while not done and try_count < max_try:
         try_count += 1
         try_remaining = max_try - try_count
         clean_line()
-        if ci:
-            print("starting karaf... ", flush=True)
         for _ in range(loading_time):
             if not ci:
                 loading(f"starting karaf... {try_remaining} {progress_bar} {percentage}")
@@ -526,8 +527,6 @@ def karaf_start_background():
         clean_line()
         count = 0
         in_progress_length = len(in_progress)
-        if ci:
-            print("health check...", flush=True)
         if not ci:
             loading("health check... 0%")
         for model in in_progress:
@@ -595,7 +594,10 @@ def run_itest(index: int, collection_name: str) -> bool:
     makedirs(join(itest_report_directory, collection_name))
 
     start_time = time.time()
-    print(f"{index}. collection run started: {collection_name}\r", end="", flush=True)
+    if ci:
+        print(f"{index}. collection run started: {collection_name}...")
+    else:
+        print(f"{index}. collection run started: {collection_name}\r", end="", flush=True)
     for i in range(int(arg_list.test_threads)):
         report_file = open(join(itest_report_directory, collection_name, f"{collection_name}_t{i}.txt"), "w")
         report_files.append(report_file)
@@ -608,8 +610,6 @@ def run_itest(index: int, collection_name: str) -> bool:
             stdout=report_file, stderr=report_file)))
 
     global failed_itests
-    if ci:
-        print(f"{index}. collection run started: {collection_name}...")
     while running_itests:
         for running_itest in running_itests:
             itest_threads, itest_process = running_itest
@@ -627,7 +627,8 @@ def run_itest(index: int, collection_name: str) -> bool:
         report_file.close()
 
     completed = not failed_threads
-    clean_line()
+    if not ci:
+        clean_line()
     if completed:
         print(f"{tick_mark} {index}. collection run completed: {collection_name} {time_format(duration_sec)}")
     else:
