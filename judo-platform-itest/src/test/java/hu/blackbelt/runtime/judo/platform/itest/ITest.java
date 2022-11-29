@@ -70,6 +70,8 @@ public class ITest {
     static final NumericType INTEGER = NumericTypeBuilder.create().withName(INTEGER_TYPE_NAME).withPrecision(10).withScale(0).build();
     static final NumericType DOUBLE = NumericTypeBuilder.create().withName(DOUBLE_TYPE_NAME).withPrecision(12).withScale(2).build();
 
+    private static final boolean GENERATE_SWAGGER = Boolean.parseBoolean(System.getenv("JUDO_PLATFORM_ITEST_GENERATE_SWAGGER"));
+
     private ITest() {
     }
 
@@ -135,7 +137,7 @@ public class ITest {
                                 .psmModelSourceURI(new File(PSM_MODEL_FILE).toURI())
                                 .modelName(modelName)
                                 .ignoreAsm2sdk(true)
-                                .ignoreAsm2Openapi(true)
+                                .ignoreAsm2Openapi(!GENERATE_SWAGGER)
                                 .ignorePsm2MeasureTrace(true)
                                 .ignoreAsm2OpenapiTrace(true)
                                 .ignoreEsm2PsmTrace(true)
