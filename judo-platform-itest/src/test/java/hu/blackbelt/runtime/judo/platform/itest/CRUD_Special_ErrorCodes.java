@@ -11,9 +11,11 @@ import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuild
 import hu.blackbelt.judo.meta.esm.type.DateType;
 import hu.blackbelt.judo.meta.esm.type.NumericType;
 import hu.blackbelt.judo.meta.esm.type.StringType;
+import hu.blackbelt.judo.meta.esm.type.TimestampType;
 import hu.blackbelt.judo.meta.esm.type.util.builder.DateTypeBuilder;
 import hu.blackbelt.judo.meta.esm.type.util.builder.NumericTypeBuilder;
 import hu.blackbelt.judo.meta.esm.type.util.builder.StringTypeBuilder;
+import hu.blackbelt.judo.meta.esm.type.util.builder.TimestampTypeBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -43,8 +45,10 @@ public class CRUD_Special_ErrorCodes {
         final NumericType doubleType = NumericTypeBuilder.create().withName("Double").withPrecision(10).withScale(2).build();
         final NumericType integerType = NumericTypeBuilder.create().withName(INTEGER_TYPE_NAME).withPrecision(5).withScale(0).build();
         final DateType dateType = DateTypeBuilder.create().withName("Date").build();
+        final TimestampType timestampType = TimestampTypeBuilder.create().withName("Timestamp").build();
 
-        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(doubleType, integerType, stringType,emailType,dateType));
+
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(asList(doubleType, integerType, stringType,emailType,dateType,timestampType));
 
         final EntityType entityB = createEntity("B")
                 .withAttributes(
@@ -52,7 +56,8 @@ public class CRUD_Special_ErrorCodes {
                         createMandatoryAttribute(INTEGER_ATTRIBUTE_NAME, integerType),
                         createMandatoryAttribute(STRING_ATTRIBUTE_NAME, stringType),
                         createNonMandatoryAttribute("emailAttr",emailType),
-                        createNonMandatoryAttribute("dateAttr",dateType)
+                        createNonMandatoryAttribute("dateAttr",dateType),
+                        createNonMandatoryAttribute("timestampAttr",timestampType)
                 )
                 .build();
         namespaceElements.add(entityB);
