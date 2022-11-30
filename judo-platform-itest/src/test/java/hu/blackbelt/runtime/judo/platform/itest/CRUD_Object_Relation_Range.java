@@ -3,9 +3,7 @@ package hu.blackbelt.runtime.judo.platform.itest;
 import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
 import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.esm.structure.*;
-import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
 import hu.blackbelt.judo.meta.esm.type.StringType;
-import hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -20,9 +18,10 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.TRANSIENT;
 import static hu.blackbelt.judo.meta.esm.structure.RangeType.DERIVED;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.AGGREGATION;
 import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
+import static hu.blackbelt.judo.meta.esm.structure.util.builder.StructureBuilders.newOneWayRelationMemberBuilder;
+import static hu.blackbelt.judo.meta.esm.type.util.builder.TypeBuilders.newStringTypeBuilder;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.*;
 import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.*;
-import static java.util.Collections.singletonList;
 
 @Slf4j
 public class CRUD_Object_Relation_Range {
@@ -32,9 +31,9 @@ public class CRUD_Object_Relation_Range {
     @Test
     @DisplayName("Test CRUD_Object_Relation_Range")
     public void testRelationRange() {
-        StringType stringShort = TypeBuilders.newStringTypeBuilder().withName("StringShort").withMaxLength(5).build();
+        StringType stringShort = newStringTypeBuilder().withName("StringShort").withMaxLength(5).build();
 
-        ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(List.of(DOUBLE, stringShort));
+        List<NamespaceElement> namespaceElements = new ArrayList<>(List.of(DOUBLE, stringShort));
 
         EntityType tire = createEntity("Tire")
                 .withAttributes(createNonMandatoryAttribute("width", DOUBLE),
@@ -46,9 +45,9 @@ public class CRUD_Object_Relation_Range {
         TransferObjectType tireTO = createMappedTransferObjectWithMappedAttributes(tire, "TireTO").build();
         namespaceElements.add(tireTO);
 
-        OneWayRelationMember tireAssociationOptional = createRangedRelation("TireAssociationOptional", tire, 0, 1, "Tire!filter(w | w.width < 20.1)");
-        OneWayRelationMember tireAssociationRequired = createRangedRelation("TireAssociationRequired", tire, 1, 1, "Tire!filter(t | t.height == 20)");
-        OneWayRelationMember tireAssociationCollection = createRangedRelation("TireAssociationCollection", tire, 0, -1, "Tire!filter(g | g.height > 10)");
+        OneWayRelationMember tireAssociationOptional = createRangedStoredAssociation("TireAssociationOptional", tire, 0, 1, "Tire!filter(w | w.width < 20.1)");
+        OneWayRelationMember tireAssociationRequired = createRangedStoredAssociation("TireAssociationRequired", tire, 1, 1, "Tire!filter(t | t.height == 20)");
+        OneWayRelationMember tireAssociationCollection = createRangedStoredAssociation("TireAssociationCollection", tire, 0, -1, "Tire!filter(g | g.height > 10)");
         EntityType wheel = createEntity("Wheel")
                 .withRelations(tireAssociationOptional, tireAssociationRequired, tireAssociationCollection)
                 .build();
@@ -58,9 +57,9 @@ public class CRUD_Object_Relation_Range {
                 .withRelations(createMappedRelation("TireTOMappedAggregationOptional", tireAssociationOptional, tireTO, AGGREGATION),
                                createMappedRelation("TireTOMappedAggregationRequired", tireAssociationRequired, tireTO, AGGREGATION),
                                createMappedRelation("TireTOMappedAggregationCollection", tireAssociationCollection, tireTO, AGGREGATION),
-                               createTransientAggregation(tireTO, "TireTOTransientAggregationOptional", 0, 1, "Tire!filter(t | t.height == 20)"),
-                               createTransientAggregation(tireTO, "TireTOTransientAggregationRequired", 1, 1, "Tire!filter(t | t.height == 20)"),
-                               createTransientAggregation(tireTO, "TireTOTransientAggregationCollection", 0, -1, "Tire!filter(t | t.height == 20)"))
+                               createRangedTransientAggregation("TireTOTransientAggregationOptional", tireTO, 0, 1, "Tire!filter(t | t.height == 20)"),
+                               createRangedTransientAggregation("TireTOTransientAggregationRequired", tireTO, 1, 1, "Tire!filter(t | t.height == 20)"),
+                               createRangedTransientAggregation("TireTOTransientAggregationCollection", tireTO, 0, -1, "Tire!filter(t | t.height == 20)"))
                 .build();
         namespaceElements.add(wheelTO);
 
@@ -78,31 +77,31 @@ public class CRUD_Object_Relation_Range {
         build(MODEL_NAME, namespaceElements, log);
     }
 
-    private static OneWayRelationMember createTransientAggregation(TransferObjectType tireTO, String name, int lower, int upper, String rangeExpression) {
-        return OneWayRelationMemberBuilder.create()
-                                          .withName(name)
-                                          .withTarget(tireTO)
-                                          .withRangeType(DERIVED)
-                                          .withMemberType(TRANSIENT)
-                                          .withRelationKind(AGGREGATION)
-                                          .withLower(lower).withUpper(upper)
-                                          .withRangeExpression(rangeExpression)
-                                          .build();
+    private static OneWayRelationMember createRangedTransientAggregation(String name, TransferObjectType target, int lower, int upper, String rangeExpression) {
+        return newOneWayRelationMemberBuilder()
+                .withName(name)
+                .withTarget(target)
+                .withRangeType(DERIVED)
+                .withMemberType(TRANSIENT)
+                .withRelationKind(AGGREGATION)
+                .withLower(lower).withUpper(upper)
+                .withRangeExpression(rangeExpression)
+                .build();
     }
 
-    private static OneWayRelationMember createRangedRelation(String name, EntityType target, int lower, int upper, String rangeExpression) {
-        return OneWayRelationMemberBuilder.create()
-                                          .withName(name)
-                                          .withTarget(target)
-                                          .withCreateable(true)
-                                          .withUpdateable(true)
-                                          .withDeleteable(true)
-                                          .withMemberType(STORED)
-                                          .withRangeType(DERIVED)
-                                          .withRelationKind(ASSOCIATION)
-                                          .withLower(lower).withUpper(upper)
-                                          .withRangeExpression(rangeExpression)
-                                          .build();
+    private static OneWayRelationMember createRangedStoredAssociation(String name, EntityType target, int lower, int upper, String rangeExpression) {
+        return newOneWayRelationMemberBuilder()
+                .withName(name)
+                .withTarget(target)
+                .withCreateable(true)
+                .withUpdateable(true)
+                .withDeleteable(true)
+                .withRangeType(DERIVED)
+                .withMemberType(STORED)
+                .withRelationKind(ASSOCIATION)
+                .withLower(lower).withUpper(upper)
+                .withRangeExpression(rangeExpression)
+                .build();
     }
 
 }
