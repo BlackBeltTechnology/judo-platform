@@ -70,6 +70,8 @@ public class ITest {
     static final NumericType INTEGER = NumericTypeBuilder.create().withName(INTEGER_TYPE_NAME).withPrecision(10).withScale(0).build();
     static final NumericType DOUBLE = NumericTypeBuilder.create().withName(DOUBLE_TYPE_NAME).withPrecision(12).withScale(2).build();
 
+    private static final boolean GENERATE_SWAGGER = Boolean.parseBoolean(System.getenv("JUDO_PLATFORM_ITEST_GENERATE_SWAGGER"));
+
     private ITest() {
     }
 
@@ -135,7 +137,7 @@ public class ITest {
                                 .psmModelSourceURI(new File(PSM_MODEL_FILE).toURI())
                                 .modelName(modelName)
                                 .ignoreAsm2sdk(true)
-                                .ignoreAsm2Openapi(true)
+                                .ignoreAsm2Openapi(!GENERATE_SWAGGER)
                                 .ignorePsm2MeasureTrace(true)
                                 .ignoreAsm2OpenapiTrace(true)
                                 .ignoreEsm2PsmTrace(true)
@@ -477,11 +479,23 @@ public class ITest {
      * @return Returns new OneWayRelationMember mapped to a OneWayRelationMember
      */
     @NonNull
-    static OneWayRelationMember createMappedRelation(final OneWayRelationMember binding,
-                                                     final TransferObjectType target,
-                                                     RelationKind relationKind) {
+    static OneWayRelationMember createMappedRelation(OneWayRelationMember binding, TransferObjectType target, RelationKind relationKind) {
+        return createMappedRelation(toLowerFirst(target.getName()), binding, target, relationKind);
+    }
+
+    /**
+     * Create new OneWayRelationMember mapped to a OneWayRelationMember
+     *
+     * @param name         new OneWayRelationMember's name
+     * @param binding      new OneWayRelationMember's binding
+     * @param target       new OneWayRelationMember's target
+     * @param relationKind new OneWayRelationMember's relationKind
+     * @return Returns new OneWayRelationMember mapped to a OneWayRelationMember
+     */
+    @NonNull
+    static OneWayRelationMember createMappedRelation(String name, OneWayRelationMember binding, TransferObjectType target, RelationKind relationKind) {
         return OneWayRelationMemberBuilder.create()
-                .withName(toLowerFirst(target.getName()))
+                .withName(name)
                 .withTarget(target)
                 .withBinding(binding)
                 .withMemberType(MAPPED)
@@ -493,6 +507,8 @@ public class ITest {
                 .withUpdateable(binding.isUpdateable())
                 .withCreateable(binding.isCreateable())
                 .withGetterExpression(binding.getGetterExpression())
+                .withRangeType(binding.getRangeType())
+                .withRangeExpression(binding.getRangeExpression())
                 .build();
     }
 
