@@ -356,7 +356,7 @@ def build_models(model_name: str = "CRUD*") -> [str]:
 
     pom_xml = join(file_directory, 'pom.xml')
 
-    environ["JUDO_PLATFORM_ITEST_GENERATE_SWAGGER"] = "true"
+    environ["JUDO_PLATFORM_ITEST_GENERATE_SWAGGER"] = str(arg_list.generate_swagger)
 
     build = get_maven() + f" clean install -P generate-itest-models -D model-name={model_name} -f {pom_xml}"
     if wait_for_process(build, 1200):
