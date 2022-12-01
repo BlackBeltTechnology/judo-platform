@@ -69,10 +69,11 @@ def loading(loading_message: str):
 
 
 def clean_line():
-    line = ""
-    for _ in range(get_terminal_size((100, 100)).columns):
-        line += " "
-    print(f"\r{line}\r", end="", flush=True)
+    if not ci:
+        line = ""
+        for _ in range(get_terminal_size((100, 100)).columns):
+            line += " "
+        print(f"\r{line}\r", end="", flush=True)
 
 
 disabled_itests = []  # Do not delete this. Disabled itests should be listed here.
@@ -132,6 +133,8 @@ arg = ArgumentParser(description="Postman Integration Test Runner")
 arg.add_argument("-v", "--version", action="store_true", help="Check version of required executables.")
 arg.add_argument("-p", "--port", metavar="PORT", action="store", dest="karaf_port", default=8181,
                  help="Set port used for karaf. Default is 8181")
+arg.add_argument("-s", "--swagger", action="store_true", dest="generate_swagger",
+                 help="Generate swagger to help test development. (Asm2Openapi will not be ignored during transformation.)")
 model_group = arg.add_mutually_exclusive_group()
 model_group.add_argument("-m", "--model", metavar="LIST", action="store",
                          help="Specify models. List of comma (,) separated model names. "
@@ -353,6 +356,8 @@ def build_models(model_name: str = "CRUD*") -> [str]:
 
     pom_xml = join(file_directory, 'pom.xml')
 
+    environ["JUDO_PLATFORM_ITEST_GENERATE_SWAGGER"] = str(arg_list.generate_swagger)
+
     build = get_maven() + f" clean install -P generate-itest-models -D model-name={model_name} -f {pom_xml}"
     if wait_for_process(build, 1200):
         exit(-1)
@@ -512,14 +517,18 @@ def karaf_start_background():
         try_count += 1
         try_remaining = max_try - try_count
         clean_line()
+        if ci:
+            print(f"starting karaf... {try_remaining}")
         for _ in range(loading_time):
-            loading(f"starting karaf... {try_remaining} {progress_bar} {percentage}")
+            if not ci:
+                loading(f"starting karaf... {try_remaining} {progress_bar} {percentage}")
             sleep(0.1)
 
         clean_line()
         count = 0
         in_progress_length = len(in_progress)
-        loading("health check... 0%")
+        if not ci:
+            loading("health check... 0%")
         for model in in_progress:
             try:
                 model_response: HTTPResponse = \
@@ -529,7 +538,8 @@ def karaf_start_background():
             except:
                 pass
             count += 1
-            loading(f"health check... {round(count / in_progress_length * 100)}%")
+            if not ci:
+                loading(f"health check... {round(count / in_progress_length * 100)}%")
 
         in_progress_length = len(in_progress)
         progress_bar = "["
@@ -584,7 +594,10 @@ def run_itest(index: int, collection_name: str) -> bool:
     makedirs(join(itest_report_directory, collection_name))
 
     start_time = time.time()
-    print(f"{index}. collection run started: {collection_name}\r", end="", flush=True)
+    if ci:
+        print(f"{index}. collection run started: {collection_name}...")
+    else:
+        print(f"{index}. collection run started: {collection_name}\r", end="", flush=True)
     for i in range(int(arg_list.test_threads)):
         report_file = open(join(itest_report_directory, collection_name, f"{collection_name}_t{i}.txt"), "w")
         report_files.append(report_file)
@@ -606,7 +619,8 @@ def run_itest(index: int, collection_name: str) -> bool:
                     failed_itests.append(
                         join(itest_report_directory, collection_name, f"{collection_name}_t{itest_threads}.txt"))
                 running_itests.remove(running_itest)
-        loading(f"{index}. collection run started: {collection_name}...")
+        if not ci:
+            loading(f"{index}. collection run started: {collection_name}...")
         sleep(0.1)
     duration_sec = time.time() - start_time
     for report_file in report_files:
