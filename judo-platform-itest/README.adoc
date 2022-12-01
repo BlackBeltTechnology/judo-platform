@@ -43,6 +43,7 @@ Itest runner's behaviour can be modified with use of the following options:
 |-h, --help|Get help
 |-v, --version|Check version of required executables.
 |-p, --port|Set port used for karaf. Default is 8181
+|-s, --swagger|Generate swagger to help test development. (Asm2Openapi will not be ignored during transformation.)
 |-m, --model LIST|Specify models. List of comma (,) separated model names. When test is ignored, pattern can be used as well. E.g.: CRUD*.
 |-n, --northwind|ESM Northwind model will be used instead of built ESM models.
 |-B, --no-build|Ignore building models. Use already in target directory (if exists).
@@ -87,6 +88,11 @@ $ python3 postman-integration-test.py -n
 * build all models without starting karaf and ignore tests
 ----
 $ python3 postman-integration-test.py -TK
+----
+
+* build specific model with swagger generation and start karaf in foreground (skip testing)
+----
+$ python3 postman-integration-test.py -m CRUD_Object -T -s
 ----
 
 * use previously built models for testing (all models)
