@@ -41,7 +41,6 @@ public class PlatformTemplatedConfigSetTest {
     public static final String HEALTH_CHECK_ACTIVATOR = "hu.blackbelt.judo.services.healthcheck.osgi.HealthCheckActivator";
     public static final String UUIDIDENTIFIER_PROVIDER = "hu.blackbelt.judo.services.core.osgi.component.UUIDIdentifierProviderComponent";
     public static final String DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER = "hu.blackbelt.judo.services.dao.rdbms.osgi.RdbmsDaoActivator";
-    public static final String VARIABLE_PROVIDER_ACTIVATOR = "hu.blackbelt.judo.services.dispatcher.osgi.VariableProviderActivator";
     public static final String KEYCLOAK_SECURITY_ACTIVATOR = "hu.blackbelt.judo.services.security.keycloak.osgi.KeycloakSecurityActivator";
     public static final String THREAD_CONTEXT_ACTIVATOR = "hu.blackbelt.judo.services.dispatcher.osgi.ThreadContextActivator";
     public static final String CXF_SECURITY_ACTIVATOR = "hu.blackbelt.judo.services.security.cxf.osgi.CxfSecurityActivator";
@@ -197,7 +196,6 @@ public class PlatformTemplatedConfigSetTest {
                 hasItem(hasProperty(PID, equalTo(JOB_ACTIVATOR))),
                 hasItem(hasProperty(PID, equalTo(DATA_TYPE_MANAGER_ACTIVATOR))),
                 hasItem(hasProperty(PID, equalTo(DISPATCHER_SERVICE_ACTIVATOR))),
-                hasItem(hasProperty(PID, equalTo(VARIABLE_PROVIDER_ACTIVATOR))),
                 hasItem(hasProperty(PID, equalTo(THREAD_CONTEXT_ACTIVATOR)))
         );
     }
