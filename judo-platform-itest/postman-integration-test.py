@@ -24,6 +24,9 @@ environ["JUDO_PLATFORM_METRICS_RETURNED"] = "true"
 environ["JUDO_PLATFORM_FILESTORE"] = "filesystem"
 environ["KARAF_DEBUG"] = "true"
 environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "http://localhost:10000/auth"
+environ["JAVA_MIN_MEM"] = "512M"
+environ["JAVA_MAX_MEM"] = "1024M"
+
 
 file_directory = dirname(realpath(__file__))
 models_directory = join(file_directory, "models")
