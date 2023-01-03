@@ -24,7 +24,7 @@ environ["JUDO_PLATFORM_METRICS_RETURNED"] = "true"
 environ["JUDO_PLATFORM_FILESTORE"] = "filesystem"
 environ["KARAF_DEBUG"] = "true"
 environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "http://localhost:10000/auth"
-environ["EXTRA_JAVA_OPTS"] = "-Xms512m -Xmx512m"
+environ["EXTRA_JAVA_OPTS"] = "-Xms1024m -Xmx1024m"
 
 
 file_directory = dirname(realpath(__file__))
@@ -185,6 +185,7 @@ try:
 except:
     ci = False
 
+ci = False
 
 def extract_karaf():
     print("Unpack karaf and copy to itest project...\r", end="", flush=True)
