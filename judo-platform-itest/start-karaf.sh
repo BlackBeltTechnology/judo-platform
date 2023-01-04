@@ -11,5 +11,7 @@ export JUDO_PLATFORM_METRICS_RETURNED=true
 export JUDO_PLATFORM_JOOQ_ENABLED=true
 export JUDO_PLATFORM_FILESTORE=filesystem
 export KARAF_DEBUG=true
+export JAVA_MIN_MEM=512M
+export JAVA_MAX_MEM=1024M
 
 ./.karaf/bin/start clean

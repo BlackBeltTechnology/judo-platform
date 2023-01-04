@@ -199,11 +199,13 @@ jobs:
       - name: Run Northwind integration test
         run: |-
           export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
+          rm -rf ./judo-platform-itest/.karaf
           python3 ./judo-platform-itest/postman-integration-test.py -n -p ${{ steps.port-for-integration-test.outputs.port }}
 
       - name: Run general integration test
         run: |-
           export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
+          rm -rf ./judo-platform-itest/.karaf
           python3 ./judo-platform-itest/postman-integration-test.py -p ${{ steps.port-for-integration-test.outputs.port }}
 
       - name: Stop Keycloak

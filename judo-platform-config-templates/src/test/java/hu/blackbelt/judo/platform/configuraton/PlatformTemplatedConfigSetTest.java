@@ -34,7 +34,7 @@ public class PlatformTemplatedConfigSetTest {
     public static final String CONFIGSET = "configset";
 
     public static final String HEALTH_CHECK_EXECUTOR_IMPL = "org.apache.felix.hc.core.impl.executor.HealthCheckExecutorImpl";
-    public static final String HEALTH_CHECK_EXECUTOR_SERVLET = "org.apache.felix.hc.core.impl.servlet.HealthCheckExecutorServlet";
+    public static final String HEALTH_CHECK_EXECUTOR_SERVLET = "hu.blackbelt.judo.services.healthcheck.osgi.servlet.HealthCheckExecutorServlet";
     public static final String HEALTH_CHECK_MONITOR = "org.apache.felix.hc.core.impl.monitor.HealthCheckMonitor";
     public static final String JACKSON_PROVIDER = "hu.blackbelt.jaxrs.providers.JacksonProvider";
     public static final String DEFAULT_COERCER_FACTORY = "hu.blackbelt.mapper.impl.DefaultCoercerFactory";
