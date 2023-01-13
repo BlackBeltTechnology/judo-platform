@@ -25,6 +25,8 @@ environ["JUDO_PLATFORM_FILESTORE"] = "filesystem"
 environ["KARAF_DEBUG"] = "true"
 environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "http://localhost:10000/auth"
 environ["EXTRA_JAVA_OPTS"] = "-Xms512m -Xmx512m"
+environ["JUDO_PLATFORM_MANAGED_DATASOURCE_FACTORY"] = "none"
+environ["JUDO_PLATFORM_RDBMS_DB_POOL"] = "hikari"
 
 
 file_directory = dirname(realpath(__file__))
