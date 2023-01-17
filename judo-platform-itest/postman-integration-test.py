@@ -442,7 +442,7 @@ def set_karaf_port():
     try:
         config_path = join(karaf_directory, "etc", "org.ops4j.pax.web.cfg")
         with open(config_path, "r") as config_file:
-            content = sub(r"(org\.osgi\.service\.http\.port=)\d+",
+            content = sub(r"(org\.osgi\.service\.http\.port\s*=\s*)\d+",
                           r"\g<1>" + str(karaf_port),
                           config_file.read())
         with open(config_path, "w") as config_file:
