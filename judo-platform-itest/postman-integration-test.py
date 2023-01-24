@@ -263,7 +263,7 @@ def recursive_copy(src, dst):
             recursive_copy(os.path.abspath(item), new_dst)
 
 
-def search_models(model_location) -> list(str):
+def search_models(model_location) -> [str]:
     esm_model_regex = compile(".*?-esm\\.model$")
     try:
         target_classes_paths = listdir(model_location)
@@ -300,7 +300,7 @@ def search_jar(jar_dir_path) -> os.path:
     return jar_file
 
 
-def search_jar_with_models(jar_dir_path) -> list(str):
+def search_jar_with_models(jar_dir_path) -> [str]:
     jar_file = search_jar(jar_dir_path)
 
     if jar_file is None:
@@ -354,7 +354,7 @@ def save_models():
         exit(-1)
 
 
-def build_models(model_name: str = "CRUD*") -> list(str):
+def build_models(model_name: str = "CRUD*") -> [str]:
     print("Build itest models...", flush=True)
 
     pom_xml = join(file_directory, 'pom.xml')
