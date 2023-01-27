@@ -5,11 +5,6 @@
     xsi:schemaLocation="http://karaf.apache.org/xmlns/features/v1.5.0 http://karaf.apache.org/xmlns/features/v1.5.0">
 
     <feature name="judo-platform-core" version="${project.version}" description="JUDO Platform - Framework" install="true">
-<!--        <feature dependency="true">wrap</feature>-->
-        <!--
-        <bundle><![CDATA[wrap:mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.reflections/0.9.12_1$overwrite=merge&Import-Package=org.osgi.framework,com.google.common.base;resolution:=optional;version="[20.0,28)",com.google.common.cache;resolution:=optional;version="[20.0,28)",com.google.common.collect;resolution:=optional;version="[20.0,28)",com.google.common.io;resolution:=optional;version="[20.0,28)",com.google.gson;resolution:=optional,javassist;resolution:=optional,javassist.expr;resolution:=optional,javassist.bytecode;resolution:=optional,javassist.bytecode.annotation;resolution:=optional,javax.annotation;resolution:=optional,javax.servlet;resolution:=optional,org.apache.commons.vfs2;resolution:=optional,org.dom4j;resolution:=optional,org.dom4j.io;resolution:=optional,org.reflections;resolution:=optional,org.reflections.adapters;resolution:=optional,org.reflections.scanners;resolution:=optional,org.reflections.serializers;resolution:=optional,org.reflections.util;resolution:=optional,org.reflections.vfs;resolution:=optional,org.slf4j;resolution:=optional,com.sun.jdi;resolution:=optional,com.sun.jdi.connect;resolution:=optional,com.sun.jdi.event;resolution:=optional,com.sun.jdi.request;resolution:=optional,com.sun.msv.datatype;resolution:=optional,com.sun.msv.datatype.xsd;resolution:=optional,javax.swing.table;resolution:=optional,javax.swing.tree;resolution:=optional,javax.xml.bind;resolution:=optional,javax.xml.namespace;resolution:=optional,javax.xml.stream;resolution:=optional,javax.xml.stream.events;resolution:=optional,javax.xml.stream.util;resolution:=optional,org.gjt.xpp;resolution:=optional,org.jaxen;resolution:=optional,org.jaxen.dom4j;resolution:=optional,org.jaxen.pattern;resolution:=optional,org.jaxen.saxpath;resolution:=optional,org.relaxng.datatype;resolution:=optional,org.xmlpull.v1;resolution:=optional,sun.misc;resolution:=optional]]></bundle>
-        -->
-
         <feature>http</feature>
         <feature>webconsole</feature>
         <feature>judo-tatami-meta-esm</feature>
@@ -43,9 +38,7 @@
         <feature>judo-services-sdk</feature>
         <feature>judo-services-query</feature>
         <feature>judo-services-persistence</feature>
-        <!--
         <feature>judo-services-swagger-ui</feature>
-        -->
         <feature>judo-services-application-index</feature>
 
         <feature>judo-services-dispatcher</feature>
@@ -54,10 +47,8 @@
         <feature>judo-services-datatypemanager</feature>
 		<feature>judo-services-karaf-proxy-configurator</feature>
         <feature>judo-services-karaf-bundle-watch-configurator</feature>
-        <!--
         <feature>osgi-email</feature>
         <feature>filestore-full</feature>
-        -->
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.services.core.DataTypeManager</capability>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.dao.api.DAO</capability>
         <capability>osgi.service;effective:=active;objectClass=org.apache.karaf.bundle.core.BundleWatcher</capability>
@@ -560,9 +551,6 @@
         <feature>spring-jdbc</feature>
         <feature>pax-transx-tm-api</feature>
         <feature>pax-transx-jdbc</feature>
-        <!--
-        <bundle start-level="10" dependency="true">mvn:com.sun.activation/jakarta.activation/1.2.2</bundle>
-        -->
         <feature>jakarta.annotation</feature>
         <feature>activation</feature>
 
@@ -640,7 +628,6 @@
         <bundle>mvn:hu.blackbelt.judo.services/judo-services-karaf-bundle-watch-configurator/${judo-services-version}</bundle>
     </feature>
 
-    <!--
     <feature name="judo-services-swagger-ui" version="${judo-services-version}" description="JUDO services, Swagger UI">
         <feature>guava-27</feature>
         <feature>antlr3</feature>
@@ -650,7 +637,7 @@
         <feature>judo-services-core</feature>
         <bundle>mvn:hu.blackbelt.judo.services/judo-services-swagger-ui/${judo-services-version}</bundle>
     </feature>
--->
+
     <feature name="judo-services-application-index" version="${judo-services-version}" description="JUDO services, Application Index">
         <feature>guava-27</feature>
         <feature>antlr3</feature>
@@ -701,8 +688,8 @@
     </feature>
 
     <feature name="judo-services-security-keycloak" version="${judo-services-version}" description="JUDO services, Keycloak Security implementation">
-        <feature>cxf-jackson</feature>
-        <feature>cxf-jaxrs</feature>
+        <feature>jackson</feature>
+        <feature>jackson-jaxrs</feature>
         <feature>judo-tatami-meta-keycloak</feature>
         <feature>judo-tatami-core</feature>
         <feature>judo-services-jackson-objectmapper</feature>
@@ -712,22 +699,8 @@
     </feature>
 
     <feature name="judo-services-keycloak-adapter-core" version="${judo-services-version}" description="JUDO services, Keycloak adapter">
-        <!--        <feature>apache-httpclient4</feature> -->
-
-        <bundle>mvn:org.apache.httpcomponents/httpasyncclient-osgi/4.1.5</bundle>
-        <bundle>mvn:org.apache.httpcomponents/httpcore-osgi/4.4.15</bundle>
-        <bundle>mvn:org.apache.httpcomponents/httpclient-osgi/4.5.13</bundle>
-
-        <feature>cxf-jackson</feature>
-        <!--
-        <bundle>mvn:com.fasterxml.jackson.core/jackson-core/${jackson-version}</bundle>
-        <bundle>mvn:com.fasterxml.jackson.core/jackson-annotations/${jackson-version}</bundle>
-        <bundle>mvn:com.fasterxml.jackson.core/jackson-databind/${jackson-version}</bundle>
-        <bundle>mvn:com.fasterxml.jackson.module/jackson-module-jaxb-annotations/${jackson-version}</bundle>
-        <bundle>mvn:com.fasterxml.jackson.jaxrs/jackson-jaxrs-base/${jackson-version}</bundle>
-        <bundle>mvn:com.fasterxml.jackson.jaxrs/jackson-jaxrs-json-provider/${jackson-version}</bundle>
-        <bundle dependency="true">mvn:org.jboss.logging/jboss-logging/${jboss.logging.version}</bundle>
-        -->
+        <feature>apache-httpclient4</feature>
+        <feature>jackson-jaxrs</feature>
         <bundle>mvn:org.keycloak/keycloak-common/${keycloak-version}</bundle>
         <bundle>mvn:org.keycloak/keycloak-core/${keycloak-version}</bundle>
         <bundle>mvn:org.keycloak/keycloak-authz-client/${keycloak-version}</bundle>
@@ -776,7 +749,7 @@
     <feature name="judo-services-jackson-objectmapper" version="${judo-services-version}" description="JUDO services, Jackson Objectmapper">
         <feature>judo-tatami-core</feature>
         <feature>guava-27</feature>
-        <feature>cxf-jackson</feature>
+        <feature>jackson-jaxrs</feature>
         <bundle>mvn:com.fasterxml.jackson.module/jackson-module-parameter-names/${jackson-version}</bundle>
         <bundle>mvn:com.fasterxml.jackson.datatype/jackson-datatype-jdk8/${jackson-version}</bundle>
         <bundle>mvn:com.fasterxml.jackson.datatype/jackson-datatype-jsr310/${jackson-version}</bundle>
@@ -1017,4 +990,104 @@
         <!--bundle>mvn:hu.blackbelt.judo/judo-application-listener/${judo-application-listener-version}</bundle-->
     </feature>
 
+    <feature name="filestore-full" version="${osgi-filestore-version}" description="Blackbelt :: Filestore :: full" install="false">
+        <feature>filestore-filesystem</feature>
+        <feature>filestore-rdbms</feature>
+        <feature>filestore-servlet</feature>
+        <feature>filestore-security</feature>
+    </feature>
+
+    <feature name="filestore-filesystem" version="${osgi-filestore-version}" description="BlackBelt :: Filestore :: Filesystem" install="false">
+        <feature dependency="true">guava-27</feature> <!-- needed to cache metadata -->
+
+        <feature>filestore-base</feature>
+
+        <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-filesystem/${osgi-filestore-version}</bundle>
+        <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-urlhandler/${osgi-filestore-version}</bundle>
+    </feature>
+
+    <feature name="filestore-rdbms" version="${osgi-filestore-version}" description="BlackBelt :: Filestore :: RDBMS">
+        <feature dependency="true">guava-27</feature> <!-- needed to cache metadata -->
+
+        <feature>spring-jdbc</feature>
+        <bundle>mvn:hu.blackbelt.osgi.liquibase/osgi-liquibase/${osgi-liquibase-version}</bundle>
+
+        <feature>filestore-base</feature>
+
+        <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-rdbms/${osgi-filestore-version}</bundle>
+        <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-urlhandler/${osgi-filestore-version}</bundle>
+
+        <!-- workaround: filestore-rdbms feature could be installed without any registered datasource -->
+        <capability>osgi.service;effective:=active;objectClass=javax.sql.DataSource</capability>
+    </feature>
+
+    <feature name="filestore-security" version="${osgi-filestore-version}" description="BlackBelt :: Filestore :: Security" install="false">
+        <feature dependency="true">scr</feature>
+        <feature>activation</feature>
+        <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-security-api/${osgi-filestore-version}</bundle>
+        <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-security/${osgi-filestore-version}</bundle>
+        <bundle>mvn:org.bitbucket.b_c/jose4j/${jose4j-version}</bundle>
+    </feature>
+
+    <feature name="filestore-servlet" version="${osgi-filestore-version}" description="BlackBelt :: Filestore :: Servlet" install="false">
+        <feature dependency="true">http</feature>
+
+        <feature>filestore-ext-json</feature>
+        <feature>filestore-security</feature>
+
+        <conditional>
+            <condition>filestore-filesystem</condition>
+            <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-servlet/${osgi-filestore-version}</bundle>
+        </conditional>
+
+        <conditional>
+            <condition>filestore-rdbms</condition>
+            <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-servlet/${osgi-filestore-version}</bundle>
+        </conditional>
+    </feature>
+
+    <feature name="filestore-base" version="${osgi-filestore-version}" description="BlackBelt :: Filestore :: Base" install="false">
+        <feature>filestore-dependencies</feature>
+
+        <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-api/${osgi-filestore-version}</bundle>
+
+        <bundle>mvn:hu.blackbelt.osgi.filestore/mime-api/${osgi-filestore-version}</bundle>
+        <bundle>mvn:hu.blackbelt.osgi.filestore/mime-impl/${osgi-filestore-version}</bundle>
+    </feature>
+
+    <feature name="filestore-dependencies" version="${osgi-filestore-version}" description="BlackBelt :: Filestore :: dependencies" install="false">
+        <feature>filestore-ext-sling-mime</feature>
+        <feature>apache-commons-fileupload</feature>
+    </feature>
+
+    <!--
+    <feature name="filestore-ext-javax-servlet-api" version="3.1.0" description="Servlet API" install="false">
+        <bundle dependency="true">mvn:javax.servlet/javax.servlet-api/3.1.0</bundle>
+    </feature>
+    -->
+
+    <feature name="filestore-ext-sling-commons" version="2.3.0" description="Apache Sling Common OSGi API" install="false">
+        <feature prerequisite="true" dependency="true">eventadmin</feature>
+        <feature prerequisite="true" dependency="true">transaction-api</feature>
+        <feature prerequisite="true" dependency="true">scr</feature>
+        <feature prerequisite="true" dependency="true">http</feature>
+        <bundle>mvn:org.apache.sling/org.apache.sling.commons.osgi/2.3.0</bundle>
+        <bundle>mvn:org.apache.sling/org.apache.sling.commons.threads/3.2.2</bundle>
+        <bundle>mvn:org.apache.sling/org.apache.sling.commons.scheduler/2.4.14</bundle>
+        <bundle>mvn:org.apache.sling/org.apache.sling.commons.json/2.0.16</bundle>
+        <capability>osgi.service;effective:=active;objectClass=org.apache.sling.api.resource.ResourceResolverFactory</capability>
+        <capability>osgi.service;effective:=active;objectClass=org.apache.sling.commons.scheduler.Scheduler</capability>
+    </feature>
+
+    <feature name="filestore-ext-sling-mime" version="2.1.8" description="Apache Sling MimeType resolver" install="false">
+        <feature prerequisite="true" dependency="true">scr</feature>
+        <feature>filestore-ext-sling-commons</feature>
+        <bundle>mvn:org.apache.sling/org.apache.sling.commons.mime/2.1.8</bundle>
+        <capability>osgi.service;effective:=active;objectClass=org.apache.sling.commons.mime.MimeTypeService</capability>
+    </feature>
+
+
+    <feature name="filestore-ext-json" version="20170516" description="Json.org APi 20170516" install="false">
+        <bundle>mvn:org.json/json/20170516</bundle>
+    </feature>
 </features>
