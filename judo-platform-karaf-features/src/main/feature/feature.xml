@@ -6,7 +6,10 @@
 
     <feature name="judo-platform-core" version="${project.version}" description="JUDO Platform - Framework" install="true">
 <!--        <feature dependency="true">wrap</feature>-->
+        <!--
         <bundle><![CDATA[wrap:mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.reflections/0.9.12_1$overwrite=merge&Import-Package=org.osgi.framework,com.google.common.base;resolution:=optional;version="[20.0,28)",com.google.common.cache;resolution:=optional;version="[20.0,28)",com.google.common.collect;resolution:=optional;version="[20.0,28)",com.google.common.io;resolution:=optional;version="[20.0,28)",com.google.gson;resolution:=optional,javassist;resolution:=optional,javassist.expr;resolution:=optional,javassist.bytecode;resolution:=optional,javassist.bytecode.annotation;resolution:=optional,javax.annotation;resolution:=optional,javax.servlet;resolution:=optional,org.apache.commons.vfs2;resolution:=optional,org.dom4j;resolution:=optional,org.dom4j.io;resolution:=optional,org.reflections;resolution:=optional,org.reflections.adapters;resolution:=optional,org.reflections.scanners;resolution:=optional,org.reflections.serializers;resolution:=optional,org.reflections.util;resolution:=optional,org.reflections.vfs;resolution:=optional,org.slf4j;resolution:=optional,com.sun.jdi;resolution:=optional,com.sun.jdi.connect;resolution:=optional,com.sun.jdi.event;resolution:=optional,com.sun.jdi.request;resolution:=optional,com.sun.msv.datatype;resolution:=optional,com.sun.msv.datatype.xsd;resolution:=optional,javax.swing.table;resolution:=optional,javax.swing.tree;resolution:=optional,javax.xml.bind;resolution:=optional,javax.xml.namespace;resolution:=optional,javax.xml.stream;resolution:=optional,javax.xml.stream.events;resolution:=optional,javax.xml.stream.util;resolution:=optional,org.gjt.xpp;resolution:=optional,org.jaxen;resolution:=optional,org.jaxen.dom4j;resolution:=optional,org.jaxen.pattern;resolution:=optional,org.jaxen.saxpath;resolution:=optional,org.relaxng.datatype;resolution:=optional,org.xmlpull.v1;resolution:=optional,sun.misc;resolution:=optional]]></bundle>
+        -->
+
         <feature>http</feature>
         <feature>webconsole</feature>
         <feature>judo-tatami-meta-esm</feature>
@@ -40,7 +43,9 @@
         <feature>judo-services-sdk</feature>
         <feature>judo-services-query</feature>
         <feature>judo-services-persistence</feature>
+        <!--
         <feature>judo-services-swagger-ui</feature>
+        -->
         <feature>judo-services-application-index</feature>
 
         <feature>judo-services-dispatcher</feature>
@@ -49,8 +54,10 @@
         <feature>judo-services-datatypemanager</feature>
 		<feature>judo-services-karaf-proxy-configurator</feature>
         <feature>judo-services-karaf-bundle-watch-configurator</feature>
+        <!--
         <feature>osgi-email</feature>
         <feature>filestore-full</feature>
+        -->
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.services.core.DataTypeManager</capability>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.dao.api.DAO</capability>
         <capability>osgi.service;effective:=active;objectClass=org.apache.karaf.bundle.core.BundleWatcher</capability>
@@ -553,7 +560,12 @@
         <feature>spring-jdbc</feature>
         <feature>pax-transx-tm-api</feature>
         <feature>pax-transx-jdbc</feature>
+        <!--
         <bundle start-level="10" dependency="true">mvn:com.sun.activation/jakarta.activation/1.2.2</bundle>
+        -->
+        <feature>jakarta.annotation</feature>
+        <feature>activation</feature>
+
         <bundle>mvn:hu.blackbelt.judo.services/judo-services-transaction/${judo-services-version}</bundle>
     </feature>
 
@@ -628,6 +640,7 @@
         <bundle>mvn:hu.blackbelt.judo.services/judo-services-karaf-bundle-watch-configurator/${judo-services-version}</bundle>
     </feature>
 
+    <!--
     <feature name="judo-services-swagger-ui" version="${judo-services-version}" description="JUDO services, Swagger UI">
         <feature>guava-27</feature>
         <feature>antlr3</feature>
@@ -637,7 +650,7 @@
         <feature>judo-services-core</feature>
         <bundle>mvn:hu.blackbelt.judo.services/judo-services-swagger-ui/${judo-services-version}</bundle>
     </feature>
-
+-->
     <feature name="judo-services-application-index" version="${judo-services-version}" description="JUDO services, Application Index">
         <feature>guava-27</feature>
         <feature>antlr3</feature>
@@ -887,6 +900,7 @@
 
 
     <feature name="judo-platform-persistence-hsqldb" version="${project.version}" description="JUDO Platform HSQLDB persistence" install="false">
+        <feature dependency="true">activation</feature>
         <feature>pax-jdbc-spec</feature>
         <feature>pax-jdbc</feature>
         <feature>pax-jdbc-config</feature>
