@@ -26,28 +26,15 @@ if [ $(netstat -anv | grep LISTEN | grep -e "[:.]$KEYCLOAK_PORT "  | wc -l) -ge 
   exit 1
 fi
 
-architecture=$( arch )
-echo "Architecture detected: $architecture"
-if [ $architecture == "arm64" ]; then
-  keycloak_image="wizzn/keycloak:14"
-elif [ $architecture == "x86_64" -o $architecture == "i386" ]; then
-  keycloak_image="quay.io/keycloak/keycloak:16.1.1"
-else
-  echo "Cannot determine which keycloak image to use for current architecture" 
-  exit 1
-fi
-echo "Using $keycloak_image"
+keycloak_image=quay.io/keycloak/keycloak:latest
 
 docker run -d \
      --name ${INSTANCE_NAME} \
-     -e KEYCLOAK_USER=admin \
-     -e KEYCLOAK_PASSWORD=judo \
+     -e KEYCLOAK_ADMIN=admin \
+     -e KEYCLOAK_ADMIN_PASSWORD=judo \
      -p $KEYCLOAK_PORT:$KEYCLOAK_PORT \
      -it $keycloak_image \
-     -b 0.0.0.0 \
-     -Djboss.http.port=$KEYCLOAK_PORT \
-     -Dkeycloak.profile.feature.upload_scripts=enabled 
-
+     start-dev --http-port=$KEYCLOAK_PORT --http-relative-path /auth
 
 until curl -f -v "http://localhost:${KEYCLOAK_PORT}/auth/realms/master" >/dev/null 2>/dev/null
 do
