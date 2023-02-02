@@ -1,7 +1,7 @@
 ignoreVersionCheck=${rdbmsIgnoreVersionCheck!"true"}
 pax-jdbc.xa=${rdbmsDbXa!"false"}
-<#if rdbmsDbPool??>pax-jdbc.pool=${rdbmsDbPool}</#if>
-<#if (rdbmsDbPool!"") == "dbcp2">
+<#if (rdbmsDbPool!"hikari") != "none">pax-jdbc.pool=${rdbmsDbPool!"hikari"}</#if>
+<#if (rdbmsDbPool!"hikari") == "dbcp2">
 # Pool settings. For more details please read:
 # https://ops4j1.jira.com/wiki/display/PAXJDBC/Pooling+and+XA+support+for+DataSourceFactory
 # http://commons.apache.org/proper/commons-dbcp/configuration.html
@@ -32,7 +32,7 @@ pax-jdbc.pool.minEvictableIdleTimeMillis=${dbcpPoolMinEvictableIdleTimeMillis ! 
 pax-jdbc.pool.lifo=${dbcpPoolLifo ! "false"}
 </#if>
 
-<#if (rdbmsDbPool!"") == "hikari">
+<#if (rdbmsDbPool!"hikari") == "hikari">
 pax-jdbc.hikari.connectionTimeout=${hikariConnectionTimeout ! "30000"}
 pax-jdbc.hikari.idleTimeout=${hikariIdleTimeout ! "600000"}
 pax-jdbc.hikari.maxLifetime=${hikariMaxLifetime ! "1800000"}
