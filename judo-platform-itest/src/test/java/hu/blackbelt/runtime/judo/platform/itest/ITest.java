@@ -91,7 +91,6 @@ public class ITest {
                 .build();
 
         final EsmModel esmModel = EsmModel.buildEsmModel()
-                .name(modelName)
                 .build();
         esmModel.addContent(model);
 
@@ -135,7 +134,6 @@ public class ITest {
                 PsmDefaultWorkflow defaultWorkflow = new PsmDefaultWorkflow(
                         DefaultWorkflowSetupParameters.defaultWorkflowSetupParameters()
                                 .psmModelSourceURI(new File(PSM_MODEL_FILE).toURI())
-                                .modelName(modelName)
                                 .ignoreAsm2sdk(true)
                                 .ignoreAsm2Openapi(!GENERATE_SWAGGER)
                                 .ignorePsm2MeasureTrace(true)
