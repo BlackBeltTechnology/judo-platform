@@ -28,7 +28,7 @@ import static hu.blackbelt.runtime.judo.platform.itest.ITest.Crud.CREATE;
 public class CRUD_Special_TimeTestsForTime {
 
     @Test
-    @DisplayName("Test CRUD_Specials_TimeTestsForTime")
+    @DisplayName("Test CRUD_Special_TimeTestsForTime")
     public void testCRUDSpecialsTimeTestsForTime() {
         final String MODEL_NAME = "CRUD_Special_TimeTestsForTime";
 
@@ -36,7 +36,7 @@ public class CRUD_Special_TimeTestsForTime {
 
         TimeType time = newTimeTypeBuilder()
                 .withName("time")
-                .withBaseUnit(DurationType.MILLISECOND)
+                .withBaseUnit(DurationType.SECOND)
                 .build();
         namespaceElements.add(time);
 
