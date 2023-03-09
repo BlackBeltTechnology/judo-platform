@@ -36,7 +36,7 @@ public class CRUD_Special_TimeTestsForTime {
 
         TimeType time = newTimeTypeBuilder()
                 .withName("time")
-                .withBaseUnit(DurationType.SECOND)
+                .withBaseUnit(DurationType.MILLISECOND)
                 .build();
         namespaceElements.add(time);
 
