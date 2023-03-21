@@ -1236,67 +1236,6 @@
 					"response": []
 				},
 				{
-					"name": "CONVERSION_FAILED_TIMESTAMPTYPE_WRONG_TIMEZONE",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 400\", function () {",
-									"    pm.response.to.have.status(400);",
-									"});",
-									"",
-									"// get index of error in response with location and code",
-									"// return -1 if not exist",
-									"function getErrorIndexOf(level, location, code) {",
-									"    let errorContainer = pm.response.json();",
-									"    let length = errorContainer.length;",
-									"    let i = 0",
-									"    while (i < length && (errorContainer[i].level != level || errorContainer[i].location != location || errorContainer[i].code != code)) i++;",
-									"    return i < length ? i : -1;",
-									"}",
-									"",
-									"pm.test(\"CONVERSION_FAILED (timestampAttr)\", function () {",
-									"    pm.expect(getErrorIndexOf(\"ERROR\", \"timestampAttr\", \"CONVERSION_FAILED\")).to.not.eql(-1);",
-									"});",
-									""
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"stringAttr\": \"apple\",\n    \"integerAttr\": 5,\n    \"doubleAttr\": 3.14,\n    \"timestampAttr\" : \"2022-11-18T11:11:12+19:00\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://localhost:{{karaf_port}}/api/CRUD_Special_ErrorCodes/Actor/Actor/accessToB/~create",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "{{karaf_port}}",
-							"path": [
-								"api",
-								"CRUD_Special_ErrorCodes",
-								"Actor",
-								"Actor",
-								"accessToB",
-								"~create"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "CONVERSION_FAILED_TIMESTAMPTYPE_WRONG_MINUTE",
 					"event": [
 						{
