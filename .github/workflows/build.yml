@@ -175,14 +175,13 @@ jobs:
       - name: Start Postgres
         id: start-postgres-service
         run: |-
-        # Creating new instance
           docker run -d --rm \
-          --name postgres-${{ github.run_id }}-${{ github.run_number }} \
-          -p ${{ steps.port-for-postgresql.outputs.port }}:5432 \
-          -e POSTGRES_USER=judo \
-          -e POSTGRES_PASSWORD=judo \
-          postgres:14 \
-          postgres -N 40 -c 'max_connections=1000'
+            --name postgres-${{ github.run_id }}-${{ github.run_number }} \
+            -p ${{ steps.port-for-postgresql.outputs.port }}:5432 \
+            -e POSTGRES_USER=judo \
+            -e POSTGRES_PASSWORD=judo \
+            postgres:14 \
+            postgres -N 40 -c 'max_connections=1000'
           
           # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
           echo "Wait 30sec to ready"
