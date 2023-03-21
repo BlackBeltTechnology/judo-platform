@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 import os
 import shlex
 import socket
@@ -23,7 +25,8 @@ environ["JUDO_PLATFORM_CXF_METRICS_ENABLED"] = "true"
 environ["JUDO_PLATFORM_METRICS_RETURNED"] = "true"
 environ["JUDO_PLATFORM_FILESTORE"] = "filesystem"
 environ["KARAF_DEBUG"] = "true"
-environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "http://localhost:10000/auth"
+if "JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL" not in os.environ:
+    environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "http://localhost:10000/auth"
 environ["EXTRA_JAVA_OPTS"] = "-Xms512m -Xmx512m"
 environ["JUDO_PLATFORM_APPLICATION_BANNER_FONTS"] = "Rounded.flf"
 environ["JUDO_PLATFORM_APPLICATION_BANNER_HSL_START"] = "0,1,0.5"
@@ -161,9 +164,14 @@ arg.add_argument("-ti", "--test-iterations", metavar="ITERATIONS", action="store
 arg.add_argument("-tt", "--test-threads", metavar="THREADS", action="store", dest="test_threads", default=1,
                  help="Set the number of threads on which each postman test ran. Default is 1.")
 # arg.add_argument("-t", "--threads", metavar="THREADS", action="store") # todo support JNG-2264, add help
+arg.add_argument("-d", "--dialect", metavar="DIALECT", action="store", dest="dialect", default="hsqldb",
+                 help="Set database dialect used for karaf. Default is hsqldb. Available dialects: postgresql, hsqldb")
+arg.add_argument("-pp", "--postgres-port", metavar="POSTGRES_PORT", action="store", dest="postgres_port", default=5432,
+                 help="Set port used for postgresql. Default is 5432")
 
 arg_list = arg.parse_args()
 karaf_port = int(arg_list.karaf_port)
+postgres_port = int(arg_list.postgres_port)
 
 print("\nPostman Integration Test\n", flush=True)
 
@@ -457,9 +465,22 @@ def set_karaf_port():
     print(f"{tick_mark} Karaf port configuration finished. Active port: {karaf_port}", flush=True)
 
 
+def set_karaf_dialect():
+    if arg_list.dialect == "postgresql":
+        environ["JUDO_PLATFORM_RDBMS_DIALECT"] = "postgresql"
+        environ["JUDO_PLATFORM_RDBMS_DB_HOST"] = "localhost"
+        environ["JUDO_PLATFORM_RDBMS_DB_PORT"] = str(postgres_port)
+        environ["JUDO_PLATFORM_RDBMS_DB_USER"] = "judo"
+        environ["JUDO_PLATFORM_RDBMS_DB_PASSWORD"] = "judo"
+        environ["JUDO_PLATFORM_RDBMS_DB_DATABASE"] = "judo"
+
+
 def karaf_start():
     check_port()
     set_karaf_port()
+    set_karaf_dialect()
+
+    environ["JUDO_STARTUP_FEATURE"] = "judo-platform-example-northwind-esm"
 
     print("Starting karaf...", flush=True)
 
@@ -488,6 +509,7 @@ def karaf_start_background():
 
     check_port()
     set_karaf_port()
+    set_karaf_dialect()
 
     print("Starting karaf in background initiated...\r", end="", flush=True)
 
