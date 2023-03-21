@@ -480,8 +480,6 @@ def karaf_start():
     set_karaf_port()
     set_karaf_dialect()
 
-    environ["JUDO_STARTUP_FEATURE"] = "judo-platform-example-northwind-esm"
-
     print("Starting karaf...", flush=True)
 
     start = f"{join(karaf_directory, 'bin', 'karaf')} run clean debug"

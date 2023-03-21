@@ -183,7 +183,6 @@ jobs:
             postgres:14 \
             postgres -N 40 -c 'max_connections=1000'
           
-          # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
           echo "Wait 30sec to ready"
           timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.port-for-postgresql.outputs.port }}
 
