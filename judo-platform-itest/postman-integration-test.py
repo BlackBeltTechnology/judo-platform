@@ -496,8 +496,28 @@ def karaf_stop_background():
         print(f"{cross_mark}{red_color} Unable to stop karaf{reset_color}", flush=True)
         exit(-1)
 
+    used = True
+
+    try_count = 0
+    max_try = 60
+
+    while Used and try_count < max_try:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            try:
+                s.connect(("localhost", karaf_port))
+                used = True
+            except OSError:
+                used = False
+        sleep(1)
+        try_count += 1
+
+    if Used:
+        print(f"\n{cross_mark}{red_color} Coulkd not shutdown karaf{reset_color}", flush=True)
+        exit(-1)
+    
     clean_line()
     print(f"{tick_mark} Stopping karaf", flush=True)
+    
 
 
 def karaf_start_background():
