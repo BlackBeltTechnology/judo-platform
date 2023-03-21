@@ -227,7 +227,7 @@ jobs:
           python3 ./judo-platform-itest/postman-integration-test.py -p ${{ steps.port-for-integration-test.outputs.port }} -d postgresql -pp ${{ steps.port-for-postgresql.outputs.port }}
 
       - name: Stop postgresql
-        id: stop-keycloak-service
+        id: stop-postgres-service
         if: always()
         run: |-
           docker stop postgres-${{ github.run_id }}-${{ github.run_number }}
