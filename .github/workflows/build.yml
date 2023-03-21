@@ -224,7 +224,7 @@ jobs:
       - name: Run general integration test (postgresql)
         run: |-
           export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
-          python3 ./judo-platform-itest/postman-integration-test.py -p ${{ steps.port-for-integration-test.outputs.port }} -d postgresql -pp ${{ steps.port-for-postgresql.outputs.port }}
+          python3 ./judo-platform-itest/postman-integration-test.py -p ${{ steps.port-for-integration-test.outputs.port }} -d postgresql -pp ${{ steps.port-for-postgresql.outputs.port }} -B
 
       - name: Stop postgresql
         id: stop-postgres-service
