@@ -514,10 +514,9 @@ def karaf_stop_background():
     if used:
         print(f"\n{cross_mark}{red_color} Coulkd not shutdown karaf{reset_color}", flush=True)
         exit(-1)
-    
+
     clean_line()
     print(f"{tick_mark} Stopping karaf", flush=True)
-    
 
 
 def karaf_start_background():
