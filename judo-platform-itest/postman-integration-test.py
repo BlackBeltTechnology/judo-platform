@@ -27,7 +27,7 @@ environ["JUDO_PLATFORM_FILESTORE"] = "filesystem"
 environ["KARAF_DEBUG"] = "true"
 if "JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL" not in os.environ:
     environ["JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL"] = "http://localhost:10000/auth"
-environ["EXTRA_JAVA_OPTS"] = "-Xms512m -Xmx512m"
+environ["EXTRA_JAVA_OPTS"] = "-Xms1024m -Xmx1024m"
 environ["JUDO_PLATFORM_APPLICATION_BANNER_FONTS"] = "Rounded.flf"
 environ["JUDO_PLATFORM_APPLICATION_BANNER_HSL_START"] = "0,1,0.5"
 environ["JUDO_PLATFORM_APPLICATION_BANNER_HSL_END"] = "1,1,0.5"
