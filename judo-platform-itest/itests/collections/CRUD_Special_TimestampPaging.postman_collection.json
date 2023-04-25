@@ -1,6 +1,5 @@
 {
 	"info": {
-		"_postman_id": "bae98790-7922-4642-81b1-745a8d5b8974",
 		"name": "CRUD_Special_TimestampPaging",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -26,7 +25,10 @@
 							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
 							"",
 							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
-							""
+							"",
+							"pm.test(\"Valid timestamp format\", function () {",
+							"    pm.expect(jsonData.time).to.match(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d{1,3})?)?Z$/);",
+							"});"
 						],
 						"type": "text/javascript"
 					}
@@ -97,7 +99,10 @@
 							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
 							"",
 							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
-							""
+							"",
+							"pm.test(\"Valid timestamp format\", function () {",
+							"    pm.expect(jsonData.time).to.match(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d{1,3})?)?Z$/);",
+							"});"
 						],
 						"type": "text/javascript"
 					}
@@ -164,7 +169,10 @@
 							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
 							"",
 							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
-							""
+							"",
+							"pm.test(\"Valid timestamp format\", function () {",
+							"    pm.expect(jsonData.time).to.match(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d{1,3})?)?Z$/);",
+							"});"
 						],
 						"type": "text/javascript"
 					}
@@ -231,7 +239,10 @@
 							"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
 							"",
 							"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
-							""
+							"",
+							"pm.test(\"Valid timestamp format\", function () {",
+							"    pm.expect(jsonData.time).to.match(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d{1,3})?)?Z$/);",
+							"});"
 						],
 						"type": "text/javascript"
 					}
@@ -304,16 +315,19 @@
 							"var omega = getIndex(\"2Omega\");",
 							"var bulgari = getIndex(\"3Bulgari\");",
 							"var hamilton = getIndex(\"4Hamilton\");",
+							"var timestampRegex = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d{1,3})?)?Z$/",
 							"",
 							"pm.test(\"4Hamilton is present\", function () {",
 							"    pm.expect(hamilton).to.not.eql(-1);",
 							"    pm.expect(jsonData[hamilton].__signedIdentifier).to.not.eql(undefined);",
+							"    pm.expect(jsonData[hamilton].time).to.match(timestampRegex);",
 							"    pm.collectionVariables.set(\"4Hamilton_signed\", jsonData[hamilton].__signedIdentifier)",
 							"});",
 							"",
 							"pm.test(\"3Bulgari is present\", function () {",
 							"    pm.expect(bulgari).to.not.eql(-1);",
 							"    pm.expect(jsonData[bulgari].__signedIdentifier).to.not.eql(undefined);",
+							"    pm.expect(jsonData[bulgari].time).to.match(timestampRegex);",
 							"    pm.collectionVariables.set(\"3Bulgari_signed\", jsonData[bulgari].__signedIdentifier)",
 							"});",
 							"",
@@ -389,6 +403,7 @@
 							"var omega = getIndex(\"2Omega\");",
 							"var bulgari = getIndex(\"3Bulgari\");",
 							"var hamilton = getIndex(\"4Hamilton\");",
+							"var timestampRegex = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d{1,3})?)?Z$/",
 							"",
 							"pm.test(\"4Hamilton is not present\", function () {",
 							"    pm.expect(hamilton).to.eql(-1);",
@@ -401,12 +416,14 @@
 							"pm.test(\"2Omega is present\", function () {",
 							"    pm.expect(omega).to.not.eql(-1);",
 							"    pm.expect(jsonData[omega].__signedIdentifier).to.not.eql(undefined);",
+							"    pm.expect(jsonData[omega].time).to.match(timestampRegex);",
 							"    pm.collectionVariables.set(\"2Omega_signed\", jsonData[omega].__signedIdentifier)",
 							"});",
 							"",
 							"pm.test(\"1Rolex is present\", function () {",
 							"    pm.expect(rolex).to.not.eql(-1);",
 							"    pm.expect(jsonData[rolex].__signedIdentifier).to.not.eql(undefined);",
+							"    pm.expect(jsonData[rolex].time).to.match(timestampRegex);",
 							"    pm.collectionVariables.set(\"1Rolex_signed\", jsonData[rolex].__signedIdentifier)",
 							"});",
 							""
@@ -474,6 +491,7 @@
 							"var omega = getIndex(\"2Omega\");",
 							"var bulgari = getIndex(\"3Bulgari\");",
 							"var hamilton = getIndex(\"4Hamilton\");",
+							"var timestampRegex = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d{1,3})?)?Z$/",
 							"",
 							"pm.test(\"4Hamilton is not present\", function () {",
 							"    pm.expect(hamilton).to.eql(-1);",
@@ -486,12 +504,14 @@
 							"pm.test(\"2Omega is present\", function () {",
 							"    pm.expect(omega).to.not.eql(-1);",
 							"    pm.expect(jsonData[omega].__signedIdentifier).to.not.eql(undefined);",
+							"    pm.expect(jsonData[omega].time).to.match(timestampRegex);",
 							"    pm.collectionVariables.set(\"2Omega_signed\", jsonData[omega].__signedIdentifier)",
 							"});",
 							"",
 							"pm.test(\"1Rolex is present\", function () {",
 							"    pm.expect(rolex).to.not.eql(-1);",
 							"    pm.expect(jsonData[rolex].__signedIdentifier).to.not.eql(undefined);",
+							"    pm.expect(jsonData[rolex].time).to.match(timestampRegex);",
 							"    pm.collectionVariables.set(\"1Rolex_signed\", jsonData[rolex].__signedIdentifier)",
 							"});",
 							""
