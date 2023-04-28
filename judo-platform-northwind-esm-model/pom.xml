@@ -9,8 +9,8 @@
 
     <artifactId>judo-platform-northwind-esm-model</artifactId>
 
-    <name>JUDO Platform Northwind transformed models</name>
-    <description>JUDO Platform Northwind transformed models</description>
+    <name>JUDO Platform Northwind ESM transformed models</name>
+    <description>JUDO Platform Northwind ESM transformed models</description>
 
     <packaging>bundle</packaging>
 
@@ -27,10 +27,10 @@
                             <goal>copy-resources</goal>
                         </goals>
                         <configuration>
-                            <outputDirectory>${basedir}/target/classes/model</outputDirectory>
+                            <outputDirectory>${basedir}/target/generated-resources/model</outputDirectory>
                             <resources>
                                 <resource>
-                                    <directory>${project.basedir}/models</directory>
+                                    <directory>${project.basedir}/target/generated-resources/model</directory>
                                     <filtering>true</filtering>
                                     <includes>
                                         <include>**/*.model</include>
@@ -52,10 +52,10 @@
                 <extensions>true</extensions>
                 <configuration>
                     <instructions>
-                        <Judo-Models>name=${model-name};version=${model-version}</Judo-Models>
+                        <Judo-Models>name=northwind;version=${project.version}</Judo-Models>
                         <Include-Resource>
                             {maven-resources},
-                            /model=${basedir}/target/classes/model
+                            /model=${basedir}/target/generated-resources/model
                         </Include-Resource>
                     </instructions>
                 </configuration>
@@ -86,9 +86,7 @@
                                 </goals>
                                 <configuration>
                                     <esm>mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.esm.model.northwind:${judo-meta-esm-version}!northwind-esm.model</esm>
-                                    <modelVersion>${northwind-esm-version}</modelVersion>
-                                    <modelName>northwind</modelName>
-                                    <destination>${project.basedir}/models</destination>
+                                    <destination>${project.basedir}/target/generated-resources/model</destination>
                                     <dialectList>${dialectList}</dialectList>
                                     <validateModels>${validateModels}</validateModels>
                                     <ignoreAsm2Openapi>${ignoreOpenapi}</ignoreAsm2Openapi>
@@ -113,12 +111,12 @@
                                 <configuration>
                                     <artifacts>
                                         <artifact>
-                                            <file>${project.basedir}/models/northwind-asm2jaxrsapi.jar</file>
+                                            <file>${project.basedir}/target/generated-resources/model/northwind-asm2jaxrsapi.jar</file>
                                             <type>jar</type>
                                             <classifier>jaxrsapi</classifier>
                                         </artifact>
                                         <artifact>
-                                            <file>${project.basedir}/models/northwind-script2operation.jar</file>
+                                            <file>${project.basedir}/target/generated-resources/model/northwind-script2operation.jar</file>
                                             <type>jar</type>
                                             <classifier>script2operation</classifier>
                                         </artifact>
