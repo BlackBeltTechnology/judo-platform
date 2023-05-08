@@ -11,7 +11,7 @@ from os import makedirs, environ, listdir
 from os.path import join, normpath, dirname, realpath
 from re import compile, sub
 from shutil import rmtree, copytree, copy, get_terminal_size
-from subprocess import PIPE, Popen, TimeoutExpired
+from subprocess import PIPE, Popen, TimeoutExpired, getoutput
 from time import sleep
 from urllib.request import urlopen
 
@@ -208,9 +208,9 @@ def extract_karaf():
         print(f"{e}{reset_color}", flush=True)
         exit(-1)
 
-    karaf_target = normpath(join(file_directory, "..", "judo-platform-karaf-offline", "target"))
+    karaf_target = normpath(join(file_directory, "..", "judo-platform-sdk-karaf-offline", "target"))
     karaf_tar_gz = None
-    karaf_tar_gz_regexp = compile("judo-platform-karaf-offline-.*?\\.tar\\.gz$")
+    karaf_tar_gz_regexp = compile("judo-platform-sdk-karaf-offline-.*?\\.tar\\.gz$")
     karaf_target_list = listdir(karaf_target)
     for _file in karaf_target_list:
         if karaf_tar_gz_regexp.match(_file):
@@ -231,7 +231,7 @@ def extract_karaf():
     clean_line()
     print(f"{tick_mark} Unpack karaf and copy to itest project", flush=True)
 
-    assembly_etc = normpath(join(file_directory, "..", "judo-platform-karaf-offline", "target", "assembly", "etc"))
+    assembly_etc = normpath(join(file_directory, "..", "judo-platform-sdk-karaf-offline", "target", "assembly", "etc"))
     override_etc = normpath(join(file_directory, "..", "override", "etc"))
 
     print("Copy assembly/etc to .karaf/etc...\r", end="", flush=True)
@@ -424,6 +424,51 @@ def copy_package_to_deploy():
 
     clean_line()
     print(f"{tick_mark} Copy packed model(s) into .karaf/deploy", flush=True)
+
+def copy_northwind_deploy():
+    print("Copy northwind feature into .karaf/deploy...\r", end="", flush=True)
+
+    build_target = models_directory
+    rmtree(deploy_directory, ignore_errors=True)
+    try:
+        makedirs(deploy_directory)
+        pom_xml = join(file_directory, 'pom.xml')
+        version = getoutput(get_maven() + f" org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout -f {pom_xml}")
+
+#        <bundle>mvn:hu.blackbelt.judo.platform/judo-platform-northwind-esm-model/${project.version}</bundle>
+#        <bundle>mvn:hu.blackbelt.judo.platform/judo-platform-northwind-esm-sdk/${project.version}</bundle>
+#        <bundle>mvn:hu.blackbelt.judo.platform/judo-platform-northwind-esm-internal/${project.version}</bundle>
+        artifacts = [
+            "hu.blackbelt.judo.platform:judo-platform-northwind-esm-model",
+            "hu.blackbelt.judo.platform:judo-platform-northwind-esm-sdk",
+            "hu.blackbelt.judo.platform:judo-platform-northwind-esm-internal"
+        ]
+
+        for artifact in artifacts:
+            build = get_maven() + f" org.apache.maven.plugins:maven-dependency-plugin:3.5.0:copy -Dartifact={artifact}:{version} -DoutputDirectory={deploy_directory} -f {pom_xml}"
+            if wait_for_process(build, 1200):
+                clean_line()
+                print(f"{cross_mark}{red_color} Unable to copy northwind feature to deploy directory", flush=True)
+                exit(-1)
+
+
+#        build = get_maven() + f" org.apache.maven.plugins:maven-dependency-plugin:3.5.0:copy -Dartifact=hu.blackbelt.judo.platform:judo-platform-sdk-karaf-features:{version}:xml:features-northwind -DoutputDirectory={deploy_directory} -f {pom_xml}"
+#        if wait_for_process(build, 1200):
+#            clean_line()
+#            print(f"{cross_mark}{red_color} Unable to copy northwind feature to deploy directory", flush=True)
+#            exit(-1)
+#        old_name = join(deploy_directory, f"judo-platform-sdk-karaf-features-{version}-features-northwind.xml")
+#        new_name = join(deploy_directory, f"northwind.features.xml")
+#        os.rename(old_name, new_name)
+
+    except Exception as e:
+        clean_line()
+        print(f"{cross_mark}{red_color} Unable to copy packed model to deploy directory", flush=True)
+        print(f"{e}{reset_color}", flush=True)
+        exit(-1)
+
+    clean_line()
+    print(f"{tick_mark} Copy northwind feature into .karaf/deploy", flush=True)
 
 
 def check_port():
@@ -714,7 +759,7 @@ rmtree(itest_report_directory, ignore_errors=True)
 
 models = []
 if arg_list.northwind:
-    environ["JUDO_STARTUP_FEATURE"] = "judo-platform-example-northwind-esm"
+#    environ["JUDO_STARTUP_FEATURE"] = "judo-platform-example-northwind-esm"
     models = ["northwind"]
 
 if not arg_list.northwind:
@@ -734,6 +779,8 @@ if not arg_list.northwind:
         copy_package_to_deploy()
     else:
         models = search_jar_with_models(deploy_directory)
+else:
+    copy_northwind_deploy()
 
 if not arg_list.without_karaf:
     if arg_list.ignore_test:
