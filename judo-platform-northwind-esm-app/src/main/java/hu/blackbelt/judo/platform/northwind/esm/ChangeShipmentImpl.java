@@ -20,6 +20,8 @@ package hu.blackbelt.judo.platform.northwind.esm;
  * #L%
  */
 
+import hu.blackbelt.judo.platform.test.api.northwind._default_transferobjecttypes.entities.internationalorder.InternationalOrder;
+import hu.blackbelt.judo.platform.test.api.northwind._default_transferobjecttypes.entities.onlineorder.OnlineOrder;
 import hu.blackbelt.judo.platform.test.api.northwind._default_transferobjecttypes.entities.order.Order;
 import hu.blackbelt.judo.platform.test.api.northwind.authinternalap.AuthInternalAP;
 import hu.blackbelt.judo.platform.test.api.northwind.authinternalap.AuthInternalAPDao;
@@ -36,19 +38,15 @@ import hu.blackbelt.judo.platform.test.api.northwind.services.shipmentchange.Shi
 import hu.blackbelt.judo.platform.test.api.northwind.services.stats.StatsDao;
 import hu.blackbelt.judo.platform.test.api.northwind.services.timestampqueryparameter.TimestampQueryParameter;
 import hu.blackbelt.judo.platform.test.api.northwind.services.weightqueryparameter.WeightQueryParameter;
-import hu.blackbelt.judo.platform.test.operation.northwind._default_transferobjecttypes.entities.order.ChangeShipment;
 import hu.blackbelt.judo.sdk.query.TimeFilter;
 import lombok.extern.slf4j.Slf4j;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
-import org.osgi.service.component.annotations.ReferencePolicyOption;
 
-import javax.inject.Inject;
 import java.time.*;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 import java.util.function.BiFunction;
 
 import static hu.blackbelt.judo.platform.test.api.northwind.services.internationalorderinfo.InternationalOrderInfoAttribute.TOTAL_PRICE;
@@ -56,9 +54,21 @@ import static hu.blackbelt.judo.platform.test.api.northwind.services.productinfo
 import static hu.blackbelt.judo.sdk.query.NumberFilter.greaterThan;
 import static hu.blackbelt.judo.sdk.query.StringFilter.ilike;
 
-@Component(immediate = true, service = ChangeShipment.class)
+@Component(immediate = true, service = {
+//        hu.blackbelt.judo.platform.test.operation.northwind.services.orderinfo.ChangeShipment.class,
+//        hu.blackbelt.judo.platform.test.operation.northwind.services.internationalorderinfo.ChangeShipment.class,
+        hu.blackbelt.judo.platform.test.operation.northwind._default_transferobjecttypes.entities.order.ChangeShipment.class
+//        hu.blackbelt.judo.platform.test.operation.northwind._default_transferobjecttypes.entities.onlineorder.ChangeShipment.class,
+//        hu.blackbelt.judo.platform.test.operation.northwind._default_transferobjecttypes.entities.internationalorder.ChangeShipment.class
+})
 @Slf4j
-public class ChangeShipmentImpl implements ChangeShipment {
+public class ChangeShipmentImpl implements
+//        hu.blackbelt.judo.platform.test.operation.northwind.services.orderinfo.ChangeShipment,
+//        hu.blackbelt.judo.platform.test.operation.northwind.services.internationalorderinfo.ChangeShipment,
+        hu.blackbelt.judo.platform.test.operation.northwind._default_transferobjecttypes.entities.order.ChangeShipment
+//        hu.blackbelt.judo.platform.test.operation.northwind._default_transferobjecttypes.entities.onlineorder.ChangeShipment,
+//        hu.blackbelt.judo.platform.test.operation.northwind._default_transferobjecttypes.entities.internationalorder.ChangeShipment
+{
 
     @Reference
     AuthInternalAPDao authInternalAPDao;
@@ -136,4 +146,26 @@ public class ChangeShipmentImpl implements ChangeShipment {
                 .withMessage("Order is already shipped")
                 .build(), new Throwable());
     }
+
+    /*
+    @Override
+    public OrderInfo apply(InternationalOrderInfo _this, ShipmentChange input) throws AlreadyShippedException {
+        return apply(_this.adaptTo(Order.class), input);
+    }
+
+    @Override
+    public OrderInfo apply(InternationalOrder _this, ShipmentChange input) throws AlreadyShippedException {
+        return apply(_this.adaptTo(Order.class), input);
+    }
+
+    @Override
+    public OrderInfo apply(OrderInfo _this, ShipmentChange input) throws AlreadyShippedException {
+        return apply(_this.adaptTo(Order.class), input);
+    }
+
+    @Override
+    public OrderInfo apply(OnlineOrder _this, ShipmentChange input) throws AlreadyShippedException {
+        return apply(_this.adaptTo(Order.class), input);
+    }
+     */
 }
