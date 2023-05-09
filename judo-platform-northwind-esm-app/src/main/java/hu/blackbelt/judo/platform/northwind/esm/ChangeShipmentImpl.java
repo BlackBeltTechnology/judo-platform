@@ -55,19 +55,11 @@ import static hu.blackbelt.judo.sdk.query.NumberFilter.greaterThan;
 import static hu.blackbelt.judo.sdk.query.StringFilter.ilike;
 
 @Component(immediate = true, service = {
-//        hu.blackbelt.judo.platform.test.operation.northwind.services.orderinfo.ChangeShipment.class,
-//        hu.blackbelt.judo.platform.test.operation.northwind.services.internationalorderinfo.ChangeShipment.class,
         hu.blackbelt.judo.platform.test.operation.northwind._default_transferobjecttypes.entities.order.ChangeShipment.class
-//        hu.blackbelt.judo.platform.test.operation.northwind._default_transferobjecttypes.entities.onlineorder.ChangeShipment.class,
-//        hu.blackbelt.judo.platform.test.operation.northwind._default_transferobjecttypes.entities.internationalorder.ChangeShipment.class
 })
 @Slf4j
 public class ChangeShipmentImpl implements
-//        hu.blackbelt.judo.platform.test.operation.northwind.services.orderinfo.ChangeShipment,
-//        hu.blackbelt.judo.platform.test.operation.northwind.services.internationalorderinfo.ChangeShipment,
         hu.blackbelt.judo.platform.test.operation.northwind._default_transferobjecttypes.entities.order.ChangeShipment
-//        hu.blackbelt.judo.platform.test.operation.northwind._default_transferobjecttypes.entities.onlineorder.ChangeShipment,
-//        hu.blackbelt.judo.platform.test.operation.northwind._default_transferobjecttypes.entities.internationalorder.ChangeShipment
 {
 
     @Reference
@@ -146,26 +138,4 @@ public class ChangeShipmentImpl implements
                 .withMessage("Order is already shipped")
                 .build(), new Throwable());
     }
-
-    /*
-    @Override
-    public OrderInfo apply(InternationalOrderInfo _this, ShipmentChange input) throws AlreadyShippedException {
-        return apply(_this.adaptTo(Order.class), input);
-    }
-
-    @Override
-    public OrderInfo apply(InternationalOrder _this, ShipmentChange input) throws AlreadyShippedException {
-        return apply(_this.adaptTo(Order.class), input);
-    }
-
-    @Override
-    public OrderInfo apply(OrderInfo _this, ShipmentChange input) throws AlreadyShippedException {
-        return apply(_this.adaptTo(Order.class), input);
-    }
-
-    @Override
-    public OrderInfo apply(OnlineOrder _this, ShipmentChange input) throws AlreadyShippedException {
-        return apply(_this.adaptTo(Order.class), input);
-    }
-     */
 }
