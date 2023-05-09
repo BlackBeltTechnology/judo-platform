@@ -55,15 +55,17 @@
         <osgi-configuration-mapper-version>1.0.1.20230309_124323_64a93593_develop</osgi-configuration-mapper-version>
         <sonar-maven-plugin-version>3.7.0.1746</sonar-maven-plugin-version>
 
+
+        <dialectList>hsqldb,postgresql</dialectList>
         <judo-tatami-version>1.1.0.20230504_184929_ad9f2c3a_develop</judo-tatami-version>
-        <judo-services-version>1.1.0.20230506_041550_418083c3_develop</judo-services-version>
+        <judo-services-version>1.1.0.20230509_193426_58c2db0f_feature_JNG_4775_SwitchToPsm2Sdk</judo-services-version>
 
         <java-embedded-compiler-version>1.0.0</java-embedded-compiler-version>
 
         <judo-tatami-base-version>1.1.6.20230504_184155_c318bd87_develop</judo-tatami-base-version>
         <judo-tatami-core-version>1.1.4.20230313_135716_09605f6a_develop</judo-tatami-core-version>
 
-        <judo-runtime-core-version>1.0.6.20230505_083816_90efbfc7_develop</judo-runtime-core-version>
+        <judo-runtime-core-version>1.0.6.20230508_124040_b38bbe1f_feature_JNG_4775_SwitchToPsm2Sdk</judo-runtime-core-version>
 
         <!-- Model versions -->
         <judo-meta-rdbms-version>1.0.2.20230310_041341_56224215_develop</judo-meta-rdbms-version>
@@ -95,6 +97,8 @@
         <judo-meta-expression-esm-version>1.0.2.20230504_184106_944057a8_develop</judo-meta-expression-esm-version>
         <judo-meta-expression-psm-version>1.0.5.20230504_183908_8bcdcf0d_develop</judo-meta-expression-psm-version>
         <cxf-jaxrs-application-manager-version>0.7.1.20230328_063031_abdbad80_develop</cxf-jaxrs-application-manager-version>
+
+        <judo-psm-generator-sdk-core-version>1.0.0.20230509_132133_34af86f0_feature_JNG_4775_SwitchToPsm2Sdk</judo-psm-generator-sdk-core-version>
 
         <pax-exam-version>4.13.4</pax-exam-version>
 
@@ -231,6 +235,13 @@
                         <trimStackTrace>false</trimStackTrace>
                     </configuration>
                 </plugin>
+
+                <plugin>
+                    <groupId>org.apache.felix</groupId>
+                    <artifactId>maven-bundle-plugin</artifactId>
+                    <version>5.1.8</version>
+                    <extensions>true</extensions>
+                </plugin>
             </plugins>
         </pluginManagement>
         <plugins>
@@ -311,8 +322,10 @@
                             <placement>a</placement>
                             <head>EMF Param</head>
                         </tag>
-
                     </tags>
+                    <additionalOptions>
+                        <additionalOption>-Xdoclint:none</additionalOption>
+                    </additionalOptions>
                 </configuration>
                 <executions>
                     <execution>
@@ -364,9 +377,17 @@
             <modules>
                 <module>judo-platform-config-templates</module>
                 <module>judo-platform-console-branding</module>
+                <module>judo-platform-northwind-psm-model</module>
+                <module>judo-platform-northwind-psm-sdk</module>
+                <module>judo-platform-northwind-psm-internal</module>
+                <module>judo-platform-northwind-esm-model</module>
+                <module>judo-platform-northwind-esm-sdk</module>
+                <module>judo-platform-northwind-esm-internal</module>
+                <module>judo-platform-northwind-esm-app</module>
                 <module>judo-platform-karaf-features</module>
+                <module>judo-platform-sdk-karaf-features</module>
                 <module>judo-platform-karaf-offline</module>
-                <!--                <module>judo-platform-docker</module> -->
+                <module>judo-platform-sdk-karaf-offline</module>
             </modules>
         </profile>
 
