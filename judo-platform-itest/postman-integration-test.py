@@ -168,10 +168,13 @@ arg.add_argument("-d", "--dialect", metavar="DIALECT", action="store", dest="dia
                  help="Set database dialect used for karaf. Default is hsqldb. Available dialects: postgresql, hsqldb")
 arg.add_argument("-pp", "--postgres-port", metavar="POSTGRES_PORT", action="store", dest="postgres_port", default=5432,
                  help="Set port used for postgresql. Default is 5432")
+arg.add_argument("-pv", "--project-version", metavar="PROJECT_VERSION", action="store", dest="project_version",
+                 help="Project version retrieve the artifacts (on CI the target version). When it's not defined the project's version is used.")
 
 arg_list = arg.parse_args()
 karaf_port = int(arg_list.karaf_port)
 postgres_port = int(arg_list.postgres_port)
+project_version = arg_list.project_version
 
 print("\nPostman Integration Test\n", flush=True)
 
@@ -433,7 +436,9 @@ def copy_northwind_deploy():
     try:
         makedirs(deploy_directory)
         pom_xml = join(file_directory, 'pom.xml')
-        version = getoutput(get_maven() + f" org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout -f {pom_xml}")
+        version = project_version
+        if not version:
+            version = getoutput(get_maven() + f" org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout -f {pom_xml}")
 
 #        <bundle>mvn:hu.blackbelt.judo.platform/judo-platform-northwind-esm-model/${project.version}</bundle>
 #        <bundle>mvn:hu.blackbelt.judo.platform/judo-platform-northwind-esm-sdk/${project.version}</bundle>

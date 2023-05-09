@@ -20,8 +20,6 @@ package hu.blackbelt.judo.platform.northwind.esm;
  * #L%
  */
 
-import hu.blackbelt.judo.platform.test.api.northwind._default_transferobjecttypes.entities.internationalorder.InternationalOrder;
-import hu.blackbelt.judo.platform.test.api.northwind._default_transferobjecttypes.entities.onlineorder.OnlineOrder;
 import hu.blackbelt.judo.platform.test.api.northwind._default_transferobjecttypes.entities.order.Order;
 import hu.blackbelt.judo.platform.test.api.northwind.authinternalap.AuthInternalAP;
 import hu.blackbelt.judo.platform.test.api.northwind.authinternalap.AuthInternalAPDao;
@@ -90,34 +88,41 @@ public class ChangeShipmentImpl implements
     @Override
     public OrderInfo apply(Order _this, ShipmentChange input) throws AlreadyShippedException {
 
+        // TODO: For access generates shorthand for API
         final AuthInternalAP authInternalAP = authInternalAPDao.query()
                 .limit(1)
                 .execute().get(0);
 
         final List<InternationalOrderInfo> internationalOrderInfoList =
-                authInternalAPDao.queryInternationalOrdersFrom(authInternalAP.identifier(), TimestampQueryParameter.builder()
+                authInternalAPDao.queryInternationalOrdersFrom(authInternalAP, TimestampQueryParameter.builder()
                                 .withTimestamp(LocalDateTime.now().minus(5, ChronoUnit.YEARS))
                                 .build())
                         .filterByTotalPrice(greaterThan(1))
                         .orderByDescending(TOTAL_PRICE)
                         .execute();
 
-                //SEARCH1.apply(authInternalAPDao, authInternalAP.identifier());
-        log.debug("International orders with price > 5 of last year: {}", internationalOrderInfoList);
+        log.info("International orders with price > 5 of last year: {}", internationalOrderInfoList);
 
         final InternationalOrderInfo internationalOrderInfo = internationalOrderInfoDao.query()
                 .limit(1)
                 .execute().get(0);
-        final List<ProductInfo> productInfoList = SEARCH2.apply(internationalOrderInfoDao, internationalOrderInfo.identifier());
-        log.debug("Sandisk products > 10 g: {}", productInfoList);
+
+        final List<ProductInfo> productInfoList = internationalOrderInfoDao.queryHeavyProducts(internationalOrderInfo,
+                        WeightQueryParameter.builder()
+                            .withWeight(0.01)
+                            .build())
+                    .filterByProductName(ilike("%sandisk%"))
+                    .orderBy(WEIGHT)
+                    .execute();
+        log.info("Sandisk products > 10 g: {}", productInfoList);
 
 
-        /*
+        /* TODO: Fix instance staticNavigation -> dataNavigations
         final Boolean hasMoreProductsThan2 = internationalOrderInfoDao
                 .queryHasMoreProductsThan(internationalOrderInfo.identifier(), IntegerQueryParameter.builder()
                 .withValue(2)
                 .build());
-        log.debug("Has more products than 2: {}", hasMoreProductsThan2);
+        log.info("Has more products than 2: {}", hasMoreProductsThan2);
          */
 
 
@@ -125,14 +130,14 @@ public class ChangeShipmentImpl implements
                 .filterByDeliveryTo(TimeFilter.greaterThan(LocalTime.now())).execute();
 
         if (deliveryResult.size() > 0) {
-            log.debug("Delivery from: {}", deliveryResult.get(0).getDeliveryFrom());
-            log.debug("Delivery to: {}", deliveryResult.get(0).getDeliveryTo());
+            log.info("Delivery from: {}", deliveryResult.get(0).getDeliveryFrom());
+            log.info("Delivery to: {}", deliveryResult.get(0).getDeliveryTo());
         }
 
         final Optional<Integer> numberOfOrdersWithDiscountMoreThan50 = statsDao.queryNumberOfOrdersWithDiscount(IntegerQueryParameter.builder()
                 .withValue(50)
                 .build());
-        log.debug("Number of orders having discount > 50: {}", numberOfOrdersWithDiscountMoreThan50.orElse(-1));
+        log.info("Number of orders having discount > 50: {}", numberOfOrdersWithDiscountMoreThan50.orElse(-1));
 
         throw new AlreadyShippedException("ALREADY_SHIPPED", AlreadyShipped.builder()
                 .withMessage("Order is already shipped")
