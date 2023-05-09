@@ -65,34 +65,7 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- Patch features config -->
-            <!--
-            <plugin>
-                <groupId>com.google.code.maven-replacer-plugin</groupId>
-                <artifactId>replacer</artifactId>
-                <version>1.5.3</version>
-                <executions>
-                    <execution>
-                        <phase>prepare-package</phase>
-                        <goals>
-                            <goal>replace</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <ignoreMissingFile>false</ignoreMissingFile>
-                    <includes>
-                        <include>${project.build.directory}/assembly/etc/org.apache.karaf.features.cfg</include>
-                    </includes>
-                    <replacements>
-                        <replacement>
-                            <token>judo-platform-all</token>
-                            <value>\$\{env:JUDO_STARTUP_FEATURE:-judo-platform-default-sdk\}</value>
-                        </replacement>
-                    </replacements>
-                </configuration>
-            </plugin>
-            -->
+
             <plugin>
                 <groupId>org.apache.karaf.tooling</groupId>
                 <artifactId>karaf-maven-plugin</artifactId>
@@ -320,6 +293,7 @@
             <scope>runtime</scope>
             <version>${project.version}</version>
         </dependency>
+
         <dependency>
             <groupId>hu.blackbelt</groupId>
             <artifactId>osgi-email-karaf-features</artifactId>
@@ -328,16 +302,7 @@
             <scope>runtime</scope>
             <version>${osgi-email-version}</version>
         </dependency>
-        <!--
-        <dependency>
-            <groupId>hu.blackbelt</groupId>
-            <artifactId>jetty-metrics-karaf-features</artifactId>
-            <classifier>features</classifier>
-            <type>xml</type>
-            <scope>runtime</scope>
-            <version>${jetty-metrics-version}</version>
-        </dependency>
-        -->
+
         <dependency>
             <groupId>org.apache.karaf.decanter</groupId>
             <artifactId>apache-karaf-decanter</artifactId>

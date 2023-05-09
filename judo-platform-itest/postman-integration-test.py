@@ -440,9 +440,6 @@ def copy_northwind_deploy():
         if not version:
             version = getoutput(get_maven() + f" org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout -f {pom_xml}")
 
-#        <bundle>mvn:hu.blackbelt.judo.platform/judo-platform-northwind-esm-model/${project.version}</bundle>
-#        <bundle>mvn:hu.blackbelt.judo.platform/judo-platform-northwind-esm-sdk/${project.version}</bundle>
-#        <bundle>mvn:hu.blackbelt.judo.platform/judo-platform-northwind-esm-internal/${project.version}</bundle>
         artifacts = [
             "hu.blackbelt.judo.platform:judo-platform-northwind-esm-model",
             "hu.blackbelt.judo.platform:judo-platform-northwind-esm-sdk",
@@ -456,16 +453,6 @@ def copy_northwind_deploy():
                 clean_line()
                 print(f"{cross_mark}{red_color} Unable to copy northwind feature to deploy directory", flush=True)
                 exit(-1)
-
-
-#        build = get_maven() + f" org.apache.maven.plugins:maven-dependency-plugin:3.5.0:copy -Dartifact=hu.blackbelt.judo.platform:judo-platform-sdk-karaf-features:{version}:xml:features-northwind -DoutputDirectory={deploy_directory} -f {pom_xml}"
-#        if wait_for_process(build, 1200):
-#            clean_line()
-#            print(f"{cross_mark}{red_color} Unable to copy northwind feature to deploy directory", flush=True)
-#            exit(-1)
-#        old_name = join(deploy_directory, f"judo-platform-sdk-karaf-features-{version}-features-northwind.xml")
-#        new_name = join(deploy_directory, f"northwind.features.xml")
-#        os.rename(old_name, new_name)
 
     except Exception as e:
         clean_line()
@@ -765,7 +752,6 @@ rmtree(itest_report_directory, ignore_errors=True)
 
 models = []
 if arg_list.northwind:
-#    environ["JUDO_STARTUP_FEATURE"] = "judo-platform-example-northwind-esm"
     models = ["northwind"]
 
 if not arg_list.northwind:
