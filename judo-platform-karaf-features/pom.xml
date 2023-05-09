@@ -42,29 +42,6 @@
                     <aggregateFeatures>true</aggregateFeatures>
                 </configuration>
             </plugin>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>build-helper-maven-plugin</artifactId>
-                <version>3.3.0</version>
-                <executions>
-                    <execution>
-                        <id>attach-artifacts</id>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>attach-artifact</goal>
-                        </goals>
-                        <configuration>
-                            <artifacts>
-                                <artifact>
-                                    <file>${project.build.directory}/feature/feature-sdk.xml</file>
-                                    <type>xml</type>
-                                    <classifier>features-sdk</classifier>
-                                </artifact>
-                            </artifacts>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
         </plugins>
     </build>
     <profiles>
@@ -171,9 +148,6 @@
                                         <feature>judo-tatami-validation-expression-psm</feature>
                                         <feature>judo-tatami-validation-expression-esm</feature>
                                         <feature>judo-tatami-workflow</feature>
-                                        <feature>judo-tatami-example-northwind-psm</feature>
-                                        <feature>judo-tatami-example-northwind-esm</feature>
-                                        <feature>judo-tatami-example-northwind-esm-sdk</feature>
                                         <feature>judo-services-keycloak-adapter-core</feature>
                                         <feature>judo-services-meta-query</feature>
                                         <feature>judo-services-meta</feature>
@@ -206,7 +180,6 @@
                                         <feature>judo-services-karaf-bundle-watch-configurator</feature>
                                         <feature>judo-services-healthcheck</feature>
                                         <feature>judo-services-job</feature>
-                                        <feature>judo-services-example-northwind-esm</feature>
                                         <feature>judo-platform-cxf-jaxrs</feature>
                                         <feature>judo-platform-metrics</feature>
                                         <feature>judo-platform-metrics-influxdb</feature>
@@ -223,60 +196,6 @@
                                         <feature>judo-platform-persistence-postgresql</feature>
                                         <feature>judo-platform-security-keycloak</feature>
                                         <feature>judo-platform-configset</feature>
-                                        <feature>judo-platform-example-northwind-esm</feature>
-                                    </features>
-                                </configuration>
-                            </execution>
-                            <execution>
-                                <id>feature-sdk-verify</id>
-                                <phase>process-resources</phase>
-                                <goals>
-                                    <goal>verify</goal>
-                                </goals>
-                                <configuration>
-                                    <descriptors>
-                                        <descriptor>mvn:org.apache.karaf.features/framework/${karaf-version}/xml/features</descriptor>
-                                        <descriptor>mvn:org.apache.karaf.features/standard/${karaf-version}/xml/features</descriptor>
-                                        <descriptor>mvn:org.apache.karaf.features/specs/${karaf-version}/xml/features</descriptor>
-                                        <descriptor>mvn:org.apache.karaf.features/enterprise/${karaf-version}/xml/features</descriptor>
-                                        <descriptor>mvn:org.apache.karaf.features/spring/${karaf-version}/xml/features</descriptor>
-                                        <descriptor>mvn:org.apache.cxf.karaf/apache-cxf/${cxf-version}/xml/features</descriptor>
-                                        <descriptor>mvn:org.ops4j.pax.transx/pax-transx-features/${transx-version}/xml/features</descriptor>
-                                        <descriptor>mvn:org.keycloak/keycloak-osgi-features/${keycloak-version}/xml/features</descriptor>
-                                        <descriptor>mvn:org.apache.karaf.decanter/apache-karaf-decanter/${decanter-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.karaf.features/bouncycastle-features/${karaf-features-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.karaf.features/apache-commons-features/${karaf-features-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.karaf.features/apache-httpclient-features/${karaf-features-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.karaf.features/apache-poi-features/${karaf-features-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.karaf.features/google-features/${karaf-features-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.karaf.features/antlr-features/${karaf-features-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.karaf.features/javassist-features/${karaf-features-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.karaf.features/subethamail-features/${karaf-features-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.karaf.features/jdbc-features/${karaf-features-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.karaf.features/eclipse-emf-features/${karaf-features-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.karaf.features/eclipse-epsilon-features/${karaf-features-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.karaf.features/eclipse-xtext-features/${karaf-features-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.karaf.features/tinybundles-features/${karaf-features-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.osgi.utils/features/${osgi-utils-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt/osgi-email-karaf-features/${osgi-email-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt/jetty-metrics-karaf-features/${jetty-metrics-version}/xml/features</descriptor>
-                                        <descriptor>mvn:hu.blackbelt.epsilon/features/${epsilon-runtime-version}/xml/features</descriptor>
-                                        <descriptor>file:${project.build.directory}/feature/feature-required-capabilities.xml</descriptor>
-                                        <descriptor>file:${project.build.directory}/feature/feature.xml</descriptor>
-                                        <descriptor>file:${project.build.directory}/feature/feature-sdk.xml</descriptor>
-                                    </descriptors>
-                                    <distribution>org.apache.karaf.features:framework</distribution>
-                                    <javase>11</javase>
-                                    <framework>
-                                        <feature>framework</feature>
-                                        <feature>shell-compat</feature>
-                                        <feature>judo-services-required-capabilities</feature>
-                                        <feature>scr</feature>
-                                        <feature>http</feature>
-                                    </framework>
-                                    <features>
-                                        <feature>judo-platform-sdk-configset</feature>
-                                        <feature>judo-platform-default-sdk</feature>
                                     </features>
                                 </configuration>
                             </execution>
@@ -479,6 +398,14 @@
             <type>xml</type>
             <scope>runtime</scope>
             <version>${osgi-filestore-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt</groupId>
+            <artifactId>jetty-metrics-karaf-features</artifactId>
+            <classifier>features</classifier>
+            <type>xml</type>
+            <scope>runtime</scope>
+            <version>${jetty-metrics-version}</version>
         </dependency>
     </dependencies>
 
