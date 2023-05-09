@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  #%L
+  JUDO platform karaf features
+  %%
+  Copyright (C) 2018 - 2023 BlackBelt Technology
+  %%
+  This program and the accompanying materials are made available under the
+  terms of the Eclipse Public License 2.0 which is available at
+  http://www.eclipse.org/legal/epl-2.0.
+
+  This Source Code may also be made available under the following Secondary
+  Licenses when the conditions for such availability set forth in the Eclipse
+  Public License, v. 2.0 are satisfied: GNU General Public License, version 2
+  with the GNU Classpath Exception which is
+  available at https://www.gnu.org/software/classpath/license.html.
+
+  SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+  #L%
+  -->
+
+<features name="judo-platform-sdk-${project.version}"
+          xmlns="http://karaf.apache.org/xmlns/features/v1.5.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://karaf.apache.org/xmlns/features/v1.5.0 http://karaf.apache.org/xmlns/features/v1.5.0">
+
+    <repository>mvn:org.apache.cxf.karaf/apache-cxf/${cxf-version}/xml/features</repository>
+    <repository>mvn:org.ops4j.pax.transx/pax-transx-features/${transx-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/bouncycastle-features/${karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/apache-commons-features/${karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/apache-httpclient-features/${karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/apache-poi-features/${karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/google-features/${karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/antlr-features/${karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/javassist-features/${karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/subethamail-features/${karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/jdbc-features/${karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/eclipse-emf-features/${karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/eclipse-epsilon-features/${karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/eclipse-xtext-features/${karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.karaf.features/tinybundles-features/${karaf-features-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.osgi.utils/features/${osgi-utils-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt/osgi-email-karaf-features/${osgi-email-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.epsilon/features/${epsilon-runtime-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt/jetty-metrics-karaf-features/${jetty-metrics-version}/xml/features</repository>
+    <repository>mvn:org.apache.karaf.decanter/apache-karaf-decanter/${decanter-version}/xml/features</repository>
+    <repository>mvn:hu.blackbelt.osgi.filestore/features/${osgi-filestore-version}/xml/features</repository>
+    <repository>mvn:org.keycloak/keycloak-osgi-features/${keycloak-version}/xml/features</repository>
+    
+    <feature name="judo-platform-sdk-configset"  version="${project.version}" description="JUDO Platform Default Configuration template for SDK" install="false">
+        <feature dependency="true">scr</feature>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-platform-config-templates/${project.version}</bundle>
+        <bundle>mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.freemarker/2.3.30_1</bundle>
+        <bundle>mvn:hu.blackbelt/osgi-configuration-mapper/${osgi-configuration-mapper-version}</bundle>
+        <feature>guava-27</feature>
+
+        <!-- Config overrides -->
+        <config name="configset-judo-platform-sdk">
+            # Documentation of parameters and default values:
+            # https://github.com/BlackBeltTechnology/judo-documentation/blob/develop/doc/administrator/judo_platform_parameters.adoc
+
+            templatePath=/judo-platform-config-templates
+            envPrefix=JUDO_PLATFORM_
+            variableScopePreference=osgi,environment,system
+
+            # Overrided config entries
+            modelPipeline = all-in-bundle
+
+            cxfLoggingEnabled = true
+            bundleWatcher = true
+
+        </config>
+
+    </feature>
+
+    <feature name="judo-platform-default-sdk" version="${project.version}" description="JUDO Platform Default feature set for SDK" install="false">
+        <feature>webconsole</feature>
+        <feature>judo-platform-cxf-jaxrs</feature>
+        <feature>judo-platform-sdk-configset</feature>
+        <feature>judo-platform-security-keycloak</feature>
+        <feature>judo-platform-persistence-hsqldb</feature>
+        <feature>judo-platform-persistence-postgresql</feature>
+        <feature>judo-platform-pool-hikari</feature>
+        <feature>judo-services-transaction-spring</feature>
+        <feature>judo-platform-bundle-model-deployer</feature>
+        <feature>judo-platform-healthcheck</feature>
+        <feature>judo-platform-job</feature>
+        <capability>osgi.service;effective:=active;objectClass=javax.ws.rs.core.Application</capability>
+    </feature>
+</features>
