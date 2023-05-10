@@ -117,13 +117,11 @@ public class ChangeShipmentImpl implements
         log.info("Sandisk products > 10 g: {}", productInfoList);
 
 
-        /* TODO: Fix instance staticNavigation -> dataNavigations
         final Boolean hasMoreProductsThan2 = internationalOrderInfoDao
                 .queryHasMoreProductsThan(internationalOrderInfo.identifier(), IntegerQueryParameter.builder()
                 .withValue(2)
-                .build());
+                .build()).get();
         log.info("Has more products than 2: {}", hasMoreProductsThan2);
-         */
 
 
         List<InternationalOrderInfo> deliveryResult = internationalOrderInfoDao.query()
