@@ -92,14 +92,12 @@ public class CRUD_Special_FilteredAccess {
 
         final EntityType adminEmployee = newEntityTypeBuilder()
                 .withName("AdminEmployee")
-                .withAbstract_(true)
                 .build();
         adminEmployee.setMappedEntity(adminEmployee);
         adminEmployee.addGeneralization(employee);
 
         final EntityType userEmployee = newEntityTypeBuilder()
                 .withName("UserEmployee")
-                .withAbstract_(true)
                 .build();
         userEmployee.setMappedEntity(userEmployee);
         userEmployee.addGeneralization(employee);
