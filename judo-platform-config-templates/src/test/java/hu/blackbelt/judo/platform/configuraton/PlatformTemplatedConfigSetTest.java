@@ -67,7 +67,6 @@ public class PlatformTemplatedConfigSetTest {
     public static final String ACCESS_MANAGER_SERVICE_ACTIVATOR = "hu.blackbelt.judo.services.accessmanager.osgi.AccessManagerServiceActivator";
     public static final String ESM_2_PSM_TRANSFORMATION_ESM_MODEL_TRACKER = "hu.blackbelt.judo.tatami.esm2psm.osgi.Esm2PsmTransformationEsmModelTracker";
     public static final String KEYCLOAK_CXF_SECURITY_ACTIVATOR = "hu.blackbelt.judo.services.security.keycloak.cxf.osgi.KeycloakCxfSecurityActivator";
-    public static final String DATA_TYPE_MANAGER_ACTIVATOR = "hu.blackbelt.judo.services.datatypemanager.osgi.component.DefaultDataTypeManagerComponent";
     public static final String CXF_ACTIVATOR = "hu.blackbelt.judo.services.cxf.osgi.CxfActivator";
     public static final String JOB_ACTIVATOR = "hu.blackbelt.judo.services.job.osgi.JobActivator";
     public static final String SWAGGER_SERVLET_ACTIVATOR_OPEN_APIMODEL_SERVICE_TRACKER = "hu.blackbelt.judo.services.swagger.ui.SwaggerServletActivatorOpenAPIModelServiceTracker";
@@ -214,7 +213,6 @@ public class PlatformTemplatedConfigSetTest {
                 hasItem(hasProperty(PID, equalTo(UUIDIDENTIFIER_PROVIDER))),
                 hasItem(hasProperty(PID, equalTo(CXF_ACTIVATOR))),
                 hasItem(hasProperty(PID, equalTo(JOB_ACTIVATOR))),
-                hasItem(hasProperty(PID, equalTo(DATA_TYPE_MANAGER_ACTIVATOR))),
                 hasItem(hasProperty(PID, equalTo(DISPATCHER_SERVICE_ACTIVATOR))),
                 hasItem(hasProperty(PID, equalTo(THREAD_CONTEXT_ACTIVATOR)))
         );
