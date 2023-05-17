@@ -134,7 +134,6 @@ public class ITest {
                 PsmDefaultWorkflow defaultWorkflow = new PsmDefaultWorkflow(
                         DefaultWorkflowSetupParameters.defaultWorkflowSetupParameters()
                                 .psmModelSourceURI(new File(PSM_MODEL_FILE).toURI())
-                                .ignoreAsm2sdk(true)
                                 .ignoreAsm2Openapi(!GENERATE_SWAGGER)
                                 .ignorePsm2MeasureTrace(true)
                                 .ignoreAsm2OpenapiTrace(true)
