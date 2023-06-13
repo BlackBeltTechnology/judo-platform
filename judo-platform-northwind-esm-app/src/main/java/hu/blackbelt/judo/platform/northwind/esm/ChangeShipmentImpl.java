@@ -90,8 +90,7 @@ public class ChangeShipmentImpl implements
 
         // TODO: For access generates shorthand for API
         final AuthInternalAP authInternalAP = authInternalAPDao.query()
-                .limit(1)
-                .execute().get(0);
+                .execute(1).get(0);
 
         final List<InternationalOrderInfo> internationalOrderInfoList =
                 authInternalAPDao.queryInternationalOrdersFrom(authInternalAP, TimestampQueryParameter.builder()
@@ -104,8 +103,7 @@ public class ChangeShipmentImpl implements
         log.info("International orders with price > 5 of last year: {}", internationalOrderInfoList);
 
         final InternationalOrderInfo internationalOrderInfo = internationalOrderInfoDao.query()
-                .limit(1)
-                .execute().get(0);
+                .execute(1).get(0);
 
         final List<ProductInfo> productInfoList = internationalOrderInfoDao.queryHeavyProducts(internationalOrderInfo,
                         WeightQueryParameter.builder()
