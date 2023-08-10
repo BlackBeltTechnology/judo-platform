@@ -20,6 +20,7 @@ package hu.blackbelt.judo.platform.northwind.esm;
  * #L%
  */
 
+import hu.blackbelt.judo.platform.northwind.esm.report.InternationalOrderInfoDataSource;
 import hu.blackbelt.judo.platform.test.api.northwind._default_transferobjecttypes.entities.order.Order;
 import hu.blackbelt.judo.platform.test.api.northwind.authinternalap.AuthInternalAP;
 import hu.blackbelt.judo.platform.test.api.northwind.authinternalap.AuthInternalAPDao;
@@ -38,13 +39,21 @@ import hu.blackbelt.judo.platform.test.api.northwind.services.timestampquerypara
 import hu.blackbelt.judo.platform.test.api.northwind.services.weightqueryparameter.WeightQueryParameter;
 import hu.blackbelt.judo.sdk.query.TimeFilter;
 import lombok.extern.slf4j.Slf4j;
+import net.sf.jasperreports.engine.*;
+import net.sf.jasperreports.engine.export.JRPdfExporter;
+import net.sf.jasperreports.engine.util.JRSaver;
+import net.sf.jasperreports.export.SimpleExporterInput;
+import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
+import net.sf.jasperreports.export.SimplePdfExporterConfiguration;
+import net.sf.jasperreports.export.SimplePdfReportConfiguration;
+import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
+import java.io.InputStream;
 import java.time.*;
 import java.time.temporal.ChronoUnit;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.function.BiFunction;
 
 import static hu.blackbelt.judo.platform.test.api.northwind.services.internationalorderinfo.InternationalOrderInfoAttribute.TOTAL_PRICE;
@@ -84,6 +93,19 @@ public class ChangeShipmentImpl implements
             .filterByProductName(ilike("%sandisk%"))
             .orderBy(WEIGHT)
             .execute();
+
+    @Activate
+    public void activate() {
+        try {
+            InputStream internationalOrderInfoStream = InternationalOrderInfoDataSource.class.getResourceAsStream("/report/InternationalOrderInfo.jrxml");
+            JasperReport jasperReport = JasperCompileManager.compileReport(internationalOrderInfoStream);
+            JRSaver.saveObject(jasperReport, "InternationalOrderInfo.jasper");
+            InputStream orderItemStream = getClass().getResourceAsStream("/report/OrderItem.jrxml");
+            JRSaver.saveObject(JasperCompileManager.compileReport(orderItemStream), "OrderItem.jasper");
+        } catch (JRException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     @Override
     public OrderInfo apply(Order _this, ShipmentChange input) throws AlreadyShippedException {
@@ -138,5 +160,62 @@ public class ChangeShipmentImpl implements
         throw new AlreadyShippedException("ALREADY_SHIPPED", AlreadyShipped.builder()
                 .withMessage("Order is already shipped")
                 .build(), new Throwable());
+    }
+
+    JasperReport jasperReport;
+
+    public void configureReports() {
+        try {
+            InputStream internationalOrderInfoStream = InternationalOrderInfoDataSource.class.getResourceAsStream("/report/InternationalOrderInfo.jrxml");
+            jasperReport = JasperCompileManager.compileReport(internationalOrderInfoStream);
+            JRSaver.saveObject(jasperReport, "InternationalOrderInfo.jasper");
+            InputStream orderItemStream = getClass().getResourceAsStream("/report/OrderItem.jrxml");
+            JRSaver.saveObject(JasperCompileManager.compileReport(orderItemStream), "OrderItem.jasper");
+        } catch (JRException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void generateReport(Collection<InternationalOrderInfo> orders) throws JRException {
+        orders.stream().forEach(this::generateReport);
+
+    }
+
+    private void generateReport(InternationalOrderInfo order) {
+
+        InternationalOrderInfoDataSource ds = new InternationalOrderInfoDataSource(order);
+
+        Map<String, Object> parameters = new HashMap();
+        JasperPrint jasperPrint = null;
+        try {
+            jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, ds);
+        } catch (JRException e) {
+            throw new RuntimeException(e);
+        }
+
+        JRPdfExporter exporter = new JRPdfExporter();
+
+        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput("orderInfoReport-" + order.identifier().getIdentifier().toString() + ".pdf"));
+
+        SimplePdfReportConfiguration reportConfig
+                = new SimplePdfReportConfiguration();
+        reportConfig.setSizePageToContent(true);
+        reportConfig.setForceLineBreakPolicy(false);
+
+        SimplePdfExporterConfiguration exportConfig
+                = new SimplePdfExporterConfiguration();
+        exportConfig.setMetadataAuthor("JUDO");
+        exportConfig.setEncrypted(true);
+        exportConfig.setAllowedPermissionsHint("PRINTING");
+
+        exporter.setConfiguration(reportConfig);
+        exporter.setConfiguration(exportConfig);
+
+        try {
+            exporter.exportReport();
+        } catch (JRException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

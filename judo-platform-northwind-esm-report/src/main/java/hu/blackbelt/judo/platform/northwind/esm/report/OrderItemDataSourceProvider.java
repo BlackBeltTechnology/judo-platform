@@ -10,7 +10,7 @@ public class OrderItemDataSourceProvider implements JRDataSourceProvider {
 
 	@Override
 	public JRDataSource create(JasperReport report) throws JRException {
-		return InternationalOrderInfoDataSource.getDataSource();
+		return new OrderItemDataSource(DataFactory.createOrderItemCollection(100));
 	}
 
 	@Override

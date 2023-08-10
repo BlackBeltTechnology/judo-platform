@@ -10,10 +10,6 @@ import net.sf.jasperreports.engine.JRDataSource;
 
 public class OrderItemDataSource extends AbstractDataSource<OrderItem> {
 
-	public OrderItemDataSource() {
-		beans = DataFactory.createOrderItemCollection();
-	}
-
 	public OrderItemDataSource(OrderItem param) {
 		beans = ImmutableList.<OrderItem>of(param);		
 	}
@@ -25,9 +21,5 @@ public class OrderItemDataSource extends AbstractDataSource<OrderItem> {
 	public OrderItemDataSource(InternationalOrderInfo param) {
 		beans = param.getItems();
 	}
-
 	
-    public static JRDataSource getDataSource(){
-        return new OrderItemDataSource();
-    }
 }

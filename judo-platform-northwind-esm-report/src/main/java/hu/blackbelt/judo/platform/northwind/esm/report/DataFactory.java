@@ -2,6 +2,7 @@ package hu.blackbelt.judo.platform.northwind.esm.report;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -22,68 +23,62 @@ import net.sf.jasperreports.engine.data.JRAbstractBeanDataSourceProvider;
 
 public class DataFactory {
 	
-	public static InternationalOrderInfo createBean() {
-		ShipperInfo shipper = ShipperInfo.builder()
-				.withCompanyName("Copmapny")
-				.build();
-		
-		InternationalOrderInfo order1 = InternationalOrderInfo.builder()
-			.withShipper(shipper)
-			.withCustomsDescription("Description")
+	public static InternationalOrderInfo createInternationalOrderInfo(int numOfItems) {
+		return InternationalOrderInfo.builder()
+			.withShipper(createShipperInfo())
+			.withCustomsDescription(PrimitiveFactory.word(25))
 			.withDeliveryFrom(LocalTime.now())
-			.withDeliveryTo(LocalTime.now())
-			.withExciseTax(12.0)
+			.withDeliveryTo(LocalTime.now().plusHours(10))
+			.withExciseTax(PrimitiveFactory.doubleValue(0, 10, 2))
 			.withOrderDate(LocalDateTime.now())
-			.withItems(createOrderItemCollection())
+			.withItems(createOrderItemCollection(PrimitiveFactory.intValue(1, numOfItems)))
 			.build();
-		
-		return order1;		
 	}
 
-	public static List<InternationalOrderInfo> createInternationalCollection() {
-		return ImmutableList.<InternationalOrderInfo>of(
-				createBean(), 
-				createBean());
+	public static List<InternationalOrderInfo> createInternationalOrderInfoCollection(int numOfOrder, int numOfItems) {
+		List<InternationalOrderInfo> ret = new ArrayList<>();
+		for (int i = 0; i<numOfOrder; i++) {
+			ret.add(createInternationalOrderInfo(numOfItems));
+		}
+		return ret;
 	}
 
-	public static List<OrderItem> createOrderItemCollection() {
-		CategoryInfo category1 = CategoryInfo.builder()
-				.withCategoryName("Category 1")
+	public static List<OrderItem> createOrderItemCollection(int numOfItems) {
+		List<OrderItem> ret = new ArrayList<>();
+		for (int i = 0; i<numOfItems; i++) {
+			ret.add(createOrderItem());
+		}
+		return ret;
+	}
+
+	public static OrderItem createOrderItem() {
+		return OrderItem.builder()
+			.withProduct(createProductInfo())
+			.withQuantity(PrimitiveFactory.intValue(1, 100))
+			.withDiscount(PrimitiveFactory.doubleValue(1, 20, 0))
+			.withUnitPrice(PrimitiveFactory.doubleValue(1, 2000, 2))
+			.build();
+	}
+
+	public static CategoryInfo createCategoryInfo() {
+		return CategoryInfo.builder()
+				.withCategoryName(PrimitiveFactory.word().toUpperCase())
+				.build();	
+	}
+
+	public static ProductInfo createProductInfo() {
+		return ProductInfo.builder()
+				.withCategory(createCategoryInfo())
+				.withProductName(PrimitiveFactory.word(10))
+				.withUnitPrice(PrimitiveFactory.doubleValue(1, 2000, 2))
+				.withWeight(PrimitiveFactory.doubleValue(1, 30, 0))
+				.build();	
+	}
+
+	public static ShipperInfo createShipperInfo() {
+		return ShipperInfo.builder()
+				.withCompanyName(PrimitiveFactory.word(5))
 				.build();
-
-		CategoryInfo category2 = CategoryInfo.builder()
-				.withCategoryName("Category 2")
-				.build();
-		
-
-		ProductInfo product1 = ProductInfo.builder()
-				.withCategory(category1)
-				.withProductName("Product 1")
-				.withUnitPrice(112.0)
-				.withWeight(12.0)
-				.build();
-
-		ProductInfo product2 = ProductInfo.builder()
-				.withCategory(category2)
-				.withProductName("Product 2")
-				.withUnitPrice(13.0)
-				.withWeight(1.0)
-				.build();
-
-
-		return ImmutableList.<OrderItem>of(
-				OrderItem.builder()
-					.withProduct(product1)
-					.withQuantity(23)
-					.withDiscount(10.0)
-					.withUnitPrice(112.0)
-					.build(),
-				OrderItem.builder()
-					.withProduct(product2)
-					.withQuantity(11)
-					.withDiscount(0.0)
-					.withUnitPrice(13.0)
-					.build());
 	}
 
 }

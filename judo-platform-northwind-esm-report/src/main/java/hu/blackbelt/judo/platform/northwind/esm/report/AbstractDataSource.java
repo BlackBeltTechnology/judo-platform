@@ -59,7 +59,12 @@ public class AbstractDataSource<T> implements JRDataSource {
 	@Override
 	public boolean next() throws JRException {
 		if (getIterator().hasNext()) {
-			currentFields = ((MapHolder) getIterator().next()).adaptTo(Map.class);
+			Object o = getIterator().next();
+			if (o instanceof Map) {
+				currentFields = (Map) o;
+			} else if (o instanceof MapHolder) {
+				currentFields = ((MapHolder) o).adaptTo(Map.class);				
+			}
 			return true;
 		} else {
 			return false;
