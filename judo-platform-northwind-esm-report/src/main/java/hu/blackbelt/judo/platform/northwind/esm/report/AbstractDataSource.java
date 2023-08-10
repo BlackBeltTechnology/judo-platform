@@ -1,0 +1,75 @@
+package hu.blackbelt.judo.platform.northwind.esm.report;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Optional;
+
+import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
+
+import hu.blackbelt.judo.platform.test.api.northwind.services.categoryinfo.CategoryInfo;
+import hu.blackbelt.judo.platform.test.api.northwind.services.internationalorderinfo.InternationalOrderInfo;
+import hu.blackbelt.judo.platform.test.api.northwind.services.orderitem.OrderItem;
+import hu.blackbelt.judo.platform.test.api.northwind.services.productinfo.ProductInfo;
+import hu.blackbelt.judo.platform.test.api.northwind.services.shipperinfo.ShipperInfo;
+import hu.blackbelt.structured.map.proxy.MapHolder;
+import hu.blackbelt.structured.map.proxy.MapProxy;
+import net.sf.jasperreports.engine.JRDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRField;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.data.JRAbstractBeanDataSourceProvider;
+
+public class AbstractDataSource<T> implements JRDataSource {
+	protected Collection<T> beans;
+
+	private Iterator<T> iterator;
+	private Map<String, Object> currentFields;
+	
+	@Override
+	public Object getFieldValue(JRField jrField) throws JRException {
+		Object o = currentFields.get(jrField.getName());
+		if (o == null) {
+			if (!currentFields.keySet().contains(jrField.getName())) {
+				if (jrField.getValueClass().isAssignableFrom(String.class)) {
+					return "1 Unknown: " + jrField.getName() + " " + ImmutableMap.copyOf(currentFields.entrySet());
+				}
+			}
+			return null;
+		}
+		if (o instanceof Optional) {
+			o = ((Optional) o).orElse(null);
+		}
+		if (o instanceof LocalDate) {
+			o = java.sql.Date.valueOf((LocalDate) o);
+		}
+		if (o instanceof LocalTime) {
+			o = ((LocalTime) o).getHour() + ":" + ((LocalTime) o).getMinute();
+		}
+		if (o instanceof LocalDateTime) {
+			o = java.sql.Timestamp.valueOf((LocalDateTime) o);
+		}
+		return o;
+	}
+
+	@Override
+	public boolean next() throws JRException {
+		if (getIterator().hasNext()) {
+			currentFields = ((MapHolder) getIterator().next()).adaptTo(Map.class);
+			return true;
+		} else {
+			return false;
+		}		
+	}
+	
+	public Iterator<T> getIterator() {
+		if (iterator == null) {
+			iterator = beans.iterator();
+		}
+		return iterator;
+	}
+}
