@@ -21,6 +21,8 @@ package hu.blackbelt.judo.platform.northwind.esm;
  */
 
 import hu.blackbelt.judo.platform.northwind.esm.report.internationalOrderInfo.InternationalOrderInfoDataSource;
+import hu.blackbelt.judo.platform.northwind.esm.report.internationalOrderInfo.InternationalOrderInfoReport;
+import hu.blackbelt.judo.platform.northwind.esm.report.utils.ReportUtil;
 import hu.blackbelt.judo.platform.test.api.northwind._default_transferobjecttypes.entities.order.Order;
 import hu.blackbelt.judo.platform.test.api.northwind.authinternalap.AuthInternalAP;
 import hu.blackbelt.judo.platform.test.api.northwind.authinternalap.AuthInternalAPDao;
@@ -50,6 +52,9 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.time.*;
 import java.time.temporal.ChronoUnit;
@@ -157,64 +162,22 @@ public class ChangeShipmentImpl implements
                 .build());
         log.info("Number of orders having discount > 50: {}", numberOfOrdersWithDiscountMoreThan50.orElse(-1));
 
+        generateReport(internationalOrderInfoList);
+
         throw new AlreadyShippedException("ALREADY_SHIPPED", AlreadyShipped.builder()
                 .withMessage("Order is already shipped")
                 .build(), new Throwable());
     }
 
-    JasperReport jasperReport;
-
-    public void configureReports() {
-        try {
-            InputStream internationalOrderInfoStream = InternationalOrderInfoDataSource.class.getResourceAsStream("/report/InternationalOrderInfo.jrxml");
-            jasperReport = JasperCompileManager.compileReport(internationalOrderInfoStream);
-            JRSaver.saveObject(jasperReport, "InternationalOrderInfo.jasper");
-            InputStream orderItemStream = getClass().getResourceAsStream("/report/OrderItem.jrxml");
-            JRSaver.saveObject(JasperCompileManager.compileReport(orderItemStream), "OrderItem.jasper");
-        } catch (JRException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    private void generateReport(Collection<InternationalOrderInfo> orders) throws JRException {
+    private void generateReport(Collection<InternationalOrderInfo> orders) {
         orders.stream().forEach(this::generateReport);
     }
 
     private void generateReport(InternationalOrderInfo order) {
-
         InternationalOrderInfoDataSource ds = new InternationalOrderInfoDataSource(order);
-
-        Map<String, Object> parameters = new HashMap();
-        JasperPrint jasperPrint = null;
-        try {
-            jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, ds);
-        } catch (JRException e) {
-            throw new RuntimeException(e);
-        }
-
-        JRPdfExporter exporter = new JRPdfExporter();
-
-        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput("orderInfoReport-" + order.identifier().getIdentifier().toString() + ".pdf"));
-
-        SimplePdfReportConfiguration reportConfig
-                = new SimplePdfReportConfiguration();
-        reportConfig.setSizePageToContent(true);
-        reportConfig.setForceLineBreakPolicy(false);
-
-        SimplePdfExporterConfiguration exportConfig
-                = new SimplePdfExporterConfiguration();
-        exportConfig.setMetadataAuthor("JUDO");
-        exportConfig.setEncrypted(true);
-        exportConfig.setAllowedPermissionsHint("PRINTING");
-
-        exporter.setConfiguration(reportConfig);
-        exporter.setConfiguration(exportConfig);
-
-        try {
-            exporter.exportReport();
-        } catch (JRException e) {
-            throw new RuntimeException(e);
-        }
+        InternationalOrderInfoReport.generateInternationalOrderInfo(ReportUtil.OutpuType.PDF, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".pdf"));
+        InternationalOrderInfoReport.generateInternationalOrderInfo(ReportUtil.OutpuType.HTML, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".html"));
+        InternationalOrderInfoReport.generateInternationalOrderInfo(ReportUtil.OutpuType.XLSX, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".xslx"));
+        InternationalOrderInfoReport.generateInternationalOrderInfo(ReportUtil.OutpuType.CSV, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".csv"));
     }
 }
