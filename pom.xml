@@ -25,7 +25,7 @@
 
         <!--suppress UnresolvedMavenProperty -->
         <logback-test-config>${maven.multiModuleProjectDirectory}/logback-test.xml</logback-test-config>
-        <surefire-version>3.0.0-M7</surefire-version>
+        <surefire-version>3.0.0</surefire-version>
 
         <karaf-version>4.4.3</karaf-version>
         <cxf-version>3.5.5</cxf-version>
@@ -46,7 +46,7 @@
         <dropwizard-metrics-version>3.2.6</dropwizard-metrics-version>
         <jetty-metrics-version>1.0.0.20230309_120025_5606cde5_develop</jetty-metrics-version>
 
-        <org-junit-version>5.6.2</org-junit-version>
+        <org-junit-version>5.9.1</org-junit-version>
         <slf4j-version>1.7.36</slf4j-version>
 
         <org-hamcrest-version>2.1</org-hamcrest-version>
@@ -154,12 +154,34 @@
         </developer>
     </developers>
 
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
+        </dependency>
+    </dependencies>
     <dependencyManagement>
         <dependencies>
             <dependency>
                 <groupId>fr.jmini.ecentral</groupId>
                 <artifactId>eclipse-platform-dependencies</artifactId>
                 <version>4.18</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${org-junit-version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -234,6 +256,13 @@
                         </argLine>
                         <trimStackTrace>false</trimStackTrace>
                     </configuration>
+                    <dependencies>
+                        <dependency>
+                            <groupId>org.junit.jupiter</groupId>
+                            <artifactId>junit-jupiter-engine</artifactId>
+                            <version>${org-junit-version}</version>
+                        </dependency>
+                    </dependencies>
                 </plugin>
 
                 <plugin>

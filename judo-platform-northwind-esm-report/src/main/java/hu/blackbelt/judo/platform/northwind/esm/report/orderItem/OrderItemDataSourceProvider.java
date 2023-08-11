@@ -1,5 +1,7 @@
-package hu.blackbelt.judo.platform.northwind.esm.report;
+package hu.blackbelt.judo.platform.northwind.esm.report.orderItem;
 
+import hu.blackbelt.judo.platform.northwind.esm.report.NorthwindDataFactory;
+import hu.blackbelt.judo.platform.northwind.esm.report.utils.ReportField;
 import net.sf.jasperreports.engine.JRDataSource;
 import net.sf.jasperreports.engine.JRDataSourceProvider;
 import net.sf.jasperreports.engine.JRException;
@@ -10,7 +12,7 @@ public class OrderItemDataSourceProvider implements JRDataSourceProvider {
 
 	@Override
 	public JRDataSource create(JasperReport report) throws JRException {
-		return new OrderItemDataSource(DataFactory.createOrderItemCollection(100));
+		return new OrderItemDataSource(NorthwindDataFactory.createOrderItemCollection(100));
 	}
 
 	@Override
@@ -35,14 +37,3 @@ public class OrderItemDataSourceProvider implements JRDataSourceProvider {
 	}
 
 }
-
-/*    
-    hu.blackbelt.judo.platform.test.api.northwind.services.productinfo.ProductInfo getProduct();
-    java.lang.Double getUnitPrice();
-    java.lang.Integer getQuantity();
-    java.lang.Double getDiscount();
-    java.util.Optional<java.lang.String> getProductName();
-    java.util.Optional<java.lang.String> getCategoryName();
-    java.util.Optional<java.lang.Double> getPrice();
- */
-

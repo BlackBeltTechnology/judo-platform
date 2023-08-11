@@ -1,4 +1,4 @@
-package hu.blackbelt.judo.platform.northwind.esm.report;
+package hu.blackbelt.judo.platform.northwind.esm.report.utils;
 
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;

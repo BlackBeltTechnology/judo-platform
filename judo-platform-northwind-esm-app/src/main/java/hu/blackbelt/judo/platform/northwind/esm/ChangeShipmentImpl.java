@@ -20,7 +20,7 @@ package hu.blackbelt.judo.platform.northwind.esm;
  * #L%
  */
 
-import hu.blackbelt.judo.platform.northwind.esm.report.InternationalOrderInfoDataSource;
+import hu.blackbelt.judo.platform.northwind.esm.report.internationalOrderInfo.InternationalOrderInfoDataSource;
 import hu.blackbelt.judo.platform.test.api.northwind._default_transferobjecttypes.entities.order.Order;
 import hu.blackbelt.judo.platform.test.api.northwind.authinternalap.AuthInternalAP;
 import hu.blackbelt.judo.platform.test.api.northwind.authinternalap.AuthInternalAPDao;
@@ -178,7 +178,6 @@ public class ChangeShipmentImpl implements
 
     private void generateReport(Collection<InternationalOrderInfo> orders) throws JRException {
         orders.stream().forEach(this::generateReport);
-
     }
 
     private void generateReport(InternationalOrderInfo order) {

@@ -1,9 +1,10 @@
-package hu.blackbelt.judo.platform.northwind.esm.report;
+package hu.blackbelt.judo.platform.northwind.esm.report.orderItem;
 
 import java.util.Collection;
 
 import com.google.common.collect.ImmutableList;
 
+import hu.blackbelt.judo.platform.northwind.esm.report.utils.AbstractDataSource;
 import hu.blackbelt.judo.platform.test.api.northwind.services.internationalorderinfo.InternationalOrderInfo;
 import hu.blackbelt.judo.platform.test.api.northwind.services.orderitem.OrderItem;
 import net.sf.jasperreports.engine.JRDataSource;

@@ -10,6 +10,7 @@ import java.util.Optional;
 
 import com.google.common.collect.ImmutableList;
 
+import hu.blackbelt.judo.platform.northwind.esm.report.utils.PrimitiveFactory;
 import hu.blackbelt.judo.platform.test.api.northwind.services.categoryinfo.CategoryInfo;
 import hu.blackbelt.judo.platform.test.api.northwind.services.internationalorderinfo.InternationalOrderInfo;
 import hu.blackbelt.judo.platform.test.api.northwind.services.orderitem.OrderItem;
@@ -21,7 +22,7 @@ import net.sf.jasperreports.engine.JRField;
 import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRAbstractBeanDataSourceProvider;
 
-public class DataFactory {
+public class NorthwindDataFactory {
 	
 	public static InternationalOrderInfo createInternationalOrderInfo(int numOfItems) {
 		return InternationalOrderInfo.builder()

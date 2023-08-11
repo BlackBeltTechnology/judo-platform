@@ -1,4 +1,4 @@
-package hu.blackbelt.judo.platform.northwind.esm.report;
+package hu.blackbelt.judo.platform.northwind.esm.report.utils;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

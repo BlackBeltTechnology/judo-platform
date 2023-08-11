@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.20.5.final using JasperReports Library version 6.20.5-3efcf2e67f959db3888d79f73dde2dbd7acb4f8e  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="InternationalOrderInfo" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="78330407-cdc3-4758-b2a3-2ddae526bed9">
-	<property name="net.sf.jasperreports.data.adapter" value="InternationalOrderInfoDataAdapter.jrdax"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="InternationalOrderInfoDataAdapter"/>
+	<import value="hu.blackbelt.judo.platform.northwind.esm.report.internationalOrderInfo.*"/>
 	<import value="hu.blackbelt.judo.platform.northwind.esm.report.*"/>
 	<style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
 		<box>
@@ -31,8 +32,6 @@
 		</box>
 	</style>
 	<subDataset name="items" uuid="783482e4-c6a9-41aa-8491-41986b27843f">
-		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="OrderItemDataAdapter.jrdax"/>
-		<property name="net.sf.jasperreports.data.adapter" value="OrderItemDataAdapter.jrdax"/>
 		<queryString language="SQL">
 			<![CDATA[]]>
 		</queryString>
@@ -55,6 +54,7 @@
 			<fieldDescription><![CDATA[]]></fieldDescription>
 		</field>
 	</subDataset>
+	<parameter name="subReportPath" class="java.lang.String" evaluationTime="Early"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -149,8 +149,8 @@
 				<subreportParameter name="items">
 					<subreportParameterExpression><![CDATA[$F{items}]]></subreportParameterExpression>
 				</subreportParameter>
-				<dataSourceExpression><![CDATA[new hu.blackbelt.judo.platform.northwind.esm.report.OrderItemDataSource($F{items})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["OrderItem.jasper"]]></subreportExpression>
+				<dataSourceExpression><![CDATA[new hu.blackbelt.judo.platform.northwind.esm.report.orderItem.OrderItemDataSource($F{items})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[($P{subReportPath} == null ? "" : $P{subReportPath}) + "OrderItem.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

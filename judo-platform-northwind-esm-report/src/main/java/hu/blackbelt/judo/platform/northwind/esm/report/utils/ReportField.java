@@ -1,8 +1,8 @@
-package hu.blackbelt.judo.platform.northwind.esm.report;
+package hu.blackbelt.judo.platform.northwind.esm.report.utils;
 
 import net.sf.jasperreports.engine.base.JRBaseField;
 
-class ReportField extends JRBaseField {
+public class ReportField extends JRBaseField {
 	private static final long serialVersionUID = 1L;
 
 	public ReportField(String name, String description, Class<?> classType) {
