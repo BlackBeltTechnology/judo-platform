@@ -717,6 +717,8 @@ def run_itest(index: int, collection_name: str) -> bool:
         if int(arg_list.test_threads) > 1:
             failed_threads.sort()
             print(f"    {red_color}failed threads: {failed_threads}{reset_color}", flush=True)
+        with open(join(karaf_log_directory, "karaf.log"), "r") as karaf_log:
+            print(karaf_log.read(), flush=True)
     return completed
 
 
