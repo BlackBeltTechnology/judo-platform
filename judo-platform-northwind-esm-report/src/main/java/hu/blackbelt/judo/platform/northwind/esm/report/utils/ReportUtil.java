@@ -1,5 +1,6 @@
 package hu.blackbelt.judo.platform.northwind.esm.report.utils;
 
+import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.export.HtmlExporter;
 import net.sf.jasperreports.engine.export.JRCsvExporter;
@@ -10,10 +11,12 @@ import net.sf.jasperreports.engine.util.JRSaver;
 import net.sf.jasperreports.export.*;
 
 import java.io.*;
+import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 
+@Slf4j
 public class ReportUtil {
     public enum OutpuType {
         PDF, XLSX, CSV, HTML
@@ -41,10 +44,15 @@ public class ReportUtil {
     public static JasperReport getReport(Class clazz, String pathInJar, String targetName) {
         JasperReport report;
         try {
-            if (new File(getPathForReport(clazz, targetName)).exists()) {
+            URL jasperUrl = clazz.getResource(pathInJar + "/" + targetName + ".jasper");
+            if (jasperUrl != null) {
+                report = (JasperReport) JRLoader.loadObject(jasperUrl);
+                JRSaver.saveObject(report, getPathForReport(clazz, targetName + ".jasper"));
+            } else if (new File(getPathForReport(clazz, targetName)).exists()) {
                 report = (JasperReport) JRLoader.loadObject(new File(getPathForReport(clazz, targetName)));
             } else {
-                InputStream stream = clazz.getResourceAsStream(pathInJar);
+                // The compilation does not work in OSGi environment
+                InputStream stream = clazz.getResourceAsStream(pathInJar + "/" + targetName + ".jrxml");
                 report = JasperCompileManager.compileReport(stream);
                 JRSaver.saveObject(report, getPathForReport(clazz, targetName + ".jasper"));
             }
@@ -92,7 +100,6 @@ public class ReportUtil {
 
     public static JasperPrint fillReport(JRDataSource ds, Class clazz, String pathInJar, String name, Map<String, Object> parameters) {
         JasperPrint jasperPrint = null;
-
         try {
             jasperPrint = JasperFillManager.fillReport(getReport(clazz, pathInJar, name), parameters, ds);
         } catch (JRException e) {

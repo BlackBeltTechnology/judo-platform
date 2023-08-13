@@ -20,11 +20,13 @@ public class InternationalOrderInfoReport {
 
     public static void generateInternationalOrderInfo(ReportUtil.OutpuType outpuType, InternationalOrderInfo order, OutputStream output) {
         Map<String, Object> parameters = new HashMap();
-        parameters.put("subReportPath", ReportUtil.getPrefixedPath(InternationalOrderInfo.class));
-        ReportUtil.getReport(InternationalOrderInfo.class, "/report/InternationalOrderInfo/OrderItem.jrxml", "OrderItem");
+        parameters.put("subReportPath", ReportUtil.getPrefixedPath(InternationalOrderInfoReport.class));
+        ReportUtil.getReport(InternationalOrderInfoReport.class,
+                "/report/InternationalOrderInfo",
+                "OrderItem");
         ReportUtil.generateReport(outpuType, new InternationalOrderInfoDataSource(order),
-                InternationalOrderInfo.class,
-                "/report/InternationalOrderInfo/InternationalOrderInfo.jrxml",
+                InternationalOrderInfoReport.class,
+                "/report/InternationalOrderInfo",
                 "InternationalOrderInfo",
                 parameters,
                 output);

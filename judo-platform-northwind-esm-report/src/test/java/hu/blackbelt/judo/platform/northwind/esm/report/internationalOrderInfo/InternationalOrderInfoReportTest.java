@@ -1,6 +1,5 @@
 package hu.blackbelt.judo.platform.northwind.esm.report.internationalOrderInfo;
 
-import hu.blackbelt.judo.platform.northwind.esm.report.NorthwindDataFactory;
 import hu.blackbelt.judo.platform.northwind.esm.report.utils.ReportUtil;
 import org.junit.jupiter.api.Test;
 

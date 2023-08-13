@@ -41,21 +41,10 @@ import hu.blackbelt.judo.platform.test.api.northwind.services.timestampquerypara
 import hu.blackbelt.judo.platform.test.api.northwind.services.weightqueryparameter.WeightQueryParameter;
 import hu.blackbelt.judo.sdk.query.TimeFilter;
 import lombok.extern.slf4j.Slf4j;
-import net.sf.jasperreports.engine.*;
-import net.sf.jasperreports.engine.export.JRPdfExporter;
-import net.sf.jasperreports.engine.util.JRSaver;
-import net.sf.jasperreports.export.SimpleExporterInput;
-import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
-import net.sf.jasperreports.export.SimplePdfExporterConfiguration;
-import net.sf.jasperreports.export.SimplePdfReportConfiguration;
-import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.InputStream;
 import java.time.*;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
@@ -98,19 +87,6 @@ public class ChangeShipmentImpl implements
             .filterByProductName(ilike("%sandisk%"))
             .orderBy(WEIGHT)
             .execute();
-
-    @Activate
-    public void activate() {
-        try {
-            InputStream internationalOrderInfoStream = InternationalOrderInfoDataSource.class.getResourceAsStream("/report/InternationalOrderInfo.jrxml");
-            JasperReport jasperReport = JasperCompileManager.compileReport(internationalOrderInfoStream);
-            JRSaver.saveObject(jasperReport, "InternationalOrderInfo.jasper");
-            InputStream orderItemStream = getClass().getResourceAsStream("/report/OrderItem.jrxml");
-            JRSaver.saveObject(JasperCompileManager.compileReport(orderItemStream), "OrderItem.jasper");
-        } catch (JRException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     @Override
     public OrderInfo apply(Order _this, ShipmentChange input) throws AlreadyShippedException {

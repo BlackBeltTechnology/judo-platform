@@ -444,7 +444,8 @@ def copy_northwind_deploy():
             "hu.blackbelt.judo.platform:judo-platform-northwind-esm-model",
             "hu.blackbelt.judo.platform:judo-platform-northwind-esm-sdk",
             "hu.blackbelt.judo.platform:judo-platform-northwind-esm-internal",
-            "hu.blackbelt.judo.platform:judo-platform-northwind-esm-app"
+            "hu.blackbelt.judo.platform:judo-platform-northwind-esm-app",
+            "hu.blackbelt.judo.platform:judo-platform-northwind-esm-report"
         ]
 
         for artifact in artifacts:
