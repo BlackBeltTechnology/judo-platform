@@ -2,7 +2,6 @@ package hu.blackbelt.runtime.judo.platform.itest;
 
 import com.google.common.collect.ImmutableSet;
 import hu.blackbelt.epsilon.runtime.execution.exceptions.ScriptExecutionException;
-import hu.blackbelt.epsilon.runtime.execution.impl.Slf4jLog;
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccessBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
@@ -96,7 +95,7 @@ public class ITest {
 
         try {
             assertTrue(esmModel.isValid(), esmModel.getDiagnosticsAsString());
-            validateEsm(new Slf4jLog(log), esmModel, calculateEsmValidationScriptURI());
+            validateEsm(log, esmModel, calculateEsmValidationScriptURI());
 
             if (saveModel) {
                 final String MODEL_DESTINATION = "target/classes/model";
