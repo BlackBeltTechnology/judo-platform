@@ -179,7 +179,7 @@
     </feature>
 
     <feature name="judo-meta-keycloak" version="${judo-meta-keycloak-version}" description="JUDO Tatami, Keycloak Model " install="false">
-        <feature>cxf-jackson</feature>
+        <feature>cxf-jackson-fixed</feature>
         <feature>epsilon-runtime</feature>
         <feature>osgi-utils</feature>
         <feature>guava-30</feature>
@@ -293,7 +293,7 @@
 
     <feature name="judo-tatami-asm2jaxrsapi" version="${judo-tatami-version}" description="JUDO Tatami, ASM to JAXRS API" install="false">
         <feature>tinybundles</feature>
-        <feature>cxf-jaxrs</feature>
+        <feature>cxf-jaxrs-fixed</feature>
         <feature>judo-meta-asm</feature>
         <feature>judo-tatami-core</feature>
         <feature>judo-tatami-java-compiler</feature>
@@ -455,6 +455,33 @@
 
     <feature name="judo-services-meta" version="${judo-services-version}" description="JUDO services, meta types" install="false">
         <feature>judo-meta-query</feature>
+    </feature>
+
+    <!-- TODO: Temporal while Cxf is updated to 3.6.2 -->
+    <feature name="cxf-jackson-fixed" version="${cxf-version}">
+        <bundle start-level="10" dependency="true">mvn:org.apache.servicemix.specs/org.apache.servicemix.specs.jaxrs-api-2.1/2.9.1</bundle>
+        <bundle start-level="10" dependency="true">mvn:jakarta.annotation/jakarta.annotation-api/1.3.5</bundle>
+        <bundle start-level="35">mvn:org.yaml/snakeyaml/2.2</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.core/jackson-core/${jackson-version}</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.core/jackson-annotations/${jackson-version}</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.core/jackson-databind/${jackson-version}</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.dataformat/jackson-dataformat-yaml/${jackson-version}</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.jaxrs/jackson-jaxrs-base/${jackson-version}</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.jaxrs/jackson-jaxrs-json-provider/${jackson-version}</bundle>
+    </feature>
+
+    <feature name="cxf-jaxrs-fixed" version="${cxf-version}">
+        <feature version="${cxf-version}">cxf-core</feature>
+        <feature version="${cxf-version}">cxf-http</feature>
+        <feature version="${cxf-version}">cxf-jackson-fixed</feature>
+        <feature version="${cxf-version}">cxf-rt-security</feature>
+        <bundle start-level="30" dependency="true">mvn:org.codehaus.jettison/jettison/1.5.3</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-extension-providers/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-extension-search/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-json-basic/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-service-description/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-frontend-jaxrs/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-client/${cxf-version}</bundle>
     </feature>
 
     <feature name="judo-services-core" version="${judo-services-version}" description="JUDO services, Core">
@@ -721,7 +748,7 @@
     </feature>
 
     <feature name="judo-services-security-keycloak" version="${judo-services-version}" description="JUDO services, Keycloak Security implementation">
-        <feature>cxf-jaxrs</feature>
+        <feature>cxf-jaxrs-fixed</feature>
         <feature>judo-meta-keycloak</feature>
         <feature>judo-tatami-core</feature>
         <feature>judo-services-jackson-objectmapper</feature>
@@ -734,7 +761,7 @@
 
     <feature name="judo-services-keycloak-adapter-core" version="${judo-services-version}" description="JUDO services, Keycloak adapter">
         <feature>apache-httpclient4</feature>
-        <feature>cxf-jaxrs</feature>
+        <feature>cxf-jaxrs-fixed</feature>
         <bundle>mvn:hu.blackbelt.bundles.keycloak-adapter/org.keycloak-adapter/17.0.1_0</bundle>
 
         <!--
@@ -773,7 +800,7 @@
 
     <feature name="judo-services-jaxrs-cxf" version="${judo-services-version}" description="JUDO services, JAX-RS">
         <!-- <bundle>mvn:com.fasterxml.jackson.module/jackson-module-jaxb-annotations/${jackson-version}</bundle> -->
-        <feature>cxf-jaxrs</feature>
+        <feature>cxf-jaxrs-fixed</feature>
         <feature>cxf-features-logging</feature>
         <feature>cxf-features-metrics</feature>
         <feature>judo-services-jaxrs</feature>
@@ -817,8 +844,8 @@
 
     <feature name="judo-platform-cxf-jaxrs" version="${project.version}" description="JUDO Platform - CXF JAXRS" install="false">
         <feature>judo-platform-model-capabilities</feature>
-        <feature>cxf-jackson</feature>
-        <feature>cxf-jaxrs</feature>
+        <feature>cxf-jackson-fixed</feature>
+        <feature>cxf-jaxrs-fixed</feature>
         <feature>cxf-features-logging</feature>
         <feature>cxf-features-metrics</feature>
         <feature>cxf-rs-security-cors</feature>
@@ -1064,8 +1091,8 @@
     <feature name="judo-platform-cxf-jaxrs" version="${project.version}" description="JUDO Platform - CXF JAXRS" install="false">
         <feature>judo-platform-core</feature>
         <feature>judo-platform-model-capabilities</feature>
-        <feature>cxf-jackson</feature>
-        <feature>cxf-jaxrs</feature>
+        <feature>cxf-jackson-fixed</feature>
+        <feature>cxf-jaxrs-fixed</feature>
         <feature>cxf-features-logging</feature>
         <feature>cxf-features-metrics</feature>
         <feature>cxf-rs-security-cors</feature>
@@ -1075,7 +1102,7 @@
 
     <feature name="jackson-objectmapper" version="${judo-services-version}" description="JUDO services, Jackson Objectmapper" install="false">
         <feature>guava-30</feature>
-        <feature>cxf-jaxrs</feature>
+        <feature>cxf-jaxrs-fixed</feature>
         <bundle>mvn:com.fasterxml.jackson.module/jackson-module-parameter-names/${jackson-version}</bundle>
         <bundle>mvn:com.fasterxml.jackson.datatype/jackson-datatype-jdk8/${jackson-version}</bundle>
         <bundle>mvn:com.fasterxml.jackson.datatype/jackson-datatype-jsr310/${jackson-version}</bundle>
