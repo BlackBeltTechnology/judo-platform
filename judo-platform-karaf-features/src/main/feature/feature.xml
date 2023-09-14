@@ -1086,4 +1086,109 @@
         <bundle>mvn:org.glassfish/javax.json/1.1.4</bundle>
     </feature>
 
+    <!-- TODO: Temporal while Cxf is updated to 3.6.2 -->
+    <feature name="cxf-specs" version="${cxf-version}">
+        <bundle start-level="9">mvn:org.apache.geronimo.specs/geronimo-osgi-registry/1.1</bundle>
+        <bundle start-level="10" dependency="true">mvn:com.sun.activation/jakarta.activation/1.2.2</bundle>
+        <bundle start-level="10" dependency="true">mvn:jakarta.annotation/jakarta.annotation-api/1.3.5</bundle>
+        <bundle start-level="10" dependency="true">mvn:org.apache.servicemix.specs/org.apache.servicemix.specs.stax-api-1.2/2.9.0</bundle>
+        <bundle start-level="10" dependency="true">mvn:org.apache.servicemix.specs/org.apache.servicemix.specs.jaxb-api-2.3/2.3_2</bundle>
+        <bundle start-level="10" dependency="true">mvn:org.apache.servicemix.specs/org.apache.servicemix.specs.jaxws-api-2.3/2.3_2</bundle>
+        <bundle start-level="10" dependency="true">mvn:org.apache.servicemix.specs/org.apache.servicemix.specs.jaxrs-api-2.1/2.9.1</bundle>
+        <bundle start-level="10" dependency="true">mvn:org.apache.servicemix.specs/org.apache.servicemix.specs.saaj-api-1.4/1.4_1</bundle>
+        <bundle start-level="10" dependency="true">mvn:jakarta.jws/jakarta.jws-api/2.1.0</bundle>
+        <bundle start-level="10" dependency="true">mvn:jakarta.mail/jakarta.mail-api/1.6.7</bundle>
+        <bundle start-level="20" dependency="true">mvn:org.codehaus.woodstox/stax2-api/4.2.1</bundle>
+        <bundle start-level="20">mvn:com.fasterxml.woodstox/woodstox-core/6.4.0</bundle>
+        <bundle start-level="20">mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.jaxb-runtime/2.3.2_1</bundle>
+        <bundle start-level="20">mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.jaxb-xjc/2.3.2_1</bundle>
+        <bundle start-level="20">mvn:com.sun.istack/istack-commons-runtime/3.0.7</bundle>
+    </feature>
+
+    <feature name="cxf-core" version="${cxf-version}">
+        <feature version="${cxf-version}">cxf-specs</feature>
+        <bundle start-level="30" dependency="true">mvn:org.apache.ws.xmlschema/xmlschema-core/2.3.1</bundle>
+        <bundle start-level="25" dependency="true">mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.xmlresolver/1.2_5</bundle>
+        <bundle start-level="30" dependency="true">mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.fastinfoset/1.2.18_1</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-core/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-management/${cxf-version}</bundle>
+        <conditional>
+            <condition>shell</condition>
+            <feature version="${cxf-version}">cxf-commands</feature>
+        </conditional>
+    </feature>
+
+    <feature name="cxf-http" version="${cxf-version}">
+        <feature version="${cxf-version}">cxf-core</feature>
+        <feature>http</feature>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-transports-http/${cxf-version}</bundle>
+    </feature>
+
+    <feature name="cxf-rs-description-swagger2" version="${project.version}">
+        <feature version="${cxf-version}">cxf-jaxrs</feature>
+        <feature version="${cxf-version}">cxf-jackson</feature>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-service-description-common-openapi/${cxf-version}</bundle>
+        <bundle start-level="35">mvn:org.apache.cxf/cxf-rt-rs-service-description-swagger-ui/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-service-description-swagger/${cxf-version}</bundle>
+        <bundle start-level="35" dependency="true">mvn:com.fasterxml.jackson.datatype/jackson-datatype-jsr310/${jackson-version}</bundle>
+        <bundle start-level="10" dependency="true">mvn:jakarta.validation/jakarta.validation-api/2.0.2</bundle>
+        <bundle start-level="35" dependency="true">mvn:org.apache.commons/commons-lang3/3.13.0</bundle>
+        <bundle start-level="30" dependency="true">mvn:org.javassist/javassist/3.29.2-GA</bundle>
+        <bundle start-level="30" dependency="true">mvn:org.reflections/reflections/0.10.2</bundle>
+        <bundle start-level="25" dependency="true">mvn:com.google.guava/failureaccess/1.0.1</bundle>
+        <bundle start-level="25" dependency="true">mvn:com.google.guava/guava/31.1-jre</bundle>
+        <bundle start-level="35" dependency="true">mvn:io.swagger/swagger-annotations/1.6.11</bundle>
+        <bundle start-level="35" dependency="true">mvn:io.swagger/swagger-models/1.6.11</bundle>
+        <bundle start-level="35" dependency="true">wrap:mvn:io.swagger/swagger-core/1.6.11</bundle>
+        <bundle start-level="35" dependency="true">mvn:io.swagger/swagger-jaxrs/1.6.11</bundle>
+    </feature>
+
+    <feature name="cxf-jackson" version="${cxf-version}">
+        <bundle start-level="10" dependency="true">mvn:org.apache.servicemix.specs/org.apache.servicemix.specs.jaxrs-api-2.1/2.9.1</bundle>
+        <bundle start-level="10" dependency="true">mvn:jakarta.annotation/jakarta.annotation-api/1.3.5</bundle>
+        <bundle start-level="35">mvn:org.yaml/snakeyaml/2.2</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.core/jackson-core/${jackson-version}</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.core/jackson-annotations/${jackson-version}</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.core/jackson-databind/${jackson-version}</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.dataformat/jackson-dataformat-yaml/${jackson-version}</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.jaxrs/jackson-jaxrs-base/${jackson-version}</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.jaxrs/jackson-jaxrs-json-provider/${jackson-version}</bundle>
+    </feature>
+
+    <feature name="cxf-jaxrs" version="${cxf-version}">
+        <feature version="${cxf-version}">cxf-core</feature>
+        <feature version="${cxf-version}">cxf-http</feature>
+        <feature version="${cxf-version}">cxf-jackson</feature>
+        <feature version="${cxf-version}">cxf-rt-security</feature>
+        <bundle start-level="30" dependency="true">mvn:org.codehaus.jettison/jettison/1.5.3</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-extension-providers/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-extension-search/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-json-basic/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-service-description/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-frontend-jaxrs/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-client/${cxf-version}</bundle>
+    </feature>
+
+    <feature name="cxf-rt-security" version="${cxf-version}">
+        <feature version="${cxf-version}">cxf-core</feature>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-security/${cxf-version}</bundle>
+    </feature>
+
+    <feature name="cxf-features-logging" version="${cxf-version}">
+        <feature version="${cxf-version}">cxf-core</feature>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-features-logging/${cxf-version}</bundle>
+    </feature>
+
+    <feature name="cxf-features-metrics" version="${cxf-version}">
+        <feature version="${cxf-version}">cxf-core</feature>
+        <bundle start-level="40" dependency='true'>mvn:io.dropwizard.metrics/metrics-core/4.2.19</bundle>
+        <bundle start-level="40" dependency='true'>mvn:io.dropwizard.metrics/metrics-jmx/4.2.19</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-features-metrics/${cxf-version}</bundle>
+    </feature>
+
+    <feature name="cxf-rs-security-cors" version="${cxf-version}">
+        <feature version="${cxf-version}">cxf-jaxrs</feature>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-security-cors/${cxf-version}</bundle>
+    </feature>
+
 </features>
