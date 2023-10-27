@@ -18,5 +18,14 @@ public class InternationalOrderInfoReport {
     public static void generateExport(String type, List<Payload> list, List<String> attributes, OutputStream output, AsmModel asmModel, String fqName) throws IOException {
         JxlExportUtil.createExcelExport(fqName, output, list, JxlExportUtil.getAttributesFromModel(asmModel, fqName), attributes);
     }
+
+    public static InputStream generateExportToInputStream(String type, List<Payload> list, List<String> attributes, OutputStream output, Class clazz) throws IOException {
+        return JxlExportUtil.createExcelExportToInputStream(clazz.getSimpleName(), output, list, JxlExportUtil.getAttributesFromClass(clazz), attributes);
+
+    }
+
+    public static InputStream generateExportToInputStream(String type, List<Payload> list, List<String> attributes, OutputStream output, AsmModel asmModel, String fqName) throws IOException {
+        return JxlExportUtil.createExcelExportToInputStream(fqName, output, list, JxlExportUtil.getAttributesFromModel(asmModel, fqName), attributes);
+    }
 }
 
