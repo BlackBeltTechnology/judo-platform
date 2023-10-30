@@ -114,18 +114,6 @@ public class InternationalOrderInfoReportTest {
                 new FileOutputStream("target" + File.separator + "test-classes" + File.separator +  testInfo.getTestMethod().get().getName() + ".xlsx"),
                 asmModel, fqName);
 
-    }    @Test
-    public void test(TestInfo testInfo) throws IOException, AsmModel.AsmValidationException {
-        AsmModel asmModel = AsmModel.loadAsmModel(AsmModel.LoadArguments.asmLoadArgumentsBuilder()
-                .file(new File("target/models/model/northwind-asm.model"))
-                .build());
-
-        String fqName = "InternationalOrderInfo";
-
-        AsmUtils asmUtils = new AsmUtils(asmModel.getResourceSet());
-
-
-
     }
 
 }
