@@ -1,9 +1,7 @@
 package hu.blackbelt.judo.platform.northwind.esm.report.internationalOrderInfo;
 
 import com.google.common.collect.ImmutableMap;
-import com.google.inject.Inject;
 import hu.blackbelt.judo.dao.api.Payload;
-import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
 import hu.blackbelt.judo.runtime.core.dispatcher.Export;
 import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
 import hu.blackbelt.judo.platform.test.api.northwind.services.internationalorderinfo.InternationalOrderInfo;
@@ -12,7 +10,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInfo;
 import org.jxls.common.Context;
 import org.jxls.util.JxlsHelper;
-import org.osgi.service.component.annotations.Reference;
 
 import java.io.*;
 import java.util.*;
