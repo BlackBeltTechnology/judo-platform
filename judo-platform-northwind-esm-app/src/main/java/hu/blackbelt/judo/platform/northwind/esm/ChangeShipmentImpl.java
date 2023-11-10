@@ -78,7 +78,7 @@ public class ChangeShipmentImpl implements
                             .build())
             .filterByTotalPrice(greaterThan(1))
             .orderByDescending(TOTAL_PRICE)
-            .execute();
+            .selectList();
 
     private static final BiFunction<InternationalOrderInfoDao, InternationalOrderInfoIdentifier, List<ProductInfo>> SEARCH2 = (dao, id) ->
             dao.queryHeavyProducts(id, WeightQueryParameter.builder()
@@ -86,14 +86,14 @@ public class ChangeShipmentImpl implements
                             .build())
             .filterByProductName(ilike("%sandisk%"))
             .orderBy(WEIGHT)
-            .execute();
+            .selectList();
 
     @Override
     public OrderInfo apply(Order _this, ShipmentChange input) throws AlreadyShippedException {
 
         // TODO: For access generates shorthand for API
         final AuthInternalAP authInternalAP = authInternalAPDao.query()
-                .execute(1).get(0);
+                .selectList(1).get(0);
 
         final List<InternationalOrderInfo> internationalOrderInfoList =
                 authInternalAPDao.queryInternationalOrdersFrom(authInternalAP, TimestampQueryParameter.builder()
@@ -101,12 +101,12 @@ public class ChangeShipmentImpl implements
                                 .build())
                         .filterByTotalPrice(greaterThan(1))
                         .orderByDescending(TOTAL_PRICE)
-                        .execute();
+                        .selectList();
 
         log.info("International orders with price > 5 of last year: {}", internationalOrderInfoList);
 
         final InternationalOrderInfo internationalOrderInfo = internationalOrderInfoDao.query()
-                .execute(1).get(0);
+                .selectList(1).get(0);
 
         final List<ProductInfo> productInfoList = internationalOrderInfoDao.queryHeavyProducts(internationalOrderInfo,
                         WeightQueryParameter.builder()
@@ -114,7 +114,7 @@ public class ChangeShipmentImpl implements
                             .build())
                     .filterByProductName(ilike("%sandisk%"))
                     .orderBy(WEIGHT)
-                    .execute();
+                    .selectList();
         log.info("Sandisk products > 10 g: {}", productInfoList);
 
 
@@ -126,7 +126,7 @@ public class ChangeShipmentImpl implements
 
 
         List<InternationalOrderInfo> deliveryResult = internationalOrderInfoDao.query()
-                .filterByDeliveryTo(TimeFilter.greaterThan(LocalTime.now())).execute();
+                .filterByDeliveryTo(TimeFilter.greaterThan(LocalTime.now())).selectList();
 
         if (deliveryResult.size() > 0) {
             log.info("Delivery from: {}", deliveryResult.get(0).getDeliveryFrom());
