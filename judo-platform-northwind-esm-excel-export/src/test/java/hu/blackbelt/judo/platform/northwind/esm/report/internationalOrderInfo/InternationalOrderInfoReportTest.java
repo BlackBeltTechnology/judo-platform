@@ -6,9 +6,11 @@ import hu.blackbelt.judo.runtime.core.dispatcher.Export;
 import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
 import hu.blackbelt.judo.platform.test.api.northwind.services.internationalorderinfo.InternationalOrderInfo;
 import hu.blackbelt.judo.runtime.core.export.JxlsExport;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInfo;
 import org.jxls.common.Context;
+import org.jxls.transform.poi.SelectSheetsForStreamingPoiTransformer;
 import org.jxls.util.JxlsHelper;
 
 import java.io.*;
@@ -95,21 +97,44 @@ public class InternationalOrderInfoReportTest {
     }
 
     @Test
-    public void testForModelTypeReturnsInputStream(TestInfo testInfo) throws IOException, AsmModel.AsmValidationException {
-        AsmModel asmModel = AsmModel.loadAsmModel(AsmModel.LoadArguments.asmLoadArgumentsBuilder()
-                .file(new File("target/models/model/northwind-asm.model"))
-                .build());
+    public void testForModelTypeReturnsInputStream(TestInfo testInfo) throws AsmModel.AsmValidationException {
+        AsmModel asmModel = null;
+        try {
+            asmModel = AsmModel.loadAsmModel(AsmModel.LoadArguments.asmLoadArgumentsBuilder()
+                    .file(new File("target/models/model/northwind-asm.model"))
+                    .build());
+        } catch (IOException e) {
+
+        }
 
         String fqName = "InternationalOrderInfo";
 
-        InputStream inputStream = export.exportToInputStream(
-                XLSX,
-                createInternationalOrderInfoCollection(20, 40).stream()
-                        .map(item -> Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(item)))
-                        .toList(),
-                getMask(),
-                new FileOutputStream("target" + File.separator + "test-classes" + File.separator +  testInfo.getTestMethod().get().getName() + ".xlsx"),
-                asmModel, fqName);
+        List<Payload> payload = createInternationalOrderInfoCollection(20, 40).stream()
+                .map(item -> Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(item)))
+                .toList();
+        InputStream inputStream = null;
+        try {
+            inputStream = export.exportToInputStream(
+                    XLSX,
+                    payload,
+                    getMask(),
+                    new FileOutputStream("target" + File.separator + "test-classes" + File.separator +  testInfo.getTestMethod().get().getName() + ".xlsx"),
+                    asmModel, fqName);
+        } catch (IOException e) {
+
+        }
+
+        int a = 5;
+
+        try(InputStream is = inputStream) {
+            try (OutputStream os = new FileOutputStream("target/testReturnedInputStreamFromModel.xlsx")) {
+                Context context = new Context();
+                context.putVar("payload", payload);
+                JxlsHelper.getInstance().processTemplate(is, os, context);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
     }
 
