@@ -6,11 +6,9 @@ import hu.blackbelt.judo.runtime.core.dispatcher.Export;
 import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
 import hu.blackbelt.judo.platform.test.api.northwind.services.internationalorderinfo.InternationalOrderInfo;
 import hu.blackbelt.judo.runtime.core.export.JxlsExport;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInfo;
 import org.jxls.common.Context;
-import org.jxls.transform.poi.SelectSheetsForStreamingPoiTransformer;
 import org.jxls.util.JxlsHelper;
 
 import java.io.*;
@@ -33,7 +31,7 @@ public class InternationalOrderInfoReportTest {
         map.put("deliveryFrom", null);
         map.put("deliveryTo", null);
         map.put("orderDate", null);
-        //map.put("totalPrice", null);
+        map.put("totalPrice", null);
         map.put("shipperName", null);
         map.put("totalWeight", null);
         map.put("items", ImmutableMap.of("discount", ""));
@@ -42,7 +40,6 @@ public class InternationalOrderInfoReportTest {
 
     @Test
     public void testForClassType(TestInfo testInfo) throws IOException {
-
         export.exportToOutputStream(
                 new FileOutputStream("target" + File.separator + "test-classes" + File.separator + testInfo.getTestMethod().get().getName() + ".xlsx"),
                 XLSX,
@@ -76,65 +73,90 @@ public class InternationalOrderInfoReportTest {
     @Test
     public void testForClassTypeReturnsInputStream(TestInfo testInfo) throws IOException {
 
-        List<Payload> payload = createInternationalOrderInfoCollection(20, 40)
+        List<Payload> payloads = createInternationalOrderInfoCollection(20, 40)
                 .stream()
                 .map(item -> Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(item)))
                 .toList();
+
         InputStream inputStream = export.exportToInputStream(
                 XLSX,
-                payload,
+                payloads,
                 getMask(),
                 new FileOutputStream("target" + File.separator + "test-classes" + File.separator + testInfo.getTestMethod().get().getName() + ".xlsx"),
                 InternationalOrderInfo.class);
 
-        try(InputStream is = inputStream) {
-            try (OutputStream os = new FileOutputStream("target/testReturnedInputStream.xlsx")) {
-                Context context = new Context();
-                context.putVar("payload", payload);
-                JxlsHelper.getInstance().processTemplate(is, os, context);
-            }
-        }
+        InputStream is = inputStream;
+        OutputStream os = new FileOutputStream("target" + File.separator + testInfo.getTestMethod().get().getName() + ".xlsx");
+        Context context = new Context();
+        context.putVar("payload", payloads);
+        JxlsHelper.getInstance().processTemplate(is, os, context);
     }
 
     @Test
-    public void testForModelTypeReturnsInputStream(TestInfo testInfo) throws AsmModel.AsmValidationException {
-        AsmModel asmModel = null;
-        try {
-            asmModel = AsmModel.loadAsmModel(AsmModel.LoadArguments.asmLoadArgumentsBuilder()
-                    .file(new File("target/models/model/northwind-asm.model"))
-                    .build());
-        } catch (IOException e) {
-
-        }
+    public void testForModelTypeReturnsInputStream(TestInfo testInfo) throws IOException, AsmModel.AsmValidationException {
+        AsmModel asmModel = AsmModel.loadAsmModel(AsmModel.LoadArguments.asmLoadArgumentsBuilder()
+                .file(new File("target/models/model/northwind-asm.model"))
+                .build());
 
         String fqName = "InternationalOrderInfo";
 
-        List<Payload> payload = createInternationalOrderInfoCollection(20, 40).stream()
+        List<Payload> payloads = createInternationalOrderInfoCollection(20, 40).stream()
                 .map(item -> Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(item)))
                 .toList();
-        InputStream inputStream = null;
-        try {
-            inputStream = export.exportToInputStream(
-                    XLSX,
-                    payload,
-                    getMask(),
-                    new FileOutputStream("target" + File.separator + "test-classes" + File.separator +  testInfo.getTestMethod().get().getName() + ".xlsx"),
-                    asmModel, fqName);
-        } catch (IOException e) {
+        InputStream inputStream = export.exportToInputStream(
+                XLSX,
+                payloads,
+                getMask(),
+                new FileOutputStream("target" + File.separator + "test-classes" + File.separator +  testInfo.getTestMethod().get().getName() + ".xlsx"),
+                asmModel, fqName);
 
-        }
+        OutputStream os = new FileOutputStream("target" + File.separator + testInfo.getTestMethod().get().getName() + ".xlsx");
+        Context context = new Context();
+        context.putVar("payload", payloads);
+        JxlsHelper.getInstance().processTemplate(inputStream, os, context);
 
-        int a = 5;
+    }
 
-        try(InputStream is = inputStream) {
-            try (OutputStream os = new FileOutputStream("target/testReturnedInputStreamFromModel.xlsx")) {
-                Context context = new Context();
-                context.putVar("payload", payload);
-                JxlsHelper.getInstance().processTemplate(is, os, context);
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+    @Test
+    public void testForClassTypeReturnsInputStreamWithNullPayloadInput(TestInfo testInfo) throws IOException {
+
+        List<Payload> payloads = new ArrayList<>();
+        InputStream inputStream = export.exportToInputStream(
+                XLSX,
+                payloads,
+                getMask(),
+                new FileOutputStream("target" + File.separator + "test-classes" + File.separator + testInfo.getTestMethod().get().getName() + ".xlsx"),
+                InternationalOrderInfo.class);
+
+        InputStream is = inputStream;
+        OutputStream os = new FileOutputStream("target" + File.separator + testInfo.getTestMethod().get().getName() + ".xlsx");
+        Context context = new Context();
+        context.putVar("payload", payloads);
+        JxlsHelper.getInstance().processTemplate(is, os, context);
+    }
+
+
+    @Test
+    public void testForModelTypeReturnsInputStreamWithNullPayloadInput(TestInfo testInfo) throws AsmModel.AsmValidationException, IOException {
+        AsmModel asmModel = AsmModel.loadAsmModel(AsmModel.LoadArguments.asmLoadArgumentsBuilder()
+                .file(new File("target/models/model/northwind-asm.model"))
+                .build());
+
+        String fqName = "InternationalOrderInfo";
+
+        List<Payload> payloads = new ArrayList<>();
+        InputStream inputStream = export.exportToInputStream(
+                XLSX,
+                payloads,
+                getMask(),
+                new FileOutputStream("target" + File.separator + "test-classes" + File.separator +  testInfo.getTestMethod().get().getName() + ".xlsx"),
+                asmModel, fqName);
+
+        InputStream is = inputStream;
+        OutputStream os = new FileOutputStream("target" + File.separator + testInfo.getTestMethod().get().getName() + ".xlsx");
+        Context context = new Context();
+        context.putVar("payload", payloads);
+        JxlsHelper.getInstance().processTemplate(is, os, context);
 
     }
 
