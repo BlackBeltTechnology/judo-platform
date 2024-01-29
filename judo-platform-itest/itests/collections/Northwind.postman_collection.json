@@ -1,8 +1,9 @@
 {
 	"info": {
-		"_postman_id": "f76c547d-c534-47e7-b020-4df72dcf935e",
+		"_postman_id": "83665331-edaa-45de-8813-72ee0e979ffa",
 		"name": "Northwind",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "75243"
 	},
 	"item": [
 		{
@@ -1019,12 +1020,7 @@
 							"type": "file",
 							"src": "NikonD3300.jpg"
 						}
-					],
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
+					]
 				},
 				"url": {
 					"raw": "http://localhost:{{karaf_port}}/northwind/upload",
@@ -5026,6 +5022,147 @@
 						"AuthInternalUser",
 						"allInternationalOrders",
 						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Validate input parameter of change shipment of order #1 Failed",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"value": "{{Order1 SignedID}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"orderDate\": \"2020-02-21T11:12:13.456+01:00\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/northwind/AuthInternalUser/services/InternationalOrderInfo/changeShipment/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"northwind",
+						"AuthInternalUser",
+						"services",
+						"InternationalOrderInfo",
+						"changeShipment",
+						"~validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Validate input parameter of change shipment of order #1 OK",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"value": "{{Order1 SignedID}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"shipperName\": \"XY\",\n  \"orderDate\": \"2020-02-21T11:12:13.456+01:00\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/northwind/AuthInternalUser/services/InternationalOrderInfo/changeShipment/~validate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"northwind",
+						"AuthInternalUser",
+						"services",
+						"InternationalOrderInfo",
+						"changeShipment",
+						"~validate"
 					]
 				}
 			},
