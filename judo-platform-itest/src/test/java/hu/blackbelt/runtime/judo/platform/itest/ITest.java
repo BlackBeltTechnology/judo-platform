@@ -380,7 +380,7 @@ public class ITest {
     /////////////////////////////////////////
     // RELATION CREATORS
 
-    enum Crud {CREATE, UPDATE, DELETE}
+    enum Crud {CREATE, UPDATE, DELETE, EXPORT}
 
     /**
      * Create relation defined access to target TransferObjectType
@@ -401,6 +401,7 @@ public class ITest {
                 .withCreateable(crudSet.contains(CREATE))
                 .withUpdateable(crudSet.contains(UPDATE))
                 .withDeleteable(crudSet.contains(DELETE))
+                .withExportable(crudSet.contains(EXPORT))
                 .withTargetDefinedCRUD(false)
                 .withGetterExpression(getterExpression)
                 .build();
@@ -502,6 +503,7 @@ public class ITest {
                 .withDeleteable(binding.isDeleteable())
                 .withUpdateable(binding.isUpdateable())
                 .withCreateable(binding.isCreateable())
+                .withExportable(binding.isExportable())
                 .withGetterExpression(binding.getGetterExpression())
                 .withRangeType(binding.getRangeType())
                 .withRangeExpression(binding.getRangeExpression())
