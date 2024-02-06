@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "83665331-edaa-45de-8813-72ee0e979ffa",
+		"_postman_id": "d894601e-1551-43a4-bc46-9bbbcb0c751c",
 		"name": "Northwind",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "75243"
+		"_exporter_id": "30095835"
 	},
 	"item": [
 		{
@@ -131,7 +131,7 @@
 							"pm.test(\"Response contains CORS headers\", function () {",
 							"    response.to.have.header(\"Access-Control-Allow-Origin\", \"http://www.example.com\");",
 							"    response.to.have.header(\"Access-Control-Allow-Credentials\", \"true\");",
-							"    response.to.have.header(\"Access-Control-Expose-Headers\", \"X-Exchange-Id, X-Fault\");",
+							"    response.to.have.header(\"Access-Control-Expose-Headers\", \"X-Exchange-Id, X-Fault, X-Judo-Count\");",
 							"    pm.expect(response.headers.get(\"X-Exchange-Id\")).to.not.empty;",
 							"});",
 							"",
@@ -2627,6 +2627,69 @@
 			"response": []
 		},
 		{
+			"name": "Export empty list of orders",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"value": "{{AuthInternalUser SignedID}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"_mask\": \"{exciseTax}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/northwind/AuthInternalUser/AuthInternalUser/allInternationalOrders/~export",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"northwind",
+						"AuthInternalUser",
+						"AuthInternalUser",
+						"allInternationalOrders",
+						"~export"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Validate Create order (anonymous)",
 			"event": [
 				{
@@ -3371,6 +3434,69 @@
 						"AuthInternalUser",
 						"allInternationalOrders",
 						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Export orders",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{AuthInternalAPToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-SignedIdentifier",
+						"value": "{{AuthInternalUser SignedID}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"_mask\": \"{exciseTax}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/northwind/AuthInternalUser/AuthInternalUser/allInternationalOrders/~export",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"northwind",
+						"AuthInternalUser",
+						"AuthInternalUser",
+						"allInternationalOrders",
+						"~export"
 					]
 				}
 			},
