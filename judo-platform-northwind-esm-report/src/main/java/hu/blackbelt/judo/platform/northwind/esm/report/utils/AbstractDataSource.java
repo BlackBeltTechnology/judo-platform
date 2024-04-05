@@ -16,8 +16,7 @@ import hu.blackbelt.judo.platform.test.api.northwind.services.internationalorder
 import hu.blackbelt.judo.platform.test.api.northwind.services.orderitem.OrderItem;
 import hu.blackbelt.judo.platform.test.api.northwind.services.productinfo.ProductInfo;
 import hu.blackbelt.judo.platform.test.api.northwind.services.shipperinfo.ShipperInfo;
-import hu.blackbelt.structured.map.proxy.MapHolder;
-import hu.blackbelt.structured.map.proxy.MapProxy;
+import hu.blackbelt.judo.sdk.MapHolder;
 import net.sf.jasperreports.engine.JRDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRField;
@@ -63,12 +62,12 @@ public class AbstractDataSource<T> implements JRDataSource {
 			if (o instanceof Map) {
 				currentFields = (Map) o;
 			} else if (o instanceof MapHolder) {
-				currentFields = ((MapHolder) o).adaptTo(Map.class);				
+				currentFields = ((MapHolder) o).adaptTo(Map.class);
 			}
 			return true;
 		} else {
 			return false;
-		}		
+		}
 	}
 	
 	public Iterator<T> getIterator() {
