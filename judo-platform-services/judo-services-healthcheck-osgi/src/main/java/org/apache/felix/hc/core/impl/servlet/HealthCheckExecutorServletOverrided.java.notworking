@@ -1,0 +1,155 @@
+package org.apache.felix.hc.core.impl.servlet;
+
+import org.apache.felix.hc.api.Result;
+import org.osgi.service.component.annotations.*;
+import org.osgi.service.http.HttpService;
+import org.osgi.service.metatype.annotations.Designate;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.*;
+
+/** Servlet that triggers the health check executor to return results via http.
+ *
+ * Parameters:
+ * <ul>
+ * <li>tags: The health check tags to take into account
+ * <li>format: html|json|jsonp|txt|verbose.txt
+ * <li>includeDebug: If true, debug messages from result log are included.
+ * <li>callback: For jsonp, the JS callback function name (defaults to "processHealthCheckResults")
+ * <li>httpStatus: health check status to http status mapping in format httpStatus=WARN:418,CRITICAL:503,HEALTH_CHECK_ERROR:500.
+ * </ul>
+ *
+ * For omitted health check status values the next best code will be used (e.g. for httpStatus=CRITICAL:503 a result WARN will return 200,
+ * CRITICAL 503 and HEALTH_CHECK_ERROR also 503). By default all requests answer with an http status of 200.
+ * <p>
+ * Useful in combination with load balancers. */
+@Component(configurationPolicy = ConfigurationPolicy.REQUIRE)
+@Designate(ocd = HealthCheckExecutorServletConfiguration.class, factory=true)
+public class HealthCheckExecutorServletOverrided extends HealthCheckExecutorServlet {
+
+    @Reference
+    private HttpService httpService;
+
+    private final Logger LOG = LoggerFactory.getLogger(this.getClass());
+
+    private String[] servletPaths;
+    String[] allowedFormats;
+
+    @Activate
+    protected final void activateOverrided(final HealthCheckExecutorServletConfiguration configuration) {
+        String servletPath = configuration.servletPath();
+        Map<Result.Status, Integer> defaultStatusMapping = getStatusMapping(configuration.httpStatusMapping());
+        long servletDefaultTimeout = configuration.timeout();
+        String[] servletDefaultTags = configuration.tags();
+        boolean defaultCombineTagsWithOr = configuration.combineTagsWithOr();
+        String defaultFormat = configuration.format();
+        this.allowedFormats = configuration.allowed_formats();
+        // make sure to include default format
+        if ( !this.isFormatAllowed(defaultFormat) ) {
+            final String[] allFormats = new String[allowedFormats.length + 1];
+            System.arraycopy(allowedFormats, 0, allFormats, 0, allowedFormats.length);
+            allFormats[allowedFormats.length] = defaultFormat;
+            allowedFormats = allFormats;
+        }
+        PARAM_FORMAT.setDescription("Output format, " + String.join("|", allowedFormats) + " - an extension in the URL overrides this");
+
+        String corsAccessControlAllowOrigin = configuration.cors_accessControlAllowOrigin();
+        boolean disableRequestConfiguration = configuration.disable_request_configuration();
+
+        if ( configuration.disabled() ) {
+            this.servletPaths = null;
+            LOG.info("Health Check Servlet is disabled by configuration");
+            return;
+        }
+
+        LOG.info("Health Check Servlet Configuration: servletPath={}, defaultStatusMapping={}, servletDefaultTimeout={}, " +
+                        "servletDefaultTags={}, defaultCombineTagsWithOr={}, defaultFormat={}, allowedFormats={}, corsAccessControlAllowOrigin={}",
+                servletPath, defaultStatusMapping, servletDefaultTimeout,
+                servletDefaultTags!=null ? Arrays.asList(servletDefaultTags): "<none>", defaultCombineTagsWithOr, defaultFormat,
+                Arrays.toString(allowedFormats), corsAccessControlAllowOrigin);
+
+        Map<String, HttpServlet> servletsToRegister = new LinkedHashMap<String, HttpServlet>();
+
+        servletsToRegister.put(servletPath, this);
+        if ( isFormatAllowed(FORMAT_HTML) ) {
+            servletsToRegister.put(servletPath.concat(".").concat(FORMAT_HTML), new ProxyServlet(FORMAT_HTML));
+        }
+        if ( isFormatAllowed(FORMAT_JSON) ) {
+            servletsToRegister.put(servletPath.concat(".").concat(FORMAT_JSON), new ProxyServlet(FORMAT_JSON));
+        }
+        if ( isFormatAllowed(FORMAT_JSONP) ) {
+            servletsToRegister.put(servletPath.concat(".").concat(FORMAT_JSONP), new ProxyServlet(FORMAT_JSONP));
+        }
+        if ( isFormatAllowed(FORMAT_TXT) ) {
+            servletsToRegister.put(servletPath.concat(".").concat(FORMAT_TXT), new ProxyServlet(FORMAT_TXT));
+        }
+        if ( isFormatAllowed(FORMAT_VERBOSE_TXT) ) {
+            servletsToRegister.put(servletPath.concat(".").concat(FORMAT_VERBOSE_TXT), new ProxyServlet(FORMAT_VERBOSE_TXT));
+        }
+
+        for (final Map.Entry<String, HttpServlet> servlet : servletsToRegister.entrySet()) {
+            try {
+                LOG.info("Registering HC servlet {} to path {}", getClass().getSimpleName(), servlet.getKey());
+                this.httpService.registerServlet(servlet.getKey(), servlet.getValue(), getInitParams(servlet.getKey()), null);
+            } catch (Exception e) {
+                LOG.error("Could not register health check servlet: " + e, e);
+            }
+        }
+        this.servletPaths = servletsToRegister.keySet().toArray(new String[0]);
+    }
+
+    @Deactivate
+    public void deactivate() {
+
+        if (this.servletPaths == null) {
+            return;
+        }
+
+        for (final String servletPath : this.servletPaths) {
+            try {
+                LOG.info("Unregistering HC Servlet {} from path {}", getClass().getSimpleName(), servletPath);
+                this.httpService.unregister(servletPath);
+            } catch (Exception e) {
+                LOG.error("Could not unregister health check servlet: " + e, e);
+            }
+        }
+        this.servletPaths = null;
+    }
+
+    private boolean isFormatAllowed(final String format) {
+        for(final String f : this.allowedFormats) {
+            if ( f.equals(format) ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private class ProxyServlet extends HttpServlet {
+        private static final long serialVersionUID = 1L;
+
+        private final String format;
+
+        private ProxyServlet(final String format) {
+            this.format = format;
+        }
+
+        @Override
+        protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+            HealthCheckExecutorServletOverrided.this.doGet(req, resp, null, format);
+        }
+    }
+
+    private Dictionary getInitParams(String name) {
+        Dictionary dictionary = new Hashtable();
+        dictionary.put("servlet-name", "HC-Proxy-" + name);
+        return dictionary;
+    }
+
+}
