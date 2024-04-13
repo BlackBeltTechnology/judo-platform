@@ -1,0 +1,58 @@
+package hu.blackbelt.judo.services.healthcheck.osgi.servlet;
+
+/*-
+ * #%L
+ * JUDO Services Healthcheck (for OSGi runtime)
+ * %%
+ * Copyright (C) 2018 - 2023 BlackBelt Technology
+ * %%
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License 2.0 which is available at
+ * http://www.eclipse.org/legal/epl-2.0.
+ *
+ * This Source Code may also be made available under the following Secondary
+ * Licenses when the conditions for such availability set forth in the Eclipse
+ * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
+ * with the GNU Classpath Exception which is
+ * available at https://www.gnu.org/software/classpath/license.html.
+ *
+ * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+ * #L%
+ */
+
+import org.osgi.service.http.HttpContext;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.net.URL;
+
+public class DefaultHttpContext implements HttpContext {
+
+    /**
+     * This method always returns true and does not handle security
+     *
+     * {@inheritDoc}
+     */
+    public boolean handleSecurity(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        return true;
+    }
+
+    /**
+     * Always return null.
+     *
+     * {@inheritDoc}
+     */
+    public URL getResource(String name) {
+        return null;
+    }
+
+    /**
+     * Always return null
+     * {@inheritDoc}
+     *
+     */
+    public String getMimeType(String name) {
+        return null;
+    }
+}
