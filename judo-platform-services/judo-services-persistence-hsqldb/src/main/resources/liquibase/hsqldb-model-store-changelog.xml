@@ -1,0 +1,56 @@
+<!--
+  #%L
+  JUDO Services Persistence HSQLDB
+  %%
+  Copyright (C) 2018 - 2023 BlackBelt Technology
+  %%
+  This program and the accompanying materials are made available under the
+  terms of the Eclipse Public License 2.0 which is available at
+  http://www.eclipse.org/legal/epl-2.0.
+  
+  This Source Code may also be made available under the following Secondary
+  Licenses when the conditions for such availability set forth in the Eclipse
+  Public License, v. 2.0 are satisfied: GNU General Public License, version 2
+  with the GNU Classpath Exception which is
+  available at https://www.gnu.org/software/classpath/license.html.
+  
+  SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+  #L%
+  -->
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext
+   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+   http://www.liquibase.org/xml/ns/dbchangelog
+   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet author="judo" id="model-store-table">
+        <createTable tableName="${table-name}">
+            <column name="NAME" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="${table-name}_PK"/>
+            </column>
+            <column name="TYPE" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="${table-name}_PK"/>
+            </column>
+            <column name="VERSION" type="VARCHAR(255)">
+                <constraints nullable="true" primaryKey="true" primaryKeyName="${table-name}_PK"/>
+            </column>
+            <column name="DATA" type="BLOB">
+                <constraints nullable="false"/>
+            </column>
+            <column name="SIZE" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATE_TIME" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createIndex indexName="${table-name}_TIME_IDX" tableName="${table-name}">
+            <column name="CREATE_TIME"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
