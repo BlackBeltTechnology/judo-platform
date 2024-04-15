@@ -114,7 +114,7 @@ jobs:
         run: |-
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
-          -P-verify-feature \
+          -Pverify-feature \
           -Dmaven.test.skip \
           clean install
 
@@ -252,6 +252,7 @@ jobs:
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
           -Dmaven.test.skip \
+          -P!verify-feature \
           deploy
 
       - name: 🔎 Sonar Metrics
