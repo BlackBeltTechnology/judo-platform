@@ -452,11 +452,11 @@
         <bundle>mvn:hu.blackbelt.judo.meta/hu.blackbelt.judo.meta.query.osgi/${judo-meta-query-version}</bundle>
     </feature>
 
-    <feature name="judo-services-meta" version="${judo-services-version}" description="JUDO services, meta types" install="false">
+    <feature name="judo-services-meta" version="${project.version}" description="JUDO services, meta types" install="false">
         <feature>judo-meta-query</feature>
     </feature>
 
-    <feature name="judo-services-core" version="${judo-services-version}" description="JUDO services, Core">
+    <feature name="judo-services-core" version="${project.version}" description="JUDO services, Core">
         <feature>guava-30</feature>
         <feature>gson</feature>
         <feature>jackson-objectmapper</feature>
@@ -469,17 +469,17 @@
         <bundle>mvn:hu.blackbelt.mapper/mapper-impl/${mapper-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo/judo-dao-api/${judo-dao-api-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core/${judo-runtime-core-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-core-osgi/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-core-osgi/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-sdk" version="${judo-services-version}" description="JUDO services, SDK">
+    <feature name="judo-services-sdk" version="${project.version}" description="JUDO services, SDK">
         <feature>judo-meta-asm</feature>
         <feature>judo-tatami-core</feature>
         <feature>gson</feature>
         <bundle>mvn:hu.blackbelt.judo/judo-sdk-common/${judo-sdk-common-version}</bundle>
     </feature>
 
-    <feature name="judo-services-dao-core" version="${judo-services-version}" description="JUDO services, Core Data Access Object">
+    <feature name="judo-services-dao-core" version="${project.version}" description="JUDO services, Core Data Access Object">
         <feature>judo-meta-asm</feature>
         <feature>judo-meta-rdbms</feature>
         <feature>judo-meta-query</feature>
@@ -496,7 +496,7 @@
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-dao-rdbms/${judo-runtime-core-version}</bundle>
     </feature>
 
-    <feature name="judo-services-dao-rdbms" version="${judo-services-version}" description="JUDO services, RDBMS Data Access Object">
+    <feature name="judo-services-dao-rdbms" version="${project.version}" description="JUDO services, RDBMS Data Access Object">
         <feature dependency="true" prerequisite="true">eventadmin</feature>
         <feature>spring-jdbc</feature>
         <feature>judo-meta-rdbms</feature>
@@ -511,10 +511,10 @@
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-dao-rdbms/${judo-runtime-core-version}</bundle>
         <bundle>mvn:hu.blackbelt.mapper/mapper-api/${mapper-version}</bundle>
         <bundle>mvn:hu.blackbelt.mapper/mapper-impl/${mapper-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-dao-rdbms-osgi/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-dao-rdbms-osgi/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-expression" version="${judo-services-version}" description="JUDO services, Expression">
+    <feature name="judo-services-expression" version="${project.version}" description="JUDO services, Expression">
         <feature>judo-services-core</feature>
         <feature>judo-meta-asm</feature>
         <feature>judo-meta-expression</feature>
@@ -525,7 +525,7 @@
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-expression/${judo-runtime-core-version}</bundle>
     </feature>
 
-    <feature name="judo-services-query" version="${judo-services-version}" description="JUDO services, Query builder">
+    <feature name="judo-services-query" version="${project.version}" description="JUDO services, Query builder">
         <feature>judo-meta-expression-asm</feature>
         <feature>judo-meta-query</feature>
         <feature>judo-services-expression</feature>
@@ -533,7 +533,7 @@
         <bundle>mvn:hu.blackbelt.mapper/mapper-api/${mapper-version}</bundle>
     </feature>
 
-    <feature name="judo-services-persistence" version="${judo-services-version}" description="JUDO services, Persistence">
+    <feature name="judo-services-persistence" version="${project.version}" description="JUDO services, Persistence">
         <feature>pax-jdbc</feature>
         <feature>pax-jdbc-config</feature>
         <feature>connector</feature>
@@ -563,25 +563,25 @@
         <bundle>mvn:hu.blackbelt.judo/judo-rdbms-schema-store/${judo-rdbms-schema-version}</bundle>
 
         <bundle>mvn:hu.blackbelt.osgi.liquibase/osgi-liquibase/${osgi-liquibase-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-persistence/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-persistence/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-transaction-api" version="${judo-services-version}" description="JUDO services, Transaction API">
+    <feature name="judo-services-transaction-api" version="${project.version}" description="JUDO services, Transaction API">
         <capability>osgi.service;effective:=active;objectClass=org.springframework.transaction.PlatformTransactionManager</capability>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-transaction-api/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-transaction-api/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-transaction-spring" version="${judo-services-version}" description="JUDO services, Transaction Spring">
+    <feature name="judo-services-transaction-spring" version="${project.version}" description="JUDO services, Transaction Spring">
         <feature>guava-30</feature>
         <feature>spring-tx</feature>
         <feature>spring-jdbc</feature>
         <feature>jakarta.annotation</feature>
         <feature>activation</feature>
         <feature>judo-services-transaction-api</feature>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-transaction-spring/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-transaction-spring/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-transaction-transx" version="${judo-services-version}" description="JUDO services, Transaction Transx">
+    <feature name="judo-services-transaction-transx" version="${project.version}" description="JUDO services, Transaction Transx">
         <feature>guava-30</feature>
         <feature>spring-tx</feature>
         <feature>spring-jdbc</feature>
@@ -590,31 +590,31 @@
         <feature>jakarta.annotation</feature>
         <feature>activation</feature>
         <feature>judo-services-transaction-api</feature>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-transaction-transx/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-transaction-transx/${project.version}</bundle>
     </feature>
 
 
-    <feature name="judo-services-dao-compose" version="${judo-services-version}" description="JUDO services, DAO compose">
+    <feature name="judo-services-dao-compose" version="${project.version}" description="JUDO services, DAO compose">
         <feature dependency="true" prerequisite="true">eventadmin</feature>
         <feature>judo-services-dao-core</feature>
         <feature>judo-services-security</feature>
         <feature>judo-services-persistence</feature>
         <feature>judo-services-dispatcher</feature>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-dao-compose/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-dao-compose/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-persistence-hsqldb" version="${judo-services-version}" description="JUDO services, Persistenc HSQLDB">
+    <feature name="judo-services-persistence-hsqldb" version="${project.version}" description="JUDO services, Persistenc HSQLDB">
         <feature>pax-jdbc-hsqldb</feature>
         <feature>judo-services-transaction-api</feature>
         <feature>spring-jdbc</feature>
         <feature>judo-services-persistence</feature>
         <bundle>mvn:hu.blackbelt.osgi.liquibase/osgi-liquibase/${osgi-liquibase-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-dao-rdbms-hsqldb/${judo-runtime-core-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-hsqldb-server/${judo-services-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-persistence-hsqldb/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-hsqldb-server/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-persistence-hsqldb/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-persistence-postgresql" version="${judo-services-version}" description="JUDO services, Persistence POSTGRESQL">
+    <feature name="judo-services-persistence-postgresql" version="${project.version}" description="JUDO services, Persistence POSTGRESQL">
         <feature>judo-services-transaction-api</feature>
         <feature>spring-jdbc</feature>
         <feature>judo-services-persistence</feature>
@@ -623,19 +623,19 @@
         <bundle>mvn:hu.blackbelt.bundles.resilience4j/io.github.resilience4j/1.7.1_1</bundle>
         <bundle>mvn:hu.blackbelt.osgi.liquibase/osgi-liquibase/${osgi-liquibase-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-dao-rdbms-postgresql/${judo-runtime-core-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-persistence-postgresql/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-persistence-postgresql/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-karaf-model-deployer" version="${judo-services-version}" description="JUDO services, Karaf Model Deployer">
+    <feature name="judo-services-karaf-model-deployer" version="${project.version}" description="JUDO services, Karaf Model Deployer">
         <feature dependency="true" prerequisite="true">eventadmin</feature>
         <feature>judo-meta-psm</feature>
         <feature>judo-meta-esm</feature>
         <feature>judo-tatami-core</feature>
         <feature>judo-services-core</feature>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-karaf-model-deployer/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-karaf-model-deployer/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-model-bundle-deployer" version="${judo-services-version}" description="JUDO services, Karaf Model Deployer">
+    <feature name="judo-services-model-bundle-deployer" version="${project.version}" description="JUDO services, Karaf Model Deployer">
         <feature dependency="true" prerequisite="true">eventadmin</feature>
         <feature>judo-meta-esm</feature>
         <feature>judo-meta-psm</feature>
@@ -656,46 +656,46 @@
         <feature>judo-tatami-asm2expression</feature>
         <feature>judo-tatami-asm2openapi</feature>
         <feature>judo-services-core</feature>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-model-bundle-deployer/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-model-bundle-deployer/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-karaf-proxy-configurator" version="${judo-services-version}" description="JUDO services, Karaf Proxy service configurator">
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-karaf-proxy-configurator/${judo-services-version}</bundle>
+    <feature name="judo-services-karaf-proxy-configurator" version="${project.version}" description="JUDO services, Karaf Proxy service configurator">
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-karaf-proxy-configurator/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-karaf-bundle-watch-configurator" version="${judo-services-version}" description="JUDO services, Karaf Bundle Watch service configurator">
+    <feature name="judo-services-karaf-bundle-watch-configurator" version="${project.version}" description="JUDO services, Karaf Bundle Watch service configurator">
         <feature prerequisite="true">bundle</feature>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-karaf-bundle-watch-configurator/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-karaf-bundle-watch-configurator/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-swagger-ui" version="${judo-services-version}" description="JUDO services, Swagger UI">
+    <feature name="judo-services-swagger-ui" version="${project.version}" description="JUDO services, Swagger UI">
         <feature>guava-30</feature>
         <feature>antlr3</feature>
         <feature>cxf-rs-description-swagger2</feature>
         <feature>judo-meta-openapi</feature>
         <feature>judo-tatami-core</feature>
         <feature>judo-services-core</feature>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-swagger-ui/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-swagger-ui/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-application-index" version="${judo-services-version}" description="JUDO services, Application Index">
+    <feature name="judo-services-application-index" version="${project.version}" description="JUDO services, Application Index">
         <feature dependency="true" prerequisite="true">eventadmin</feature>
         <feature>guava-30</feature>
         <feature>antlr3</feature>
         <feature>judo-tatami-core</feature>
         <feature>judo-services-core</feature>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-application-index/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-application-index/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-accessmanager" version="${judo-services-version}" description="JUDO services, Access Manager">
+    <feature name="judo-services-accessmanager" version="${project.version}" description="JUDO services, Access Manager">
         <feature>judo-tatami-core</feature>
         <feature>judo-services-core</feature>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-accessmanager/${judo-runtime-core-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-accessmanager-api/${judo-runtime-core-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-accessmanager-osgi/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-accessmanager-osgi/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-dispatcher" version="${judo-services-version}" description="JUDO services, Default Dispatcher">
+    <feature name="judo-services-dispatcher" version="${project.version}" description="JUDO services, Default Dispatcher">
         <feature dependency="true" prerequisite="true">eventadmin</feature>
         <feature>judo-services-transaction-api</feature>
         <feature>judo-tatami-core</feature>
@@ -712,20 +712,20 @@
         <bundle>mvn:ch.qos.logback/logback-core/1.2.11</bundle>
         <bundle>mvn:commons-beanutils/commons-beanutils/1.9.4</bundle>
         <bundle>mvn:org.apache.commons/commons-jexl3/3.2.1</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-dispatcher-osgi/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-dispatcher-osgi/${project.version}</bundle>
         <bundle>mvn:org.bitbucket.b_c/jose4j/${jose4j-version}</bundle>
         <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-security-api/${osgi-filestore-version}</bundle>
     </feature>
 
-    <feature name="judo-services-security" version="${judo-services-version}" description="JUDO services, Security API">
+    <feature name="judo-services-security" version="${project.version}" description="JUDO services, Security API">
         <feature>judo-meta-asm</feature>
         <feature>judo-services-core</feature>
         <feature>judo-services-dao-core</feature>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-security/${judo-runtime-core-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-security-osgi/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-security-osgi/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-security-keycloak" version="${judo-services-version}" description="JUDO services, Keycloak Security implementation">
+    <feature name="judo-services-security-keycloak" version="${project.version}" description="JUDO services, Keycloak Security implementation">
         <feature>cxf-jaxrs</feature>
         <feature>judo-meta-keycloak</feature>
         <feature>judo-tatami-core</feature>
@@ -734,10 +734,10 @@
         <bundle>mvn:hu.blackbelt.bundles.vavr/io.vavr/0.10.4_0</bundle>
         <bundle>mvn:hu.blackbelt.bundles.resilience4j/io.github.resilience4j/1.7.1_1</bundle>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-security-keycloak/${judo-runtime-core-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-security-keycloak-osgi/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-security-keycloak-osgi/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-keycloak-adapter-core" version="${judo-services-version}" description="JUDO services, Keycloak adapter">
+    <feature name="judo-services-keycloak-adapter-core" version="${project.version}" description="JUDO services, Keycloak adapter">
         <feature>apache-httpclient4</feature>
         <feature>cxf-jaxrs</feature>
         <bundle>mvn:hu.blackbelt.bundles.keycloak-adapter/org.keycloak-adapter/17.0.1_0</bundle>
@@ -752,22 +752,22 @@
         <!--<bundle>mvn:org.keycloak/keycloak-policy-enforcer/${keycloak-version}</bundle> -->
     </feature>
 
-    <feature name="judo-services-security-keycloak-cxf" version="${judo-services-version}" description="JUDO services, Keycloak Security adapter for CXF">
+    <feature name="judo-services-security-keycloak-cxf" version="${project.version}" description="JUDO services, Keycloak Security adapter for CXF">
         <feature>cxf-core</feature>
         <feature>judo-services-keycloak-adapter-core</feature>
         <feature>judo-services-core</feature>
         <feature>judo-services-security-keycloak</feature>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-security-keycloak-cxf/${judo-runtime-core-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-security-keycloak-cxf-osgi/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-security-keycloak-cxf-osgi/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-datatypemanager" version="${judo-services-version}" description="JUDO services, Default DataType manager">
+    <feature name="judo-services-datatypemanager" version="${project.version}" description="JUDO services, Default DataType manager">
         <feature>judo-tatami-core</feature>
         <feature>judo-services-core</feature>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-datatypemanager-osgi/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-datatypemanager-osgi/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-jaxrs" version="${judo-services-version}" description="JUDO services, JAX-RS">
+    <feature name="judo-services-jaxrs" version="${project.version}" description="JUDO services, JAX-RS">
         <feature>judo-tatami-core</feature>
         <feature>judo-services-core</feature>
         <feature>judo-services-dao-core</feature>
@@ -776,7 +776,7 @@
         <feature>judo-services-security</feature>
     </feature>
 
-    <feature name="judo-services-jaxrs-cxf" version="${judo-services-version}" description="JUDO services, JAX-RS">
+    <feature name="judo-services-jaxrs-cxf" version="${project.version}" description="JUDO services, JAX-RS">
         <!-- <bundle>mvn:com.fasterxml.jackson.module/jackson-module-jaxb-annotations/${jackson-version}</bundle> -->
         <feature>cxf-jaxrs</feature>
         <feature>cxf-features-logging</feature>
@@ -785,32 +785,32 @@
         <bundle>mvn:hu.blackbelt.cxf/cxf-jaxrs-application-manager/${cxf-jaxrs-application-manager-version}</bundle>
         <bundle>mvn:org.apache.cxf/cxf-rt-rs-security-cors/${cxf-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-jaxrs/${judo-runtime-core-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-cxf-osgi/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-cxf-osgi/${project.version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-jaxrs-cxf/${judo-runtime-core-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-security-cxf-osgi/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-security-cxf-osgi/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-jackson-objectmapper" version="${judo-services-version}" description="JUDO services, Jackson Objectmapper">
+    <feature name="judo-services-jackson-objectmapper" version="${project.version}" description="JUDO services, Jackson Objectmapper">
         <feature>jackson-objectmapper</feature>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-jackson/${judo-runtime-core-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-jackson-objectmapper/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-jackson-objectmapper/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-healthcheck" description="JUDO services, Healthcheck" version="${judo-services-version}">
+    <feature name="judo-services-healthcheck" description="JUDO services, Healthcheck" version="${project.version}">
         <feature>jackson-objectmapper</feature>
         <feature>judo-services-dispatcher</feature>
         <bundle>mvn:hu.blackbelt/bannersnatch/1.0.1</bundle>
         <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.api/2.0.4</bundle>
         <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.core/2.0.14</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-healthcheck-osgi/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-healthcheck-osgi/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-job" description="JUDO services, Job" version="${judo-services-version}">
+    <feature name="judo-services-job" description="JUDO services, Job" version="${project.version}">
         <feature>judo-meta-asm</feature>
         <feature>judo-services-dispatcher</feature>
         <feature>judo-services-persistence</feature>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-job/${judo-services-version}</bundle>
-        <bundle>mvn:hu.blackbelt.judo.services/judo-services-job-osgi/${judo-services-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-job/${project.version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.platform/judo-services-job-osgi/${project.version}</bundle>
     </feature>
 
     <feature name="judo-platform-model-capabilities" version="${project.version}" description="JUDO Platform - registered models" install="false">
@@ -1069,7 +1069,7 @@
         <feature>judo-services-job</feature>
     </feature>
 
-    <feature name="jackson-objectmapper" version="${judo-services-version}" description="JUDO services, Jackson Objectmapper" install="false">
+    <feature name="jackson-objectmapper" version="${project.version}" description="JUDO services, Jackson Objectmapper" install="false">
         <feature>guava-30</feature>
         <feature>cxf-jaxrs</feature>
         <bundle>mvn:com.fasterxml.jackson.module/jackson-module-parameter-names/${jackson-version}</bundle>

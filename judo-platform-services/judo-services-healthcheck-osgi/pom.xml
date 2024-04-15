@@ -1,0 +1,104 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>hu.blackbelt.judo.platform</groupId>
+        <artifactId>judo-platform-services</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>judo-services-healthcheck-osgi</artifactId>
+    <packaging>bundle</packaging>
+
+    <name>JUDO Services Healthcheck (for OSGi runtime)</name>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <configuration>
+                    <instructions>
+                        <!-- The "not working" override. OSGI-INF contains all services the problem is
+                        <Conditional-Package>
+                            org.apache.felix.utils.*,
+                            org.apache.felix.hc.core.impl.servlet.*,
+                            org.apache.felix.hc.core.impl.util.lang.*
+                        </Conditional-Package>
+                        <Private-Package>
+                            org.apache.felix.utils;-split-package:=merge-last ,
+                            org.apache.felix.hc.core.impl.executor;-split-package:=merge-first ,
+                            org.apache.felix.hc.core.impl.servlet;-split-package:=merge-last ,
+                            org.apache.felix.hc.core.impl.util.lang;-split-package:=merge-last
+                        </Private-Package>
+                        <Import-Package>
+                            !org.apache.felix.utils,
+                            !org.apache.felix.hc.core.impl.executor.*,
+                            !org.apache.felix.hc.core.impl.servlet.*,
+                            !org.apache.felix.hc.core.impl.util.*,
+                            *
+                        </Import-Package>
+                        -->
+                        <Conditional-Package>
+                            org.apache.felix.utils.*,
+                        </Conditional-Package>
+                        <Export-Package>hu.blackbelt.judo.services.healthcheck</Export-Package>
+                        <Provide-Capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.services.healthcheck.osgi.JaxRsApplicationsReady</Provide-Capability>
+                    </instructions>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <dependencies>
+        <dependency>
+            <groupId>hu.blackbelt.judo.meta</groupId>
+            <artifactId>hu.blackbelt.judo.meta.asm.model</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.platform</groupId>
+            <artifactId>judo-services-persistence</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.platform</groupId>
+            <artifactId>judo-services-job</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>javax.ws.rs</groupId>
+            <artifactId>javax.ws.rs-api</artifactId>
+            <version>2.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.felix</groupId>
+            <artifactId>org.apache.felix.healthcheck.api</artifactId>
+            <version>2.0.4</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.felix</groupId>
+            <artifactId>org.apache.felix.healthcheck.core</artifactId>
+            <version>2.0.14</version>
+        </dependency>
+
+        <!-- used for JSONWriter, included in bundle via Conditional-Package -->
+        <dependency>
+            <groupId>org.apache.felix</groupId>
+            <artifactId>org.apache.felix.utils</artifactId>
+            <version>1.11.8</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt</groupId>
+            <artifactId>bannersnatch</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+
+        <!--dependency>
+            <groupId>org.apache.felix</groupId>
+            <artifactId>org.apache.felix.healthcheck.annotation</artifactId>
+            <version>2.0.0</version>
+        </dependency-->
+    </dependencies>
+</project>
