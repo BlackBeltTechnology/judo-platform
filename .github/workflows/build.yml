@@ -11,7 +11,7 @@ jobs:
   build:
     name: ⏳ Build, test and deploy artifacts
     runs-on: judong
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
       SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
@@ -114,7 +114,7 @@ jobs:
         run: |-
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
-          -P-verify-feature \
+          -Pverify-feature \
           -Dmaven.test.skip \
           clean install
 
@@ -252,6 +252,7 @@ jobs:
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
           -Dmaven.test.skip \
+          -P!verify-feature \
           deploy
 
       - name: 🔎 Sonar Metrics

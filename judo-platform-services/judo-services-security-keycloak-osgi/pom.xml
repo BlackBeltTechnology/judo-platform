@@ -1,0 +1,59 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>hu.blackbelt.judo.platform</groupId>
+        <artifactId>judo-platform-services</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>judo-services-security-keycloak-osgi</artifactId>
+    <packaging>bundle</packaging>
+
+    <name>JUDO Services Keycloak Security (for OSGi runtime)</name>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <configuration>
+                    <instructions>
+                        <Export-Package>hu.blackbelt.judo.services.security.keycloak.osgi.*</Export-Package>
+                        <Provide-Capability>
+                            osgi.service;effective:=active;objectClass=hu.blackbelt.judo.runtime.core.security.OpenIdConfigurationProvider,
+                            osgi.service;effective:=active;objectClass=hu.blackbelt.judo.runtime.core.security.keycloak.KeycloakAdminClient,
+                            osgi.service;effective:=active;objectClass= hu.blackbelt.judo.runtime.core.security.keycloak.KeycloakConnector,
+                            osgi.service;effective:=active;objectClass=hu.blackbelt.judo.runtime.core.security.keycloak.KeycloakRealmSynchronizer,
+                            osgi.service;effective:=active;objectClass=hu.blackbelt.judo.runtime.core.security.UserManager,
+                            osgi.service;effective:=active;objectClass=hu.blackbelt.judo.runtime.core.security.PasswordPolicy,
+                        </Provide-Capability>
+
+                    </instructions>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <dependencies>
+        <dependency>
+            <groupId>hu.blackbelt.judo.platform</groupId>
+            <artifactId>judo-services-core-osgi</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.platform</groupId>
+            <artifactId>judo-services-security-osgi</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.meta</groupId>
+            <artifactId>hu.blackbelt.judo.meta.keycloak.model</artifactId>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.runtime</groupId>
+            <artifactId>judo-runtime-core-security-keycloak</artifactId>
+        </dependency>
+    </dependencies>
+</project>
