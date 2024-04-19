@@ -208,11 +208,6 @@ jobs:
                  }
             ]
 
-      - name: 🔠 Install fontconfig
-        run: |-
-          sudo apt-get -y -qq update || sudo apt-get -y -qq update
-          sudo apt-get -y -qq install fontconfig
-
       - name: ⬇️ Download version
         uses: actions/download-artifact@v1
         with:
@@ -384,7 +379,6 @@ jobs:
         if: always()
         run: |-
           docker stop keycloak-${{ github.run_id }}-${{ github.run_number }}
-  
 
   postgresql_tests:
     name: ⏳ Run POSTGRESQL platform tests
