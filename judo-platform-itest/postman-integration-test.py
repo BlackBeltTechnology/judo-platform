@@ -788,8 +788,6 @@ if not arg_list.northwind:
         else:
             models = build_models()
     else:
-        if search_jar(models_directory) is None:
-            save_models()
         models = search_jar_with_models(models_directory)
 
 if not arg_list.keep_karaf:
