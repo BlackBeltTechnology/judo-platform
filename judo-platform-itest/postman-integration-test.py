@@ -285,8 +285,6 @@ def unpack_artifact_karaf():
 
     print("Unpack karaf from artifact to itest project was successful.\r", end="", flush=True)
 
-
-
 def recursive_copy(src, dst):
     os.chdir(src)
     for item in os.listdir():
