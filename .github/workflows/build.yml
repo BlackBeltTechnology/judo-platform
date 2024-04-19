@@ -104,17 +104,6 @@ jobs:
           echo "Building version: ${VERSION_NUMBER}"
           echo "version=${VERSION_NUMBER}" >> $GITHUB_OUTPUT
 
-      - name: ✏️ Write version to file
-        id: version-to-file
-        run: |-
-          echo "${{ steps.version.outputs.version }}" > ./version.txt
-
-      - name: ⬆️ Upload version
-        uses: actions/upload-artifact@v3
-        with:
-          name: version
-          path: version.txt
-
 ##########################
 # MAVEN BUILD START
 ##########################
@@ -128,14 +117,25 @@ jobs:
           clean install
 
       # TODO: Docker image building (authentication)
-  #      - name: Build Docker with Maven
-  #        run: |-
-  #          ./mvnw -B -Dstyle.color=always \
-  #          -Drevision=${{ steps.version.outputs.version }} \
-  #          -Psign-artifacts \
-  #          -Dmaven.test.skip \
-  #          -f judo-platform-docker/pom.xml \
-  #          install jib:build
+#      - name: Build Docker with Maven
+#        run: |-
+#          ./mvnw -B -Dstyle.color=always \
+#          -Drevision=${{ steps.version.outputs.version }} \
+#          -Psign-artifacts \
+#          -Dmaven.test.skip \
+#          -f judo-platform-docker/pom.xml \
+#          install jib:build
+
+      - name: ✏️ Write version to file
+        id: version-to-file
+        run: |-
+          echo "${{ steps.version.outputs.version }}" > ./version.txt
+
+      - name: ⬆️ Upload version
+        uses: actions/upload-artifact@v3
+        with:
+          name: version
+          path: version.txt
 
 ##########################
 # TESTS AND VERIFY FEATURE PARALLEL
