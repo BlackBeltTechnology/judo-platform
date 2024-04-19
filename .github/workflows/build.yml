@@ -114,7 +114,7 @@ jobs:
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
           -Dmaven.test.skip \
-          -P!verify-feature \
+          -DskipFeatures \
           deploy
 
       # TODO: Docker image building (authentication)
@@ -225,7 +225,6 @@ jobs:
           -Drevision=${{ steps.version.outputs.version }} \
           -DskipModules \
           -PfeatureModules \
-          -Pverify-feature \
           -Dmaven.test.skip \
           clean install
 
