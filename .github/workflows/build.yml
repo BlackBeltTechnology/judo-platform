@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  prepare:
     name: ⏳ Build artifacts
     runs-on: judong
     timeout-minutes: 10
@@ -145,6 +145,7 @@ jobs:
     name: ⏳ Verify platform features
     runs-on: judong
     timeout-minutes: 10
+    needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
       SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
@@ -236,6 +237,7 @@ jobs:
     name: ⏳ Run HSQLDB platform tests
     runs-on: judong
     timeout-minutes: 15
+    needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
       SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
@@ -387,6 +389,7 @@ jobs:
     name: ⏳ Run POSTGRESQL platform tests
     runs-on: judong
     timeout-minutes: 15
+    needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
       SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
