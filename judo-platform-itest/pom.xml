@@ -14,6 +14,7 @@
     <properties>
         <model-name>CRUD*</model-name>
         <model-names-list>name=${model-name}</model-names-list>
+        <karaf-dir>.karaf</karaf-dir>
     </properties>
 
     <build>
@@ -139,6 +140,47 @@
                             </instructions>
                             <finalName>${project.name}-models-${project.version}</finalName>
                         </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>unpackKarafFromArtifact</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-dependency-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>unpack-tar-gz-offline-overrides</id>
+                                <phase>prepare-package</phase>
+                                <goals>
+                                    <goal>unpack</goal>
+                                </goals>
+                                <configuration>
+                                    <artifactItems>
+                                        <artifactItem>
+                                            <groupId>hu.blackbelt.judo.platform</groupId>
+                                            <artifactId>judo-platform-sdk-karaf-offline</artifactId>
+                                            <version>${project.version}</version>
+                                            <type>zip</type>
+                                            <outputDirectory>${project.basedir}/</outputDirectory>
+                                            <fileMappers>
+                                                <org.codehaus.plexus.components.io.filemappers.RegExpFileMapper>
+                                                    <pattern>judo-platform-sdk-karaf-offline-${project.version}</pattern>
+                                                    <replacement>${karaf-dir}/</replacement>
+                                                </org.codehaus.plexus.components.io.filemappers.RegExpFileMapper>
+                                            </fileMappers>
+                                        </artifactItem>
+                                    </artifactItems>
+                                </configuration>
+                            </execution>
+                        </executions>
                     </plugin>
                 </plugins>
             </build>
