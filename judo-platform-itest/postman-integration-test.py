@@ -153,6 +153,7 @@ arg.add_argument("-B", "--no-build", action="store_true", dest="no_build",
 arg.add_argument("-D", "--no-deploy", action="store_true", dest="no_deploy",
                  help="Ignore deploying models. Use already in deploy directory (if exists).")
 arg.add_argument("-k", "--keep-karaf", action="store_true", dest="keep_karaf", help="Ignore unpacking karaf.")
+arg.add_argument("-ak", "--artifact-karaf", action="store_true", dest="artifact_karaf", help="Unpacking karaf from artifact.")
 test_group = arg.add_mutually_exclusive_group()
 test_group.add_argument("-T", "--ignore-test", action="store_true", dest="ignore_test",
                         help="Ignore running postman tests. Start karaf in foreground with full log.")
@@ -261,6 +262,28 @@ def extract_karaf():
         print(f"{e}{reset_color}", flush=True)
         exit(-1)
 
+def unpack_artifact_karaf():
+    print("Unpack karaf from artifact to itest project...\r", end="", flush=True)
+
+    rmtree(karaf_directory, ignore_errors=True)
+    rmtree(join(target_directory, 'dependency-maven-plugin-markers'), ignore_errors=True)
+
+    pom_xml = join(file_directory, 'pom.xml')
+
+    environ["JUDO_PLATFORM_ITEST_GENERATE_SWAGGER"] = str(arg_list.generate_swagger)
+
+    version = project_version
+    if not version:
+        version = getoutput(
+            get_maven() + f" org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout -f {pom_xml}")
+
+    build = get_maven() + f" install -P unpackKarafFromArtifact -D karaf-dir={karaf_directory} -D revision={version} -f {pom_xml}"
+    if wait_for_process(build,  120):
+        print(f"{cross_mark}{red_color} Unable to unpack karaf from artifact", flush=True)
+        print(f"{e}{reset_color}", flush=True)
+        exit(-1)
+
+    print("Unpack karaf from artifact to itest project was successful.\r", end="", flush=True)
 
 def recursive_copy(src, dst):
     os.chdir(src)
@@ -768,7 +791,11 @@ if not arg_list.northwind:
         models = search_jar_with_models(models_directory)
 
 if not arg_list.keep_karaf:
-    extract_karaf()
+    if not arg_list.artifact_karaf:
+        extract_karaf()
+    else:
+        unpack_artifact_karaf()
+
 
 if not arg_list.northwind:
     if not arg_list.no_deploy:
