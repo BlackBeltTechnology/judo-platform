@@ -114,7 +114,7 @@ jobs:
           -Drevision=${{ steps.version.outputs.version }} \
           -Psign-artifacts,release-judong \
           -Dmaven.test.skip \
-          -DskipFeatures \
+          -DskipFeaturesValidation \
           deploy
 
       # TODO: Docker image building (authentication)
@@ -224,7 +224,7 @@ jobs:
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           -DskipModules \
-          -PfeatureModules \
+          -PkarafFeaturesModules \
           -Dmaven.test.skip \
           clean install
 
