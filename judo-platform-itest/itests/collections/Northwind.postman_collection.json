@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "219fba1a-1274-4327-8927-62cb0ec7c719",
+		"_postman_id": "7eeecb94-520b-4be6-a9f5-22d37f0ad92e",
 		"name": "Northwind",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "75243"
@@ -1068,9 +1068,11 @@
 							"});",
 							"",
 							"pm.environment.unset(\"cameraProdName\");",
-							"pm.environment.unset(\"cameraProdPrice\");"
+							"pm.environment.unset(\"cameraProdPrice\");",
+							"pm.environment.unset(\"cameraProdWeight\");"
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {}
 					}
 				},
 				{
@@ -1078,9 +1080,12 @@
 					"script": {
 						"exec": [
 							"pm.environment.set(\"cameraProdName\",\"Nikon D3300 Digital SLR Camera Body Only - Black\");",
-							"pm.environment.set(\"cameraProdPrice\",213.99);"
+							"pm.environment.set(\"cameraProdPrice\",213.99);",
+							"pm.environment.set(\"cameraProdWeight\",100);",
+							""
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {}
 					}
 				}
 			],
@@ -1104,7 +1109,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\"productName\": \"{{cameraProdName}}\",\n\t\"unitPrice\": \"{{cameraProdPrice}}\",\n    \"photo\": \"{{nikonD3300PhotoDownloadToken}}\"\n}",
+					"raw": "{\n\t\"productName\": \"{{cameraProdName}}\",\n\t\"unitPrice\": \"{{cameraProdPrice}}\",\n    \"photo\": \"{{nikonD3300PhotoDownloadToken}}\",\n    \"weight\": \"{{cameraProdWeight}}\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -5780,7 +5785,192 @@
 			"response": []
 		},
 		{
-			"name": "Test delete order request",
+			"name": "Get list of products without weights",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Record count number\", function() {",
+							"    pm.expect(response.headers.get('X-Judo-Count')).to.eq('4');",
+							"})",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    for (idx = 0; idx < jsonData.length; idx++) {",
+							"        pm.expect(jsonData[idx]).to.include.all.keys(\"__signedIdentifier\", \"productName\", \"unitPrice\");",
+							"    }",
+							"});",
+							"",
+							"var productsWithoutId = JSON.parse(JSON.stringify(jsonData));",
+							"var expectedNikonD5300 = JSON.parse(JSON.stringify(pm.environment.get(\"NikonD5300 Object\")));",
+							"delete expectedNikonD5300[\"__signedIdentifier\"];",
+							"delete expectedNikonD5300[\"photo\"];",
+							"var expectedSanDiskPro32 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro32 Object\")));",
+							"delete expectedSanDiskPro32[\"__signedIdentifier\"];",
+							"delete expectedSanDiskPro32[\"photo\"];",
+							"var expectedSanDiskPro64 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro64 Object\")));",
+							"delete expectedSanDiskPro64[\"__signedIdentifier\"];",
+							"delete expectedSanDiskPro64[\"photo\"];",
+							"var expectedSanDiskPro128 = JSON.parse(JSON.stringify(pm.environment.get(\"SanDiskPro128 Object\")));",
+							"delete expectedSanDiskPro128[\"__signedIdentifier\"];",
+							"delete expectedSanDiskPro128[\"photo\"];",
+							"",
+							"pm.test(\"Test results\", function () {",
+							"    for (idx = 0; idx < productsWithoutId.length; idx++) {",
+							"        delete productsWithoutId[idx][\"__signedIdentifier\"];",
+							"        delete productsWithoutId[idx][\"photo\"];",
+							"        if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro32[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx], Object.keys(productsWithoutId[idx]).sort())).to.eq(JSON.stringify(expectedSanDiskPro32, Object.keys(expectedSanDiskPro32).sort()));",
+							"        } else if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro64[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx], Object.keys(productsWithoutId[idx]).sort())).to.eq(JSON.stringify(expectedSanDiskPro64, Object.keys(expectedSanDiskPro64).sort()));",
+							"        } else if (productsWithoutId[idx][\"__identifier\"] == expectedSanDiskPro128[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx], Object.keys(productsWithoutId[idx]).sort())).to.eq(JSON.stringify(expectedSanDiskPro128, Object.keys(expectedSanDiskPro128).sort()));",
+							"        } else if (productsWithoutId[idx][\"__identifier\"] == expectedNikonD5300[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx], Object.keys(productsWithoutId[idx]).sort())).to.eq(JSON.stringify(expectedNikonD5300, Object.keys(expectedNikonD5300).sort()));",
+							"        }",
+							"    }",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-CountRecords",
+						"value": "true",
+						"type": "default"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"weight\": [{\n        \"value\": null,\n        \"operator\": \"equal\"\n    }]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/northwind/ExternalUser/ExternalUser/allProducts/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"northwind",
+						"ExternalUser",
+						"ExternalUser",
+						"allProducts",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of products with weights",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = pm.response;",
+							"var jsonData = response.json();",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"    response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Record count number\", function() {",
+							"    pm.expect(response.headers.get('X-Judo-Count')).to.eq('1');",
+							"})",
+							"",
+							"pm.test(\"Test keys\", function () {",
+							"    for (idx = 0; idx < jsonData.length; idx++) {",
+							"        pm.expect(jsonData[idx]).to.include.all.keys(\"__signedIdentifier\", \"productName\", \"unitPrice\");",
+							"    }",
+							"});",
+							"",
+							"var productsWithoutId = JSON.parse(JSON.stringify(jsonData));",
+							"var expectedNikonD3300 = JSON.parse(JSON.stringify(pm.environment.get(\"NikonD3300 Object\")));",
+							"delete expectedNikonD3300[\"__signedIdentifier\"];",
+							"delete expectedNikonD3300[\"photo\"];",
+							"",
+							"pm.test(\"Test results\", function () {",
+							"    for (idx = 0; idx < productsWithoutId.length; idx++) {",
+							"        delete productsWithoutId[idx][\"__signedIdentifier\"];",
+							"        delete productsWithoutId[idx][\"photo\"];",
+							"        if (productsWithoutId[idx][\"__identifier\"] == expectedNikonD3300[\"__identifier\"]) {",
+							"            pm.expect(JSON.stringify(productsWithoutId[idx], Object.keys(productsWithoutId[idx]).sort())).to.eq(JSON.stringify(expectedNikonD3300, Object.keys(expectedNikonD3300).sort()));",
+							"        }",
+							"    }",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Judo-CountRecords",
+						"value": "true",
+						"type": "default"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"weight\": [{\n        \"value\": null,\n        \"operator\": \"notEqual\"\n    }]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:{{karaf_port}}/api/northwind/ExternalUser/ExternalUser/allProducts/~list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "{{karaf_port}}",
+					"path": [
+						"api",
+						"northwind",
+						"ExternalUser",
+						"ExternalUser",
+						"allProducts",
+						"~list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test delete order request Order #1",
 			"event": [
 				{
 					"listen": "test",
