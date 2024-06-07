@@ -175,7 +175,7 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
                             .build());
 
                     StringBuilder report = new StringBuilder();
-                    if (!CheckRdbmsModelCompatibility.isRdbmsModelIdentical(rdbmsModelInDatabase, rdbmsModel, dialect, report)) {
+                    if (!CheckRdbmsModelCompatibility.isRdbmsModelIdentical(rdbmsModelInDatabase, rdbmsModel, dialect, report, true)) {
                         throw new IllegalStateException("There are RDBMS model changes which have not been applied to database\n\n" + colorize(report.toString(), RED_TEXT()));
                     }
                 } catch (IOException e) {
