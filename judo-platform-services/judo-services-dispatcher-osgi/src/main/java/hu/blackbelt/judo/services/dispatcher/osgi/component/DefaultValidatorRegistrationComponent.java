@@ -95,7 +95,7 @@ public class DefaultValidatorRegistrationComponent<ID> {
             addValidator(new PrecisionValidator());
         }
         if (config.enableRangeValidation()) {
-            addValidator( new RangeValidator<ID>(dao, identifierProvider, context));
+            addValidator( new RangeValidator<ID>(dao, identifierProvider, context, asmModel));
         }
         if (config.enableAttributeUniqueValidation()) {
             addValidator( new UniqueAttributeValidator<>(dao, asmModel, identifierProvider, context));
