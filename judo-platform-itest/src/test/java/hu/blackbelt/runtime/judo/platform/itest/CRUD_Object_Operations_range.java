@@ -78,7 +78,6 @@ public class CRUD_Object_Operations_range {
                         .withRelationKind(RelationKind.ASSOCIATION)
                         .withMemberType(STORED)
                         .withTarget(creature)
-                        .withTargetDefinedCRUD(false)
                         .build())
                 .build();
         namespaceElements.add(planet);
@@ -97,7 +96,6 @@ public class CRUD_Object_Operations_range {
                     .withMemberType(MemberType.MAPPED)
                     .withBinding(planet.getRelations().get(0))
                     .withTarget(creatureTO)
-                    .withTargetDefinedCRUD(false)
                     .build()
         );
 
@@ -119,7 +117,6 @@ public class CRUD_Object_Operations_range {
                         .withRelationKind(RelationKind.ASSOCIATION)
                         .withMemberType(STORED)
                         .withTarget(creature)
-                        .withTargetDefinedCRUD(false)
                         .build())
                 .build();
         namespaceElements.add(sign);
@@ -138,7 +135,6 @@ public class CRUD_Object_Operations_range {
                         .withMemberType(MemberType.MAPPED)
                         .withBinding(sign.getRelations().get(0))
                         .withTarget(creatureTO)
-                        .withTargetDefinedCRUD(false)
                         .build()
         );
 
