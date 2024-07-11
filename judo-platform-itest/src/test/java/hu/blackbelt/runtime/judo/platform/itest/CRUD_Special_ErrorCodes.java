@@ -111,7 +111,6 @@ public class CRUD_Special_ErrorCodes {
                 .withUpper(upper)
                 .withMemberType(STORED)
                 .withRelationKind(AGGREGATION)
-                .withTargetDefinedCRUD(false)
                 .withRangeType(DERIVED)
                 .withRangeExpression(MODEL_NAME + "::" + target.getName() + "!filter(e | e." + INTEGER_ATTRIBUTE_NAME + " > 5)")
                 .build();

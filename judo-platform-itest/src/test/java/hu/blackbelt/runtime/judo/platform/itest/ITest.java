@@ -402,7 +402,6 @@ public class ITest {
                 .withUpdateable(crudSet.contains(UPDATE))
                 .withDeleteable(crudSet.contains(DELETE))
                 .withExportable(crudSet.contains(EXPORT))
-                .withTargetDefinedCRUD(false)
                 .withGetterExpression(getterExpression)
                 .build();
     }
@@ -448,24 +447,6 @@ public class ITest {
         return createRelationDefinedAccessTo(target, "", crud);
     }
 
-    /**
-     * Create target defined accesses to target TransferObjectType
-     *
-     * @param target Access' targets
-     * @return Returns new target defined accesses to target TransferObjectTypes
-     */
-    @NonNull
-    static Collection<Access> createTargetDefinedAccessTo(final Collection<TransferObjectType> target) {
-        return target.stream()
-                .map(t -> AccessBuilder.create()
-                        .withName(ACCESS_PREFIX + t.getName())
-                        .withTarget(t)
-                        .withLower(0)
-                        .withUpper(-1)
-                        .withTargetDefinedCRUD(true)
-                        .build())
-                .collect(toSet());
-    }
 
     /**
      * Create new OneWayRelationMember mapped to a OneWayRelationMember
@@ -499,7 +480,6 @@ public class ITest {
                 .withRelationKind(relationKind)
                 .withLower(binding.getLower())
                 .withUpper(binding.getUpper())
-                .withTargetDefinedCRUD(binding.isTargetDefinedCRUD())
                 .withDeleteable(binding.isDeleteable())
                 .withUpdateable(binding.isUpdateable())
                 .withCreateable(binding.isCreateable())
@@ -530,7 +510,6 @@ public class ITest {
                 .withRelationKind(relationKind)
                 .withLower(binding.getLower())
                 .withUpper(binding.getUpper())
-                .withTargetDefinedCRUD(binding.isTargetDefinedCRUD())
                 .withDeleteable(binding.isDeleteable())
                 .withUpdateable(binding.isUpdateable())
                 .withCreateable(binding.isCreateable())
