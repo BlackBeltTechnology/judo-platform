@@ -1,7 +1,9 @@
 {
 	"info": {
+		"_postman_id": "d7e82fae-2f43-4fd5-af21-1056b471ddf9",
 		"name": "CRUD_Object_Relation_m2mMapped",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29833457"
 	},
 	"item": [
 		{
@@ -309,8 +311,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									}
 								],
 								"body": {
@@ -366,8 +368,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									}
 								],
 								"body": {
@@ -431,8 +433,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
@@ -460,18 +462,22 @@
 							"response": []
 						},
 						{
-							"name": "Create TransferEntity_A_2 through transferEntity_A relation (negative)",
+							"name": "Create TransferEntity_A_2 through transferEntity_A relation (overwrite)",
 							"event": [
 								{
 									"listen": "test",
 									"script": {
 										"exec": [
-											"pm.test(\"Relation content is full\", function () {",
-											"    pm.response.to.have.status(500);",
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
 											"});",
+											"",
+											"pm.collectionVariables.set(\"transferentity_a_2\", pm.response.json().__identifier);",
+											"pm.collectionVariables.set(\"transferentity_a_2_signed\", pm.response.json().__signedIdentifier);",
 											""
 										],
-										"type": "text/javascript"
+										"type": "text/javascript",
+										"packages": {}
 									}
 								}
 							],
@@ -480,8 +486,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									}
 								],
 								"body": {
@@ -526,17 +532,18 @@
 											"",
 											"var jsonData = pm.response.json();",
 											"",
-											"pm.test(\"TransferEntity_A_1 is present\", function () {",
-											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
-											"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData.__signedIdentifier);",
+											"pm.test(\"TransferEntity_A_2 is present\", function () {",
+											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_2\"));",
+											"    pm.collectionVariables.set(\"transferentity_a_2_signed\", jsonData.__signedIdentifier);",
 											"});",
 											"",
-											"pm.test(\"TransferEntity_A_1's stringAttr is valid\", function () {",
-											"    pm.expect(jsonData.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
+											"pm.test(\"TransferEntity_A_2's stringAttr is valid\", function () {",
+											"    pm.expect(jsonData.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
 											"});",
 											""
 										],
-										"type": "text/javascript"
+										"type": "text/javascript",
+										"packages": {}
 									}
 								}
 							],
@@ -545,8 +552,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
@@ -574,7 +581,7 @@
 							"response": []
 						},
 						{
-							"name": "Update TransferEntity_A_1",
+							"name": "Update TransferEntity_A_2",
 							"event": [
 								{
 									"listen": "test",
@@ -585,7 +592,8 @@
 											"});",
 											""
 										],
-										"type": "text/javascript"
+										"type": "text/javascript",
+										"packages": {}
 									}
 								}
 							],
@@ -594,8 +602,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_a_1_signed}}"
+										"value": "{{transferentity_a_2_signed}}",
+										"type": "text"
 									}
 								],
 								"body": {
@@ -638,17 +646,18 @@
 											"",
 											"var jsonData = pm.response.json();",
 											"",
-											"pm.test(\"TransferEntity_A_1 is present\", function () {",
-											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_1\"));",
-											"    pm.collectionVariables.set(\"transferentity_a_1_signed\", jsonData.__signedIdentifier);",
+											"pm.test(\"TransferEntity_A_2 is present\", function () {",
+											"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_a_2\"));",
+											"    pm.collectionVariables.set(\"transferentity_a_2_signed\", jsonData.__signedIdentifier);",
 											"});",
 											"",
-											"pm.test(\"TransferEntity_A_1's stringAttr is valid\", function () {",
+											"pm.test(\"TransferEntity_A_2's stringAttr is valid\", function () {",
 											"    pm.expect(jsonData.stringAttr).to.eql(pm.collectionVariables.get(\"testAttribute3\"));",
 											"});",
 											""
 										],
-										"type": "text/javascript"
+										"type": "text/javascript",
+										"packages": {}
 									}
 								}
 							],
@@ -657,8 +666,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
@@ -743,7 +752,7 @@
 							"response": []
 						},
 						{
-							"name": "Delete TransferEntity_A_1",
+							"name": "Delete TransferEntity_A_2",
 							"event": [
 								{
 									"listen": "test",
@@ -754,7 +763,8 @@
 											"});",
 											""
 										],
-										"type": "text/javascript"
+										"type": "text/javascript",
+										"packages": {}
 									}
 								}
 							],
@@ -763,8 +773,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_a_1_signed}}"
+										"value": "{{transferentity_a_2_signed}}",
+										"type": "text"
 									}
 								],
 								"url": {
@@ -1023,8 +1033,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
@@ -1072,8 +1082,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									}
 								],
 								"body": {
@@ -1131,8 +1141,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
@@ -1348,8 +1358,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									}
 								],
 								"body": {
@@ -1462,8 +1472,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_b_1_signed}}"
+										"value": "{{transferentity_b_1_signed}}",
+										"type": "text"
 									}
 								],
 								"body": {
@@ -1525,8 +1535,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
@@ -1574,8 +1584,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_b_1_signed}}"
+										"value": "{{transferentity_b_1_signed}}",
+										"type": "text"
 									}
 								],
 								"url": {
@@ -1628,13 +1638,13 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
-										"type": "text",
-										"value": "application/json"
+										"value": "application/json",
+										"type": "text"
 									}
 								],
 								"url": {
@@ -1788,8 +1798,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									}
 								],
 								"body": {
@@ -1898,8 +1908,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									}
 								],
 								"url": {
@@ -2122,8 +2132,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									}
 								],
 								"body": {
@@ -2209,8 +2219,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
@@ -2258,8 +2268,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_c_1_signed}}"
+										"value": "{{transferentity_c_1_signed}}",
+										"type": "text"
 									}
 								],
 								"body": {
@@ -2343,8 +2353,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
@@ -2468,8 +2478,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_c_1_signed}}"
+										"value": "{{transferentity_c_1_signed}}",
+										"type": "text"
 									}
 								],
 								"url": {
@@ -2539,8 +2549,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
@@ -2588,8 +2598,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_c_2_signed}}"
+										"value": "{{transferentity_c_2_signed}}",
+										"type": "text"
 									}
 								],
 								"url": {
@@ -2858,8 +2868,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									}
 								],
 								"body": {
@@ -2931,8 +2941,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
@@ -3059,8 +3069,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
@@ -3191,8 +3201,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
@@ -3426,8 +3436,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
@@ -3560,8 +3570,8 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
@@ -3691,13 +3701,13 @@
 								"header": [
 									{
 										"key": "X-Judo-SignedIdentifier",
-										"type": "text",
-										"value": "{{transferentity_base_signed}}"
+										"value": "{{transferentity_base_signed}}",
+										"type": "text"
 									},
 									{
 										"key": "Content-Type",
-										"type": "text",
-										"value": "application/json"
+										"value": "application/json",
+										"type": "text"
 									}
 								],
 								"url": {
