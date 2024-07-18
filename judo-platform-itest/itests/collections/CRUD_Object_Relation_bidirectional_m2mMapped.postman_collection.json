@@ -3296,18 +3296,27 @@
 									"response": []
 								},
 								{
-									"name": "Create TransferEntity_D_2 through relation (negative)",
+									"name": "Create TransferEntity_D_2 through relation (overwrite)",
 									"event": [
 										{
 											"listen": "test",
 											"script": {
 												"exec": [
-													"pm.test(\"Create operation is not generated on [1..1] relation\", function () {",
-													"    pm.response.to.have.status(404);",
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
 													"});",
+													"",
+													"var jsonData = pm.response.json();",
+													"",
+													"var objectName = \"transferentity_d_2\";",
+													"",
+													"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+													"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+													"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
 													""
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -3362,17 +3371,18 @@
 													"",
 													"var jsonData = pm.response.json();",
 													"",
-													"pm.test(\"transferentity_d_1 is present\", function () {",
-													"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_d_1\"));",
-													"    pm.collectionVariables.set(\"transferentity_d_1_signed\", jsonData.__signedIdentifier)",
+													"pm.test(\"transferentity_d_2 is present\", function () {",
+													"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_d_2\"));",
+													"    pm.collectionVariables.set(\"transferentity_d_2_signed\", jsonData.__signedIdentifier)",
 													"});",
 													"",
-													"pm.test(\"transferentity_d_1's integerAttr is valid\", function () {",
+													"pm.test(\"transferentity_d_2's integerAttr is valid\", function () {",
 													"    pm.expect(jsonData.integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
 													"});",
 													""
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -3420,19 +3430,12 @@
 													"    pm.response.to.have.status(200);",
 													"});",
 													"",
-													"var jsonData = pm.response.json();",
-													"",
-													"pm.test(\"transferentity_c_1 is present\", function () {",
-													"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_c_1\"));",
-													"    pm.collectionVariables.set(\"transferentity_c_1_signed\", jsonData.__signedIdentifier)",
-													"});",
-													"",
-													"pm.test(\"transferentity_c_1's integerAttr is valid\", function () {",
-													"    pm.expect(jsonData.integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
-													"});",
-													""
+													"pm.test(\"Relation is empty\", function () {",
+													"    pm.expect(pm.response.text()).to.eql(\"\");",
+													"});"
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -3470,7 +3473,68 @@
 									"response": []
 								},
 								{
-									"name": "Update TransferEntity_D_1",
+									"name": "Get relation content from TransferEntity_D_2",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
+													"});",
+													"",
+													"var jsonData = pm.response.json();",
+													"",
+													"pm.test(\"transferentity_c_1 is present\", function () {",
+													"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_c_1\"));",
+													"    pm.collectionVariables.set(\"transferentity_c_1_signed\", jsonData.__signedIdentifier)",
+													"});",
+													"",
+													"pm.test(\"transferentity_c1's integerAttr is valid\", function () {",
+													"    pm.expect(jsonData.integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
+													"});",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "X-Judo-SignedIdentifier",
+												"value": "{{transferentity_d_2_signed}}",
+												"type": "text"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_bidirectional_m2mMapped/Actor/TransferEntity_D/transferEntity_C/~get",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "{{karaf_port}}",
+											"path": [
+												"api",
+												"CRUD_Object_Relation_bidirectional_m2mMapped",
+												"Actor",
+												"TransferEntity_D",
+												"transferEntity_C",
+												"~get"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Update TransferEntity_D_2",
 									"event": [
 										{
 											"listen": "test",
@@ -3481,7 +3545,8 @@
 													"});",
 													""
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -3490,7 +3555,7 @@
 										"header": [
 											{
 												"key": "X-Judo-SignedIdentifier",
-												"value": "{{transferentity_d_1_signed}}",
+												"value": "{{transferentity_d_2_signed}}",
 												"type": "text"
 											}
 										],
@@ -3534,17 +3599,18 @@
 													"",
 													"var jsonData = pm.response.json();",
 													"",
-													"pm.test(\"transferentity_d_1 is present\", function () {",
-													"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_d_1\"));",
-													"    pm.collectionVariables.set(\"transferentity_d_1_signed\", jsonData.__signedIdentifier)",
+													"pm.test(\"transferentity_d_2 is present\", function () {",
+													"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_d_2\"));",
+													"    pm.collectionVariables.set(\"transferentity_d_2_signed\", jsonData.__signedIdentifier)",
 													"});",
 													"",
-													"pm.test(\"transferentity_d_1's integerAttr is updated\", function () {",
+													"pm.test(\"transferentity_d_2's integerAttr is updated\", function () {",
 													"    pm.expect(jsonData.integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
 													"});",
 													""
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -3582,7 +3648,7 @@
 									"response": []
 								},
 								{
-									"name": "Delete TransferEntity_D_1",
+									"name": "Delete TransferEntity_D_2",
 									"event": [
 										{
 											"listen": "test",
@@ -3593,7 +3659,8 @@
 													"});",
 													""
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -3602,7 +3669,7 @@
 										"header": [
 											{
 												"key": "X-Judo-SignedIdentifier",
-												"value": "{{transferentity_d_1_signed}}",
+												"value": "{{transferentity_d_2_signed}}",
 												"type": "text"
 											}
 										],
@@ -3654,7 +3721,8 @@
 													"});",
 													""
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -3711,12 +3779,19 @@
 													"",
 													"var ed1 = getIndex(\"transferentity_d_1\");",
 													"",
-													"pm.test(\"transferentity_d_1 is not present\", function () {",
+													"pm.test(\"transferentity_d_1 is present\", function () {",
+													"    pm.expect(ed1).not.to.eql(-1);",
+													"});",
+													"",
+													"var ed1 = getIndex(\"transferentity_d_2\");",
+													"",
+													"pm.test(\"transferentity_d_2 is not present\", function () {",
 													"    pm.expect(ed1).to.eql(-1);",
 													"});",
 													""
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -14373,18 +14448,27 @@
 									"response": []
 								},
 								{
-									"name": "Create TransferEntity_G_2 through relation (negative)",
+									"name": "Create TransferEntity_G_2 through relation (overwrite)",
 									"event": [
 										{
 											"listen": "test",
 											"script": {
 												"exec": [
-													"pm.test(\"Create is not generated on [1..1] relation\", function () {",
-													"    pm.response.to.have.status(404);",
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
 													"});",
+													"",
+													"var jsonData = pm.response.json();",
+													"",
+													"var objectName = \"transferentity_g_2\";",
+													"",
+													"pm.collectionVariables.set(objectName, jsonData.__identifier);",
+													"console.info(objectName + \" created, id: \" + jsonData.__identifier);",
+													"pm.collectionVariables.set(objectName + \"_signed\", jsonData.__signedIdentifier);",
 													""
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -14399,7 +14483,7 @@
 										],
 										"body": {
 											"mode": "raw",
-											"raw": "{\n    \"integerAttr\": 68462\n}",
+											"raw": "{\n    \"integerAttr\": {{testAttribute1}}\n}",
 											"options": {
 												"raw": {
 													"language": "json"
@@ -14452,12 +14536,12 @@
 													"var eh1 = getIndex(\"transferentity_h_1\");",
 													"",
 													"pm.test(\"transferentity_h_1 is present\", function () {",
-													"    pm.expect(eh1).to.not.eql(-1);",
-													"    pm.collectionVariables.set(\"transferentity_h_1_signed\", jsonData[eh1].__signedIdentifier)",
+													"    pm.expect(eh1).to.eql(-1);",
 													"});",
 													""
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -14467,6 +14551,75 @@
 											{
 												"key": "X-Judo-SignedIdentifier",
 												"value": "{{transferentity_g_1_signed}}",
+												"type": "text"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "http://localhost:{{karaf_port}}/api/CRUD_Object_Relation_bidirectional_m2mMapped/Actor/TransferEntity_G/transferEntity_H/~list",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "{{karaf_port}}",
+											"path": [
+												"api",
+												"CRUD_Object_Relation_bidirectional_m2mMapped",
+												"Actor",
+												"TransferEntity_G",
+												"transferEntity_H",
+												"~list"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "List relation content from TransferEntity_G_2",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.response.to.have.status(200);",
+													"});",
+													"",
+													"var jsonData = pm.response.json();",
+													"",
+													"// returns -1 if object not exists",
+													"function getIndex(collectionVariable) {",
+													"    var objectID = pm.collectionVariables.get(collectionVariable);",
+													"    if(objectID == undefined) throw new RuntimeException(collectionVariable + \" is undefined\");",
+													"    var l = jsonData.length;",
+													"    var i = 0;",
+													"    while(i < l && jsonData[i].__identifier != objectID) i++;",
+													"    return i < l ? i : -1;",
+													"};",
+													"",
+													"var eh1 = getIndex(\"transferentity_h_1\");",
+													"",
+													"pm.test(\"transferentity_h_1 is present\", function () {",
+													"    pm.expect(eh1).to.not.eql(-1);",
+													"    pm.collectionVariables.set(\"transferentity_h_1_signed\", jsonData[eh1].__signedIdentifier)",
+													"});",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "X-Judo-SignedIdentifier",
+												"value": "{{transferentity_g_2_signed}}",
 												"type": "text"
 											},
 											{
@@ -14507,17 +14660,18 @@
 													"",
 													"var jsonData = pm.response.json();",
 													"",
-													"pm.test(\"transferentity_g_1 is present\", function () {",
-													"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_g_1\"));",
-													"    pm.collectionVariables.set(\"transferentity_g_1_signed\", jsonData.__signedIdentifier)",
+													"pm.test(\"transferentity_g_2 is present\", function () {",
+													"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_g_2\"));",
+													"    pm.collectionVariables.set(\"transferentity_g_2_signed\", jsonData.__signedIdentifier)",
 													"});",
 													"",
-													"pm.test(\"transferentity_g_1's integerAttr is valid\", function () {",
+													"pm.test(\"transferentity_g_2's integerAttr is valid\", function () {",
 													"    pm.expect(jsonData.integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute1\"));",
 													"});",
 													""
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -14555,7 +14709,7 @@
 									"response": []
 								},
 								{
-									"name": "Update TransferEntity_G_1",
+									"name": "Update TransferEntity_G_2",
 									"event": [
 										{
 											"listen": "test",
@@ -14566,7 +14720,8 @@
 													"});",
 													""
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -14575,7 +14730,7 @@
 										"header": [
 											{
 												"key": "X-Judo-SignedIdentifier",
-												"value": "{{transferentity_g_1_signed}}",
+												"value": "{{transferentity_g_2_signed}}",
 												"type": "text"
 											}
 										],
@@ -14619,17 +14774,18 @@
 													"",
 													"var jsonData = pm.response.json();",
 													"",
-													"pm.test(\"transferentity_g_1 is present\", function () {",
-													"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_g_1\"));",
-													"    pm.collectionVariables.set(\"transferentity_g_1_signed\", jsonData.__signedIdentifier)",
+													"pm.test(\"transferentity_g_2 is present\", function () {",
+													"    pm.expect(jsonData.__identifier).to.eql(pm.collectionVariables.get(\"transferentity_g_2\"));",
+													"    pm.collectionVariables.set(\"transferentity_g_2_signed\", jsonData.__signedIdentifier)",
 													"});",
 													"",
-													"pm.test(\"transferentity_g_1's integerAttr is updated\", function () {",
+													"pm.test(\"transferentity_g_2's integerAttr is updated\", function () {",
 													"    pm.expect(jsonData.integerAttr).to.eql(pm.collectionVariables.get(\"testAttribute2\"));",
 													"});",
 													""
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -14667,7 +14823,7 @@
 									"response": []
 								},
 								{
-									"name": "Delete TransferEntity_G_1",
+									"name": "Delete TransferEntity_G_2",
 									"event": [
 										{
 											"listen": "test",
@@ -14678,7 +14834,8 @@
 													"});",
 													""
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -14687,7 +14844,7 @@
 										"header": [
 											{
 												"key": "X-Judo-SignedIdentifier",
-												"value": "{{transferentity_g_1_signed}}",
+												"value": "{{transferentity_g_2_signed}}",
 												"type": "text"
 											}
 										],
@@ -14734,12 +14891,18 @@
 													"",
 													"var eg1 = getIndex(\"transferentity_g_1\");",
 													"",
-													"pm.test(\"transferentity_g_1 is not present\", function () {",
-													"    pm.expect(eg1).to.eql(-1);",
+													"pm.test(\"transferentity_g_1 is present\", function () {",
+													"    pm.expect(eg1).not.to.eql(-1);",
 													"});",
-													""
+													"",
+													"var eg2 = getIndex(\"transferentity_g_2\");",
+													"",
+													"pm.test(\"transferentity_g_2 is not present\", function () {",
+													"    pm.expect(eg2).to.eql(-1);",
+													"});"
 												],
-												"type": "text/javascript"
+												"type": "text/javascript",
+												"packages": {}
 											}
 										}
 									],
@@ -23195,6 +23358,216 @@
 					]
 				}
 			]
+		}
+	],
+	"variable": [
+		{
+			"key": "testAttribute1",
+			"value": ""
+		},
+		{
+			"key": "testAttribute2",
+			"value": ""
+		},
+		{
+			"key": "transferentity_a_1",
+			"value": ""
+		},
+		{
+			"key": "transferentity_a_1_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_b_1",
+			"value": ""
+		},
+		{
+			"key": "transferentity_b_1_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_b_2",
+			"value": ""
+		},
+		{
+			"key": "transferentity_b_2_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_a_2",
+			"value": ""
+		},
+		{
+			"key": "transferentity_a_2_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_d_1",
+			"value": ""
+		},
+		{
+			"key": "transferentity_d_1_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_c_1",
+			"value": ""
+		},
+		{
+			"key": "transferentity_c_1_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_d_2",
+			"value": ""
+		},
+		{
+			"key": "transferentity_d_2_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_e_1",
+			"value": ""
+		},
+		{
+			"key": "transferentity_e_1_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_f_1",
+			"value": ""
+		},
+		{
+			"key": "transferentity_f_1_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_f_2",
+			"value": ""
+		},
+		{
+			"key": "transferentity_f_2_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_f_3",
+			"value": ""
+		},
+		{
+			"key": "transferentity_f_3_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_e_2",
+			"value": ""
+		},
+		{
+			"key": "transferentity_e_2_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_g_1",
+			"value": ""
+		},
+		{
+			"key": "transferentity_g_1_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_h_1",
+			"value": ""
+		},
+		{
+			"key": "transferentity_h_1_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_h_2",
+			"value": ""
+		},
+		{
+			"key": "transferentity_h_2_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_g_2",
+			"value": ""
+		},
+		{
+			"key": "transferentity_g_2_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_g_3",
+			"value": ""
+		},
+		{
+			"key": "transferentity_g_3_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_h_3",
+			"value": ""
+		},
+		{
+			"key": "transferentity_h_3_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_i_1",
+			"value": ""
+		},
+		{
+			"key": "transferentity_i_1_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_j_1",
+			"value": ""
+		},
+		{
+			"key": "transferentity_j_1_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_j_2",
+			"value": ""
+		},
+		{
+			"key": "transferentity_j_2_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_i_2",
+			"value": ""
+		},
+		{
+			"key": "transferentity_i_2_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_j_3",
+			"value": ""
+		},
+		{
+			"key": "transferentity_j_3_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_i_3",
+			"value": ""
+		},
+		{
+			"key": "transferentity_i_3_signed",
+			"value": ""
+		},
+		{
+			"key": "transferentity_c_2",
+			"value": ""
+		},
+		{
+			"key": "transferentity_c_2_signed",
+			"value": ""
 		}
 	]
 }
