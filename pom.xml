@@ -25,13 +25,16 @@
 
         <!--suppress UnresolvedMavenProperty -->
         <logback-test-config>${maven.multiModuleProjectDirectory}/logback-test.xml</logback-test-config>
-        <surefire-version>3.5.1</surefire-version>
+        <logback-version>1.5.12</logback-version>
+        <lombok-version>1.18.34</lombok-version>
+
+        <surefire-version>3.5.2</surefire-version>
 
         <karaf-version>4.4.5</karaf-version>
         <cxf-version>3.6.2</cxf-version>
         <transx-version>0.5.4</transx-version>
         <jose4j-version>0.7.2</jose4j-version>
-        <jackson-version>2.16.1</jackson-version>
+        <jackson-version>2.17.2</jackson-version>
 
         <keycloak-version>17.0.1</keycloak-version>
         <!--
@@ -45,7 +48,7 @@
         <karaf-features-version>2.0.2.20240410_083849_8b6fbfb2_develop</karaf-features-version>
         <dropwizard-metrics-version>3.2.6</dropwizard-metrics-version>
 
-        <org-junit-version>5.6.2</org-junit-version>
+        <org-junit-version>5.11.3</org-junit-version>
         <slf4j-version>2.0.16</slf4j-version>
 
         <osgi-default-import>
@@ -167,6 +170,12 @@
 
     <dependencies>
         <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-launcher</artifactId>
+            <version>1.9.3</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
             <scope>test</scope>
@@ -205,11 +214,18 @@
                 <artifactId>antlr-runtime</artifactId>
                 <version>3.2</version>
             </dependency>
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-api</artifactId>
+                <version>${slf4j-version}</version>
+                <scope>provided</scope>
+            </dependency>
 
             <dependency>
                 <groupId>ch.qos.logback</groupId>
                 <artifactId>logback-classic</artifactId>
-                <version>1.2.11</version>
+                <version>${logback-version}</version>
+                <scope>provided</scope>
             </dependency>
 
             <dependency>
@@ -413,7 +429,7 @@
                     <dependency>
                         <groupId>org.projectlombok</groupId>
                         <artifactId>lombok</artifactId>
-                        <version>1.18.24</version>
+                        <version>${lombok-version}</version>
                     </dependency>
                 </dependencies>
             </plugin>
