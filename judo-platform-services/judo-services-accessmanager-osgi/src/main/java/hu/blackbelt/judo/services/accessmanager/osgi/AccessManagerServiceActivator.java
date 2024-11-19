@@ -24,6 +24,7 @@ import com.google.common.collect.ImmutableMap;
 import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
 import hu.blackbelt.judo.runtime.core.accessmanager.DefaultAccessManager;
 import hu.blackbelt.judo.services.accessmanager.osgi.component.DefaultAccessManagerComponent;
+import hu.blackbelt.judo.services.accessmanager.osgi.component.DefaultAuthInterceptorProvider;
 import hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentActivator;
 import hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentConfigurator;
 import lombok.extern.slf4j.Slf4j;
@@ -54,6 +55,7 @@ public class AccessManagerServiceActivator implements TrackerBasedComponentConfi
 
     private static final Map<String, Collection<String>> PIDS = ImmutableMap.<String, Collection<String>>builder()
             .put(DefaultAccessManagerComponent.class.getName(), Collections.emptySet())
+            .put(DefaultAuthInterceptorProvider.class.getName(), Collections.emptySet())
             .build();
 
     private Map<String, Object> props = new HashMap<>();
@@ -82,6 +84,10 @@ public class AccessManagerServiceActivator implements TrackerBasedComponentConfi
         result.put(TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY, name);
 
         if (DefaultAccessManagerComponent.class.getName().equals(pid)) {
+            result.put("asmModel.target", "(" + TrackerBasedComponentActivator.DEFAULT_SOURCE_NAME_PROPERTY_KEY + "=" + name + ")");
+        }
+
+        if (DefaultAuthInterceptorProvider.class.getName().equals(pid)) {
             result.put("asmModel.target", "(" + TrackerBasedComponentActivator.DEFAULT_SOURCE_NAME_PROPERTY_KEY + "=" + name + ")");
         }
 

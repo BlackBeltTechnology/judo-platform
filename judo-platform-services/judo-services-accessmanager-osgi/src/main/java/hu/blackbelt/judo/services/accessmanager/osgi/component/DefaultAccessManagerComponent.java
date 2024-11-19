@@ -23,6 +23,7 @@ package hu.blackbelt.judo.services.accessmanager.osgi.component;
 import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
 import hu.blackbelt.judo.runtime.core.accessmanager.DefaultAccessManager;
 import hu.blackbelt.judo.runtime.core.accessmanager.api.AccessManager;
+import hu.blackbelt.judo.runtime.core.accessmanager.api.AuthenticationInterceptorProvider;
 import lombok.NonNull;
 import lombok.extern.slf4j.Slf4j;
 import org.osgi.framework.BundleContext;
@@ -40,12 +41,16 @@ public class DefaultAccessManagerComponent {
     @NonNull
     AsmModel asmModel;
 
+    @Reference(policyOption = ReferencePolicyOption.GREEDY)
+    AuthenticationInterceptorProvider authenticationInterceptorProvider;
+
     ServiceRegistration serviceRegistration = null;
 
     @Activate
     public void activate(ComponentContext componentContext) {
         DefaultAccessManager defaultAccessManager = DefaultAccessManager.builder()
                 .asmModel(asmModel)
+                .authenticationInterceptorProvider(authenticationInterceptorProvider)
                 .build();
 
         serviceRegistration = componentContext.getBundleContext().registerService(
