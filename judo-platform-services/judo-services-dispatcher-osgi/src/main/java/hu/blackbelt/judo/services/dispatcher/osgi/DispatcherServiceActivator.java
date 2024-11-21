@@ -166,6 +166,7 @@ public class DispatcherServiceActivator implements TrackerBasedComponentConfigur
             result.put("asmModel.target", "(" + TrackerBasedComponentActivator.DEFAULT_SOURCE_NAME_PROPERTY_KEY + "=" + name + ")");
             result.put("dao.target", "(&(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")(type=composite))");
             result.put("dataTypeManager.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
+            result.put("authenticationInterceptorProvider.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
         } else if (DefaultDispatcherFunctionProvider.class.getName().equals(pid)) {
             result.put("asmModel.target", "(" + TrackerBasedComponentActivator.DEFAULT_SOURCE_NAME_PROPERTY_KEY + "=" + name + ")");
         } else if (DefaultMetricsCollectorComponent.class.getName().equals(pid)) {

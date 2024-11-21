@@ -85,6 +85,7 @@ public class AccessManagerServiceActivator implements TrackerBasedComponentConfi
 
         if (DefaultAccessManagerComponent.class.getName().equals(pid)) {
             result.put("asmModel.target", "(" + TrackerBasedComponentActivator.DEFAULT_SOURCE_NAME_PROPERTY_KEY + "=" + name + ")");
+            result.put("authenticationInterceptorProvider.target", "(" + DefaultAuthInterceptorProvider.JUDO_MODEL_NAME + "=" + name + ")");
         }
 
         if (DefaultAuthInterceptorProvider.class.getName().equals(pid)) {
