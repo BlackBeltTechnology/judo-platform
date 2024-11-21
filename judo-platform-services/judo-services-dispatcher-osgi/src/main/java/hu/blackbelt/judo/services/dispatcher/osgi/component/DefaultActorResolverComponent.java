@@ -23,6 +23,7 @@ package hu.blackbelt.judo.services.dispatcher.osgi.component;
 import hu.blackbelt.judo.dao.api.DAO;
 import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
 import hu.blackbelt.judo.runtime.core.DataTypeManager;
+import hu.blackbelt.judo.runtime.core.accessmanager.api.AuthenticationInterceptorProvider;
 import hu.blackbelt.judo.runtime.core.dispatcher.DefaultActorResolver;
 import hu.blackbelt.judo.runtime.core.dispatcher.security.ActorResolver;
 import org.osgi.framework.BundleContext;
@@ -57,13 +58,16 @@ public class DefaultActorResolverComponent<ID> {
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     DataTypeManager dataTypeManager;
 
+    @Reference(policyOption = ReferencePolicyOption.GREEDY)
+    AuthenticationInterceptorProvider authenticationInterceptorProvider;
+
     @Activate
     public void activate(Config config, ComponentContext componentContext) {
         DefaultActorResolver<ID> defaultActorResolver = DefaultActorResolver.<ID>builder()
                 .asmModel(asmModel)
                 .dao(dao)
                 .dataTypeManager(dataTypeManager)
-
+                .authenticationInterceptorProvider(authenticationInterceptorProvider)
                 .checkMappedActors(config.checkMappedActors())
                 .build();
         serviceRegistration = componentContext.getBundleContext().registerService(
