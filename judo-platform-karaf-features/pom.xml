@@ -102,10 +102,7 @@
                                         <descriptor>mvn:org.apache.karaf.features/specs/${karaf-version}/xml/features</descriptor>
                                         <descriptor>mvn:org.apache.karaf.features/enterprise/${karaf-version}/xml/features</descriptor>
                                         <descriptor>mvn:org.apache.karaf.features/spring/${karaf-version}/xml/features</descriptor>
-                                        <!-- TODO: Temporal while Cxf is updated to 3.6.2 -->
-                                        <!--
                                         <descriptor>mvn:org.apache.cxf.karaf/apache-cxf/${cxf-version}/xml/features</descriptor>
-                                        -->
                                         <descriptor>mvn:org.ops4j.pax.transx/pax-transx-features/${transx-version}/xml/features</descriptor>
                                         <descriptor>mvn:org.apache.karaf.decanter/apache-karaf-decanter/${decanter-version}/xml/features</descriptor>
                                         <descriptor>mvn:hu.blackbelt.karaf.features/bouncycastle-features/${karaf-features-version}/xml/features</descriptor>
@@ -122,10 +119,12 @@
                                         <descriptor>mvn:hu.blackbelt.karaf.features/eclipse-xtext-features/${karaf-features-version}/xml/features</descriptor>
                                         <descriptor>mvn:hu.blackbelt.karaf.features/tinybundles-features/${karaf-features-version}/xml/features</descriptor>
                                         <descriptor>mvn:hu.blackbelt.karaf.features/jasperreports-features/${karaf-features-version}/xml/features</descriptor>
+                                        <!--
                                         <descriptor>mvn:hu.blackbelt.osgi.utils/features/${osgi-utils-version}/xml/features</descriptor>
                                         <descriptor>mvn:hu.blackbelt/osgi-email-karaf-features/${osgi-email-version}/xml/features</descriptor>
                                         <descriptor>mvn:hu.blackbelt.osgi.filestore/features/${osgi-filestore-version}/xml/features</descriptor>
                                         <descriptor>mvn:hu.blackbelt.epsilon/features/${epsilon-runtime-version}/xml/features</descriptor>
+                                        -->
                                         <descriptor>file:${project.build.directory}/feature/feature-required-capabilities.xml</descriptor>
                                         <descriptor>file:${project.build.directory}/feature/feature.xml</descriptor>
                                     </descriptors>
@@ -137,8 +136,23 @@
                                         <feature>judo-services-required-capabilities</feature>
                                         <feature>scr</feature>
                                         <feature>http</feature>
+                                        <feature>eventadmin</feature>
                                     </framework>
                                     <features>
+                                        <feature>osgi-utils</feature>
+                                        <feature>osgi-email</feature>
+                                        <feature>filestore-filesystem</feature>
+                                        <feature>filestore-rdbms</feature>
+                                        <feature>filestore-security</feature>
+                                        <feature>filestore-servlet</feature>
+                                        <feature>filestore-base</feature>
+                                        <feature>filestore-dependencies</feature>
+                                        <feature>filestore-ext-javax-servlet-api</feature>
+                                        <feature>filestore-ext-sling-commons</feature>
+                                        <feature>filestore-ext-sling-mime</feature>
+                                        <feature>filestore-ext-guava</feature>
+                                        <feature>filestore-ext-json</feature>
+                                        <feature>filestore-full</feature>
                                         <feature>judo-platform-core</feature>
                                         <feature>judo-platform-default</feature>
                                         <feature>judo-platform-all</feature>
@@ -276,8 +290,6 @@
             <scope>runtime</scope>
             <version>${karaf-version}</version>
         </dependency>
-        <!-- TODO: Temporal while Cxf is updated to 3.6.2 -->
-        <!--
         <dependency>
             <groupId>org.apache.cxf.karaf</groupId>
             <artifactId>apache-cxf</artifactId>
@@ -286,7 +298,6 @@
             <scope>runtime</scope>
             <version>${cxf-version}</version>
         </dependency>
-        -->
         <dependency>
             <groupId>org.ops4j.pax.transx</groupId>
             <artifactId>pax-transx-features</artifactId>
@@ -407,6 +418,7 @@
             <scope>runtime</scope>
             <version>${karaf-features-version}</version>
         </dependency>
+<!--
         <dependency>
             <groupId>hu.blackbelt.osgi.utils</groupId>
             <artifactId>features</artifactId>
@@ -439,6 +451,7 @@
             <scope>runtime</scope>
             <version>${osgi-filestore-version}</version>
         </dependency>
+        -->
         <dependency>
             <groupId>hu.blackbelt.judo.platform</groupId>
             <artifactId>judo-services-core-osgi</artifactId>
