@@ -207,7 +207,9 @@ public class TrackerBasedComponentActivator<T> {
             T instance = super.addingService(serviceReference);
             if (serviceReference.getProperty(sourceNamePropertyKey) != null) {
                 String modelName = serviceReference.getProperty(sourceNamePropertyKey).toString();
-                install(modelName, instance, serviceReference.getProperties());
+                Dictionary<String, Object> props = new Hashtable<>();
+                Arrays.stream(serviceReference.getPropertyKeys()).forEach(e -> props.put(e, serviceReference.getProperty(e)));
+                install(modelName, instance, props);
             }
             return instance;
         }
