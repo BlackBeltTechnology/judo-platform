@@ -576,8 +576,9 @@ def karaf_stop_background():
         try_count += 1
 
     if used:
+        print(f"Karaf port ({karaf_port}) still in use, trying to forcefully terminate karaf process...")
         try:
-            process_name = "judo-platform/judo-platform-itest/.karaf/bin/karaf run clean debug"
+            process_name = "judo-platform/judo-platform-itest/.karaf/bin/start clean debug"
             processes = subprocess.check_output(['ps', '-A'], text=True)
             process_terminated = False
             for process in processes.splitlines():
