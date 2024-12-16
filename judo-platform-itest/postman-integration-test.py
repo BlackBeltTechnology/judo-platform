@@ -576,7 +576,7 @@ def karaf_stop_background():
         try_count += 1
 
     if used:
-        print(f"Karaf port ({karaf_port}) still in use, trying to forcefully terminate karaf process...")
+        print(f"Karaf port ({karaf_port}) still in use, trying to forcefully terminate karaf process...", flush=True)
         try:
             process_name = "judo-platform/judo-platform-itest/.karaf/bin/start clean debug"
             processes = subprocess.check_output(['ps', '-A'], text=True)
@@ -584,16 +584,16 @@ def karaf_stop_background():
             for process in processes.splitlines():
                 if process_name in process:
                     pid = int(process.split(None, 1)[0])
-                    print(f"Found process '{process_name}' with PID {pid}. Terminating...")
+                    print(f"Found process '{process_name}' with PID {pid}. Terminating...", flush=True)
                     os.kill(pid, signal.SIGKILL)
-                    print(f"Process '{process_name}' with PID {pid} terminated.")
+                    print(f"Process '{process_name}' with PID {pid} terminated.", flush=True)
                     process_terminated = True
                     break
             if not process_terminated:
-                print(f"No process named '{process_name}' found.")
+                print(f"No process named '{process_name}' found.", flush=True)
                 exit(-1)
         except Exception as e:
-            print(f"Error: {e}")
+            print(f"Error: {e}", flush=True)
             exit(-1)
 
         print(f"\n{cross_mark}{red_color} Could not shut down karaf{reset_color}", flush=True)
