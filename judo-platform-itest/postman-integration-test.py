@@ -2,7 +2,9 @@
 
 import os
 import shlex
+import signal
 import socket
+import subprocess
 import time
 from argparse import ArgumentParser
 from http.client import HTTPResponse
@@ -280,7 +282,7 @@ def unpack_artifact_karaf():
     build = get_maven() + f" install -P unpackKarafFromArtifact -D karaf-dir={karaf_directory} -D revision={version} -f {pom_xml}"
     if wait_for_process(build,  120):
         print(f"{cross_mark}{red_color} Unable to unpack karaf from artifact", flush=True)
-        print(f"{e}{reset_color}", flush=True)
+        print(f"{reset_color}", flush=True)
         exit(-1)
 
     print("Unpack karaf from artifact to itest project was successful.\r", end="", flush=True)
@@ -454,7 +456,6 @@ def copy_package_to_deploy():
 def copy_northwind_deploy():
     print("Copy northwind feature into .karaf/deploy...\r", end="", flush=True)
 
-    build_target = models_directory
     rmtree(deploy_directory, ignore_errors=True)
     try:
         makedirs(deploy_directory)
@@ -575,7 +576,27 @@ def karaf_stop_background():
         try_count += 1
 
     if used:
-        print(f"\n{cross_mark}{red_color} Coulkd not shutdown karaf{reset_color}", flush=True)
+        print(f"Karaf port ({karaf_port}) still in use, trying to forcefully terminate karaf process...")
+        try:
+            process_name = "judo-platform/judo-platform-itest/.karaf/bin/start clean debug"
+            processes = subprocess.check_output(['ps', '-A'], text=True)
+            process_terminated = False
+            for process in processes.splitlines():
+                if process_name in process:
+                    pid = int(process.split(None, 1)[0])
+                    print(f"Found process '{process_name}' with PID {pid}. Terminating...")
+                    os.kill(pid, signal.SIGKILL)
+                    print(f"Process '{process_name}' with PID {pid} terminated.")
+                    process_terminated = True
+                    break
+            if not process_terminated:
+                print(f"No process named '{process_name}' found.")
+                exit(-1)
+        except Exception as e:
+            print(f"Error: {e}")
+            exit(-1)
+
+        print(f"\n{cross_mark}{red_color} Could not shut down karaf{reset_color}", flush=True)
         exit(-1)
 
     clean_line()
