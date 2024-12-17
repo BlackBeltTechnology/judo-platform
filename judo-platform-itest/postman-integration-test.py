@@ -562,22 +562,7 @@ def karaf_stop_background():
         print(f"{cross_mark}{red_color} Unable to stop karaf{reset_color}", flush=True)
         exit(-1)
 
-    used = True
-
-    try_count = 0
-    max_try = 60
-
-    while used and try_count < max_try:
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-            try:
-                s.connect(("localhost", karaf_port))
-                used = True
-            except OSError:
-                used = False
-        sleep(1)
-        try_count += 1
-
-    if used:
+    if is_karaf_running():
         print(f"Karaf port ({karaf_port}) still in use, trying to forcefully terminate karaf process...", flush=True)
         try:
             process_name = "karaf"
@@ -598,11 +583,29 @@ def karaf_stop_background():
         except Exception as e:
             print(f"Error: {e}", flush=True)
             exit(-1)
+
+    if is_karaf_running():
         print(f"\n{cross_mark}{red_color} Could not shut down karaf{reset_color}", flush=True)
         exit(-1)
 
     clean_line()
     print(f"{tick_mark} Stopping karaf", flush=True)
+
+
+def is_karaf_running():
+    used = True
+    try_count = 0
+    max_try = 60
+    while used and try_count < max_try:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            try:
+                s.connect(("localhost", karaf_port))
+                used = True
+            except OSError:
+                used = False
+        sleep(1)
+        try_count += 1
+    return used
 
 
 def karaf_start_background():
