@@ -55,6 +55,9 @@ public class SelectStatementExecutorComponent<ID> {
         @AttributeDefinition(name = "chunkSize", description = "Chunk size to retrieve data from database")
         int chunkSize() default 1000;
 
+        @AttributeDefinition(name = "maximumRecursionCount", description = "Maximum recursion count.")
+        int maximumRecursionCount() default 3;
+
     }
 
     ServiceRegistration serviceRegistration = null;
@@ -103,6 +106,7 @@ public class SelectStatementExecutorComponent<ID> {
                 .rdbmsParameterMapper(rdbmsParameterMapper)
                 .transformationTraceService(transformationTraceService)
                 .chunkSize(config.chunkSize())
+                .maximumRecursionCount(config.maximumRecursionCount())
                 .build();
 
         serviceRegistration = componentContext.getBundleContext().registerService(
