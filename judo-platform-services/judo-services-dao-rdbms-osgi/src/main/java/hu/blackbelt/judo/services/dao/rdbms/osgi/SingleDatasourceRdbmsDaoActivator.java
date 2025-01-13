@@ -62,6 +62,9 @@ public class SingleDatasourceRdbmsDaoActivator implements TrackerBasedComponentC
         @AttributeDefinition(name = "chunkSize", description = "Chunk size to retrieve data from database")
         int chunkSize() default 1000;
 
+        @AttributeDefinition(name = "maximumRecursionCount", description = "Maximum recursion count.")
+        int maximumRecursionCount() default 3;
+
     }
 
     private static final Map<String, Collection<String>> PIDS = ImmutableMap.<String, Collection<String>>builder()
@@ -69,7 +72,7 @@ public class SingleDatasourceRdbmsDaoActivator implements TrackerBasedComponentC
             .put(RdbmsInstanceCollectorComponent.class.getName(), Collections.emptySet())
             .put(RdbmsResolverComponent.class.getName(), Collections.emptySet())
             .put(QueryFactoryComponent.class.getName(), Collections.emptySet())
-            .put(SelectStatementExecutorComponent.class.getName(), Arrays.asList("chunkSize"))
+            .put(SelectStatementExecutorComponent.class.getName(), Arrays.asList("chunkSize", "maximumRecursionCount"))
             .put(ModifyStatementExecutorComponent.class.getName(), Collections.emptySet())
             .put(RdbmsBuilderComponent.class.getName(), Collections.emptySet())
             .put(HU_BLACKBELT_JUDO_SERVICES_PERSISTENCE_COMPONENT_SINGLE_DATASOURCE_PERSISTENCE_READY_COMPONENT, Collections.emptySet())
