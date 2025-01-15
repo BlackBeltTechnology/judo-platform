@@ -92,6 +92,8 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
 
     Bundle modelStoreInitScriptBundle;
 
+    Map<DataSource, CompletableFuture> currentRetryTasks = new ConcurrentHashMap<>();
+
     @ObjectClassDefinition()
     public @interface Config {
 
@@ -142,6 +144,13 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
     @Deactivate
     public void deactivate() {
         removeModelStoreVersionSaveTrackerConfiguration();
+        currentRetryTasks.entrySet().forEach(e -> {
+            CompletableFuture future = e.getValue();
+            if (!future.isDone() && !future.isCancelled() && !future.isCompletedExceptionally()) {
+                future.completeExceptionally(new RuntimeException("Compatibility model retry task is terminated"));
+                currentRetryTasks.remove(e.getKey());
+            }
+        });
     }
 
     @Override
@@ -160,7 +169,9 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
             Retry retry = retryRegistry.retry("Waiting for compatibility model");
             Runnable task = Retry.decorateCheckedRunnable(retry, () -> initializeAndVerifyModelStore(dataSource, database)).unchecked();
             RetryUtil.registerLogEventHandlers(retry);
-            task.run();
+
+            CompletableFuture future = CompletableFuture.runAsync(task);
+            currentRetryTasks.put(dataSource, future);
 
         } catch (LiquibaseException e) {
             log.error("Could not execute liquibase script", e);

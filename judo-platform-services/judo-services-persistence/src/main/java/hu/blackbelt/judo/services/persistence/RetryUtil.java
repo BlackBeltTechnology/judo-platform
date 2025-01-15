@@ -56,12 +56,11 @@ public class RetryUtil {
         Retry.EventPublisher eventPublisher = retry.getEventPublisher();
         eventPublisher.onError(e -> log.error("Error {} - {}", e.getNumberOfRetryAttempts(), e.getName()));
         eventPublisher.onRetry(e -> {
-                    log.warn("Retry {} - {}", e.getNumberOfRetryAttempts(), e.getName());
-                    if (e.getNumberOfRetryAttempts() == 1 && e.getLastThrowable() != null) {
-                        log.warn("Error message {}", e.getLastThrowable().getMessage());
-                    }
-                }
-        );
+            log.warn("Retry {} - {}", e.getNumberOfRetryAttempts(), e.getName());
+            if (e.getLastThrowable() != null) {
+                log.warn("Error message {}", e.getLastThrowable().getMessage());
+            }
+        });
         eventPublisher.onSuccess(e -> log.info("Success {} - {}", e.getNumberOfRetryAttempts(), e.getName()));
         eventPublisher.onIgnoredError(e -> log.info("Ignored error {} - {}", e.getNumberOfRetryAttempts(), e.getName()));
     }
