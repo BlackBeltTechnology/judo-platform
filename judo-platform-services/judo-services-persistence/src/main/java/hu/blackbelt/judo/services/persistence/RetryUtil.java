@@ -32,19 +32,13 @@ import java.time.Duration;
 public class RetryUtil {
 
     public static RetryRegistry createRetryRegistry(int maxAttempts, long waitDuration, boolean exponentialBackoff) {
-        RetryConfig.Builder retryConfigBuilder = RetryConfig.<Void>custom()
-                .maxAttempts(maxAttempts);
-
+        RetryConfig.Builder retryConfigBuilder = RetryConfig.<Void>custom().maxAttempts(maxAttempts);
         if (exponentialBackoff) {
-            retryConfigBuilder
-                    .intervalFunction(IntervalFunction.ofExponentialBackoff(waitDuration));
+            retryConfigBuilder.intervalFunction(IntervalFunction.ofExponentialBackoff(waitDuration));
         } else {
-            retryConfigBuilder
-                    .waitDuration(Duration.ofMillis(waitDuration));
+            retryConfigBuilder.waitDuration(Duration.ofMillis(waitDuration));
         }
-        retryConfigBuilder
-                .failAfterMaxAttempts(true);
-
+        retryConfigBuilder.failAfterMaxAttempts(true);
         retryConfigBuilder.retryExceptions(IllegalStateException.class);
 
         RetryConfig retryConfig = retryConfigBuilder.build();
