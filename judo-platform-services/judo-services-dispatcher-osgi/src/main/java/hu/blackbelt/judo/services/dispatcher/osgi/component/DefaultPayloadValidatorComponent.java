@@ -41,8 +41,8 @@ public class DefaultPayloadValidatorComponent<ID> {
     @ObjectClassDefinition
     public @interface Config {
 
-        @AttributeDefinition(name = "Required string validator option", description = "Option to configure how required string attribute is validated (ACCEPT_EMPTY, REJECT_EMPTY).")
-        String requiredStringValidatorOption() default "REJECT_EMPTY";
+        @AttributeDefinition(name = "Required string validator option", description = "Option to configure how required string attribute is validated (ACCEPT_EMPTY, ACCEPT_NON_EMPTY).")
+        String requiredStringValidatorOption() default "ACCEPT_NON_EMPTY";
     }
 
     ServiceRegistration<PayloadValidator> serviceRegistration = null;
