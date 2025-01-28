@@ -23,18 +23,23 @@ package hu.blackbelt.judo.services.persistence.postgresql;
 import com.google.common.collect.Maps;
 import hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentActivator;
 import hu.blackbelt.judo.services.persistence.PersistenceReady;
+import hu.blackbelt.judo.services.persistence.postgresql.component.PostgresqlPersistenceIsReadyRegistratorComponent;
 import hu.blackbelt.judo.services.transaction.api.ManagedDatasourceFactory;
 import hu.blackbelt.osgi.liquibase.LiquibaseExecutor;
 import liquibase.exception.LiquibaseException;
 import lombok.extern.slf4j.Slf4j;
 import org.osgi.framework.BundleContext;
+import org.osgi.framework.InvalidSyntaxException;
 import org.osgi.framework.ServiceReference;
 import org.osgi.framework.ServiceRegistration;
+import org.osgi.service.cm.Configuration;
+import org.osgi.service.cm.ConfigurationAdmin;
 import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
 import org.osgi.util.tracker.ServiceTracker;
 
 import javax.sql.DataSource;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Dictionary;
@@ -64,6 +69,9 @@ public class ModelDataSourcePostgresqlInitTracker {
     @Reference
     ManagedDatasourceFactory managedDatasourceFactory;
 
+    @Reference
+    ConfigurationAdmin configAdmin;
+
     private ServiceRegistration<PersistenceReady> ready;
 
     @Activate
@@ -81,27 +89,54 @@ public class ModelDataSourcePostgresqlInitTracker {
     public void install(String modelName, DataSource dataSource) {
         try (Connection connection = dataSource.getConnection()) {
             liquibaseExecutor.executeLiquibaseScript(connection, "liquibase/postgresql-init-changelog.xml", componentContext.getBundleContext().getBundle());
-            Dictionary<String, Object> props = new Hashtable<>();
-            props.put(TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY, modelName);
             addDatasources(modelName, dataSource);
-            ready = componentContext.getBundleContext().registerService(PersistenceReady.class, new PersistenceReady() {}, props);
+            createPostgresqlSchemaIsReadyConfigurations(modelName);
         } catch (SQLException | LiquibaseException e) {
             log.error("Could not execute liquibase script", e);
         }
     }
 
     public void uninstall(String modelName, DataSource dataSource) {
-        if (ready != null) {
-            try {
-                ready.unregister();
-            } catch (IllegalStateException e) {
-                if (!e.getMessage().startsWith("Service already unregistered")) {
-                    throw e;
-                }
-            }
-            ready = null;
-        }
+        removePostgresqlSchemaIsReadyConfigurations(modelName);
         removeDatasources(modelName);
+    }
+
+    private void createPostgresqlSchemaIsReadyConfigurations(String modelName) {
+
+        final Dictionary<String, Object> props = new Hashtable<>();
+        props.put(CREATED_BY, this.getClass().getName());
+        props.put(TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY, modelName);
+        props.put("SchemaIsReady.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + modelName + ")");
+
+        final Configuration schemaReadyConfiguration;
+        try {
+            schemaReadyConfiguration = configAdmin.createFactoryConfiguration(
+                    PostgresqlPersistenceIsReadyRegistratorComponent.class.getName(), "?");
+            schemaReadyConfiguration.update(props);
+        } catch (IOException e) {
+            log.error("Invalid datasource name: " + modelName, e);
+        }
+    }
+
+    private void removePostgresqlSchemaIsReadyConfigurations(String modelName) {
+        try {
+            final Configuration[] cfgsToDelete = configAdmin.listConfigurations(
+                    "(&(service.factoryPid=" + PostgresqlPersistenceIsReadyRegistratorComponent.class.getName()
+                            + ")(dataSourceName="
+                            + modelName + ")(" + CREATED_BY + "=" + this.getClass().getName() + "))");
+
+            if (cfgsToDelete != null) {
+                for (final Configuration c : cfgsToDelete) {
+                    c.delete();
+
+                    log.debug("Datasource '{}' removed.", modelName);
+                }
+            } else {
+                log.warn("No configuration found for datasource: " + modelName);
+            }
+        } catch (InvalidSyntaxException | IOException ex) {
+            log.error("Invalid datasource name: " + modelName, ex);
+        }
     }
 
 

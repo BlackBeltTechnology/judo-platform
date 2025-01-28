@@ -41,6 +41,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.ops4j.pax.jdbc.hook.PreHook;
 import org.osgi.framework.Bundle;
 import org.osgi.framework.InvalidSyntaxException;
+import org.osgi.framework.ServiceRegistration;
 import org.osgi.service.cm.Configuration;
 import org.osgi.service.cm.ConfigurationAdmin;
 import org.osgi.service.component.ComponentContext;
@@ -92,6 +93,8 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
 
     Bundle modelStoreInitScriptBundle;
 
+    private ServiceRegistration<SchemaIsReady> schemaIsReady;
+
     Map<DataSource, CompletableFuture> currentRetryTasks = new ConcurrentHashMap<>();
 
     @ObjectClassDefinition()
@@ -109,8 +112,11 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
 
     private RetryRegistry retryRegistry;
 
+    private ComponentContext componentContext;
+
     @Activate
-    public void activate(Config config, ComponentContext componentContext) {
+    public void activate(Config config, ComponentContext contextPar) {
+        componentContext = contextPar;
         dialect = (String) componentContext.getProperties().get("dialect");
         if (dialect == null || dialect.trim().equals("")) {
             throw new IllegalArgumentException("dialect is not defined");
@@ -144,6 +150,16 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
     @Deactivate
     public void deactivate() {
         removeModelStoreVersionSaveTrackerConfiguration();
+        if (schemaIsReady != null) {
+            try {
+                schemaIsReady.unregister();
+            } catch (IllegalStateException e) {
+                if (!e.getMessage().startsWith("Service already unregistered")) {
+                    throw e;
+                }
+            }
+            schemaIsReady = null;
+        }
         currentRetryTasks.entrySet().forEach(e -> {
             CompletableFuture future = e.getValue();
             if (!future.isDone() && !future.isCancelled() && !future.isCompletedExceptionally()) {
@@ -166,11 +182,25 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
                 return;
             }
 
-            Retry retry = retryRegistry.retry("Waiting for compatibility model");
+            executeLiquibaseScript(database,
+                    "liquibase/" + dialect + "-model-store-changelog.xml", modelStoreInitScriptBundle,
+                    ImmutableMap.of("table-name", JUDO_MODEL_VERSIONS)
+            );
+
+            Retry retry = retryRegistry.retry("Waiting for compatibility schema model");
             Runnable task = Retry.decorateCheckedRunnable(retry, () -> initializeAndVerifyModelStore(dataSource, database)).unchecked();
             RetryUtil.registerLogEventHandlers(retry);
 
-            CompletableFuture future = CompletableFuture.runAsync(task);
+            CompletableFuture future = CompletableFuture
+                    .runAsync(task).whenComplete((v, e) -> {
+                        if (e != null) {
+                            log.error("Could not find compatible schema model", e);
+                        } else {
+                            Dictionary<String, Object> props = new Hashtable<>();
+                            props.put(TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY, liquibaseModel.getName());
+                            schemaIsReady = componentContext.getBundleContext().registerService(SchemaIsReady.class, new SchemaIsReady() {}, props);
+                        }
+                    });
             currentRetryTasks.put(dataSource, future);
 
         } catch (LiquibaseException e) {
@@ -180,11 +210,6 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
     }
 
     private void initializeAndVerifyModelStore(DataSource dataSource, Database database) throws LiquibaseException, SQLException {
-        executeLiquibaseScript(database,
-                "liquibase/" + dialect + "-model-store-changelog.xml", modelStoreInitScriptBundle,
-                ImmutableMap.of("table-name", JUDO_MODEL_VERSIONS)
-        );
-
         ModelStoreRepository modelStoreRepository = new ModelStoreRepository(dataSource, JUDO_MODEL_VERSIONS);
 
         // Check latest version
