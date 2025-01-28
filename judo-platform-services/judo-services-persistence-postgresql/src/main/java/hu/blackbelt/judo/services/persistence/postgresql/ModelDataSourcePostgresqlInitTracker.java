@@ -22,7 +22,6 @@ package hu.blackbelt.judo.services.persistence.postgresql;
 
 import com.google.common.collect.Maps;
 import hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentActivator;
-import hu.blackbelt.judo.services.persistence.PersistenceReady;
 import hu.blackbelt.judo.services.persistence.postgresql.component.PostgresqlPersistenceIsReadyRegistratorComponent;
 import hu.blackbelt.judo.services.transaction.api.ManagedDatasourceFactory;
 import hu.blackbelt.osgi.liquibase.LiquibaseExecutor;
@@ -72,8 +71,6 @@ public class ModelDataSourcePostgresqlInitTracker {
     @Reference
     ConfigurationAdmin configAdmin;
 
-    private ServiceRegistration<PersistenceReady> ready;
-
     @Activate
     protected void activate(ComponentContext contextPar) {
         componentContext = contextPar;
@@ -114,7 +111,7 @@ public class ModelDataSourcePostgresqlInitTracker {
                     PostgresqlPersistenceIsReadyRegistratorComponent.class.getName(), "?");
             schemaReadyConfiguration.update(props);
         } catch (IOException e) {
-            log.error("Invalid datasource name: " + modelName, e);
+            log.error("Invalid PostgresqlPersistenceIsReadyRegistratorComponent name: " + modelName, e);
         }
     }
 
@@ -122,20 +119,20 @@ public class ModelDataSourcePostgresqlInitTracker {
         try {
             final Configuration[] cfgsToDelete = configAdmin.listConfigurations(
                     "(&(service.factoryPid=" + PostgresqlPersistenceIsReadyRegistratorComponent.class.getName()
-                            + ")(dataSourceName="
+                            + ")(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "="
                             + modelName + ")(" + CREATED_BY + "=" + this.getClass().getName() + "))");
 
             if (cfgsToDelete != null) {
                 for (final Configuration c : cfgsToDelete) {
                     c.delete();
 
-                    log.debug("Datasource '{}' removed.", modelName);
+                    log.debug("PostgresqlPersistenceIsReadyRegistratorComponent '{}' removed.", modelName);
                 }
             } else {
-                log.warn("No configuration found for datasource: " + modelName);
+                log.warn("No configuration found for PostgresqlPersistenceIsReadyRegistratorComponent: " + modelName);
             }
         } catch (InvalidSyntaxException | IOException ex) {
-            log.error("Invalid datasource name: " + modelName, ex);
+            log.error("Invalid PostgresqlPersistenceIsReadyRegistratorComponent name: " + modelName, ex);
         }
     }
 

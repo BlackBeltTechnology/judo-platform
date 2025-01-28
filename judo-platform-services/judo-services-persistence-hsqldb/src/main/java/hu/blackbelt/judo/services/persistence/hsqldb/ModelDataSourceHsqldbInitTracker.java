@@ -22,7 +22,6 @@ package hu.blackbelt.judo.services.persistence.hsqldb;
 
 import com.google.common.collect.Maps;
 import hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentActivator;
-import hu.blackbelt.judo.services.persistence.PersistenceReady;
 import hu.blackbelt.judo.services.persistence.hsqldb.component.HsqldbPersistenceIsReadyRegistratorComponent;
 import hu.blackbelt.judo.services.transaction.api.ManagedDatasourceFactory;
 import lombok.extern.slf4j.Slf4j;
@@ -66,8 +65,6 @@ public class ModelDataSourceHsqldbInitTracker {
     @Reference
     ManagedDatasourceFactory managedDatasourceFactory;
 
-    private ServiceRegistration<PersistenceReady> ready;
-
     @Activate
     protected void activate(ComponentContext contextPar) {
         componentContext = contextPar;
@@ -103,7 +100,7 @@ public class ModelDataSourceHsqldbInitTracker {
                     HsqldbPersistenceIsReadyRegistratorComponent.class.getName(), "?");
             schemaReadyConfiguration.update(props);
         } catch (IOException e) {
-            log.error("Invalid datasource name: " + modelName, e);
+            log.error("Invalid HsqldbPersistenceIsReadyRegistratorComponent name: " + modelName, e);
         }
     }
 
@@ -111,20 +108,20 @@ public class ModelDataSourceHsqldbInitTracker {
         try {
             final Configuration[] cfgsToDelete = configAdmin.listConfigurations(
                     "(&(service.factoryPid=" + HsqldbPersistenceIsReadyRegistratorComponent.class.getName()
-                            + ")(dataSourceName="
+                            + ")(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "="
                             + modelName + ")(" + CREATED_BY + "=" + this.getClass().getName() + "))");
 
             if (cfgsToDelete != null) {
                 for (final Configuration c : cfgsToDelete) {
                     c.delete();
 
-                    log.debug("Datasource '{}' removed.", modelName);
+                    log.debug("HsqldbPersistenceIsReadyRegistratorComponent '{}' removed.", modelName);
                 }
             } else {
-                log.warn("No configuration found for datasource: " + modelName);
+                log.warn("No configuration found for HsqldbPersistenceIsReadyRegistratorComponent: " + modelName);
             }
         } catch (InvalidSyntaxException | IOException ex) {
-            log.error("Invalid datasource name: " + modelName, ex);
+            log.error("Invalid HsqldbPersistenceIsReadyRegistratorComponent name: " + modelName, ex);
         }
     }
 
