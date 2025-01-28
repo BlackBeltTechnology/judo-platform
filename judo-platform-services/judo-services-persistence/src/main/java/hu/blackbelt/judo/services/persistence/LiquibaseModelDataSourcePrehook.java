@@ -179,6 +179,10 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
 
             if (ignoreVersionCheck) {
                 LiquibaseVersionUpdate.executeModel(liquibaseModel, database);
+
+                Dictionary<String, Object> props = new Hashtable<>();
+                props.put(TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY, liquibaseModel.getName());
+                schemaIsReady = componentContext.getBundleContext().registerService(SchemaIsReady.class, new SchemaIsReady() {}, props);
                 return;
             }
 
