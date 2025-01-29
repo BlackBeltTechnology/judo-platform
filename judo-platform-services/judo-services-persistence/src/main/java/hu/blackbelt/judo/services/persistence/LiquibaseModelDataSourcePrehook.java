@@ -89,11 +89,11 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
 
     private boolean ignoreVersionCheck = false;
 
-    int schemaRetryMaxAttempts = 1000;
+    private int schemaRetryMaxAttempts = 1000;
 
-    boolean schemaRetryExponentialBackoff = true;
+    private boolean schemaRetryExponentialBackoff = true;
 
-    long schemaRetryWaitDuration = 1000L;
+    private long schemaRetryWaitDuration = 1000L;
 
     Bundle modelStoreInitScriptBundle;
 
@@ -123,6 +123,19 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
             } else if (ignoreVersionCheckO.equals("true")) {
                 ignoreVersionCheck = true;
             }
+        }
+
+        Object schemaRetryMaxAttempts0 = componentContext.getProperties().get("schemaRetryMaxAttempts");
+        if (schemaRetryMaxAttempts0 instanceof Integer) {
+            schemaRetryMaxAttempts = (Integer) schemaRetryMaxAttempts0;
+        }
+        Object schemaRetryExponentialBackoff0 = componentContext.getProperties().get("schemaRetryExponentialBackoff");
+        if (schemaRetryExponentialBackoff0 instanceof Boolean) {
+            schemaRetryExponentialBackoff = (Boolean) schemaRetryExponentialBackoff0;
+        }
+        Object schemaRetryWaitDuration0 = componentContext.getProperties().get("schemaRetryWaitDuration");
+        if (schemaRetryWaitDuration0 instanceof Long) {
+            schemaRetryWaitDuration = (Long) schemaRetryWaitDuration0;
         }
 
         String modelStoreInitScriptBundleSymbolicName = (String) componentContext.getProperties().get("modelStoreInitScriptBundleSymbolicName");
