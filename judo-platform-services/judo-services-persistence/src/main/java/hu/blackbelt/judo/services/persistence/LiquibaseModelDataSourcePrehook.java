@@ -27,9 +27,12 @@ import hu.blackbelt.judo.rdbms.schema.incremental.CheckRdbmsModelCompatibility;
 import hu.blackbelt.judo.rdbms.schema.incremental.LiquibaseVersionUpdate;
 import hu.blackbelt.judo.rdbms.schema.modelstore.ModelStoreRepository;
 import hu.blackbelt.judo.rdbms.schema.modelstore.ModelVersion;
+import hu.blackbelt.judo.runtime.core.dao.rdbms.Dialect;
 import hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentActivator;
 import hu.blackbelt.osgi.liquibase.BundleResourceAccessor;
 import hu.blackbelt.osgi.liquibase.LiquibaseExecutor;
+import io.github.resilience4j.retry.Retry;
+import io.github.resilience4j.retry.RetryRegistry;
 import liquibase.Liquibase;
 import liquibase.database.Database;
 import liquibase.database.DatabaseFactory;
@@ -39,16 +42,21 @@ import lombok.extern.slf4j.Slf4j;
 import org.ops4j.pax.jdbc.hook.PreHook;
 import org.osgi.framework.Bundle;
 import org.osgi.framework.InvalidSyntaxException;
+import org.osgi.framework.ServiceRegistration;
 import org.osgi.service.cm.Configuration;
 import org.osgi.service.cm.ConfigurationAdmin;
 import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
+import org.osgi.service.metatype.annotations.AttributeDefinition;
+import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 
 import javax.sql.DataSource;
 import java.io.*;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 
 import static com.diogonunes.jcolor.Ansi.colorize;
 import static com.diogonunes.jcolor.Attribute.RED_TEXT;
@@ -86,8 +94,30 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
 
     Bundle modelStoreInitScriptBundle;
 
+    private ServiceRegistration<SchemaIsReady> schemaIsReady;
+
+    Map<DataSource, CompletableFuture> currentRetryTasks = new ConcurrentHashMap<>();
+
+    @ObjectClassDefinition()
+    public @interface Config {
+
+        @AttributeDefinition(name = "Maximum number of attempts.")
+        int retryMaxAttempts() default 1000;
+
+        @AttributeDefinition(name = "Use exponential backoff")
+        boolean retryExponentialBackoff() default true;
+
+        @AttributeDefinition(name = "Duration wait milliseconds between retry attempts. With the exponential backoff the inital wait duration")
+        long retryWaitDuration() default 1000L;
+    }
+
+    private RetryRegistry retryRegistry;
+
+    private ComponentContext componentContext;
+
     @Activate
-    public void activate(ComponentContext componentContext) {
+    public void activate(Config config, ComponentContext contextPar) {
+        componentContext = contextPar;
         dialect = (String) componentContext.getProperties().get("dialect");
         if (dialect == null || dialect.trim().equals("")) {
             throw new IllegalArgumentException("dialect is not defined");
@@ -112,15 +142,37 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
         modelStoreInitScriptBundle = Arrays.stream(componentContext.getBundleContext()
                 .getBundles()).filter(b -> b.getSymbolicName().equals(modelStoreInitScriptBundleSymbolicName))
                 .findFirst().orElseThrow(() -> new IllegalStateException("Bundle " + modelStoreInitScriptBundleSymbolicName + " not found"));
+
+        retryRegistry = RetryUtil.createRetryRegistry(config.retryMaxAttempts(),
+                config.retryWaitDuration(), config.retryExponentialBackoff());
+
     }
 
     @Deactivate
     public void deactivate() {
         removeModelStoreVersionSaveTrackerConfiguration();
+        if (schemaIsReady != null) {
+            try {
+                schemaIsReady.unregister();
+            } catch (IllegalStateException e) {
+                if (!e.getMessage().startsWith("Service already unregistered")) {
+                    throw e;
+                }
+            }
+            schemaIsReady = null;
+        }
+        currentRetryTasks.entrySet().forEach(e -> {
+            CompletableFuture future = e.getValue();
+            if (!future.isDone() && !future.isCancelled() && !future.isCompletedExceptionally()) {
+                future.completeExceptionally(new RuntimeException("Compatibility model retry task is terminated"));
+                currentRetryTasks.remove(e.getKey());
+            }
+        });
     }
 
     @Override
     public void prepare(DataSource dataSource) throws SQLException {
+
         try (Connection connection = dataSource.getConnection()) {
             JdbcConnection jdbcConnection = new JdbcConnection(connection);
             Database database = DatabaseFactory.getInstance().findCorrectDatabaseImplementation(jdbcConnection);
@@ -128,6 +180,8 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
 
             if (ignoreVersionCheck) {
                 LiquibaseVersionUpdate.executeModel(liquibaseModel, database);
+
+                schemaIsReady();
                 return;
             }
 
@@ -142,7 +196,7 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
             Optional<ModelVersion> modelVersion = modelStoreRepository.getLatestModelVersion(liquibaseModel.getName());
             RdbmsModel rdbmsModelInDatabase = null;
 
-            if (!modelVersion.isPresent()) {
+            if (modelVersion.isEmpty()) {
                 LiquibaseVersionUpdate.executeModel(liquibaseModel, database);
 
                 modelStoreRepository.addVersion(
@@ -160,36 +214,66 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
                                 .build()
                 );
                 createModelStoreVersionSaveTrackerConfiguration(liquibaseModel.getVersion());
+                schemaIsReady();
             } else {
-                try {
-                    rdbmsModelInDatabase = RdbmsModel.buildRdbmsModel()
-                            .build();
+                Retry retry = retryRegistry.retry("Waiting for compatibility schema model");
+                Runnable task = Retry.decorateCheckedRunnable(retry, () -> checkModelIsIdentical(modelStoreRepository, liquibaseModel, rdbmsModel, dialect)).unchecked();
+                RetryUtil.registerLogEventHandlers(retry);
 
-                    // The RDBMS model resourceset have to know the mapping models
-                    registerRdbmsNameMappingMetamodel(rdbmsModelInDatabase.getResourceSet());
-                    registerRdbmsDataTypesMetamodel(rdbmsModelInDatabase.getResourceSet());
-                    registerRdbmsTableMappingRulesMetamodel(rdbmsModelInDatabase.getResourceSet());
+                CompletableFuture future = CompletableFuture
+                        .runAsync(task).whenComplete((v, e) -> {
+                            if (e != null) {
+                                log.error("Could not find compatible schema model", e);
+                            } else {
+                                schemaIsReady();
+                            }
+                        });
+                currentRetryTasks.put(dataSource, future);
 
-                    rdbmsModelInDatabase.loadResource(rdbmsLoadArgumentsBuilder()
-                            .inputStream(modelVersion.get().getEntryByModelType(RDBMS_MODEL_TYPE).getData())
-                            .build());
-
-                    StringBuilder report = new StringBuilder();
-                    if (!CheckRdbmsModelCompatibility.isRdbmsModelIdentical(rdbmsModelInDatabase, rdbmsModel, dialect, report, true)) {
-                        throw new IllegalStateException("There are RDBMS model changes which have not been applied to database\n\n" + colorize(report.toString(), RED_TEXT()));
-                    }
-                } catch (IOException e) {
-                    throw new IllegalStateException("Could not load RDBMS model", e);
-                } catch (RdbmsModel.RdbmsValidationException e) {
-                    throw new IllegalStateException("Invalid RDBMS model", e);
-                }
             }
-
         } catch (LiquibaseException e) {
             log.error("Could not execute liquibase script", e);
         }
 
     }
+
+    private void schemaIsReady() {
+        Dictionary<String, Object> props = new Hashtable<>();
+        props.put(TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY, liquibaseModel.getName());
+        schemaIsReady = componentContext.getBundleContext().registerService(SchemaIsReady.class, new SchemaIsReady() {}, props);
+    }
+
+    private void checkModelIsIdentical(ModelStoreRepository modelStoreRepository, LiquibaseModel liquibaseModel, RdbmsModel rdbmsModel, String dialect) throws SQLException {
+        // Check latest version
+        Optional<ModelVersion> modelVersion = modelStoreRepository.getLatestModelVersion(liquibaseModel.getName());
+        RdbmsModel rdbmsModelInDatabase = null;
+
+        if (modelVersion.isPresent()) {
+            try {
+                rdbmsModelInDatabase = RdbmsModel.buildRdbmsModel()
+                        .build();
+
+                // The RDBMS model resourceset have to know the mapping models
+                registerRdbmsNameMappingMetamodel(rdbmsModelInDatabase.getResourceSet());
+                registerRdbmsDataTypesMetamodel(rdbmsModelInDatabase.getResourceSet());
+                registerRdbmsTableMappingRulesMetamodel(rdbmsModelInDatabase.getResourceSet());
+
+                rdbmsModelInDatabase.loadResource(rdbmsLoadArgumentsBuilder()
+                        .inputStream(modelVersion.get().getEntryByModelType(RDBMS_MODEL_TYPE).getData())
+                        .build());
+
+                StringBuilder report = new StringBuilder();
+                if (!CheckRdbmsModelCompatibility.isRdbmsModelIdentical(rdbmsModelInDatabase, rdbmsModel, dialect, report, true)) {
+                    throw new IllegalStateException("There are RDBMS model changes which have not been applied to database\n\n" + colorize(report.toString(), RED_TEXT()));
+                }
+            } catch (IOException e) {
+                throw new IllegalStateException("Could not load RDBMS model", e);
+            } catch (RdbmsModel.RdbmsValidationException e) {
+                throw new IllegalStateException("Invalid RDBMS model", e);
+            }
+        }
+    }
+
 
     public void createModelStoreVersionSaveTrackerConfiguration(String version) {
         final Dictionary<String, Object> modelStoreVersionSaveTrackerConfigurationProps = new Hashtable<>();
