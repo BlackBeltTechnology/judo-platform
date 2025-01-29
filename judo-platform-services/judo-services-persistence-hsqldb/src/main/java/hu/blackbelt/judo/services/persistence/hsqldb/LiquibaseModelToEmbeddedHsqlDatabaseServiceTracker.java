@@ -59,8 +59,15 @@ public class LiquibaseModelToEmbeddedHsqlDatabaseServiceTracker extends Liquibas
         @AttributeDefinition(name = "ignoreVersionCheck", description = "Ignore current DB schema version", type = AttributeType.BOOLEAN)
         boolean ignoreVersionCheck() default false;
 
-    }
+        @AttributeDefinition(name="schemaRetryMaxAttempts", description = "Maximum number of attempts.")
+        int schemaRetryMaxAttempts() default 1000;
 
+        @AttributeDefinition(name="schemaRetryExponentialBackoff", description = "Use exponential backoff")
+        boolean schemaRetryExponentialBackoff() default true;
+
+        @AttributeDefinition(name="schemaRetryWaitDuration", description = "Duration wait milliseconds between retry attempts. With the exponential backoff the initial wait duration")
+        long schemaRetryWaitDuration() default 1000L;
+    }
 
     @Reference
     ConfigurationAdmin configAdmin;
@@ -71,11 +78,20 @@ public class LiquibaseModelToEmbeddedHsqlDatabaseServiceTracker extends Liquibas
 
     boolean ignoreVersionCheck = true;
 
+    int schemaRetryMaxAttempts = 1000;
+
+    boolean schemaRetryExponentialBackoff = true;
+
+    long schemaRetryWaitDuration = 1000L;
+
     @Activate
     protected void activate(Config config, ComponentContext componentContext, Map<String, Object> props) {
         this.bundle = componentContext.getBundleContext().getBundle();
         this.config = props;
         ignoreVersionCheck = config.ignoreVersionCheck();
+        schemaRetryMaxAttempts = config.schemaRetryMaxAttempts();
+        schemaRetryExponentialBackoff = config.schemaRetryExponentialBackoff();
+        schemaRetryWaitDuration = config.schemaRetryWaitDuration();
         openTracker(componentContext.getBundleContext());
     }
 
@@ -87,7 +103,8 @@ public class LiquibaseModelToEmbeddedHsqlDatabaseServiceTracker extends Liquibas
     @Override
     public void install(LiquibaseModel liquibaseModel) {
         createHsqldbServerConfigurations(liquibaseModel);
-        createPrehookConfiguration(bundle, configAdmin, liquibaseModel, HSQLDB, ignoreVersionCheck);
+        createPrehookConfiguration(bundle, configAdmin, liquibaseModel, HSQLDB, ignoreVersionCheck,
+                schemaRetryMaxAttempts, schemaRetryExponentialBackoff, schemaRetryWaitDuration);
         portNumber++;
     }
 
