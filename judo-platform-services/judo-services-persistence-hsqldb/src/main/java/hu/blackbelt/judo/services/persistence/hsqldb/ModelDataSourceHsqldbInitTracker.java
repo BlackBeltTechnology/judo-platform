@@ -22,19 +22,21 @@ package hu.blackbelt.judo.services.persistence.hsqldb;
 
 import com.google.common.collect.Maps;
 import hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentActivator;
-import hu.blackbelt.judo.services.persistence.PersistenceReady;
+import hu.blackbelt.judo.services.persistence.hsqldb.component.HsqldbPersistenceIsReadyRegistratorComponent;
 import hu.blackbelt.judo.services.transaction.api.ManagedDatasourceFactory;
 import lombok.extern.slf4j.Slf4j;
-import org.ops4j.pax.jdbc.hook.PreHook;
 import org.osgi.framework.BundleContext;
+import org.osgi.framework.InvalidSyntaxException;
 import org.osgi.framework.ServiceReference;
 import org.osgi.framework.ServiceRegistration;
+import org.osgi.service.cm.Configuration;
 import org.osgi.service.cm.ConfigurationAdmin;
 import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
 import org.osgi.util.tracker.ServiceTracker;
 
 import javax.sql.DataSource;
+import java.io.IOException;
 import java.util.Dictionary;
 import java.util.Hashtable;
 import java.util.Map;
@@ -63,8 +65,6 @@ public class ModelDataSourceHsqldbInitTracker {
     @Reference
     ManagedDatasourceFactory managedDatasourceFactory;
 
-    private ServiceRegistration<PersistenceReady> ready;
-
     @Activate
     protected void activate(ComponentContext contextPar) {
         componentContext = contextPar;
@@ -79,25 +79,50 @@ public class ModelDataSourceHsqldbInitTracker {
 
     public void install(String modelName, DataSource dataSource) {
         addDatasources(modelName, dataSource);
-
-        Dictionary<String, Object> props = new Hashtable<>();
-        props.put(TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY, modelName);
-        ready = componentContext.getBundleContext().registerService(PersistenceReady.class, new PersistenceReady() {}, props);
+        createHsqldbSchemaIsReadyConfigurations(modelName);
     }
 
     public void uninstall(String modelName, DataSource dataSource) {
-        if (ready != null) {
-            try {
-                ready.unregister();
-            } catch (IllegalStateException e) {
-                if (!e.getMessage().startsWith("Service already unregistered")) {
-                    throw e;
-                }
-            }
-            ready = null;
-        }
-
+        removeHsqldbSchemaIsReadyConfigurations(modelName);
         removeDatasources(modelName);
+    }
+
+    private void createHsqldbSchemaIsReadyConfigurations(String modelName) {
+
+        final Dictionary<String, Object> props = new Hashtable<>();
+        props.put(CREATED_BY, this.getClass().getName());
+        props.put(TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY, modelName);
+        props.put("SchemaIsReady.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + modelName + ")");
+
+        final Configuration schemaReadyConfiguration;
+        try {
+            schemaReadyConfiguration = configAdmin.createFactoryConfiguration(
+                    HsqldbPersistenceIsReadyRegistratorComponent.class.getName(), "?");
+            schemaReadyConfiguration.update(props);
+        } catch (IOException e) {
+            log.error("Invalid HsqldbPersistenceIsReadyRegistratorComponent name: " + modelName, e);
+        }
+    }
+
+    private void removeHsqldbSchemaIsReadyConfigurations(String modelName) {
+        try {
+            final Configuration[] cfgsToDelete = configAdmin.listConfigurations(
+                    "(&(service.factoryPid=" + HsqldbPersistenceIsReadyRegistratorComponent.class.getName()
+                            + ")(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "="
+                            + modelName + ")(" + CREATED_BY + "=" + this.getClass().getName() + "))");
+
+            if (cfgsToDelete != null) {
+                for (final Configuration c : cfgsToDelete) {
+                    c.delete();
+
+                    log.debug("HsqldbPersistenceIsReadyRegistratorComponent '{}' removed.", modelName);
+                }
+            } else {
+                log.warn("No configuration found for HsqldbPersistenceIsReadyRegistratorComponent: " + modelName);
+            }
+        } catch (InvalidSyntaxException | IOException ex) {
+            log.error("Invalid HsqldbPersistenceIsReadyRegistratorComponent name: " + modelName, ex);
+        }
     }
 
     private synchronized void addDatasources(String modelName, DataSource dataSource) {
