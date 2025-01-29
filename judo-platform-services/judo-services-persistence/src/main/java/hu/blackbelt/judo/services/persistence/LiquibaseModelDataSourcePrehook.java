@@ -27,6 +27,7 @@ import hu.blackbelt.judo.rdbms.schema.incremental.CheckRdbmsModelCompatibility;
 import hu.blackbelt.judo.rdbms.schema.incremental.LiquibaseVersionUpdate;
 import hu.blackbelt.judo.rdbms.schema.modelstore.ModelStoreRepository;
 import hu.blackbelt.judo.rdbms.schema.modelstore.ModelVersion;
+import hu.blackbelt.judo.runtime.core.dao.rdbms.Dialect;
 import hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentActivator;
 import hu.blackbelt.osgi.liquibase.BundleResourceAccessor;
 import hu.blackbelt.osgi.liquibase.LiquibaseExecutor;
@@ -180,9 +181,7 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
             if (ignoreVersionCheck) {
                 LiquibaseVersionUpdate.executeModel(liquibaseModel, database);
 
-                Dictionary<String, Object> props = new Hashtable<>();
-                props.put(TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY, liquibaseModel.getName());
-                schemaIsReady = componentContext.getBundleContext().registerService(SchemaIsReady.class, new SchemaIsReady() {}, props);
+                schemaIsReady();
                 return;
             }
 
@@ -191,54 +190,65 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
                     ImmutableMap.of("table-name", JUDO_MODEL_VERSIONS)
             );
 
-            Retry retry = retryRegistry.retry("Waiting for compatibility schema model");
-            Runnable task = Retry.decorateCheckedRunnable(retry, () -> initializeAndVerifyModelStore(dataSource, database)).unchecked();
-            RetryUtil.registerLogEventHandlers(retry);
+            ModelStoreRepository modelStoreRepository = new ModelStoreRepository(dataSource, JUDO_MODEL_VERSIONS);
 
-            CompletableFuture future = CompletableFuture
-                    .runAsync(task).whenComplete((v, e) -> {
-                        if (e != null) {
-                            log.error("Could not find compatible schema model", e);
-                        } else {
-                            Dictionary<String, Object> props = new Hashtable<>();
-                            props.put(TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY, liquibaseModel.getName());
-                            schemaIsReady = componentContext.getBundleContext().registerService(SchemaIsReady.class, new SchemaIsReady() {}, props);
-                        }
-                    });
-            currentRetryTasks.put(dataSource, future);
+            // Check latest version
+            Optional<ModelVersion> modelVersion = modelStoreRepository.getLatestModelVersion(liquibaseModel.getName());
+            RdbmsModel rdbmsModelInDatabase = null;
 
+            if (modelVersion.isEmpty()) {
+                LiquibaseVersionUpdate.executeModel(liquibaseModel, database);
+
+                modelStoreRepository.addVersion(
+                        ModelVersion.buildVersion()
+                                .modelName(liquibaseModel.getName())
+                                .version(createVersion(liquibaseModel.getVersion()))
+                                .addEntry(ModelVersion.ModelEntry.buildEntry()
+                                        .modelType("rdbms")
+                                        .data(getStreamsFromRdbmsModel(rdbmsModel))
+                                        .build())
+                                .addEntry(ModelVersion.ModelEntry.buildEntry()
+                                        .modelType("liquibase")
+                                        .data(getStreamFromLiquibaseModel(liquibaseModel))
+                                        .build())
+                                .build()
+                );
+                createModelStoreVersionSaveTrackerConfiguration(liquibaseModel.getVersion());
+                schemaIsReady();
+            } else {
+                Retry retry = retryRegistry.retry("Waiting for compatibility schema model");
+                Runnable task = Retry.decorateCheckedRunnable(retry, () -> checkModelIsIdentical(modelStoreRepository, liquibaseModel, rdbmsModel, dialect)).unchecked();
+                RetryUtil.registerLogEventHandlers(retry);
+
+                CompletableFuture future = CompletableFuture
+                        .runAsync(task).whenComplete((v, e) -> {
+                            if (e != null) {
+                                log.error("Could not find compatible schema model", e);
+                            } else {
+                                schemaIsReady();
+                            }
+                        });
+                currentRetryTasks.put(dataSource, future);
+
+            }
         } catch (LiquibaseException e) {
             log.error("Could not execute liquibase script", e);
         }
 
     }
 
-    private void initializeAndVerifyModelStore(DataSource dataSource, Database database) throws LiquibaseException, SQLException {
-        ModelStoreRepository modelStoreRepository = new ModelStoreRepository(dataSource, JUDO_MODEL_VERSIONS);
+    private void schemaIsReady() {
+        Dictionary<String, Object> props = new Hashtable<>();
+        props.put(TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY, liquibaseModel.getName());
+        schemaIsReady = componentContext.getBundleContext().registerService(SchemaIsReady.class, new SchemaIsReady() {}, props);
+    }
 
+    private void checkModelIsIdentical(ModelStoreRepository modelStoreRepository, LiquibaseModel liquibaseModel, RdbmsModel rdbmsModel, String dialect) throws SQLException {
         // Check latest version
         Optional<ModelVersion> modelVersion = modelStoreRepository.getLatestModelVersion(liquibaseModel.getName());
         RdbmsModel rdbmsModelInDatabase = null;
 
-        if (modelVersion.isEmpty()) {
-            LiquibaseVersionUpdate.executeModel(liquibaseModel, database);
-
-            modelStoreRepository.addVersion(
-                    ModelVersion.buildVersion()
-                            .modelName(liquibaseModel.getName())
-                            .version(createVersion(liquibaseModel.getVersion()))
-                            .addEntry(ModelVersion.ModelEntry.buildEntry()
-                                    .modelType("rdbms")
-                                    .data(getStreamsFromRdbmsModel(rdbmsModel))
-                                    .build())
-                            .addEntry(ModelVersion.ModelEntry.buildEntry()
-                                    .modelType("liquibase")
-                                    .data(getStreamFromLiquibaseModel(liquibaseModel))
-                                    .build())
-                            .build()
-            );
-            createModelStoreVersionSaveTrackerConfiguration(liquibaseModel.getVersion());
-        } else {
+        if (modelVersion.isPresent()) {
             try {
                 rdbmsModelInDatabase = RdbmsModel.buildRdbmsModel()
                         .build();
