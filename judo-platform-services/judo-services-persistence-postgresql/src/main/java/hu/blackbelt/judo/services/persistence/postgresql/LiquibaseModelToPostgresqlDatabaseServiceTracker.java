@@ -63,14 +63,24 @@ public class LiquibaseModelToPostgresqlDatabaseServiceTracker extends LiquibaseM
         @AttributeDefinition(name = "ignoreVersionCheck", description = "Ignore current DB schema version", type = AttributeType.BOOLEAN)
         boolean ignoreVersionCheck() default false;
 
-        @AttributeDefinition(name = "Maximum number of attempts.")
-        int retryMaxAttempts() default 1000;
+        @AttributeDefinition(name="databaseRetryMaxAttempts", description = "Maximum number of attempts.")
+        int databaseRetryMaxAttempts() default 1000;
 
-        @AttributeDefinition(name = "Use exponential backoff")
-        boolean retryExponentialBackoff() default true;
+        @AttributeDefinition(name="databaseRetryExponentialBackoff", description = "Use exponential backoff")
+        boolean databaseRetryExponentialBackoff() default true;
 
-        @AttributeDefinition(name = "Duration wait milliseconds between retry attempts. With the exponential backoff the inital wait duration")
-        long retryWaitDuration() default 1000L;
+        @AttributeDefinition(name="databaseRetryWaitDuration", description = "Duration wait milliseconds between retry attempts. With the exponential backoff the initial wait duration")
+        long databaseRetryWaitDuration() default 1000L;
+
+        @AttributeDefinition(name="schemaRetryMaxAttempts", description = "Maximum number of attempts.")
+        int schemaRetryMaxAttempts() default 1000;
+
+        @AttributeDefinition(name="schemaRetryExponentialBackoff", description = "Use exponential backoff")
+        boolean schemaRetryExponentialBackoff() default true;
+
+        @AttributeDefinition(name="schemaRetryWaitDuration", description = "Duration wait milliseconds between retry attempts. With the exponential backoff the initial wait duration")
+        long schemaRetryWaitDuration() default 1000L;
+
     }
 
     @Reference
@@ -81,6 +91,12 @@ public class LiquibaseModelToPostgresqlDatabaseServiceTracker extends LiquibaseM
     Bundle bundle;
 
     boolean ignoreVersionCheck = false;
+
+    int schemaRetryMaxAttempts = 1000;
+
+    boolean schemaRetryExponentialBackoff = true;
+
+    long schemaRetryWaitDuration = 1000L;
 
     String url;
 
@@ -97,12 +113,15 @@ public class LiquibaseModelToPostgresqlDatabaseServiceTracker extends LiquibaseM
         this.config = props;
         this.bundle = componentContext.getBundleContext().getBundle();
         ignoreVersionCheck = config.ignoreVersionCheck();
+        schemaRetryMaxAttempts = config.schemaRetryMaxAttempts();
+        schemaRetryExponentialBackoff = config.schemaRetryExponentialBackoff();
+        schemaRetryWaitDuration = config.schemaRetryWaitDuration();
         url = (String) componentContext.getProperties().get(DELEGATED_PROPERTY_KEY_PREFIX + "url");
         user = (String) componentContext.getProperties().get(DELEGATED_PROPERTY_KEY_PREFIX + "user");
         password = (String) componentContext.getProperties().get(DELEGATED_PROPERTY_KEY_PREFIX + "password");
 
-        retryRegistry = RetryUtil.createRetryRegistry(config.retryMaxAttempts(),
-                config.retryWaitDuration(), config.retryExponentialBackoff());
+        retryRegistry = RetryUtil.createRetryRegistry(config.databaseRetryMaxAttempts(),
+                config.databaseRetryWaitDuration(), config.databaseRetryExponentialBackoff());
 
         openTracker(componentContext.getBundleContext());
     }
@@ -129,7 +148,8 @@ public class LiquibaseModelToPostgresqlDatabaseServiceTracker extends LiquibaseM
             if (e != null) {
                 log.error("Could not connect to database", e);
             } else {
-                createPrehookConfiguration(bundle, configAdmin, liquibaseModel, POSTGRESQL, ignoreVersionCheck);
+                createPrehookConfiguration(bundle, configAdmin, liquibaseModel, POSTGRESQL, ignoreVersionCheck,
+                        schemaRetryMaxAttempts, schemaRetryExponentialBackoff, schemaRetryWaitDuration);
                 createPostgresqlConfigurations(liquibaseModel);
             }
         });
