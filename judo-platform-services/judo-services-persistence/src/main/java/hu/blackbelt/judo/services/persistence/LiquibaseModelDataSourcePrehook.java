@@ -27,7 +27,6 @@ import hu.blackbelt.judo.rdbms.schema.incremental.CheckRdbmsModelCompatibility;
 import hu.blackbelt.judo.rdbms.schema.incremental.LiquibaseVersionUpdate;
 import hu.blackbelt.judo.rdbms.schema.modelstore.ModelStoreRepository;
 import hu.blackbelt.judo.rdbms.schema.modelstore.ModelVersion;
-import hu.blackbelt.judo.runtime.core.dao.rdbms.Dialect;
 import hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentActivator;
 import hu.blackbelt.osgi.liquibase.BundleResourceAccessor;
 import hu.blackbelt.osgi.liquibase.LiquibaseExecutor;
@@ -47,8 +46,6 @@ import org.osgi.service.cm.Configuration;
 import org.osgi.service.cm.ConfigurationAdmin;
 import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
-import org.osgi.service.metatype.annotations.AttributeDefinition;
-import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 
 import javax.sql.DataSource;
 import java.io.*;
@@ -92,31 +89,24 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
 
     private boolean ignoreVersionCheck = false;
 
+    int schemaRetryMaxAttempts = 1000;
+
+    boolean schemaRetryExponentialBackoff = true;
+
+    long schemaRetryWaitDuration = 1000L;
+
     Bundle modelStoreInitScriptBundle;
 
     private ServiceRegistration<SchemaIsReady> schemaIsReady;
 
     Map<DataSource, CompletableFuture> currentRetryTasks = new ConcurrentHashMap<>();
 
-    @ObjectClassDefinition()
-    public @interface Config {
-
-        @AttributeDefinition(name = "Maximum number of attempts.")
-        int retryMaxAttempts() default 1000;
-
-        @AttributeDefinition(name = "Use exponential backoff")
-        boolean retryExponentialBackoff() default true;
-
-        @AttributeDefinition(name = "Duration wait milliseconds between retry attempts. With the exponential backoff the inital wait duration")
-        long retryWaitDuration() default 1000L;
-    }
-
     private RetryRegistry retryRegistry;
 
     private ComponentContext componentContext;
 
     @Activate
-    public void activate(Config config, ComponentContext contextPar) {
+    public void activate(ComponentContext contextPar) {
         componentContext = contextPar;
         dialect = (String) componentContext.getProperties().get("dialect");
         if (dialect == null || dialect.trim().equals("")) {
@@ -143,8 +133,7 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
                 .getBundles()).filter(b -> b.getSymbolicName().equals(modelStoreInitScriptBundleSymbolicName))
                 .findFirst().orElseThrow(() -> new IllegalStateException("Bundle " + modelStoreInitScriptBundleSymbolicName + " not found"));
 
-        retryRegistry = RetryUtil.createRetryRegistry(config.retryMaxAttempts(),
-                config.retryWaitDuration(), config.retryExponentialBackoff());
+        retryRegistry = RetryUtil.createRetryRegistry(schemaRetryMaxAttempts, schemaRetryWaitDuration, schemaRetryExponentialBackoff);
 
     }
 
@@ -229,7 +218,6 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
                             }
                         });
                 currentRetryTasks.put(dataSource, future);
-
             }
         } catch (LiquibaseException e) {
             log.error("Could not execute liquibase script", e);
@@ -246,11 +234,10 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
     private void checkModelIsIdentical(ModelStoreRepository modelStoreRepository, LiquibaseModel liquibaseModel, RdbmsModel rdbmsModel, String dialect) throws SQLException {
         // Check latest version
         Optional<ModelVersion> modelVersion = modelStoreRepository.getLatestModelVersion(liquibaseModel.getName());
-        RdbmsModel rdbmsModelInDatabase = null;
 
         if (modelVersion.isPresent()) {
             try {
-                rdbmsModelInDatabase = RdbmsModel.buildRdbmsModel()
+                RdbmsModel rdbmsModelInDatabase = RdbmsModel.buildRdbmsModel()
                         .build();
 
                 // The RDBMS model resourceset have to know the mapping models
