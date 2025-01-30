@@ -39,11 +39,14 @@ public abstract class LiquibaseModelTrackerWithPrehook extends AbstractModelTrac
     public static final String CREATED_BY = "pax.__createdBy";
     public static final String IGNORE_VERSION_CHECK = "pax.ignoreVersionCheck";
 
-    public void createPrehookConfiguration(Bundle bundle, ConfigurationAdmin configAdmin, LiquibaseModel liquibaseModel, String dialect, boolean ignoreVersionCheck) {
+    public void createPrehookConfiguration(Bundle bundle, ConfigurationAdmin configAdmin, LiquibaseModel liquibaseModel, String dialect, boolean ignoreVersionCheck, int schemaRetryMaxAttempts, boolean schemaRetryExponentialBackoff, long schemaRetryWaitDuration) {
         final Dictionary<String, Object> prehookConfigurationProps = new Hashtable<>();
         prehookConfigurationProps.put(PreHook.KEY_NAME, dialect + "-" + liquibaseModel.getName());
         prehookConfigurationProps.put("dialect", dialect);
         prehookConfigurationProps.put("ignoreVersionCheck", ignoreVersionCheck);
+        prehookConfigurationProps.put("schemaRetryMaxAttempts", schemaRetryMaxAttempts);
+        prehookConfigurationProps.put("schemaRetryExponentialBackoff", schemaRetryExponentialBackoff);
+        prehookConfigurationProps.put("schemaRetryWaitDuration", schemaRetryWaitDuration);
         prehookConfigurationProps.put("modelStoreInitScriptBundleSymbolicName", bundle.getSymbolicName());
         prehookConfigurationProps.put("rdbmsModel.target", "(" + TrackerBasedComponentActivator.DEFAULT_SOURCE_NAME_PROPERTY_KEY + "=" + liquibaseModel.getName() + ")");
         prehookConfigurationProps.put("liquibaseModel.target", "(" + TrackerBasedComponentActivator.DEFAULT_SOURCE_NAME_PROPERTY_KEY + "=" + liquibaseModel.getName() + ")");
@@ -54,7 +57,7 @@ public abstract class LiquibaseModelTrackerWithPrehook extends AbstractModelTrac
         final Configuration prehookConfiguration;
         try {
             prehookConfiguration = configAdmin.createFactoryConfiguration(
-                    LiquibaseModelDataSourcePrehook.class.getName(), "?");
+                LiquibaseModelDataSourcePrehook.class.getName(), "?");
             prehookConfiguration.update(prehookConfigurationProps);
         } catch (IOException e) {
             log.error("Invalid name: " + liquibaseModel.getName(), e);
