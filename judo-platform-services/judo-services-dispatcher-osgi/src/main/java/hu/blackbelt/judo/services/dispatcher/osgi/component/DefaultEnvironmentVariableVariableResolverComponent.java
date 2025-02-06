@@ -32,18 +32,18 @@ public class DefaultEnvironmentVariableVariableResolverComponent<ID> {
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     VariableResolverManager variableResolverManager;
 
-    EnvironmentVariableProvider accessTokenVariableProvider;
+    EnvironmentVariableProvider environmentVariableProvider;
 
     @Activate
     public void activate(ComponentContext componentContext) {
-        accessTokenVariableProvider =
+        environmentVariableProvider =
                 new EnvironmentVariableProvider();
-        variableResolverManager.registerFunction(CATEGORY, accessTokenVariableProvider, false);
+        variableResolverManager.registerFunction(CATEGORY, environmentVariableProvider, false);
     }
 
     @Deactivate
     public void deactivate() {
-        if (accessTokenVariableProvider != null && variableResolverManager != null) {
+        if (environmentVariableProvider != null && variableResolverManager != null) {
             variableResolverManager.unregisterFunction(CATEGORY);
         }
     }
