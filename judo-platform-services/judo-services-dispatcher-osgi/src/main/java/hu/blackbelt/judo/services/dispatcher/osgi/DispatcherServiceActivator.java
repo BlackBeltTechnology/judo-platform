@@ -81,6 +81,7 @@ public class DispatcherServiceActivator implements TrackerBasedComponentConfigur
             .put(DefaultCurrentTimeVariableResolverComponent.class.getName(), Arrays.asList("zoneId"))
             .put(DefaultCurrentTimestampVariableResolverComponent.class.getName(), Arrays.asList("zoneId"))
             .put(DefaultEnvironmentVariableVariableResolverComponent.class.getName(), Collections.emptySet())
+            .put(DefaultRequestParameterVariableVariableResolverComponent.class.getName(), Collections.emptySet())
             .put(DefaultSequeceVariableResolverComponent.class.getName(), Collections.emptySet())
             .put(DefaultPayloadValidatorComponent.class.getName(), Arrays.asList("requiredStringValidatorOption"))
             .put(DefaultExportComponent.class.getName(), Collections.emptySet())
@@ -194,6 +195,9 @@ public class DispatcherServiceActivator implements TrackerBasedComponentConfigur
         } else if (DefaultCurrentTimestampVariableResolverComponent.class.getName().equals(pid)) {
             result.put("variableResolverManager.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
         } else if (DefaultEnvironmentVariableVariableResolverComponent.class.getName().equals(pid)) {
+            result.put("variableResolverManager.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
+        } else if (DefaultRequestParameterVariableVariableResolverComponent.class.getName().equals(pid)) {
+            result.put("context.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
             result.put("variableResolverManager.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
         } else if (DefaultSequeceVariableResolverComponent.class.getName().equals(pid)) {
             result.put("variableResolverManager.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
