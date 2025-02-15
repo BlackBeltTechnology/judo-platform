@@ -57,9 +57,6 @@ public class RdbmsDaoComponent<ID>  {
 
         @AttributeDefinition(name = "optimisticLockEnabled", description = "Optimistic lock enabled")
         boolean optimisticLockEnabled() default true;
-
-        @AttributeDefinition(name = "markSelectedRangeItems", description = "Mark already selected (persisted) items by range operation call")
-        boolean markSelectedRangeItems() default false;
     }
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
