@@ -113,7 +113,6 @@ public class RdbmsDaoComponent<ID>  {
                 .modifyStatementExecutor(modifyStatementExecutor)
                 .queryFactory(queryFactory)
                 .optimisticLockEnabled(config.optimisticLockEnabled())
-                .markSelectedRangeItems(config.markSelectedRangeItems())
                 .build();
 
         serviceRegistration = componentContext.getBundleContext().registerService(
