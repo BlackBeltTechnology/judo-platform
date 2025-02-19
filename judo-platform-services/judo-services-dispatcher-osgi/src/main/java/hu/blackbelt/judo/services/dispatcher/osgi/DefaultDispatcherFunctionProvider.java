@@ -30,9 +30,11 @@ import lombok.Getter;
 import lombok.NonNull;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
+import org.checkerframework.checker.units.qual.A;
 import org.eclipse.emf.common.util.ECollections;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.EMap;
+import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EOperation;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.ServiceRegistration;
@@ -87,7 +89,7 @@ public class DefaultDispatcherFunctionProvider implements DispatcherFunctionProv
         scriptOperations.clear();
         scriptOperations.addAll(ECollections.asEMap(asmUtils.all(EOperation.class)
                 .filter(op -> AsmUtils.isEntityType(op.getEContainingClass()) || !AsmUtils.isBound(op))
-                .filter(op -> !AsmUtils.getBehaviour(op).isPresent())
+                .filter(op -> AsmUtils.getBehaviour(op).isEmpty())
                 .filter(op -> !AsmUtils.annotatedAsTrue(op, "customImplementation"))
                 .filter(op -> !AsmUtils.annotatedAsTrue(op, "abstract"))
                 .collect(Collectors.toMap(Function.identity(), e -> false))));
@@ -101,6 +103,7 @@ public class DefaultDispatcherFunctionProvider implements DispatcherFunctionProv
         sdkImplementations.clear();
         sdkImplementations.addAll(ECollections.asEMap(asmUtils.all(EOperation.class)
                 .filter(op -> AsmUtils.isEntityType(op.getEContainingClass()) || !AsmUtils.isBound(op))
+                .filter(op -> AsmUtils.getBehaviour(op).isEmpty())
                 .filter(op -> AsmUtils.annotatedAsTrue(op, "customImplementation") || sdkOperations.contains(op))
                 .filter(op -> !AsmUtils.annotatedAsTrue(op, "abstract"))
                 .collect(Collectors.toMap(Function.identity(), e -> false))));
@@ -150,7 +153,19 @@ public class DefaultDispatcherFunctionProvider implements DispatcherFunctionProv
     }
 
     public void bindFunction(String operationName, Function<Payload, Payload> instance, boolean script) {
-        final EOperation operation = asmUtils.resolveOperation(operationName).orElseThrow(() -> new IllegalStateException("Operation not found: " + operationName));
+        EOperation operation = asmUtils.resolveOperation(operationName).orElseThrow(() -> new IllegalStateException("Operation not found: " + operationName));
+
+        // When an operation is a bound transfer operation, we have to search to the entity operation pair
+        if (!script && !AsmUtils.isEntityType(operation.getEContainingClass()) && AsmUtils.isBound(operation)) {
+            //get binding
+            Optional<String> bindOperationName = AsmUtils.getExtensionAnnotationCustomValue(operation, "binding", "value", true);
+            Optional<EClass> entityType = asmUtils.getMappedEntityType(operation.getEContainingClass());
+            if (bindOperationName.isPresent() && entityType.isPresent()) {
+                String entityOperationName = asmUtils.getRelativeFQName(entityType.get()) + "#" + bindOperationName.get();
+                operation = AsmUtils.getOperationImplementationByName(entityType.get(), bindOperationName.get()).orElseThrow(
+                        () -> new IllegalStateException("Operation not found: " + entityOperationName));
+            }
+        }
 
         final Map<EOperation, Function<Payload, Payload>> functions = script ? scriptFunctions : sdkFunctions;
 
@@ -179,7 +194,18 @@ public class DefaultDispatcherFunctionProvider implements DispatcherFunctionProv
     }
 
     public void unbindFunction(String operationName, Function<Payload, Payload> instance, boolean script) {
-        final EOperation operation = asmUtils.resolveOperation(operationName).orElseThrow(() -> new IllegalStateException("Operation not found: " + operationName));
+        EOperation operation = asmUtils.resolveOperation(operationName).orElseThrow(() -> new IllegalStateException("Operation not found: " + operationName));
+
+        if (!script && !AsmUtils.isEntityType(operation.getEContainingClass()) && AsmUtils.isBound(operation)) {
+            //get binding
+            Optional<String> bindOperationName = AsmUtils.getExtensionAnnotationCustomValue(operation, "binding", "value", true);
+            Optional<EClass> entityType = asmUtils.getMappedEntityType(operation.getEContainingClass());
+            if (bindOperationName.isPresent() && entityType.isPresent()) {
+                String entityOperationName = asmUtils.getRelativeFQName(entityType.get()) + "#" + bindOperationName.get();
+                operation = AsmUtils.getOperationImplementationByName(entityType.get(), bindOperationName.get()).orElseThrow(
+                        () -> new IllegalStateException("Operation not found: " + entityOperationName));
+            }
+        }
 
         if (script && scriptOperations.containsKey(operation)) {
             if (scriptsReady != null) {
