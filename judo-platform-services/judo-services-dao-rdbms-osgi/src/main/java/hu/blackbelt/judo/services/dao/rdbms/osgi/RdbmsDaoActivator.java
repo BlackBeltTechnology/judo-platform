@@ -60,9 +60,6 @@ public class RdbmsDaoActivator implements TrackerBasedComponentConfigurator<Data
         @AttributeDefinition(name = "Enabled optimistic lock", type = AttributeType.BOOLEAN)
         boolean optimisticLockEnabled() default true;
 
-        @AttributeDefinition(name = "markSelectedRangeItems", description = "Mark already selected (persisted) items by range operation call")
-        boolean markSelectedRangeItems() default false;
-
         @AttributeDefinition(name = "chunkSize", description = "Chunk size to retrieve data from database")
         int chunkSize() default 1000;
 
@@ -117,7 +114,6 @@ public class RdbmsDaoActivator implements TrackerBasedComponentConfigurator<Data
             result.put("modifyStatementExecutor.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
             result.put("queryFactory.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
             result.put("optimisticLockEnabled", config.optimisticLockEnabled());
-            result.put("markSelectedRangeItems", config.markSelectedRangeItems());
             result.put("type", "rdbms");
         } else if (RdbmsInstanceCollectorComponent.class.getName().equals(pid)) {
             result.put("dataTypeManager.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
