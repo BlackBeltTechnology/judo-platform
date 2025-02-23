@@ -30,12 +30,9 @@ import lombok.Getter;
 import lombok.NonNull;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
-import org.checkerframework.checker.units.qual.A;
 import org.eclipse.emf.common.util.ECollections;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.EMap;
-import org.eclipse.emf.ecore.EClass;
-import org.eclipse.emf.ecore.EClassifier;
 import org.eclipse.emf.ecore.EOperation;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.ServiceRegistration;
@@ -46,10 +43,8 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import static com.google.common.base.Preconditions.checkArgument;
-import static hu.blackbelt.judo.meta.asm.runtime.AsmUtils.getExtensionAnnotationValue;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
 @Slf4j
@@ -93,11 +88,23 @@ public class DefaultDispatcherFunctionProvider implements DispatcherFunctionProv
         List<EOperation> operations = asmUtils.all(EOperation.class).filter(op -> AsmUtils.getBehaviour(op).isEmpty()).toList();
 
         scriptOperations.clear();
+        // default transfer operations and unbound operations
         scriptOperations.addAll(ECollections.asEMap(operations.stream()
                 .filter(op -> AsmUtils.isEntityType(op.getEContainingClass()) || !AsmUtils.isBound(op))
                 .filter(op -> !AsmUtils.annotatedAsTrue(op, "customImplementation"))
+                .filter(op -> !AsmUtils.isBound(op) || (asmUtils.getInstanceRepresentation(op).isPresent() &&
+                        asmUtils.isDefaultTransferObject(asmUtils.getInstanceRepresentation(op).get())))
                 .filter(op -> !AsmUtils.annotatedAsTrue(op, "abstract"))
                 .collect(Collectors.toMap(Function.identity(), e -> false))));
+        // instance operations
+        scriptOperations.addAll(ECollections.asEMap(operations.stream()
+                .filter(op -> !AsmUtils.isEntityType(op.getEContainingClass()))
+                .filter(op -> !AsmUtils.annotatedAsTrue(op, "customImplementation"))
+                .filter(op -> !AsmUtils.annotatedAsTrue(op, "abstract"))
+                .filter(op -> asmUtils.isInstanceOperation(op))
+                .collect(Collectors.toMap(Function.identity(), e -> false))
+        ));
+
         if (scriptOperations.isEmpty()) {
             final Dictionary<String, Object> props = new Hashtable<>();
             props.put(JUDO_MODEL_NAME, asmModel.getName());
@@ -107,25 +114,20 @@ public class DefaultDispatcherFunctionProvider implements DispatcherFunctionProv
 
         sdkImplementations.clear();
         // default transfer operations and unbound operations
-        sdkImplementations.addAll(ECollections.asEMap(
-                operations.stream()
-                        .filter(op -> !AsmUtils.isEntityType(op.getEContainingClass()) && AsmUtils.isBound(op))
-                        .filter(op -> AsmUtils.annotatedAsTrue(op, "customImplementation") || sdkOperations.contains(op))
-                        .filter(op -> (getInstanceRepresentation(op).isPresent() && isDefaultTransferObject(getInstanceRepresentation(op).get())))
-                        .filter(op -> !AsmUtils.annotatedAsTrue(op, "abstract"))
-                        .collect(Collectors.toMap(Function.identity(), e -> false))
-                )
-        );
+        sdkImplementations.addAll(ECollections.asEMap(operations.stream()
+                .filter(op -> AsmUtils.isEntityType(op.getEContainingClass()) || !AsmUtils.isBound(op))
+                .filter(op -> AsmUtils.annotatedAsTrue(op, "customImplementation") || sdkOperations.contains(op))
+                .filter(op -> !AsmUtils.isBound(op) || (asmUtils.getInstanceRepresentation(op).isPresent() &&
+                        asmUtils.isDefaultTransferObject(asmUtils.getInstanceRepresentation(op).get())))
+                .filter(op -> !AsmUtils.annotatedAsTrue(op, "abstract"))
+                .collect(Collectors.toMap(Function.identity(), e -> false))));
         // instance operations
-        sdkImplementations.addAll(ECollections.asEMap(
-                        operations.stream()
-                                .filter(op -> !AsmUtils.isEntityType(op.getEContainingClass()))
-                                .filter(op -> AsmUtils.annotatedAsTrue(op, "customImplementation") || sdkOperations.contains(op))
-                                .filter(op -> !AsmUtils.annotatedAsTrue(op, "abstract"))
-                                .filter(this::isInstanceOperation)
-                                .collect(Collectors.toMap(Function.identity(), e -> false))
-                )
-        );
+        sdkImplementations.addAll(ECollections.asEMap(operations.stream()
+                .filter(op -> !AsmUtils.isEntityType(op.getEContainingClass()))
+                .filter(op -> AsmUtils.annotatedAsTrue(op, "customImplementation") || sdkOperations.contains(op))
+                .filter(op -> !AsmUtils.annotatedAsTrue(op, "abstract"))
+                .filter(op -> asmUtils.isInstanceOperation(op))
+                .collect(Collectors.toMap(Function.identity(), e -> false))));
 
         if (sdkImplementations.isEmpty() || this.skipMissingSdkOperationsCheck) {
             log.warn("!!!! All SDK implementations activation checking is DISABLED. It is designed for test purposes !!!!");
@@ -141,87 +143,6 @@ public class DefaultDispatcherFunctionProvider implements DispatcherFunctionProv
                 context,
                 asmUtils.getModel().map(m -> m.getName()).orElse(null));
         functionTracker.open(true);
-    }
-
-
-
-    boolean isDefaultTransferObject(final EClass eClass) {
-        Optional<EClass> mappedEntityType = asmUtils.getMappedEntityType(eClass);
-
-        if (mappedEntityType.isEmpty()) {
-            return false;
-        }
-
-        Optional<EClass> defaultRepresentation = getDefaultRepresentation(mappedEntityType.get());
-
-        return defaultRepresentation.filter(eClass::equals).isPresent();
-    }
-
-    Optional<EClass> getDefaultRepresentation(EClass eClass) {
-        // cache
-//        if (cache.getDefaultRepresentation().containsKey(eClass)) {
-//            return cache.getDefaultRepresentation().get(eClass);
-//        }
-        final Optional<String> defaultTransferObjectFQName = getExtensionAnnotationValue(eClass, "defaultRepresentation", false);
-        if (defaultTransferObjectFQName.isPresent()) {
-            return asmUtils.getClassByFQName(defaultTransferObjectFQName.get());
-        }
-        return Optional.empty();
-    }
-
-    Optional<EClass> getInstanceRepresentation(EOperation operation) {
-        // cache
-//        if (cache.getDefaultRepresentation().containsKey(eClass)) {
-//            return cache.getDefaultRepresentation().get(eClass);
-//        }
-        final Optional<String> instanceTransferObjectFQName = getExtensionAnnotationValue(operation, "instanceRepresentation", false);
-        if (instanceTransferObjectFQName.isPresent()) {
-            return asmUtils.getClassByFQName(instanceTransferObjectFQName.get());
-        }
-        return Optional.empty();
-    }
-
-    boolean isInstanceOperation(EOperation operation) {
-        //if the operation is not bound and the econtainer is an entity then it is not a instance operation
-        if (!AsmUtils.isBound(operation) || AsmUtils.isEntityType(operation.getEContainingClass()) || AsmUtils.getBehaviour(operation).isPresent()) {
-            return false;
-        }
-
-        Optional<EClass> mappedEntityType = asmUtils.getMappedEntityType(operation.getEContainingClass());
-
-        if (mappedEntityType.isEmpty()) {
-            //or error
-            return false;
-        }
-        if (isDefaultTransferObject(operation.getEContainingClass())) {
-            return false;
-        }
-
-        Set<EOperation> bindDefaultOperations = asmUtils.all(EOperation.class)
-                .filter(op -> AsmUtils.getBehaviour(op).isEmpty())
-                .filter(AsmUtils::isBound)
-                .filter(op -> !AsmUtils.isEntityType(op.getEContainingClass()))
-                .filter(op -> isDefaultTransferObject(op.getEContainingClass()))
-                .map(this::getBindOperation)
-                .filter(Optional::isPresent)
-                .map(Optional::get)
-                .collect(Collectors.toSet());
-
-        return getBindOperation(operation).filter(eOperation -> !bindDefaultOperations.contains(eOperation)).isPresent();
-
-    }
-
-    Optional<EOperation> getBindOperation(EOperation operation) {
-        if (!AsmUtils.isBound(operation)) {
-            return Optional.empty();
-        }
-        //get binding
-        Optional<String> bindOperationName = getExtensionAnnotationValue(operation, "binding", false);
-        Optional<EClass> entityType = asmUtils.getMappedEntityType(operation.getEContainingClass());
-        if (bindOperationName.isPresent() && entityType.isPresent()) {
-            return AsmUtils.getOperationImplementationByName(entityType.get(), bindOperationName.get());
-        }
-        return Optional.empty();
     }
 
     @Deactivate
