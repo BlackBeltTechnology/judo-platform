@@ -84,13 +84,27 @@ public class DefaultDispatcherFunctionProvider implements DispatcherFunctionProv
                         ? false : Boolean.parseBoolean(componentContext.getProperties().get("skipMissingSdkOperationsCheck").toString());
         asmUtils = new AsmUtils(asmModel.getResourceSet());
 
+        // Model declared operations
+        List<EOperation> operations = asmUtils.all(EOperation.class).filter(op -> AsmUtils.getBehaviour(op).isEmpty()).toList();
+
         scriptOperations.clear();
-        scriptOperations.addAll(ECollections.asEMap(asmUtils.all(EOperation.class)
+        // default transfer operations and unbound operations
+        scriptOperations.addAll(ECollections.asEMap(operations.stream()
                 .filter(op -> AsmUtils.isEntityType(op.getEContainingClass()) || !AsmUtils.isBound(op))
-                .filter(op -> !AsmUtils.getBehaviour(op).isPresent())
                 .filter(op -> !AsmUtils.annotatedAsTrue(op, "customImplementation"))
+                .filter(op -> !AsmUtils.isBound(op) || (asmUtils.getInstanceRepresentation(op).isPresent() &&
+                        asmUtils.isDefaultTransferObject(asmUtils.getInstanceRepresentation(op).get())))
                 .filter(op -> !AsmUtils.annotatedAsTrue(op, "abstract"))
                 .collect(Collectors.toMap(Function.identity(), e -> false))));
+        // instance operations
+        scriptOperations.addAll(ECollections.asEMap(operations.stream()
+                .filter(op -> !AsmUtils.isEntityType(op.getEContainingClass()))
+                .filter(op -> !AsmUtils.annotatedAsTrue(op, "customImplementation"))
+                .filter(op -> !AsmUtils.annotatedAsTrue(op, "abstract"))
+                .filter(op -> asmUtils.isInstanceOperation(op))
+                .collect(Collectors.toMap(Function.identity(), e -> false))
+        ));
+
         if (scriptOperations.isEmpty()) {
             final Dictionary<String, Object> props = new Hashtable<>();
             props.put(JUDO_MODEL_NAME, asmModel.getName());
@@ -99,11 +113,22 @@ public class DefaultDispatcherFunctionProvider implements DispatcherFunctionProv
         }
 
         sdkImplementations.clear();
-        sdkImplementations.addAll(ECollections.asEMap(asmUtils.all(EOperation.class)
+        // default transfer operations and unbound operations
+        sdkImplementations.addAll(ECollections.asEMap(operations.stream()
                 .filter(op -> AsmUtils.isEntityType(op.getEContainingClass()) || !AsmUtils.isBound(op))
                 .filter(op -> AsmUtils.annotatedAsTrue(op, "customImplementation") || sdkOperations.contains(op))
+                .filter(op -> !AsmUtils.isBound(op) || (asmUtils.getInstanceRepresentation(op).isPresent() &&
+                        asmUtils.isDefaultTransferObject(asmUtils.getInstanceRepresentation(op).get())))
                 .filter(op -> !AsmUtils.annotatedAsTrue(op, "abstract"))
                 .collect(Collectors.toMap(Function.identity(), e -> false))));
+        // instance operations
+        sdkImplementations.addAll(ECollections.asEMap(operations.stream()
+                .filter(op -> !AsmUtils.isEntityType(op.getEContainingClass()))
+                .filter(op -> AsmUtils.annotatedAsTrue(op, "customImplementation") || sdkOperations.contains(op))
+                .filter(op -> !AsmUtils.annotatedAsTrue(op, "abstract"))
+                .filter(op -> asmUtils.isInstanceOperation(op))
+                .collect(Collectors.toMap(Function.identity(), e -> false))));
+
         if (sdkImplementations.isEmpty() || this.skipMissingSdkOperationsCheck) {
             log.warn("!!!! All SDK implementations activation checking is DISABLED. It is designed for test purposes !!!!");
             final Dictionary<String, Object> props = new Hashtable<>();
