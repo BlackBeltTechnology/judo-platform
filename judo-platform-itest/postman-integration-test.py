@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import os
+import signal
 import shlex
 import socket
 import time
@@ -575,12 +576,27 @@ def karaf_stop_background():
         try_count += 1
 
     if used:
-        print(f"\n{cross_mark}{red_color} Coulkd not shutdown karaf{reset_color}", flush=True)
-        exit(-1)
-
+        print(f"\n Could not shutdown karaf, force stop", flush=True)
+        pid = read_karaf_pid();
+        if pid != -1:
+            os.kill(pid, signal.SIGKILL) #or signal.SIGTERM
+        else:
+            print(f"\n{cross_mark}{red_color} Could not shutdown or kill karaf{reset_color}", flush=True)
+            exit(-1)
     clean_line()
     print(f"{tick_mark} Stopping karaf", flush=True)
 
+def read_karaf_pid():
+    number = -1
+    pidfilename = join(karaf_directory, 'karaf.pid')
+    try:
+        with open(pidfilename, 'r') as file:
+            content = file.read().strip()
+            if content:
+                number = int(content)
+    except (FileNotFoundError, ValueError, Exception):
+        pass  # Any error results in default -1
+    return number
 
 def karaf_start_background():
     if not models:
