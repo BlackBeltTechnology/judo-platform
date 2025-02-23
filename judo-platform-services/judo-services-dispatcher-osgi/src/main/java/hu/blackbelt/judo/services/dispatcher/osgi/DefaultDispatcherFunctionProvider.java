@@ -175,7 +175,7 @@ public class DefaultDispatcherFunctionProvider implements DispatcherFunctionProv
     }
 
     public void bindFunction(String operationName, Function<Payload, Payload> instance, boolean script) {
-        EOperation operation = asmUtils.resolveOperation(operationName).orElseThrow(() -> new IllegalStateException("Operation not found: " + operationName));
+        final EOperation operation = asmUtils.resolveOperation(operationName).orElseThrow(() -> new IllegalStateException("Operation not found: " + operationName));
 
         final Map<EOperation, Function<Payload, Payload>> functions = script ? scriptFunctions : sdkFunctions;
 
@@ -204,7 +204,7 @@ public class DefaultDispatcherFunctionProvider implements DispatcherFunctionProv
     }
 
     public void unbindFunction(String operationName, Function<Payload, Payload> instance, boolean script) {
-        EOperation operation = asmUtils.resolveOperation(operationName).orElseThrow(() -> new IllegalStateException("Operation not found: " + operationName));
+        final EOperation operation = asmUtils.resolveOperation(operationName).orElseThrow(() -> new IllegalStateException("Operation not found: " + operationName));
 
         if (script && scriptOperations.containsKey(operation)) {
             if (scriptsReady != null) {
