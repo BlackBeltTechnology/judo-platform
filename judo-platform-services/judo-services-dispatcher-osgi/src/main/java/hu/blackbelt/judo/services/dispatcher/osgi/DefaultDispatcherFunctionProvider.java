@@ -92,19 +92,10 @@ public class DefaultDispatcherFunctionProvider implements DispatcherFunctionProv
         scriptOperations.addAll(ECollections.asEMap(operations.stream()
                 .filter(op -> AsmUtils.isEntityType(op.getEContainingClass()) || !AsmUtils.isBound(op))
                 .filter(op -> !AsmUtils.annotatedAsTrue(op, "customImplementation"))
-                .filter(op -> !AsmUtils.isBound(op) || (asmUtils.getInstanceRepresentation(op).isPresent() &&
-                        asmUtils.isDefaultTransferObject(asmUtils.getInstanceRepresentation(op).get())))
                 .filter(op -> !AsmUtils.annotatedAsTrue(op, "abstract"))
                 .collect(Collectors.toMap(Function.identity(), e -> false))));
-        // instance operations
-        scriptOperations.addAll(ECollections.asEMap(operations.stream()
-                .filter(op -> !AsmUtils.isEntityType(op.getEContainingClass()))
-                .filter(op -> !AsmUtils.annotatedAsTrue(op, "customImplementation"))
-                .filter(op -> !AsmUtils.annotatedAsTrue(op, "abstract"))
-                .filter(op -> asmUtils.isInstanceOperation(op))
-                .collect(Collectors.toMap(Function.identity(), e -> false))
-        ));
 
+        // instance operationsd
         if (scriptOperations.isEmpty()) {
             final Dictionary<String, Object> props = new Hashtable<>();
             props.put(JUDO_MODEL_NAME, asmModel.getName());
