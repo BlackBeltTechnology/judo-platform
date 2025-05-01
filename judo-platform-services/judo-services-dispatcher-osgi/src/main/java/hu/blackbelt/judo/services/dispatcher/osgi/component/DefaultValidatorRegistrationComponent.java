@@ -64,7 +64,7 @@ public class DefaultValidatorRegistrationComponent<ID> {
     }
 
     @Reference
-    DAO<ID> dao;
+    DAO dao;
 
     @Reference
     AsmModel asmModel;

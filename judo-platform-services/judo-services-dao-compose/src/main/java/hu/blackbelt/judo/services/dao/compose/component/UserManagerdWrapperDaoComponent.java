@@ -33,10 +33,12 @@ import org.osgi.service.metatype.annotations.AttributeType;
 import org.osgi.service.metatype.annotations.Designate;
 import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 
+import java.io.Serializable;
+
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
 @Designate(ocd = UserManagerdWrapperDaoComponent.Config.class)
-public class UserManagerdWrapperDaoComponent<ID> {
+public class UserManagerdWrapperDaoComponent {
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     Context context;
@@ -49,12 +51,12 @@ public class UserManagerdWrapperDaoComponent<ID> {
     }
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
-    DAO<ID> dao;
+    DAO dao;
 
     volatile UserManager<String> userManager;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
-    IdentifierProvider<ID> identifierProvider;
+    IdentifierProvider<Serializable> identifierProvider;
 
     private volatile UserManagedWrappedDao userManagerdWrapperDao;
 
@@ -83,7 +85,7 @@ public class UserManagerdWrapperDaoComponent<ID> {
 
     @Activate
     public void activate(ComponentContext componentContext, Config config) {
-        UserManagedWrappedDao userManagerdWrapperDao = UserManagedWrappedDao.<ID>builder()
+        UserManagedWrappedDao userManagerdWrapperDao = UserManagedWrappedDao.builder()
                 .userManager(userManager)
                 .delegatee(dao)
                 .context(context)
