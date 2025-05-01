@@ -50,6 +50,8 @@ import org.osgi.service.metatype.annotations.Designate;
 import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 import org.springframework.transaction.PlatformTransactionManager;
 
+import java.io.Serializable;
+
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
 @Designate(ocd = DefaultDispatcherComponent.Config.class)
 @Slf4j
@@ -92,7 +94,7 @@ public class DefaultDispatcherComponent<ID> {
     ExpressionModel expressionModel;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
-    DAO<ID> dao;
+    DAO dao;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     Context context;
@@ -107,7 +109,7 @@ public class DefaultDispatcherComponent<ID> {
     TokenValidator tokenValidator;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
-    IdentifierProvider<ID> identifierProvider;
+    IdentifierProvider<Serializable> identifierProvider;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     IdentifierSigner identifierSigner;

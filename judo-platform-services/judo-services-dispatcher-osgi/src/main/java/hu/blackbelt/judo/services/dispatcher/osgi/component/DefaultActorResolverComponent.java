@@ -53,7 +53,7 @@ public class DefaultActorResolverComponent<ID> {
     AsmModel asmModel;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
-    DAO<ID> dao;
+    DAO dao;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     DataTypeManager dataTypeManager;
@@ -63,7 +63,7 @@ public class DefaultActorResolverComponent<ID> {
 
     @Activate
     public void activate(Config config, ComponentContext componentContext) {
-        DefaultActorResolver<ID> defaultActorResolver = DefaultActorResolver.<ID>builder()
+        DefaultActorResolver defaultActorResolver = DefaultActorResolver.<ID>builder()
                 .asmModel(asmModel)
                 .dao(dao)
                 .dataTypeManager(dataTypeManager)

@@ -82,7 +82,7 @@ public class ModifyStatementExecutorComponent<ID> {
 
     @Activate
     public void activate(SelectStatementExecutorComponent.Config config, ComponentContext componentContext) {
-        ModifyStatementExecutor<ID> modifyStatementExecutor = ModifyStatementExecutor.<ID>builder()
+        ModifyStatementExecutor modifyStatementExecutor = ModifyStatementExecutor.builder()
                 .asmModel(asmModel)
                 .rdbmsModel(rdbmsModel)
                 .rdbmsResolver(rdbmsResolver)
