@@ -33,7 +33,7 @@ import java.util.Collections;
 import java.util.Map;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE, property = {
-        TrackerBasedComponentActivator.SOURCE_TYPE_PROPERTY_KEY + "=hu.blackbelt.judo.meta.keycloak.runtime.KeycloakModel"
+        TrackerBasedComponentActivator.SOURCE_TYPE_PROPERTY_KEY + "=hu.blackbelt.judo.meta.asm.runtime.AsmModel"
 })
 @Slf4j
 public class NoIdentityManager implements TrackerBasedComponentConfigurator<AsmModel> {
