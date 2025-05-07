@@ -27,7 +27,7 @@ import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
-public class DefaultSequeceVariableResolverComponent<ID> {
+public class DefaultSequeceVariableResolverComponent {
 
     public static final String CATEGORY = "SEQUENCE";
 

@@ -46,7 +46,7 @@ import java.util.Hashtable;
         immediate = true)
 @NoArgsConstructor
 @Slf4j
-public class ModifyStatementExecutorComponent<ID> {
+public class ModifyStatementExecutorComponent {
 
     ServiceRegistration serviceRegistration = null;
 
@@ -82,7 +82,7 @@ public class ModifyStatementExecutorComponent<ID> {
 
     @Activate
     public void activate(SelectStatementExecutorComponent.Config config, ComponentContext componentContext) {
-        ModifyStatementExecutor<ID> modifyStatementExecutor = ModifyStatementExecutor.<ID>builder()
+        ModifyStatementExecutor modifyStatementExecutor = ModifyStatementExecutor.builder()
                 .asmModel(asmModel)
                 .rdbmsModel(rdbmsModel)
                 .rdbmsResolver(rdbmsResolver)

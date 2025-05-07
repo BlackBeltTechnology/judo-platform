@@ -43,7 +43,7 @@ import java.util.Hashtable;
 @RequiredArgsConstructor
 @AllArgsConstructor
 @Slf4j
-public class PostgresqlRdbmsParameterMapperComponent<ID> {
+public class PostgresqlRdbmsParameterMapperComponent {
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     @NonNull
@@ -55,13 +55,13 @@ public class PostgresqlRdbmsParameterMapperComponent<ID> {
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     @NonNull
-    IdentifierProvider<ID> identifierProvider;
+    IdentifierProvider identifierProvider;
 
     ServiceRegistration serviceRegistration;
 
     @Activate
     public void activate(ComponentContext componentContext) {
-        PostgresqlRdbmsParameterMapper<ID> postgresqlRdbmsParameterMapper = PostgresqlRdbmsParameterMapper.<ID>builder()
+        PostgresqlRdbmsParameterMapper postgresqlRdbmsParameterMapper = PostgresqlRdbmsParameterMapper.builder()
                 .coercer(dataTypeManager.getCoercer())
                 .rdbmsModel(rdbmsModel)
                 .identifierProvider(identifierProvider)
