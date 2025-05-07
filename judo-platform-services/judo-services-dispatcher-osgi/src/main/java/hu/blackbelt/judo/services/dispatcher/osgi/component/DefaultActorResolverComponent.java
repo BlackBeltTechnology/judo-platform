@@ -38,7 +38,7 @@ import java.util.Hashtable;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
 @Designate(ocd = DefaultActorResolverComponent.Config.class)
-public class DefaultActorResolverComponent<ID> {
+public class DefaultActorResolverComponent {
 
     @ObjectClassDefinition
     public @interface Config {
@@ -63,7 +63,7 @@ public class DefaultActorResolverComponent<ID> {
 
     @Activate
     public void activate(Config config, ComponentContext componentContext) {
-        DefaultActorResolver defaultActorResolver = DefaultActorResolver.<ID>builder()
+        DefaultActorResolver defaultActorResolver = DefaultActorResolver.builder()
                 .asmModel(asmModel)
                 .dao(dao)
                 .dataTypeManager(dataTypeManager)

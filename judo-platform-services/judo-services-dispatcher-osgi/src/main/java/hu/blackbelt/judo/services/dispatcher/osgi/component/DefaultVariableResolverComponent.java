@@ -30,7 +30,7 @@ import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
-public class DefaultVariableResolverComponent<ID> {
+public class DefaultVariableResolverComponent {
 
     ServiceRegistration serviceRegistrationForVariableResolver = null;
 

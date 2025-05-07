@@ -47,7 +47,7 @@ import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 @Designate(ocd = RdbmsDaoComponent.Config.class)
 @NoArgsConstructor
 @Slf4j
-public class SelectStatementExecutorComponent<ID> {
+public class SelectStatementExecutorComponent {
 
     @ObjectClassDefinition()
     public @interface Config {

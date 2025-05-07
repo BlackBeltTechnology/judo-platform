@@ -55,7 +55,7 @@ import java.io.Serializable;
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
 @Designate(ocd = DefaultDispatcherComponent.Config.class)
 @Slf4j
-public class DefaultDispatcherComponent<ID> {
+public class DefaultDispatcherComponent {
 
     @ObjectClassDefinition
     public @interface Config {
@@ -133,11 +133,11 @@ public class DefaultDispatcherComponent<ID> {
     Export export;
 
 
-    private DefaultDispatcher<ID> defaultDispatcher;
+    private DefaultDispatcher defaultDispatcher;
 
     @Activate
     public void activate(Config config, ComponentContext componentContext) {
-        defaultDispatcher = DefaultDispatcher.<ID>builder()
+        defaultDispatcher = DefaultDispatcher.builder()
                 .dispatcherFunctionProvider(dispatcherFunctionProvider)
                 .operationCallInterceptorProvider(operationCallInterceptorProvider)
                 .accessManager(accessManager)

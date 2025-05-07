@@ -46,7 +46,7 @@ import java.util.Hashtable;
         immediate = true)
 @NoArgsConstructor
 @Slf4j
-public class ModifyStatementExecutorComponent<ID> {
+public class ModifyStatementExecutorComponent {
 
     ServiceRegistration serviceRegistration = null;
 

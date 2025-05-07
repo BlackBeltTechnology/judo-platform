@@ -42,7 +42,7 @@ import java.util.Map;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
 @Designate(ocd = DefaultMetricsCollectorComponent.Config.class)
-public class DefaultMetricsCollectorComponent<ID> {
+public class DefaultMetricsCollectorComponent {
 
     @ObjectClassDefinition
     public @interface Config {
@@ -76,7 +76,7 @@ public class DefaultMetricsCollectorComponent<ID> {
             throw new RuntimeException(e);
         }
 
-        MetricsCollector defaultMetricsCollector = DefaultMetricsCollector.<ID>builder()
+        MetricsCollector defaultMetricsCollector = DefaultMetricsCollector.builder()
                 .context(context)
                 .metricsConsumer((metrics) -> {
                     if (eventAdmin != null) {

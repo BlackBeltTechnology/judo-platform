@@ -39,13 +39,13 @@ import java.util.Hashtable;
 @Component(configurationPolicy = ConfigurationPolicy.REQUIRE)
 @NoArgsConstructor
 @Slf4j
-public class PostgresqlMapperFactoryComponent<ID> {
+public class PostgresqlMapperFactoryComponent {
 
     ServiceRegistration serviceRegistration;
 
     @Activate
     public void activate(ComponentContext componentContext) {
-        PostgresqlMapperFactory<ID> postgresqlMapperFactory = new PostgresqlMapperFactory<>();
+        PostgresqlMapperFactory postgresqlMapperFactory = new PostgresqlMapperFactory();
         serviceRegistration = componentContext.getBundleContext().registerService(
                 MapperFactory.class,
                 postgresqlMapperFactory,

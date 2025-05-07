@@ -49,7 +49,7 @@ import java.util.Hashtable;
         immediate = true)
 @NoArgsConstructor
 @Slf4j
-public class RdbmsBuilderComponent<ID> {
+public class RdbmsBuilderComponent {
 
     ServiceRegistration serviceRegistration = null;
 
@@ -83,7 +83,7 @@ public class RdbmsBuilderComponent<ID> {
     @Activate
     public void activate(ComponentContext componentContext) {
         AsmUtils asmUtils = new AsmUtils(asmModel.getResourceSet());
-        RdbmsBuilder<ID> rdbmsBuilder = RdbmsBuilder.<ID>builder()
+        RdbmsBuilder rdbmsBuilder = RdbmsBuilder.builder()
                 .rdbmsModel(rdbmsModel)
                 .rdbmsResolver(rdbmsResolver)
                 .coercer(dataTypeManager.getCoercer())

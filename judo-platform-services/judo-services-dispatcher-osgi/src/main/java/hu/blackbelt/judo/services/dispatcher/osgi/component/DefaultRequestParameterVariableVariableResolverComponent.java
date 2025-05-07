@@ -27,7 +27,7 @@ import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
-public class DefaultRequestParameterVariableVariableResolverComponent<ID> {
+public class DefaultRequestParameterVariableVariableResolverComponent {
 
     public static final String CATEGORY = "REQUEST";
 

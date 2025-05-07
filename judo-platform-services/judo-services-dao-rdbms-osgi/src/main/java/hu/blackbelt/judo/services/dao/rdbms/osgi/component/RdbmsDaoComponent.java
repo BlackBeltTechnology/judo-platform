@@ -49,7 +49,7 @@ import java.util.Hashtable;
 @Designate(ocd = RdbmsDaoComponent.Config.class)
 @NoArgsConstructor
 @Slf4j
-public class RdbmsDaoComponent<ID>  {
+public class RdbmsDaoComponent  {
     ServiceRegistration serviceRegistration = null;
 
 
