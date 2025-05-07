@@ -43,7 +43,7 @@ import java.util.Hashtable;
 @RequiredArgsConstructor
 @AllArgsConstructor
 @Slf4j
-public class HsqldbRdbmsParameterMapperComponent<ID> {
+public class HsqldbRdbmsParameterMapperComponent {
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     @NonNull
@@ -55,13 +55,13 @@ public class HsqldbRdbmsParameterMapperComponent<ID> {
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     @NonNull
-    IdentifierProvider<ID> identifierProvider;
+    IdentifierProvider identifierProvider;
 
     ServiceRegistration serviceRegistration;
 
     @Activate
     public void activate(ComponentContext componentContext) {
-        HsqldbRdbmsParameterMapper<ID> hsqldbRdbmsParameterMapper = HsqldbRdbmsParameterMapper.<ID>builder()
+        HsqldbRdbmsParameterMapper hsqldbRdbmsParameterMapper = HsqldbRdbmsParameterMapper.builder()
                 .coercer(dataTypeManager.getCoercer())
                 .rdbmsModel(rdbmsModel)
                 .identifierProvider(identifierProvider)

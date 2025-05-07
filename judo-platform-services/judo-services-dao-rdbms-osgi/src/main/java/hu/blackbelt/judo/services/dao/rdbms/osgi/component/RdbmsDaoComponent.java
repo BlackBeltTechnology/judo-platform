@@ -67,7 +67,7 @@ public class RdbmsDaoComponent<ID>  {
     DataSource dataSource;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
-    IdentifierProvider<Serializable> identifierProvider;
+    IdentifierProvider identifierProvider;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     Context context;

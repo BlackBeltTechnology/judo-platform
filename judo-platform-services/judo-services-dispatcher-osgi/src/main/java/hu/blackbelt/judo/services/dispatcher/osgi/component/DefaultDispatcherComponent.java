@@ -109,7 +109,7 @@ public class DefaultDispatcherComponent<ID> {
     TokenValidator tokenValidator;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
-    IdentifierProvider<Serializable> identifierProvider;
+    IdentifierProvider identifierProvider;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     IdentifierSigner identifierSigner;

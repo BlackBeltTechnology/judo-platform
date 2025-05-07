@@ -56,7 +56,7 @@ public class UserManagerdWrapperDaoComponent {
     volatile UserManager<String> userManager;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
-    IdentifierProvider<Serializable> identifierProvider;
+    IdentifierProvider identifierProvider;
 
     private volatile UserManagedWrappedDao userManagerdWrapperDao;
 
