@@ -50,10 +50,12 @@ import org.osgi.service.metatype.annotations.Designate;
 import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 import org.springframework.transaction.PlatformTransactionManager;
 
+import java.io.Serializable;
+
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
 @Designate(ocd = DefaultDispatcherComponent.Config.class)
 @Slf4j
-public class DefaultDispatcherComponent<ID> {
+public class DefaultDispatcherComponent {
 
     @ObjectClassDefinition
     public @interface Config {
@@ -92,7 +94,7 @@ public class DefaultDispatcherComponent<ID> {
     ExpressionModel expressionModel;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
-    DAO<ID> dao;
+    DAO dao;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     Context context;
@@ -107,7 +109,7 @@ public class DefaultDispatcherComponent<ID> {
     TokenValidator tokenValidator;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
-    IdentifierProvider<ID> identifierProvider;
+    IdentifierProvider identifierProvider;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     IdentifierSigner identifierSigner;
@@ -131,11 +133,11 @@ public class DefaultDispatcherComponent<ID> {
     Export export;
 
 
-    private DefaultDispatcher<ID> defaultDispatcher;
+    private DefaultDispatcher defaultDispatcher;
 
     @Activate
     public void activate(Config config, ComponentContext componentContext) {
-        defaultDispatcher = DefaultDispatcher.<ID>builder()
+        defaultDispatcher = DefaultDispatcher.builder()
                 .dispatcherFunctionProvider(dispatcherFunctionProvider)
                 .operationCallInterceptorProvider(operationCallInterceptorProvider)
                 .accessManager(accessManager)

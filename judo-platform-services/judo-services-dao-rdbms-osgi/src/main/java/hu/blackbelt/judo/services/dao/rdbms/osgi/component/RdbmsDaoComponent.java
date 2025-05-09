@@ -41,6 +41,7 @@ import org.osgi.service.metatype.annotations.Designate;
 import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 
 import javax.sql.DataSource;
+import java.io.Serializable;
 import java.util.Hashtable;
 
 @Component(configurationPolicy = ConfigurationPolicy.REQUIRE,
@@ -48,7 +49,7 @@ import java.util.Hashtable;
 @Designate(ocd = RdbmsDaoComponent.Config.class)
 @NoArgsConstructor
 @Slf4j
-public class RdbmsDaoComponent<ID>  {
+public class RdbmsDaoComponent  {
     ServiceRegistration serviceRegistration = null;
 
 
@@ -66,7 +67,7 @@ public class RdbmsDaoComponent<ID>  {
     DataSource dataSource;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
-    IdentifierProvider<ID> identifierProvider;
+    IdentifierProvider identifierProvider;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     Context context;
@@ -99,7 +100,7 @@ public class RdbmsDaoComponent<ID>  {
 
     @Activate
     public void activate(Config config, ComponentContext componentContext) {
-        RdbmsDAOImpl rdbmsDAO = RdbmsDAOImpl.<ID>builder()
+        RdbmsDAOImpl rdbmsDAO = RdbmsDAOImpl.builder()
                 .dataSource(dataSource)
                 .asmModel(asmModel)
                 .identifierProvider(identifierProvider)

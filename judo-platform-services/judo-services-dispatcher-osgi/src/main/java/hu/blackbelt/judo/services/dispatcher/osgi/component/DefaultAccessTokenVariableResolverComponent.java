@@ -27,7 +27,7 @@ import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
-public class DefaultAccessTokenVariableResolverComponent<ID> {
+public class DefaultAccessTokenVariableResolverComponent {
 
     public static final String CATEGORY = "USER";
 

@@ -36,13 +36,13 @@ import java.util.Hashtable;
 @Component(configurationPolicy = ConfigurationPolicy.REQUIRE)
 @NoArgsConstructor
 @Slf4j
-public class HsqldbMapperFactoryComponent<ID> {
+public class HsqldbMapperFactoryComponent {
 
     ServiceRegistration serviceRegistration;
 
     @Activate
     public void activate(ComponentContext componentContext) {
-        HsqldbMapperFactory<ID> hsqldbMapperFactory = new HsqldbMapperFactory<>();
+        HsqldbMapperFactory hsqldbMapperFactory = new HsqldbMapperFactory();
         serviceRegistration = componentContext.getBundleContext().registerService(
                 MapperFactory.class,
                 hsqldbMapperFactory,

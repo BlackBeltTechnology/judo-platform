@@ -32,7 +32,7 @@ import java.time.ZoneId;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
 @Designate(ocd = DefaultCurrentTimestampVariableResolverComponent.Config.class)
-public class DefaultCurrentTimestampVariableResolverComponent<ID> {
+public class DefaultCurrentTimestampVariableResolverComponent {
 
     public static final String CATEGORY = "SYSTEM";
     public static final String KEY = "current_timestamp";

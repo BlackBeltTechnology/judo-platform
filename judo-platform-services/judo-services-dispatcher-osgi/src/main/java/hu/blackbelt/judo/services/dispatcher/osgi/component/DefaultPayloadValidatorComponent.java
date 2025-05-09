@@ -36,7 +36,7 @@ import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
 @Designate(ocd = DefaultPayloadValidatorComponent.Config.class)
-public class DefaultPayloadValidatorComponent<ID> {
+public class DefaultPayloadValidatorComponent {
 
     @ObjectClassDefinition
     public @interface Config {
@@ -57,7 +57,7 @@ public class DefaultPayloadValidatorComponent<ID> {
     DataTypeManager dataTypeManager;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
-    IdentifierProvider<ID> identifierProvider;
+    IdentifierProvider identifierProvider;
 
     @Activate
     public void activate(Config config, ComponentContext componentContext) {

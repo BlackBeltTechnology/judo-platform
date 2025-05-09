@@ -44,7 +44,7 @@ import java.util.Hashtable;
         immediate = true)
 @NoArgsConstructor
 @Slf4j
-public class RdbmsInstanceCollectorComponent<ID>  {
+public class RdbmsInstanceCollectorComponent  {
     ServiceRegistration serviceRegistration = null;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
@@ -57,7 +57,7 @@ public class RdbmsInstanceCollectorComponent<ID>  {
     RdbmsModel rdbmsModel;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
-    IdentifierProvider<ID> identifierProvider;
+    IdentifierProvider identifierProvider;
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     @Setter
@@ -76,7 +76,7 @@ public class RdbmsInstanceCollectorComponent<ID>  {
 
     @Activate
     public void activate(ComponentContext componentContext) {
-        RdbmsInstanceCollector rdbmsInstanceCollector = RdbmsInstanceCollector.<ID>builder()
+        RdbmsInstanceCollector rdbmsInstanceCollector = RdbmsInstanceCollector.builder()
                         .jdbcTemplate(new NamedParameterJdbcTemplate(dataSource))
                         .identifierProvider(identifierProvider)
                         .asmModel(asmModel)

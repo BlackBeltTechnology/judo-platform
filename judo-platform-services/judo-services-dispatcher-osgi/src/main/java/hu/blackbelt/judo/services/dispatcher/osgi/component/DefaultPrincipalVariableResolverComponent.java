@@ -30,7 +30,7 @@ import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
-public class DefaultPrincipalVariableResolverComponent<ID> {
+public class DefaultPrincipalVariableResolverComponent {
 
     public static final String CATEGORY = "PRINCIPAL";
     @Reference(policyOption = ReferencePolicyOption.GREEDY)

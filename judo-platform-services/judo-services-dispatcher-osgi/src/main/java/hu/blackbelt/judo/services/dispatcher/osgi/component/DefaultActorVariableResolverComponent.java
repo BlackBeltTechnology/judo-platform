@@ -27,7 +27,7 @@ import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
-public class DefaultActorVariableResolverComponent<ID> {
+public class DefaultActorVariableResolverComponent {
 
     public static final String CATEGORY = "ACTOR";
 

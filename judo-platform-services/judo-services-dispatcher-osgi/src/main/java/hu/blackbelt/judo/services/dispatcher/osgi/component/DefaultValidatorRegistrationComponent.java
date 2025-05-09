@@ -38,7 +38,7 @@ import java.util.concurrent.CopyOnWriteArraySet;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
 @Designate(ocd = DefaultValidatorRegistrationComponent.Config.class)
-public class DefaultValidatorRegistrationComponent<ID> {
+public class DefaultValidatorRegistrationComponent {
 
     @ObjectClassDefinition
     public @interface Config {
@@ -64,13 +64,13 @@ public class DefaultValidatorRegistrationComponent<ID> {
     }
 
     @Reference
-    DAO<ID> dao;
+    DAO dao;
 
     @Reference
     AsmModel asmModel;
 
     @Reference
-    IdentifierProvider<ID> identifierProvider;
+    IdentifierProvider identifierProvider;
 
     @Reference
     Context context;
@@ -95,10 +95,10 @@ public class DefaultValidatorRegistrationComponent<ID> {
             addValidator(new PrecisionValidator());
         }
         if (config.enableRangeValidation()) {
-            addValidator( new RangeValidator<ID>(dao, identifierProvider, context, asmModel));
+            addValidator( new RangeValidator(dao, identifierProvider, context, asmModel));
         }
         if (config.enableAttributeUniqueValidation()) {
-            addValidator( new UniqueAttributeValidator<>(dao, asmModel, identifierProvider, context));
+            addValidator( new UniqueAttributeValidator(dao, asmModel, identifierProvider, context));
         }
     }
 

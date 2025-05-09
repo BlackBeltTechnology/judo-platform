@@ -26,7 +26,7 @@ import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
-public class DefaultEnvironmentVariableVariableResolverComponent<ID> {
+public class DefaultEnvironmentVariableVariableResolverComponent {
 
     public static final String CATEGORY = "ENVIRONMENT";
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
