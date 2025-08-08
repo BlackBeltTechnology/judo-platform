@@ -22,7 +22,6 @@ package hu.blackbelt.judo.services.model.bundle.deployer;
 
 import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
 import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
-import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExtractor;
 import hu.blackbelt.judo.meta.expression.builder.jql.asm.AsmJqlExtractor;
 import hu.blackbelt.judo.meta.expression.runtime.ExpressionModel;
@@ -33,10 +32,10 @@ import hu.blackbelt.judo.meta.measure.runtime.MeasureModel;
 import hu.blackbelt.judo.meta.openapi.runtime.OpenapiModel;
 import hu.blackbelt.judo.meta.psm.runtime.PsmModel;
 import hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel;
-import hu.blackbelt.judo.tatami.asm2keycloak.Asm2KeycloakTransformationTrace;
-import hu.blackbelt.judo.tatami.asm2rdbms.Asm2RdbmsTransformationTrace;
-import hu.blackbelt.judo.tatami.psm2asm.Psm2AsmTransformationTrace;
-import hu.blackbelt.judo.tatami.psm2measure.Psm2MeasureTransformationTrace;
+import hu.blackbelt.judo.services.model.bundle.deployer.traces.Asm2KeycloakTransformationTrace;
+import hu.blackbelt.judo.services.model.bundle.deployer.traces.Asm2RdbmsTransformationTrace;
+import hu.blackbelt.judo.services.model.bundle.deployer.traces.Psm2AsmTransformationTrace;
+import hu.blackbelt.judo.services.model.bundle.deployer.traces.Psm2MeasureTransformationTrace;
 import lombok.Getter;
 import org.osgi.framework.Bundle;
 
@@ -67,7 +66,7 @@ import static hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel.buildRdbmsModel;
 import static hu.blackbelt.judo.meta.rdbmsDataTypes.support.RdbmsDataTypesModelResourceSupport.registerRdbmsDataTypesMetamodel;
 import static hu.blackbelt.judo.meta.rdbmsNameMapping.support.RdbmsNameMappingModelResourceSupport.registerRdbmsNameMappingMetamodel;
 import static hu.blackbelt.judo.meta.rdbmsRules.support.RdbmsTableMappingRulesModelResourceSupport.registerRdbmsTableMappingRulesMetamodel;
-import static hu.blackbelt.judo.tatami.asm2rdbms.Asm2RdbmsTransformationTrace.fromModelsAndTrace;
+import static hu.blackbelt.judo.services.model.bundle.deployer.traces.Asm2RdbmsTransformationTrace.fromModelsAndTrace;
 
 @Getter
 public class BundleModelHolder {

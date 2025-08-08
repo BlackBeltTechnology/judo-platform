@@ -22,9 +22,8 @@ package hu.blackbelt.judo.services.persistence;
 
 import com.google.common.collect.ImmutableMap;
 import hu.blackbelt.judo.meta.liquibase.runtime.LiquibaseModel;
+import hu.blackbelt.judo.meta.rdbms.runtime.CheckRdbmsModelCompatibility;
 import hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel;
-import hu.blackbelt.judo.rdbms.schema.incremental.CheckRdbmsModelCompatibility;
-import hu.blackbelt.judo.rdbms.schema.incremental.LiquibaseVersionUpdate;
 import hu.blackbelt.judo.rdbms.schema.modelstore.ModelStoreRepository;
 import hu.blackbelt.judo.rdbms.schema.modelstore.ModelVersion;
 import hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentActivator;
@@ -59,11 +58,12 @@ import static com.diogonunes.jcolor.Ansi.colorize;
 import static com.diogonunes.jcolor.Attribute.RED_TEXT;
 import static hu.blackbelt.judo.meta.liquibase.runtime.LiquibaseModelStreamProvider.getStreamFromLiquibaseModel;
 import static hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel.LoadArguments.rdbmsLoadArgumentsBuilder;
+import static hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModelStreamProvider.getStreamsFromRdbmsModel;
 import static hu.blackbelt.judo.meta.rdbmsDataTypes.support.RdbmsDataTypesModelResourceSupport.registerRdbmsDataTypesMetamodel;
 import static hu.blackbelt.judo.meta.rdbmsNameMapping.support.RdbmsNameMappingModelResourceSupport.registerRdbmsNameMappingMetamodel;
 import static hu.blackbelt.judo.meta.rdbmsRules.support.RdbmsTableMappingRulesModelResourceSupport.registerRdbmsTableMappingRulesMetamodel;
-import static hu.blackbelt.judo.rdbms.schema.incremental.RdbmsModelStreamProvider.getStreamsFromRdbmsModel;
 import static hu.blackbelt.judo.rdbms.schema.modelstore.VersionFactory.createVersion;
+import static hu.blackbelt.judo.tatami.core.AnsiColor.colorize;
 
 @Slf4j
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
