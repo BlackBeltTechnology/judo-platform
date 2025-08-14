@@ -22,13 +22,12 @@ package hu.blackbelt.judo.services.model.bundle.deployer;
 
 import com.google.common.collect.Maps;
 import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
-import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
+//import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
 import hu.blackbelt.judo.meta.expression.runtime.ExpressionModel;
 import hu.blackbelt.judo.meta.keycloak.runtime.KeycloakModel;
 import hu.blackbelt.judo.meta.liquibase.runtime.LiquibaseModel;
 import hu.blackbelt.judo.meta.measure.runtime.MeasureModel;
-import hu.blackbelt.judo.meta.openapi.runtime.OpenapiModel;
-import hu.blackbelt.judo.meta.psm.runtime.PsmModel;
+//import hu.blackbelt.judo.meta.psm.runtime.PsmModel;
 import hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel;
 import hu.blackbelt.judo.tatami.core.TransformationTrace;
 import lombok.SneakyThrows;
@@ -127,22 +126,22 @@ public class BundleModelRegistrations {
         }
     }
 
-    public void registerEsmModel(EsmModel esmModel) {
-        registerModel(esmModel, esmModel.toDictionary());
-    }
-
-    public void unregisterEsmModel(EsmModel esmModel) {
-        unregisterModel(esmModel);
-    }
-
-
-    public void registerPsmModel(PsmModel psmModel) {
-        registerModel(psmModel, psmModel.toDictionary());
-    }
-
-    public void unregisterPsmModel(PsmModel psmModel) {
-        unregisterModel(psmModel);
-    }
+//    public void registerEsmModel(EsmModel esmModel) {
+//        registerModel(esmModel, esmModel.toDictionary());
+//    }
+//
+//    public void unregisterEsmModel(EsmModel esmModel) {
+//        unregisterModel(esmModel);
+//    }
+//
+//
+//    public void registerPsmModel(PsmModel psmModel) {
+//        registerModel(psmModel, psmModel.toDictionary());
+//    }
+//
+//    public void unregisterPsmModel(PsmModel psmModel) {
+//        unregisterModel(psmModel);
+//    }
 
 
     public void registerAsmModel(AsmModel asmModel) {
@@ -187,14 +186,6 @@ public class BundleModelRegistrations {
         unregisterModel(liquibaseModel);
     }
 
-    public void registerOpenapiModel(OpenapiModel openapiModel) {
-        registerModel(openapiModel, openapiModel.toDictionary());
-    }
-
-    public void unregisterOpenapiModel(OpenapiModel openapiModel) {
-        unregisterModel(openapiModel);
-    }
-
     public void registerKeycloakModel(KeycloakModel keycloakModel) {
         registerModel(keycloakModel, keycloakModel.toDictionary());
     }
@@ -214,12 +205,11 @@ public class BundleModelRegistrations {
 
     @SneakyThrows
     public void registerModels(BundleModelHolder bundleModelHolder) {
-        bundleModelHolder.getEsmModel().ifPresent(this::registerEsmModel);
-        bundleModelHolder.getPsmModel().ifPresent(this::registerPsmModel);
+//        bundleModelHolder.getEsmModel().ifPresent(this::registerEsmModel);
+//        bundleModelHolder.getPsmModel().ifPresent(this::registerPsmModel);
         bundleModelHolder.getAsmModel().ifPresent(this::registerAsmModel);
         bundleModelHolder.getMeasureModel().ifPresent(this::registerMeasureModel);
         bundleModelHolder.getExpressionModel().ifPresent(this::registerExpressionModel);
-        bundleModelHolder.getOpenapiModel().ifPresent(this::registerOpenapiModel);
         bundleModelHolder.getKeycloakModel().ifPresent(this::registerKeycloakModel);
         for (String dialect : bundleModelHolder.getRdbmsModels().keySet()) {
             registerRdbmsModel(bundleModelHolder.getRdbmsModels().get(dialect));
@@ -230,8 +220,8 @@ public class BundleModelRegistrations {
                 registerTrace(bundleModelHolder.getAsm2RdbmsTransformationTraces().get(dialect));
             }
         }
-        bundleModelHolder.getPsm2AsmTransformationTrace().ifPresent(this::registerTrace);
-        bundleModelHolder.getPsm2MeasureTransformationTrace().ifPresent(this::registerTrace);
+//        bundleModelHolder.getPsm2AsmTransformationTrace().ifPresent(this::registerTrace);
+//        bundleModelHolder.getPsm2MeasureTransformationTrace().ifPresent(this::registerTrace);
         bundleModelHolder.getAsm2KeycloakTransformationTrace().ifPresent(this::registerTrace);
 
         bundleModelHolder.getJaxrsApiBundle().ifPresent(this::registerBundleStream);
@@ -248,8 +238,8 @@ public class BundleModelRegistrations {
         bundleModelHolder.getJaxrsApiBundle().ifPresent(this::unregisterBundleStream);
 
         bundleModelHolder.getAsm2KeycloakTransformationTrace().ifPresent(this::unregisterTrace);
-        bundleModelHolder.getPsm2MeasureTransformationTrace().ifPresent(this::unregisterTrace);
-        bundleModelHolder.getPsm2AsmTransformationTrace().ifPresent(this::unregisterTrace);
+//        bundleModelHolder.getPsm2MeasureTransformationTrace().ifPresent(this::unregisterTrace);
+//        bundleModelHolder.getPsm2AsmTransformationTrace().ifPresent(this::unregisterTrace);
 
         for (String dialect : bundleModelHolder.getRdbmsModels().keySet()) {
             if (bundleModelHolder.getLiquibaseModels().containsKey(dialect)) {
@@ -261,11 +251,10 @@ public class BundleModelRegistrations {
             unregisterRdbmsModel(bundleModelHolder.getRdbmsModels().get(dialect));
         }
         bundleModelHolder.getKeycloakModel().ifPresent(this::unregisterKeycloakModel);
-        bundleModelHolder.getOpenapiModel().ifPresent(this::unregisterOpenapiModel);
         bundleModelHolder.getExpressionModel().ifPresent(this::unregisterExpressionModel);
         bundleModelHolder.getMeasureModel().ifPresent(this::unregisterMeasureModel);
         bundleModelHolder.getAsmModel().ifPresent(this::unregisterAsmModel);
-        bundleModelHolder.getPsmModel().ifPresent(this::unregisterPsmModel);
-        bundleModelHolder.getEsmModel().ifPresent(this::unregisterEsmModel);
+//        bundleModelHolder.getPsmModel().ifPresent(this::unregisterPsmModel);
+//        bundleModelHolder.getEsmModel().ifPresent(this::unregisterEsmModel);
     }
 }

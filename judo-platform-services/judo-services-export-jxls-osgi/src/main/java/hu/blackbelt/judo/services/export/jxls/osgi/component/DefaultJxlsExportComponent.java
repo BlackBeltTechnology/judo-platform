@@ -1,4 +1,4 @@
-package hu.blackbelt.judo.services.dispatcher.osgi.component;
+package hu.blackbelt.judo.services.export.jxls.osgi.component;
 
 /*-
  * #%L
@@ -27,7 +27,7 @@ import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
-public class DefaultExportComponent {
+public class DefaultJxlsExportComponent {
     ServiceRegistration<Export> serviceRegistration = null;
 
     @Activate

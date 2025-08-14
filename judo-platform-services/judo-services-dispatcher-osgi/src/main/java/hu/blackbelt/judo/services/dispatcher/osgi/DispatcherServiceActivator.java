@@ -84,7 +84,6 @@ public class DispatcherServiceActivator implements TrackerBasedComponentConfigur
             .put(DefaultRequestParameterVariableVariableResolverComponent.class.getName(), Collections.emptySet())
             .put(DefaultSequeceVariableResolverComponent.class.getName(), Collections.emptySet())
             .put(DefaultPayloadValidatorComponent.class.getName(), Arrays.asList("requiredStringValidatorOption"))
-            .put(DefaultExportComponent.class.getName(), Collections.emptySet())
             .put(DefaultValidatorProvider.class.getName(), Collections.emptySet())
             .put(DefaultValidatorRegistrationComponent.class.getName(), Arrays.asList("enableMinLengthValidation", "enableMaxLengthValidation", "enablePatternValidation", "enablePrecisionValidation", "enableRangeValidation", "enableAttributeUniqueValidation"))
             .put(DEFAULT_KEY_PROVIDER, Arrays.asList("algorithm", "secret", "keys"))
