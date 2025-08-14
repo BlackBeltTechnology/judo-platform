@@ -49,8 +49,8 @@ import static com.google.common.base.Preconditions.checkArgument;
 @Builder(builderMethodName = "asm2KeycloakTransformationTraceBuilder")
 public class Asm2KeycloakTransformationTrace implements TransformationTrace {
 
-    public static final String ASM_2_RDBMS_URI_POSTFIX = "asm2keycloak";
-    public static final String ASM_2_RDBMS_TRACE_URI_PREFIX = "asm2keycloakTrace:";
+    public static final String ASM_2_KEYCLOAK_URI_POSTFIX = "asm2keycloak";
+    public static final String ASM_2_KEYCLOAK_TRACE_URI_PREFIX = "asm2keycloakTrace:";
 
     @NonNull
     @Getter
@@ -150,7 +150,7 @@ public class Asm2KeycloakTransformationTrace implements TransformationTrace {
      */
     public static Resource createAsm2KeycloakTraceResource(org.eclipse.emf.common.util.URI uri,
                                                            URIHandler uriHandler) {
-        return TransformationTraceLoader.createTraceModelResource(ASM_2_RDBMS_URI_POSTFIX, uri, uriHandler);
+        return TransformationTraceLoader.createTraceModelResource(ASM_2_KEYCLOAK_URI_POSTFIX, uri, uriHandler);
     }
 
     /**
@@ -192,7 +192,7 @@ public class Asm2KeycloakTransformationTrace implements TransformationTrace {
      * @return the trace trace:Trace entries
      */
     public static List<EObject> getAsm2KeycloakTrace(Map<EObject, List<EObject>> trace) {
-        return TransformationTraceLoader.getTransformationTraceFromTraceMap(ASM_2_RDBMS_URI_POSTFIX, trace);
+        return TransformationTraceLoader.getTransformationTraceFromTraceMap(ASM_2_KEYCLOAK_URI_POSTFIX, trace);
     }
 
     /**
@@ -206,7 +206,7 @@ public class Asm2KeycloakTransformationTrace implements TransformationTrace {
     public static Resource getAsm2KeycloakTraceResource(Map<EObject, List<EObject>> trace,
                                                         org.eclipse.emf.common.util.URI modelUri,
                                                         URIHandler uriHandler) {
-        return TransformationTraceLoader.createTraceModelResourceFromEObjectMap(trace, ASM_2_RDBMS_URI_POSTFIX, modelUri, uriHandler);
+        return TransformationTraceLoader.createTraceModelResourceFromEObjectMap(trace, ASM_2_KEYCLOAK_URI_POSTFIX, modelUri, uriHandler);
     }
 
     /**
@@ -219,7 +219,7 @@ public class Asm2KeycloakTransformationTrace implements TransformationTrace {
      */
     public static Resource getAsm2KeycloakTraceResource(Map<EObject, List<EObject>> trace,
                                                         org.eclipse.emf.common.util.URI modelUri) {
-        return TransformationTraceLoader.createTraceModelResourceFromEObjectMap(trace, ASM_2_RDBMS_URI_POSTFIX, modelUri, null);
+        return TransformationTraceLoader.createTraceModelResourceFromEObjectMap(trace, ASM_2_KEYCLOAK_URI_POSTFIX, modelUri, null);
     }
 
     /**
@@ -255,7 +255,7 @@ public class Asm2KeycloakTransformationTrace implements TransformationTrace {
         checkArgument(asmModel.getName().equals(keycloakModel.getName()), "Model name does not match");
 
         Resource traceResoureLoaded = createAsm2KeycloakTraceResource(
-                URI.createURI(ASM_2_RDBMS_TRACE_URI_PREFIX + modelName),
+                URI.createURI(ASM_2_KEYCLOAK_TRACE_URI_PREFIX + modelName),
                 null);
 
         traceResoureLoaded.load(traceModelInputStream, ImmutableMap.of());
@@ -277,7 +277,7 @@ public class Asm2KeycloakTransformationTrace implements TransformationTrace {
     public Resource save(OutputStream outputStream) throws IOException {
         Resource  traceResoureSaved = getAsm2KeycloakTraceResource(
                 trace,
-                URI.createURI(ASM_2_RDBMS_TRACE_URI_PREFIX + getModelName()));
+                URI.createURI(ASM_2_KEYCLOAK_TRACE_URI_PREFIX + getModelName()));
 
         traceResoureSaved.save(outputStream, ImmutableMap.of());
         return traceResoureSaved;

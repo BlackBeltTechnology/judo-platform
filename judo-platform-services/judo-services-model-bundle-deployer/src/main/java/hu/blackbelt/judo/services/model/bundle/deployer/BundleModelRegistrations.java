@@ -79,7 +79,7 @@ public class BundleModelRegistrations {
     }
 
     public void registerTrace(TransformationTrace trace) {
-        log.info(yellow("Registering trace model: {}"), trace);
+        log.info(yellow("Registering trace model: {} {}"), trace.getModelName() + " " + trace.getTransformationTraceName());
 
         Dictionary<String, Object> props = new Hashtable<>();
         props.put("modelName", trace.getModelName());
@@ -91,7 +91,7 @@ public class BundleModelRegistrations {
     }
 
     public void unregisterTrace(TransformationTrace trace) {
-        log.info(yellow("Unregistering trace model: {}"), trace);
+        log.info(yellow("Unregistering trace model: {} {}"), trace.getModelName() + " " + trace.getTransformationTraceName());
         checkState(serviceRegistrationMap.containsKey(trace), "The trace model is not registered");
         try {
             serviceRegistrationMap.get(trace).unregister();
