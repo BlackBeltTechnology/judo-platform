@@ -81,7 +81,7 @@
         <feature>judo-services-transaction-spring</feature>
 
 <!--        <feature>judo-platform-model-workflow</feature>-->
-<!--        <feature>judo-platform-model-deployer</feature>-->
+        <feature>judo-platform-model-deployer</feature>
         <feature>judo-services-model-bundle-deployer</feature>
         <feature>judo-platform-healthcheck</feature>
         <feature>judo-platform-job</feature>
@@ -182,6 +182,7 @@
         <feature>eclipse-emf</feature>
         <feature>osgi-utils</feature>
         <feature>guava-30</feature>
+        <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.liquibase.runtime.LiquibaseModel</capability>
         <bundle>mvn:hu.blackbelt.judo.meta/hu.blackbelt.judo.meta.liquibase.osgi/${judo-meta-liquibase-version}</bundle>
     </feature>
 
@@ -211,6 +212,7 @@
     </feature>
 
     <feature name="judo-meta-query" version="${judo-meta-query-version}" description="JUDO Tatami, Query Model " install="false">
+        <feature>eclipse-emf</feature>
         <feature>osgi-utils</feature>
         <feature>guava-30</feature>
         <bundle>mvn:hu.blackbelt.judo.meta/hu.blackbelt.judo.meta.query.osgi/${judo-meta-query-version}</bundle>
@@ -498,6 +500,7 @@
     </feature>
 
     <feature name="judo-services-query" version="${project.version}" description="JUDO services, Query builder">
+        <feature>apache-commons-lang3</feature>
         <feature>judo-meta-expression-asm</feature>
         <feature>judo-meta-query</feature>
         <feature>judo-services-expression</feature>
@@ -509,6 +512,7 @@
         <feature>pax-jdbc</feature>
         <feature>pax-jdbc-config</feature>
         <feature>connector</feature>
+        <feature>apache-commons-lang3</feature>
         <feature version="[5.2,5.3)">spring-jdbc</feature>
         <feature>judo-meta-asm</feature>
         <feature>judo-tatami-core</feature>
@@ -808,11 +812,11 @@
 <!--        <feature>judo-tatami-workflow</feature>-->
 <!--    </feature>-->
 
-<!--    <feature name="judo-platform-model-deployer" version="${project.version}" description="JUDO Platform - PSM/ESM/AllIn model deployer" install="false">-->
-<!--        <feature>judo-platform-model-capabilities</feature>-->
-<!--        <feature>judo-platform-standalone-model-deployer</feature>-->
-<!--        <feature>judo-platform-bundle-model-deployer</feature>-->
-<!--    </feature>-->
+    <feature name="judo-platform-model-deployer" version="${project.version}" description="JUDO Platform - PSM/ESM/AllIn model deployer" install="false">
+        <feature>judo-platform-model-capabilities</feature>
+        <feature>judo-platform-standalone-model-deployer</feature>
+        <feature>judo-platform-bundle-model-deployer</feature>
+    </feature>
 
     <!--
     <feature name="judo-platform-model-deployer" version="${project.version}" description="JUDO Platform - PSM/ESM/AllIn model deployer" install="false">
@@ -822,10 +826,10 @@
     </feature>
     -->
 
-<!--    <feature name="judo-platform-standalone-model-deployer" version="${project.version}" description="JUDO Platform - PSM/ESM standalone moodel deployer" install="false">-->
-<!--        <feature>judo-platform-model-capabilities</feature>-->
-<!--        <feature>judo-services-karaf-model-deployer</feature>-->
-<!--    </feature>-->
+    <feature name="judo-platform-standalone-model-deployer" version="${project.version}" description="JUDO Platform - PSM/ESM standalone moodel deployer" install="false">
+        <feature>judo-platform-model-capabilities</feature>
+        <feature>judo-services-karaf-model-deployer</feature>
+    </feature>
 
     <feature name="judo-platform-bundle-model-deployer" version="${project.version}" description="JUDO Platform - Bundle model deployer" install="false">
         <feature>judo-platform-model-capabilities</feature>
