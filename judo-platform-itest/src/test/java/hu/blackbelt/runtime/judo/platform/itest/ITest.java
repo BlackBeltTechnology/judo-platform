@@ -69,8 +69,6 @@ public class ITest {
     static final NumericType INTEGER = NumericTypeBuilder.create().withName(INTEGER_TYPE_NAME).withPrecision(10).withScale(0).build();
     static final NumericType DOUBLE = NumericTypeBuilder.create().withName(DOUBLE_TYPE_NAME).withPrecision(12).withScale(2).build();
 
-    private static final boolean GENERATE_SWAGGER = Boolean.parseBoolean(System.getenv("JUDO_PLATFORM_ITEST_GENERATE_SWAGGER"));
-
     private ITest() {
     }
 
@@ -133,9 +131,7 @@ public class ITest {
                 PsmDefaultWorkflow defaultWorkflow = new PsmDefaultWorkflow(
                         DefaultWorkflowSetupParameters.defaultWorkflowSetupParameters()
                                 .psmModelSourceURI(new File(PSM_MODEL_FILE).toURI())
-                                .ignoreAsm2Openapi(!GENERATE_SWAGGER)
                                 .ignorePsm2MeasureTrace(true)
-                                .ignoreAsm2OpenapiTrace(true)
                                 .ignoreEsm2PsmTrace(true)
                                 .validateModels(true)
                                 .dialectList(DIALECT_LIST));
