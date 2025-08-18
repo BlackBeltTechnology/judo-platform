@@ -1,0 +1,153 @@
+package hu.blackbelt.runtime.judo.platform.itest;
+
+import hu.blackbelt.judo.meta.esm.accesspoint.ActorType;
+import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.ActorTypeBuilder;
+import hu.blackbelt.judo.meta.esm.namespace.NamespaceElement;
+import hu.blackbelt.judo.meta.esm.operation.Operation;
+import hu.blackbelt.judo.meta.esm.operation.util.builder.OperationBuilder;
+import hu.blackbelt.judo.meta.esm.structure.EntityType;
+import hu.blackbelt.judo.meta.esm.structure.OneWayRelationMember;
+import hu.blackbelt.judo.meta.esm.structure.TransferObjectType;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.DataMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.OneWayRelationMemberBuilder;
+import hu.blackbelt.judo.meta.esm.structure.util.builder.TransferObjectTypeBuilder;
+import lombok.extern.slf4j.Slf4j;
+
+import java.util.ArrayList;
+
+import static hu.blackbelt.judo.meta.esm.accesspoint.ActorKind.SYSTEM;
+import static hu.blackbelt.judo.meta.esm.operation.OperationType.INSTANCE;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.DERIVED;
+import static hu.blackbelt.judo.meta.esm.structure.MemberType.STORED;
+import static hu.blackbelt.judo.meta.esm.structure.RelationKind.ASSOCIATION;
+import static hu.blackbelt.runtime.judo.platform.itest.Generator.*;
+import static hu.blackbelt.runtime.judo.platform.itest.Generator.Crud.CREATE;
+import static hu.blackbelt.runtime.judo.platform.itest.Generator.Crud.UPDATE;
+import static java.util.Arrays.asList;
+import static java.util.Collections.singletonList;
+
+@Slf4j
+public class CRUD_Object_Inheritance_multiparent {
+
+    private static final String MUTUAL_OPERATION_NAME = "emptyAttr";
+
+    public static void generateCRUDObjectInheritanceMultiparent() {
+        // TODO test inherited relation operations when JNG-1573 is done
+        final String MODEL_NAME = "CRUD_Object_Inheritance_multiparent";
+
+        final ArrayList<NamespaceElement> namespaceElements = new ArrayList<>(singletonList(STRING));
+
+        /////////////////////////////////////////
+        // ENTITY_D /////////////////////////////
+        final EntityType entityD = createEntity("Entity_D").build();
+        namespaceElements.add(entityD);
+
+
+        /////////////////////////////////////////
+        // ENTITY_PARENT1 ///////////////////////
+        final EntityType entityParent1 = createEntity("Entity_Parent1")
+                .withAttributes(asList(
+                        createMandatoryAttribute("parent1Attr", STRING),
+                        DataMemberBuilder.create()
+                                .withName("derivedParent1Attr")
+                                .withMemberType(DERIVED)
+                                .withDataType(STRING)
+                                .withGetterExpression("self.parent1Attr")
+                                .build()))
+                .withRelations(createStoredAssociationTo(entityD))
+                .withOperations(asList(
+                        createEmptyOperation("this.parent1Attr = 'empty'", false),
+                        createReturnInput(entityD)))
+                .build();
+        namespaceElements.add(entityParent1);
+
+        /////////////////////////////////////////
+        // ENTITY_E /////////////////////////////
+        final EntityType entityE = createEntity("Entity_E").build();
+        namespaceElements.add(entityE);
+
+        /////////////////////////////////////////
+        // ENTITY_PARENT2 ///////////////////////
+        final EntityType entityParent2 = createEntity("Entity_Parent2")
+                .withAttributes(asList(
+                        createMandatoryAttribute("parent2Attr", STRING),
+                        DataMemberBuilder.create()
+                                .withName("derivedParent2Attr")
+                                .withMemberType(DERIVED)
+                                .withDataType(STRING)
+                                .withGetterExpression("self.parent2Attr")
+                                .build()))
+                .withRelations(createStoredAssociationTo(entityE))
+                .withOperations(asList(
+                        createEmptyOperation("this.parent2Attr = 'empty'", false),
+                        createReturnInput(entityE)))
+                .build();
+        namespaceElements.add(entityParent2);
+
+        /////////////////////////////////////////
+        // ENTITY_CHILD /////////////////////////
+        final EntityType entityChild = createEntity("Entity_Child", entityParent1, entityParent2)
+                .withOperations(createEmptyOperation("" +
+                                                             "this.parent1Attr = 'ampey1'\n" +
+                                                             "this.parent2Attr = 'ampey2'\n", true))
+                .build();
+        namespaceElements.add(entityChild);
+
+        /////////////////////////////////////////
+        // ACCESS_POINT /////////////////////////
+        final ActorType actorType = ActorTypeBuilder.create()
+                .withName(ACTOR)
+                .withAnonymous(true)
+                .withKind(SYSTEM)
+                .withAccesses(createRelationDefinedAccessTo(asList(entityD, entityE, entityParent1, entityParent2), CREATE))
+                .withAccesses(createRelationDefinedAccessTo(entityChild, CREATE, UPDATE))
+                .build();
+        namespaceElements.add(actorType);
+
+        final TransferObjectType accessPoint = TransferObjectTypeBuilder.create()
+                .withName(ACCESS_POINT)
+                .withActorType(actorType)
+                .build();
+        namespaceElements.add(accessPoint);
+
+        build(MODEL_NAME, namespaceElements, log);
+    }
+
+    private static OneWayRelationMember createStoredAssociationTo(final EntityType target) {
+        return OneWayRelationMemberBuilder.create()
+                .withName(toLowerFirst(target.getName()))
+                .withTarget(target)
+                .withLower(0)
+                .withUpper(-1)
+                .withCreateable(true)
+                .withMemberType(STORED)
+                .withRelationKind(ASSOCIATION)
+                .build();
+    }
+
+    private static Operation createEmptyOperation(final String body, final boolean isInherited) {
+        return OperationBuilder.create()
+                .withName(MUTUAL_OPERATION_NAME)
+                .withBinding(isInherited ? MUTUAL_OPERATION_NAME : "")
+                .withStateful(true)
+                .withCustomImplementation(false)
+                .withOperationType(INSTANCE)
+                .withBody(body)
+                .build();
+    }
+
+    private static Operation createReturnInput(final EntityType target) {
+        final IOParameter ioParameter = createIOParameter(target, 1, 1);
+        return OperationBuilder.create()
+                .withName(toLowerFirst(target.getName()) + "_function")
+                .withBinding("")
+                .withStateful(true)
+                .withCustomImplementation(false)
+                .withOperationType(INSTANCE)
+                .withInput(ioParameter.input)
+                .withBody("return mutable input")
+                .withOutput(ioParameter.output)
+                .build();
+    }
+
+}

@@ -12,78 +12,76 @@
     <packaging>bundle</packaging>
 
     <properties>
-        <model-name>CRUD*</model-name>
-        <model-names-list>name=${model-name}</model-names-list>
+        <model-name>CRUD_*</model-name>
+        <model-names-list></model-names-list>
+        <threads>4</threads>
         <karaf-dir>.karaf</karaf-dir>
     </properties>
 
     <build>
         <plugins>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok-version}</version>
+                        </path>
+                        <path>
+                            <groupId>info.picocli</groupId>
+                            <artifactId>picocli-codegen</artifactId>
+                            <version>4.7.7</version>
+                        </path>
+                    </annotationProcessorPaths>
+                    <compilerArgs>
+                        <arg>-Aproject=${project.groupId}/${project.artifactId}</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+
+            <plugin>
                 <groupId>org.apache.felix</groupId>
                 <artifactId>maven-bundle-plugin</artifactId>
                 <version>${maven-bundle-plugin-version}</version>
                 <extensions>true</extensions>
             </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <configuration>
-                    <skipTests>true</skipTests>
-                    <includes>${model-name}</includes>
-                    <parallel>methods</parallel>
-                    <useUnlimitedThreads>false</useUnlimitedThreads>
-                    <threadCount>4</threadCount>
-                </configuration>
-            </plugin>
+
         </plugins>
     </build>
 
     <dependencies>
         <dependency>
+            <groupId>info.picocli</groupId>
+            <artifactId>picocli-codegen</artifactId>
+            <version>4.7.7</version>
+        </dependency>
+
+        <dependency>
             <groupId>hu.blackbelt.judo.meta</groupId>
             <artifactId>hu.blackbelt.judo.meta.esm.model</artifactId>
             <version>${judo-meta-esm-version}</version>
         </dependency>
+
         <dependency>
             <groupId>hu.blackbelt.judo.tatami</groupId>
             <artifactId>judo-tatami-esm2psm</artifactId>
             <version>${judo-tatami-version}</version>
         </dependency>
+
         <dependency>
             <groupId>hu.blackbelt.judo.tatami</groupId>
             <artifactId>judo-tatami-workflow</artifactId>
             <version>${judo-tatami-version}</version>
         </dependency>
+
         <dependency>
             <groupId>hu.blackbelt.epsilon</groupId>
             <artifactId>epsilon-runtime-execution</artifactId>
             <version>${epsilon-runtime-version}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId>
-            <version>${org-junit-version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-engine</artifactId>
-            <version>${org-junit-version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-params</artifactId>
-            <version>${org-junit-version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.hamcrest</groupId>
-            <artifactId>hamcrest</artifactId>
-            <version>2.2</version>
-            <scope>test</scope>
         </dependency>
 
         <dependency>
@@ -111,11 +109,56 @@
             <build>
                 <plugins>
                     <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-surefire-plugin</artifactId>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.5.1</version>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>java</goal>
+                                </goals>
+                                <phase>compile</phase>
+                            </execution>
+                        </executions>
                         <configuration>
-                            <skipTests>false</skipTests>
+                            <mainClass>hu.blackbelt.runtime.judo.platform.itest.GenerartorCli</mainClass>
+                            <arguments>
+                                <argument>-mf</argument>
+                                <argument>${model-name}</argument>
+                                <argument>-t</argument>
+                                <argument>${threads}</argument>
+                                <argument>-o</argument>
+                                <argument>${basedir}/target/classes/models</argument>
+                                <argument>-D</argument>
+                                <argument>judo-meta-psm-version=${judo-meta-psm-version}</argument>
+                                <argument>-D</argument>
+                                <argument>judo-psm-generator-sdk-core-version=${judo-psm-generator-sdk-core-version}</argument>
+                                <argument>-D</argument>
+                                <argument>judo-psm-generator-jaxrs-version=${judo-psm-generator-jaxrs-version}</argument>
+                                <argument>-D</argument>
+                                <argument>judo-sdk-common-version=${judo-sdk-common-version}</argument>
+                                <argument>-D</argument>
+                                <argument>judo-dispatcher-api-version=${judo-dispatcher-api-version}</argument>
+                                <argument>-D</argument>
+                                <argument>cxf-jaxrs-application-manager-version=${cxf-jaxrs-application-manager-version}</argument>
+                                <argument>-D</argument>
+                                <argument>version=${project.version}</argument>
+                                <argument>${model-names-list}</argument>
+                            </arguments>
+                            <classpathScope>compile</classpathScope>
                         </configuration>
+<!--                        <dependencies>-->
+<!--                            <dependency>-->
+<!--                                <groupId>org.slf4j</groupId>-->
+<!--                                <artifactId>slf4j-api</artifactId>-->
+<!--                                <version>${slf4j-version}</version>-->
+<!--                            </dependency>-->
+<!--                            <dependency>-->
+<!--                                <groupId>org.slf4j</groupId>-->
+<!--                                <artifactId>slf4j-simple</artifactId>-->
+<!--                                <version>${slf4j-version}</version>-->
+<!--                            </dependency>-->
+<!--                        </dependencies>-->
                     </plugin>
                 </plugins>
             </build>
@@ -126,6 +169,7 @@
             <activation>
                 <activeByDefault>false</activeByDefault>
             </activation>
+
             <build>
                 <plugins>
                     <plugin>

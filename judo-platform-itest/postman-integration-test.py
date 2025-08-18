@@ -163,7 +163,8 @@ arg.add_argument("-ti", "--test-iterations", metavar="ITERATIONS", action="store
                  help="Set the number of iterations of each postman test. Default is 1.")
 arg.add_argument("-tt", "--test-threads", metavar="THREADS", action="store", dest="test_threads", default=1,
                  help="Set the number of threads on which each postman test ran. Default is 1.")
-# arg.add_argument("-t", "--threads", metavar="THREADS", action="store") # todo support JNG-2264, add help
+arg.add_argument("-t", "--threads", metavar="THREADS", action="store", dest="threads", default=4,
+                 help="Set the number of threads on test compile run. Default is 4.")
 arg.add_argument("-d", "--dialect", metavar="DIALECT", action="store", dest="dialect", default="hsqldb",
                  help="Set database dialect used for karaf. Default is hsqldb. Available dialects: postgresql, hsqldb")
 arg.add_argument("-pp", "--postgres-port", metavar="POSTGRES_PORT", action="store", dest="postgres_port", default=5432,
@@ -296,7 +297,6 @@ def recursive_copy(src, dst):
 
 
 def search_models(model_location) -> [str]:
-    esm_model_regex = compile(".*?-esm\\.model$")
     try:
         target_classes_paths = listdir(model_location)
     except Exception as e:
@@ -306,14 +306,15 @@ def search_models(model_location) -> [str]:
 
     _models = []
     for path in target_classes_paths:
-        if esm_model_regex.match(path):
-            _models.append(os.path.split(path)[1].replace("-esm.model", ""))
+        if os.path.isdir(join(model_location, path)):
+            _models.append(path)
 
     if not _models:
         print(f"\n{cross_mark}{red_color} No models found in {model_location}{reset_color}", flush=True)
         return []
 
     _models.sort()
+    print(f"\n{green_color} Models: {models}{reset_color}", flush=True)
     return _models
 
 
@@ -359,84 +360,112 @@ def search_jar_with_models(jar_dir_path) -> [str]:
         return []
 
 
-def save_models():
-    print(f"Copy packed model(s) into models directory...\r", end="", flush=True)
-    jar_file = search_jar(target_directory)
-    if not jar_file:
-        clean_line()
-        print(f"{cross_mark}{red_color} Unable to locate jar file in target directory{reset_color}", flush=True)
-        exit(-1)
+# def save_models():
+#     print(f"Copy packed model(s) into models directory...\r", end="", flush=True)
+#     jar_file = search_jar(target_directory)
+#     if not jar_file:
+#         clean_line()
+#         print(f"{cross_mark}{red_color} Unable to locate jar file in target directory{reset_color}", flush=True)
+#         exit(-1)
+#
+#     rmtree(models_directory, ignore_errors=True)
+#     try:
+#         makedirs(models_directory)
+#     except Exception as e:
+#         clean_line()
+#         print(f"{cross_mark}{red_color} Unable to create models directory", flush=True)
+#         print(f"{e}{reset_color}", flush=True)
+#         exit(-1)
+#     try:
+#         copy(jar_file, models_directory)
+#         clean_line()
+#         print(f"{tick_mark} Copy packed model(s) into models directory", flush=True)
+#     except Exception as e:
+#         clean_line()
+#         print(f"{cross_mark}{red_color} Unable to copy packed model(s) to models directory", flush=True)
+#         print(f"{e}{reset_color}", flush=True)
+#         exit(-1)
 
-    rmtree(models_directory, ignore_errors=True)
-    try:
-        makedirs(models_directory)
-    except Exception as e:
-        clean_line()
-        print(f"{cross_mark}{red_color} Unable to create models directory", flush=True)
-        print(f"{e}{reset_color}", flush=True)
-        exit(-1)
-    try:
-        copy(jar_file, models_directory)
-        clean_line()
-        print(f"{tick_mark} Copy packed model(s) into models directory", flush=True)
-    except Exception as e:
-        clean_line()
-        print(f"{cross_mark}{red_color} Unable to copy packed model(s) to models directory", flush=True)
-        print(f"{e}{reset_color}", flush=True)
-        exit(-1)
 
-
-def build_models(model_name: str = "CRUD*") -> [str]:
+def build_models(model_name: str = "CRUD_*") -> [str]:
     print("Build itest models...", flush=True)
 
     pom_xml = join(file_directory, 'pom.xml')
 
-    build = get_maven() + f" clean install -P generate-itest-models -D model-name={model_name} -f {pom_xml}"
+    if model_name.endswith('*'):
+        build = get_maven() + f" clean install -P generate-itest-models -D model-name={model_name} -D threads=1 -f {pom_xml}"
+    else:
+        build = get_maven() + f" clean install -P generate-itest-models -D model-names-list=\"{model_name}\" -D threads=1 -f {pom_xml}"
+
     if wait_for_process(build, 1200):
         exit(-1)
 
-    model_location = join(target_directory, "classes", "model")
+    model_location = join(target_directory, "classes", "models")
+    pom_xml = join(model_location, 'pom.xml')
+    build = get_maven() + f" clean install -T {arg_list.threads} -f {pom_xml}"
+    if wait_for_process(build, 1200):
+        exit(-1)
+
+
+    # model_location = join(target_directory, "classes", "model")
+    # _models = search_models(model_location)
+    # if not _models:
+    #     print(f"\n{cross_mark}{red_color} There are no models in {model_location} directory{reset_color}", flush=True)
+    #     exit(-1)
+    #
+    # model_names = ""
+    # for model_name in _models:
+    #     model_names += f"name={model_name},"
+    # model_names = model_names[:-1]
+    #
+    # pack = get_maven() + f" install -P pack-models -D model-names-list={model_names} -f {pom_xml}"
+    # if wait_for_process(pack, 60):
+    #     exit(-1)
+    # save_models()
+
+    #model_location = join(target_directory, "classes", "models")
     _models = search_models(model_location)
-    if not _models:
-        print(f"\n{cross_mark}{red_color} There are no models in {model_location} directory{reset_color}", flush=True)
-        exit(-1)
-
-    model_names = ""
-    for model_name in _models:
-        model_names += f"name={model_name},"
-    model_names = model_names[:-1]
-
-    pack = get_maven() + f" install -P pack-models -D model-names-list={model_names} -f {pom_xml}"
-    if wait_for_process(pack, 60):
-        exit(-1)
-
-    save_models()
 
     _models.sort()
     return _models
 
 
-def copy_package_to_deploy():
+def copy_package_to_deploy(models : [str]):
     print("Copy packed model(s) into .karaf/deploy...\r", end="", flush=True)
 
-    build_target = models_directory
+    # build_target = models_directory
     packed_models = None
-    packed_models_regexp = compile("judo-platform-itest-models-.*?\\.jar$")
-    build_target_list = listdir(build_target)
-    for _file in build_target_list:
-        if packed_models_regexp.match(_file):
-            packed_models = join(build_target, _file)
-            break
+#    packed_models_regexp = compile("judo-platform-itest-models-.*?\\.jar$")
+    packed_models_regexp = compile(".*?\\.jar$")
+
+    # build_target_list = listdir(build_target)
+    # for _file in build_target_list:
+    #     if packed_models_regexp.match(_file):
+    #         packed_models = join(build_target, _file)
+    #         break
+    for model in models:
+        build_target = join(file_directory, "target", "classes", "models", model, "target")
+        print(f"{green_color} Search {model} model JAR artifact: {build_target} {reset_color}", flush=True)
+        build_target_list = listdir(build_target)
+        for _file in build_target_list:
+            if packed_models_regexp.match(_file):
+                if packed_models is None:
+                    packed_models = []
+                packed_models.append(join(build_target, _file))
+                break
 
     if packed_models is None:
         clean_line()
         print(f"{cross_mark}{red_color} Packed models cannot be found{reset_color}", flush=True)
         exit(-1)
 
+    print(f"{green_color} Founded: {packed_models} {reset_color}", flush=True)
+
     rmtree(deploy_directory, ignore_errors=True)
     try:
         makedirs(deploy_directory)
-        copy(packed_models, deploy_directory)
+        for packed_model in packed_models:
+            copy(packed_model, deploy_directory)
     except Exception as e:
         clean_line()
         print(f"{cross_mark}{red_color} Unable to copy packed model to deploy directory", flush=True)
@@ -449,7 +478,6 @@ def copy_package_to_deploy():
 def copy_northwind_deploy():
     print("Copy northwind feature into .karaf/deploy...\r", end="", flush=True)
 
-    build_target = models_directory
     rmtree(deploy_directory, ignore_errors=True)
     try:
         makedirs(deploy_directory)
@@ -798,7 +826,8 @@ if not arg_list.northwind:
         else:
             models = build_models()
     else:
-        models = search_jar_with_models(models_directory)
+        models = search_models(join(target_directory, "classes", "models"))
+        # models = search_jar_with_models(models_directory)
 
 if not arg_list.keep_karaf:
     if not arg_list.artifact_karaf:
@@ -809,9 +838,10 @@ if not arg_list.keep_karaf:
 
 if not arg_list.northwind:
     if not arg_list.no_deploy:
-        copy_package_to_deploy()
+        copy_package_to_deploy(models)
     else:
-        models = search_jar_with_models(deploy_directory)
+        models = search_models(join(target_directory, "classes", "models"))
+        # models = search_jar_with_models(deploy_directory)
 else:
     copy_northwind_deploy()
 
