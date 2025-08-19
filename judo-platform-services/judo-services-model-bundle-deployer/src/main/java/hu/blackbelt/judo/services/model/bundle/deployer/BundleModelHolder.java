@@ -21,8 +21,6 @@ package hu.blackbelt.judo.services.model.bundle.deployer;
  */
 
 import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
-import hu.blackbelt.judo.meta.esm.runtime.EsmModel;
-import hu.blackbelt.judo.meta.esm.support.EsmModelResourceSupport;
 import hu.blackbelt.judo.meta.expression.builder.jql.JqlExtractor;
 import hu.blackbelt.judo.meta.expression.builder.jql.asm.AsmJqlExtractor;
 import hu.blackbelt.judo.meta.expression.runtime.ExpressionModel;
@@ -30,13 +28,9 @@ import hu.blackbelt.judo.meta.jql.runtime.JqlParser;
 import hu.blackbelt.judo.meta.keycloak.runtime.KeycloakModel;
 import hu.blackbelt.judo.meta.liquibase.runtime.LiquibaseModel;
 import hu.blackbelt.judo.meta.measure.runtime.MeasureModel;
-import hu.blackbelt.judo.meta.openapi.runtime.OpenapiModel;
-import hu.blackbelt.judo.meta.psm.runtime.PsmModel;
 import hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel;
-import hu.blackbelt.judo.tatami.asm2keycloak.Asm2KeycloakTransformationTrace;
-import hu.blackbelt.judo.tatami.asm2rdbms.Asm2RdbmsTransformationTrace;
-import hu.blackbelt.judo.tatami.psm2asm.Psm2AsmTransformationTrace;
-import hu.blackbelt.judo.tatami.psm2measure.Psm2MeasureTransformationTrace;
+import hu.blackbelt.judo.services.model.bundle.deployer.traces.Asm2KeycloakTransformationTrace;
+import hu.blackbelt.judo.services.model.bundle.deployer.traces.Asm2RdbmsTransformationTrace;
 import lombok.Getter;
 import org.osgi.framework.Bundle;
 
@@ -48,8 +42,6 @@ import java.util.*;
 import static com.pivovarit.function.ThrowingConsumer.sneaky;
 import static hu.blackbelt.judo.meta.asm.runtime.AsmModel.LoadArguments.asmLoadArgumentsBuilder;
 import static hu.blackbelt.judo.meta.asm.runtime.AsmModel.loadAsmModel;
-import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.LoadArguments.esmLoadArgumentsBuilder;
-import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.loadEsmModel;
 import static hu.blackbelt.judo.meta.expression.runtime.ExpressionModel.LoadArguments.expressionLoadArgumentsBuilder;
 import static hu.blackbelt.judo.meta.expression.runtime.ExpressionModel.loadExpressionModel;
 import static hu.blackbelt.judo.meta.keycloak.runtime.KeycloakModel.LoadArguments.keycloakLoadArgumentsBuilder;
@@ -58,39 +50,25 @@ import static hu.blackbelt.judo.meta.liquibase.runtime.LiquibaseModel.LoadArgume
 import static hu.blackbelt.judo.meta.liquibase.runtime.LiquibaseModel.loadLiquibaseModel;
 import static hu.blackbelt.judo.meta.measure.runtime.MeasureModel.LoadArguments.measureLoadArgumentsBuilder;
 import static hu.blackbelt.judo.meta.measure.runtime.MeasureModel.loadMeasureModel;
-import static hu.blackbelt.judo.meta.openapi.runtime.OpenapiModel.LoadArguments.openapiLoadArgumentsBuilder;
-import static hu.blackbelt.judo.meta.openapi.runtime.OpenapiModel.loadOpenapiModel;
-import static hu.blackbelt.judo.meta.psm.runtime.PsmModel.LoadArguments.psmLoadArgumentsBuilder;
-import static hu.blackbelt.judo.meta.psm.runtime.PsmModel.loadPsmModel;
 import static hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel.LoadArguments.rdbmsLoadArgumentsBuilder;
 import static hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel.buildRdbmsModel;
 import static hu.blackbelt.judo.meta.rdbmsDataTypes.support.RdbmsDataTypesModelResourceSupport.registerRdbmsDataTypesMetamodel;
 import static hu.blackbelt.judo.meta.rdbmsNameMapping.support.RdbmsNameMappingModelResourceSupport.registerRdbmsNameMappingMetamodel;
 import static hu.blackbelt.judo.meta.rdbmsRules.support.RdbmsTableMappingRulesModelResourceSupport.registerRdbmsTableMappingRulesMetamodel;
-import static hu.blackbelt.judo.tatami.asm2rdbms.Asm2RdbmsTransformationTrace.fromModelsAndTrace;
+import static hu.blackbelt.judo.services.model.bundle.deployer.traces.Asm2RdbmsTransformationTrace.fromModelsAndTrace;
 
 @Getter
 public class BundleModelHolder {
-    public static final String ASM_2_JAXRSAPI = "asm2jaxrsapi";
     public static final String SCRIPT_2_OPERATION = "script2operation";
-    public static final String ASM_2_SDK_INTERNAL = "asm2sdk-internal";
-    public static final String ASM_2_SDK_SDK = "asm2sdk-sdk";
-    Optional<EsmModel> esmModel = Optional.empty();
-    Optional<PsmModel> psmModel = Optional.empty();
+
     Optional<AsmModel> asmModel = Optional.empty();
     Optional<MeasureModel> measureModel = Optional.empty();
     Optional<ExpressionModel> expressionModel = Optional.empty();
     Map<String, RdbmsModel> rdbmsModels = new HashMap<>();
     Map<String, LiquibaseModel> liquibaseModels = new HashMap<>();
-    Optional<OpenapiModel> openapiModel = Optional.empty();
     Optional<KeycloakModel> keycloakModel = Optional.empty();
     Optional<InputStream> scriptOperationBundle = Optional.empty();
-    Optional<InputStream> jaxrsApiBundle = Optional.empty();
-    Optional<InputStream> sdkInternalBundle = Optional.empty();
-    Optional<InputStream> sdkBundle = Optional.empty();
 
-    Optional<Psm2AsmTransformationTrace> psm2AsmTransformationTrace = Optional.empty();
-    Optional<Psm2MeasureTransformationTrace> psm2MeasureTransformationTrace = Optional.empty();
     Map<String, Asm2RdbmsTransformationTrace> asm2RdbmsTransformationTraces = new HashMap<>();
     Optional<Asm2KeycloakTransformationTrace> asm2KeycloakTransformationTrace = Optional.empty();
 
@@ -109,33 +87,11 @@ public class BundleModelHolder {
         } catch (Exception e) {
         }
 
-        getStreamFromBundle(bundle, "model/" + modelName + "-esm.model")
-                .ifPresent(sneaky(is ->
-                        esmModel = Optional.of(loadEsmModel(esmLoadArgumentsBuilder()
-                                .inputStream(is)))
-        ));
-
-        getStreamFromBundle(bundle, "model/" + modelName + "-psm.model")
-                .ifPresent(sneaky(is ->
-                        psmModel = Optional.of(loadPsmModel(psmLoadArgumentsBuilder()
-                                .inputStream(is)))
-        ));
-
         getStreamFromBundle(bundle, "model/" + modelName + "-asm.model")
                 .ifPresent(sneaky(is ->
                         asmModel = Optional.of(loadAsmModel(asmLoadArgumentsBuilder()
                                 .inputStream(is)))
         ));
-
-        if (esmModel.isPresent()) {
-            modelName = esmModel.get().getName();
-            version = esmModel.get().getVersion();
-        }
-
-        if (psmModel.isPresent()) {
-            modelName = psmModel.get().getName();
-            version = psmModel.get().getVersion();
-        }
 
         if (asmModel.isPresent()) {
             modelName = asmModel.get().getName();
@@ -145,36 +101,12 @@ public class BundleModelHolder {
         String finalModelName = modelName;
         String finalVersion = version;
 
-        getStreamFromBundle(bundle, "model/" + modelName + "-" + "psm2asm.model")
-                .ifPresent(sneaky(is -> {
-                    if (asmModel.isPresent() && psmModel.isPresent()) {
-                        psm2AsmTransformationTrace = Optional.of(Psm2AsmTransformationTrace.fromModelsAndTrace(
-                                finalModelName,
-                                psmModel.get(),
-                                asmModel.get(),
-                                is));
-                    }
-                }
-        ));
-
         getStreamFromBundle(bundle, "model/" + modelName + "-measure.model")
                 .ifPresent(sneaky(is ->
                         measureModel = Optional.of(loadMeasureModel(measureLoadArgumentsBuilder()
                                 .name(finalModelName)
                                 .version(finalVersion)
                                 .inputStream(is)))
-        ));
-
-        getStreamFromBundle(bundle, "model/" + modelName + "-" + "psm2measure.model")
-                .ifPresent(sneaky(is -> {
-                    if (psmModel.isPresent() && measureModel.isPresent()) {
-                        psm2MeasureTransformationTrace = Optional.of(Psm2MeasureTransformationTrace.fromModelsAndTrace(
-                                finalModelName,
-                                psmModel.get(),
-                                measureModel.get(),
-                                is));
-                    }
-                }
         ));
 
         getStreamFromBundle(bundle, "model/" + modelName + "-expression.model")
@@ -192,14 +124,6 @@ public class BundleModelHolder {
                     expressionModel.get().getResourceSet());
             jqlExtractor.extractExpressions();
         }
-
-        getStreamFromBundle(bundle, "model/" + modelName + "-openapi.model")
-                .ifPresent(sneaky(is ->
-                        openapiModel = Optional.of(loadOpenapiModel(openapiLoadArgumentsBuilder()
-                                .name(finalModelName)
-                                .version(finalVersion)
-                                .inputStream(is)))
-        ));
 
         getStreamFromBundle(bundle, "model/" + modelName + "-keycloak.model")
                 .ifPresent(sneaky(is ->
@@ -263,10 +187,7 @@ public class BundleModelHolder {
                     ));
         }
 
-        jaxrsApiBundle = getStreamFromBundleIfNotInstalled(bundle, modelName, ASM_2_JAXRSAPI);
         scriptOperationBundle = getStreamFromBundleIfNotInstalled(bundle, modelName, SCRIPT_2_OPERATION);
-        sdkInternalBundle = getStreamFromBundleIfNotInstalled(bundle, modelName, ASM_2_SDK_INTERNAL);
-        sdkBundle = getStreamFromBundleIfNotInstalled(bundle, modelName, ASM_2_SDK_SDK);
     }
 
     private Optional<InputStream> getStreamFromBundleIfNotInstalled(Bundle bundle, String name, String postfix) throws IOException {

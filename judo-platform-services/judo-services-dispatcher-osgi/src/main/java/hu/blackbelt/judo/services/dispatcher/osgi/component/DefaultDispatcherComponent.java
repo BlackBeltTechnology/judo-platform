@@ -30,10 +30,7 @@ import hu.blackbelt.judo.meta.expression.runtime.ExpressionModel;
 import hu.blackbelt.judo.runtime.core.DataTypeManager;
 import hu.blackbelt.judo.runtime.core.MetricsCollector;
 import hu.blackbelt.judo.runtime.core.accessmanager.api.AccessManager;
-import hu.blackbelt.judo.runtime.core.dispatcher.DefaultDispatcher;
-import hu.blackbelt.judo.runtime.core.dispatcher.Export;
-import hu.blackbelt.judo.runtime.core.dispatcher.DispatcherFunctionProvider;
-import hu.blackbelt.judo.runtime.core.dispatcher.OperationCallInterceptorProvider;
+import hu.blackbelt.judo.runtime.core.dispatcher.*;
 import hu.blackbelt.judo.runtime.core.dispatcher.security.ActorResolver;
 import hu.blackbelt.judo.runtime.core.dispatcher.security.IdentifierSigner;
 import hu.blackbelt.judo.runtime.core.security.OpenIdConfigurationProvider;
@@ -41,6 +38,7 @@ import hu.blackbelt.judo.runtime.core.validator.ValidatorProvider;
 import hu.blackbelt.osgi.filestore.security.api.TokenIssuer;
 import hu.blackbelt.osgi.filestore.security.api.TokenValidator;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.math3.analysis.function.Exp;
 import org.osgi.framework.ServiceRegistration;
 import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
@@ -51,6 +49,7 @@ import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 import org.springframework.transaction.PlatformTransactionManager;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
 @Designate(ocd = DefaultDispatcherComponent.Config.class)
@@ -129,14 +128,26 @@ public class DefaultDispatcherComponent {
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     PayloadValidator payloadValidator;
 
-    @Reference(policyOption = ReferencePolicyOption.GREEDY)
-    Export export;
-
-
     private DefaultDispatcher defaultDispatcher;
+
+    private Export export;
+
+    Config config;
+    ComponentContext componentContext;
+
+    @Reference(policyOption = ReferencePolicyOption.GREEDY, cardinality = ReferenceCardinality.OPTIONAL)
+    public void setExport(Export export) {
+        this.export = export;
+        if (config != null && componentContext != null) {
+            deactivate();
+            activate(config, componentContext);
+        }
+    }
 
     @Activate
     public void activate(Config config, ComponentContext componentContext) {
+        this.config = config;
+        this.componentContext = componentContext;
         defaultDispatcher = DefaultDispatcher.builder()
                 .dispatcherFunctionProvider(dispatcherFunctionProvider)
                 .operationCallInterceptorProvider(operationCallInterceptorProvider)
@@ -160,7 +171,7 @@ public class DefaultDispatcherComponent {
                 .enableValidation(config.enableDefaultValidation())
                 .metricsReturned(config.metricsReturned())
                 .trimString(config.trimString())
-                .exporter(export)
+                .exporter(Objects.requireNonNullElseGet(export, () -> new UnsupportedExportImpl()))
                 .build();
 
         serviceRegistration = componentContext.getBundleContext().registerService(

@@ -72,7 +72,6 @@ public class ModelsCheck implements HealthCheck {
 
     private static final Collection<String> MANDATORY_MODELS = Arrays.asList(
             "hu.blackbelt.judo.meta.asm.runtime.AsmModel",
-            //"hu.blackbelt.judo.meta.openapi.runtime.OpenapiModel",
             "hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel"
     );
 

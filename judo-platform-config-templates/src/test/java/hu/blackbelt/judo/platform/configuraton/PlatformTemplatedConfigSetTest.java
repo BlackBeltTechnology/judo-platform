@@ -69,7 +69,6 @@ public class PlatformTemplatedConfigSetTest {
     public static final String KEYCLOAK_CXF_SECURITY_ACTIVATOR = "hu.blackbelt.judo.services.security.keycloak.cxf.osgi.KeycloakCxfSecurityActivator";
     public static final String CXF_ACTIVATOR = "hu.blackbelt.judo.services.cxf.osgi.CxfActivator";
     public static final String JOB_ACTIVATOR = "hu.blackbelt.judo.services.job.osgi.JobActivator";
-    public static final String SWAGGER_SERVLET_ACTIVATOR_OPEN_APIMODEL_SERVICE_TRACKER = "hu.blackbelt.judo.services.swagger.ui.SwaggerServletActivatorOpenAPIModelServiceTracker";
     public static final String PSM_WORKFLOW_DEFAULT_PSM_MODEL_TRACKER = "hu.blackbelt.judo.tatami.workflow.osgi.PsmWorkflowDefaultPsmModelTracker";
     public static final String HSQLDB_DATA_SOURCE_INIT_TRACKER = "hu.blackbelt.judo.services.persistence.hsqldb.ModelDataSourceHsqldbInitTracker";
     public static final String HSQLDB_LIQUIBASE_DATABASE_SERVICE_TRACKER = "hu.blackbelt.judo.services.persistence.hsqldb.LiquibaseModelToEmbeddedHsqlDatabaseServiceTracker";
@@ -150,7 +149,6 @@ public class PlatformTemplatedConfigSetTest {
         assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(LOG_SMTP_SERVER))));
         assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER))));
         assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(ESM_2_PSM_TRANSFORMATION_ESM_MODEL_TRACKER))));
-        assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(SWAGGER_SERVLET_ACTIVATOR_OPEN_APIMODEL_SERVICE_TRACKER))));
         assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(PSM_WORKFLOW_DEFAULT_PSM_MODEL_TRACKER))));
 
     }
@@ -166,7 +164,6 @@ public class PlatformTemplatedConfigSetTest {
                 hasItem(hasProperty(PID, equalTo(LOG_SMTP_SERVER))),
                 hasItem(hasProperty(PID, equalTo(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER))),
                 hasItem(hasProperty(PID, equalTo(ESM_2_PSM_TRANSFORMATION_ESM_MODEL_TRACKER))),
-                hasItem(hasProperty(PID, equalTo(SWAGGER_SERVLET_ACTIVATOR_OPEN_APIMODEL_SERVICE_TRACKER))),
                 hasItem(hasProperty(PID, equalTo(PSM_WORKFLOW_DEFAULT_PSM_MODEL_TRACKER)))
         );
     } */
