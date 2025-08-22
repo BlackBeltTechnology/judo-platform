@@ -138,7 +138,7 @@ public class ChangeShipmentImpl implements
                 .build());
         log.info("Number of orders having discount > 50: {}", numberOfOrdersWithDiscountMoreThan50.orElse(-1));
 
-        generateReport(internationalOrderInfoList);
+        generateReport(internationalOrderInfo);
 
         throw new AlreadyShippedException("ALREADY_SHIPPED", AlreadyShipped.builder()
                 .withMessage("Order is already shipped")
