@@ -150,7 +150,7 @@ public class ChangeShipmentImpl implements
     }
 
     private void generateReport(InternationalOrderInfo order) {
-        InternationalOrderInfoDataSource ds = new InternationalOrderInfoDataSource(order);
+        log.info("Saving to: " + new File("./").getAbsolutePath());
         InternationalOrderInfoReport.generateInternationalOrderInfo(ReportUtil.OutpuType.PDF, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".pdf"));
         InternationalOrderInfoReport.generateInternationalOrderInfo(ReportUtil.OutpuType.HTML, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".html"));
         InternationalOrderInfoReport.generateInternationalOrderInfo(ReportUtil.OutpuType.XLSX, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".xslx"));
