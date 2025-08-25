@@ -20,8 +20,8 @@ package hu.blackbelt.judo.platform.northwind.esm;
  * #L%
  */
 
-import hu.blackbelt.judo.platform.northwind.esm.report.internationalOrderInfo.InternationalOrderInfoDataSource;
-import hu.blackbelt.judo.platform.northwind.esm.report.internationalOrderInfo.InternationalOrderInfoReport;
+import fr.opensagres.xdocreport.core.XDocReportException;
+import hu.blackbelt.judo.platform.northwind.esm.report.internationalOrderInfo.InternationalOrderInfoJasperReport;
 import hu.blackbelt.judo.platform.northwind.esm.report.utils.ReportUtil;
 import hu.blackbelt.judo.platform.test.api.northwind._default_transferobjecttypes.entities.order.Order;
 import hu.blackbelt.judo.platform.test.api.northwind.authinternalap.AuthInternalAP;
@@ -40,16 +40,23 @@ import hu.blackbelt.judo.platform.test.api.northwind.services.stats.StatsDao;
 import hu.blackbelt.judo.platform.test.api.northwind.services.timestampqueryparameter.TimestampQueryParameter;
 import hu.blackbelt.judo.platform.test.api.northwind.services.weightqueryparameter.WeightQueryParameter;
 import hu.blackbelt.judo.sdk.query.TimeFilter;
+import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.time.*;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.function.BiFunction;
 
+import static hu.blackbelt.judo.platform.northwind.esm.report.NorthwindDataFactory.createInternationalOrderInfo;
+import static hu.blackbelt.judo.platform.northwind.esm.report.internationalOrderInfo.InternationalOrderInfoDocxReportWithVelocity.generateInternationalOrderInfoDocx;
+import static hu.blackbelt.judo.platform.northwind.esm.report.internationalOrderInfo.InternationalOrderInfoDocxReportWithVelocity.generateInternationalOrderInfoPdf;
 import static hu.blackbelt.judo.platform.test.api.northwind.services.internationalorderinfo.InternationalOrderInfoAttribute.TOTAL_PRICE;
 import static hu.blackbelt.judo.platform.test.api.northwind.services.productinfo.ProductInfoAttribute.WEIGHT;
 import static hu.blackbelt.judo.sdk.query.NumberFilter.greaterThan;
@@ -88,6 +95,7 @@ public class ChangeShipmentImpl implements
             .orderBy(WEIGHT)
             .selectList();
 
+    @SneakyThrows
     @Override
     public OrderInfo apply(Order _this, ShipmentChange input) throws AlreadyShippedException {
 
@@ -138,22 +146,47 @@ public class ChangeShipmentImpl implements
                 .build());
         log.info("Number of orders having discount > 50: {}", numberOfOrdersWithDiscountMoreThan50.orElse(-1));
 
-        generateReport(internationalOrderInfo);
+        Exception e = generateReport(internationalOrderInfo);
+        if (e != null) {
+            throw new RuntimeException("Could not generate report", e);
+        }
 
         throw new AlreadyShippedException("ALREADY_SHIPPED", AlreadyShipped.builder()
                 .withMessage("Order is already shipped")
                 .build(), new Throwable());
     }
-
-    private void generateReport(Collection<InternationalOrderInfo> orders) {
-        orders.stream().forEach(this::generateReport);
+    private Exception generateReport(InternationalOrderInfo order) {
+        Exception fault = null;
+        generateJasperReport(order);
+        try {
+            generateDocxReportDocx(order);
+        } catch (IOException | XDocReportException e) {
+            fault = e;
+        }
+        try {
+            generateDocxReportPdf(order);
+        } catch (IOException | XDocReportException e) {
+            fault = e;
+        }
+        return fault;
     }
 
-    private void generateReport(InternationalOrderInfo order) {
+    private void generateJasperReport(InternationalOrderInfo order) {
         log.info("Saving to: " + new File("./").getAbsolutePath());
-        InternationalOrderInfoReport.generateInternationalOrderInfo(ReportUtil.OutpuType.PDF, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".pdf"));
-        InternationalOrderInfoReport.generateInternationalOrderInfo(ReportUtil.OutpuType.HTML, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".html"));
-        InternationalOrderInfoReport.generateInternationalOrderInfo(ReportUtil.OutpuType.XLSX, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".xslx"));
-        InternationalOrderInfoReport.generateInternationalOrderInfo(ReportUtil.OutpuType.CSV, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".csv"));
+        InternationalOrderInfoJasperReport.generateInternationalOrderInfo(ReportUtil.OutpuType.PDF, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".pdf"));
+        InternationalOrderInfoJasperReport.generateInternationalOrderInfo(ReportUtil.OutpuType.HTML, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".html"));
+        InternationalOrderInfoJasperReport.generateInternationalOrderInfo(ReportUtil.OutpuType.XLSX, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".xslx"));
+        InternationalOrderInfoJasperReport.generateInternationalOrderInfo(ReportUtil.OutpuType.CSV, order, new File("internationalOrderInfo-" + order.identifier().getIdentifier().toString() + ".csv"));
     }
+
+    private void generateDocxReportDocx(InternationalOrderInfo order) throws IOException, XDocReportException {
+        log.info("Saving to: " + new File("./").getAbsolutePath());
+        generateInternationalOrderInfoDocx(order, new File( "orderInfoReportDocx-" + order.identifier().getIdentifier().toString() + ".docx"));
+    }
+
+    private void generateDocxReportPdf(InternationalOrderInfo order) throws IOException, XDocReportException {
+        log.info("Saving to: " + new File("./").getAbsolutePath());
+        generateInternationalOrderInfoPdf(order, new File("orderInfoReportDocx-" + order.identifier().getIdentifier().toString() + ".pdf"));
+    }
+
 }

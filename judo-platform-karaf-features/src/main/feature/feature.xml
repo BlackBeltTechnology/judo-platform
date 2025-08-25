@@ -657,16 +657,16 @@
     </feature>
 
     <feature name="judo-services-export-jxls" version="${project.version}" description="JUDO services, JXLS Based export service">
-        <feature>apache-poi4</feature>
-        <feature>apache-commons-beanutils</feature>
-        <bundle>mvn:ch.qos.logback/logback-core/1.2.11</bundle>
-        <bundle>mvn:org.apache.commons/commons-jexl3/3.2.1</bundle>
         <feature>judo-services-dao-core</feature>
         <feature>judo-services-dispatcher</feature>
+        <feature>apache-jexl3</feature>
+        <feature>apache-poi5</feature>
+        <feature>apache-commons-beanutils</feature>
+        <bundle>mvn:hu.blackbelt.bundles.jxls/org.jxls/3.0.0_1</bundle>
 
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-export-jxls/${judo-runtime-core-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.platform/judo-services-export-jxls-osgi/${project.version}</bundle>
-        <bundle>mvn:hu.blackbelt.bundles.jxls/org.jxls/2.10.0_1</bundle>
+        <bundle>mvn:hu.blackbelt.bundles.jxls/org.jxls/3.0.0_1</bundle>
     </feature>>
 
     <feature name="judo-services-dispatcher" version="${project.version}" description="JUDO services, Default Dispatcher">
@@ -1182,5 +1182,23 @@
     <feature name="filestore-ext-json" version="20170516" description="Json.org APi 20170516" install="false">
         <bundle>mvn:org.json/json/20170516</bundle>
     </feature>
+
+    <feature name="judo-platform-report-jasperreports" version="${project.version}" description="JUDO Platform - Jasper reports" install="false">
+        <feature>jasperreports7</feature>
+    </feature>
+    <feature name="judo-platform-report-xdocreport" version="${project.version}" description="JUDO Platform - XDocReport" install="false">
+        <feature>xdocreport-core</feature>
+        <feature>xdocreport-converter-docx-xwpf</feature>
+        <feature>xdocreport-converter-docx-docx4j</feature>
+        <feature>xdocreport-template-freemarker</feature>
+        <feature>xdocreport-template-velocity</feature>
+        <feature>xdocreport-document-docx</feature>
+        <feature>xdocreport-poi-xwpf-converter-pdf-openpdf</feature>
+    </feature>
+    <feature name="judo-platform-export-jxls" version="${project.version}" description="JUDO Platform - JXLS Exporter" install="false">
+        <!-- Extra dependencies -->
+        <feature>judo-services-export-jxls</feature>
+    </feature>
+
 
 </features>

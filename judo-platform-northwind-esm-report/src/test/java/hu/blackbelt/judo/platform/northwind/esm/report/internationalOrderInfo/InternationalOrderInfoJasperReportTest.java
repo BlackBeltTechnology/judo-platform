@@ -6,37 +6,37 @@ import org.junit.jupiter.api.Test;
 import java.io.*;
 
 import static hu.blackbelt.judo.platform.northwind.esm.report.NorthwindDataFactory.createInternationalOrderInfo;
-import static hu.blackbelt.judo.platform.northwind.esm.report.internationalOrderInfo.InternationalOrderInfoReport.generateInternationalOrderInfo;
+import static hu.blackbelt.judo.platform.northwind.esm.report.internationalOrderInfo.InternationalOrderInfoJasperReport.generateInternationalOrderInfo;
 
 
-public class InternationalOrderInfoReportTest {
+public class InternationalOrderInfoJasperReportTest {
 
     @Test
     public void testInternationalOrderInfoPdf() {
         generateInternationalOrderInfo(ReportUtil.OutpuType.PDF,
                 createInternationalOrderInfo(40),
-                new File("target" + File.separator + "test-classes" + File.separator + "orderInfoReport-" + Long.valueOf(System.currentTimeMillis()) + ".pdf"));
+                new File("target" + File.separator + "test-classes" + File.separator + "orderInfoReportJasper-" + Long.valueOf(System.currentTimeMillis()) + ".pdf"));
     }
 
     @Test
     public void testInternationalOrderInfoHtml() {
         generateInternationalOrderInfo(ReportUtil.OutpuType.HTML,
                 createInternationalOrderInfo(40),
-                new File("target" + File.separator + "test-classes" + File.separator + "orderInfoReport-" + Long.valueOf(System.currentTimeMillis()) + ".html"));
+                new File("target" + File.separator + "test-classes" + File.separator + "orderInfoReportJasper-" + Long.valueOf(System.currentTimeMillis()) + ".html"));
     }
 
     @Test
     public void testInternationalOrderInfoCsv() {
         generateInternationalOrderInfo(ReportUtil.OutpuType.CSV,
                 createInternationalOrderInfo(40),
-                new File("target" + File.separator + "test-classes" + File.separator + "orderInfoReport-" + Long.valueOf(System.currentTimeMillis()) + ".csv"));
+                new File("target" + File.separator + "test-classes" + File.separator + "orderInfoReportJasper-" + Long.valueOf(System.currentTimeMillis()) + ".csv"));
     }
 
     @Test
     public void testInternationalOrderInfoXlsx() {
         generateInternationalOrderInfo(ReportUtil.OutpuType.XLSX,
                 createInternationalOrderInfo(40),
-                new File("target" + File.separator + "test-classes" + File.separator + "orderInfoReport-" + Long.valueOf(System.currentTimeMillis()) + ".xlsx"));
+                new File("target" + File.separator + "test-classes" + File.separator + "orderInfoReportJasper-" + Long.valueOf(System.currentTimeMillis()) + ".xlsx"));
     }
 
 }

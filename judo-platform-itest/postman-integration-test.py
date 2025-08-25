@@ -486,17 +486,22 @@ def copy_northwind_deploy():
         if not version:
             version = getoutput(get_maven() + f" org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout -f {pom_xml}")
 
-        artifacts = [
-            "hu.blackbelt.judo.platform:judo-platform-northwind-esm-model",
-            "hu.blackbelt.judo.platform:judo-platform-northwind-esm-sdk",
-            "hu.blackbelt.judo.platform:judo-platform-northwind-esm-rest",
-            "hu.blackbelt.judo.platform:judo-platform-northwind-esm-internal",
-            "hu.blackbelt.judo.platform:judo-platform-northwind-esm-app",
-            "hu.blackbelt.judo.platform:judo-platform-northwind-esm-report"
-        ]
-
-        for artifact in artifacts:
-            build = get_maven() + f" org.apache.maven.plugins:maven-dependency-plugin:3.5.0:copy -Dartifact={artifact}:{version} -DoutputDirectory={deploy_directory} -f {pom_xml}"
+        # artifacts = [
+        #     "hu.blackbelt.judo.platform:judo-platform-northwind-esm-model",
+        #     "hu.blackbelt.judo.platform:judo-platform-northwind-esm-sdk",
+        #     "hu.blackbelt.judo.platform:judo-platform-northwind-esm-rest",
+        #     "hu.blackbelt.judo.platform:judo-platform-northwind-esm-internal",
+        #     "hu.blackbelt.judo.platform:judo-platform-northwind-esm-app",
+        #     "hu.blackbelt.judo.platform:judo-platform-northwind-esm-report"
+        # ]
+        #
+        # for artifact in artifacts:
+        #     build = get_maven() + f" org.apache.maven.plugins:maven-dependency-plugin:3.5.0:copy -Dartifact={artifact}:{version} -DoutputDirectory={deploy_directory} -f {pom_xml}"
+        #     if wait_for_process(build, 1200):
+        #         clean_line()
+        #         print(f"{cross_mark}{red_color} Unable to copy northwind feature to deploy directory", flush=True)
+        #         exit(-1)
+            build = get_maven() + f" org.apache.maven.plugins:maven-dependency-plugin:3.5.0:copy -Dartifact=hu.blackbelt.judo.platform:judo-platform-sdk-karaf-features:{version}:xml:features-northwind -DoutputDirectory={deploy_directory} -f {pom_xml}"
             if wait_for_process(build, 1200):
                 clean_line()
                 print(f"{cross_mark}{red_color} Unable to copy northwind feature to deploy directory", flush=True)
