@@ -29,12 +29,14 @@ public class InternationalOrderInfoDocxReportWithVelocity {
     public static void generateInternationalOrderInfoPdf(InternationalOrderInfo order, OutputStream output) throws IOException, XDocReportException {
         File tmpFile = File.createTempFile("Order-" + Long.valueOf(System.currentTimeMillis()), ".docx");
         tmpFile.deleteOnExit();
+        ClassLoader old = Thread.currentThread().getContextClassLoader();
         try {
+            Thread.currentThread().setContextClassLoader(org.docx4j.Docx4J.class.getClassLoader());
             IConverter converter = getDocxToPDFConverter();
             generateInternationalOrderInfoDocx(order, new FileOutputStream(tmpFile));
-
             converter.convert(new FileInputStream(tmpFile), output, optionsDocx4j);
         } finally {
+            Thread.currentThread().setContextClassLoader(old);
             tmpFile.delete();
         }
 
