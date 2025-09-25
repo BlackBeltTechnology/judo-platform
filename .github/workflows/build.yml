@@ -2,9 +2,9 @@ name: Build project
 
 on:
   push:
-    branches: [ develop ]
+    branches: [develop]
   pull_request:
-    branches: [ develop, master, increment/*, release/* ]
+    branches: [develop, master, increment/*, release/*]
   workflow_dispatch:
 
 jobs:
@@ -21,101 +21,92 @@ jobs:
       version: ${{ steps.version.outputs.version }}
 
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 2
-        
-      - name: 🛠 Project context
-        id: context
-        uses: zero88/gh-project-context@v1.2
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 2
 
-      - name: 🧹 Remove toolchains.xml
-        run: rm $HOME/.m2/toolchains.xml || true
+    - name: 🛠 Project context
+      id: context
+      uses: zero88/gh-project-context@v1.2
 
-      - name: 🛠️ Set up JDK 21
-        uses: actions/setup-java@v3
-        with:
-          java-version: '21'
-          distribution: 'zulu'
+    - name: 🧹 Remove toolchains.xml
+      run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🔢 Get the current PR number
-        uses: jwalton/gh-find-current-pr@v1
-        id: current-pr
-        with:
-          state: open
+    - name: 🛠️ Set up JDK 21
+      uses: actions/setup-java@v3
+      with:
+        java-version: '21'
+        distribution: zulu
 
-      - name: 🧹 Remove settings.xml
-        run: rm $HOME/.m2/settings.xml || true
-          
-      - name: 🛠️ Setup maven settings.xml
-        uses: whelk-io/maven-settings-xml-action@v21
-        with:
-          servers: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "ossrh",
-                    "username": "${{ secrets.SONATYPE_USERNAME }}",
-                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
-                }
-            ]
+    - name: 🔢 Get the current PR number
+      uses: jwalton/gh-find-current-pr@v1
+      id: current-pr
+      with:
+        state: open
 
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
+    - name: 🧹 Remove settings.xml
+      run: rm $HOME/.m2/settings.xml || true
 
-      - name: 🔠 Install fontconfig
-        run: |-
-          sudo apt-get -y -qq update || sudo apt-get -y -qq update
-          sudo apt-get -y -qq install fontconfig
+    - name: 🛠️ Setup maven settings.xml
+      uses: whelk-io/maven-settings-xml-action@v21
+      with:
+        servers: >
+          [
+              {
+                  "id": "judong",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "judong-distribution",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "ossrh",
+                  "username": "${{ secrets.SONATYPE_USERNAME }}",
+                  "password": "${{ secrets.SONATYPE_PASSWORD }}"
+              }
+          ]
 
-      - name: 🔢 Calculate version number
-        id: version
-        run: |-
-          POM_VERSION=$(./mvnw org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout)
-          if [[ "${POM_VERSION}" == *-SNAPSHOT ]]; then
-            BASE_VERSION=$(echo "${POM_VERSION}" | cut -d'-' -f 1)
-          else
-            BASE_VERSION=${POM_VERSION}
-          fi
-          if [[ "${{ github.base_ref }}" == "master" ]]; then
-            VERSION_NUMBER=${BASE_VERSION}
-          else
-            TAG_NAME=$(echo "${{ steps.context.outputs.branch }}" | cut -d ' ' -f2 | tr '#\/\.-' '_')
-            VERSION_NUMBER=${BASE_VERSION}.$(date +%Y%m%d_%H%M%S)_${{ steps.context.outputs.shortCommitId }}_${TAG_NAME//[(\)]}
-          fi
-          echo "Version from POM: ${POM_VERSION}"
-          echo "Base version from POM: ${BASE_VERSION}"
-          echo "Building version: ${VERSION_NUMBER}"
-          echo "version=${VERSION_NUMBER}" >> $GITHUB_OUTPUT
+    - name: 🔠 Install fontconfig
+      run: |-
+        sudo apt-get -y -qq update || sudo apt-get -y -qq update
+        sudo apt-get -y -qq install fontconfig
+
+    - name: 🔢 Calculate version number
+      id: version
+      run: |-
+        POM_VERSION=$(./mvnw org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout)
+        if [[ "${POM_VERSION}" == *-SNAPSHOT ]]; then
+          BASE_VERSION=$(echo "${POM_VERSION}" | cut -d'-' -f 1)
+        else
+          BASE_VERSION=${POM_VERSION}
+        fi
+        if [[ "${{ github.base_ref }}" == "master" ]]; then
+          VERSION_NUMBER=${BASE_VERSION}
+        else
+          TAG_NAME=$(echo "${{ steps.context.outputs.branch }}" | cut -d ' ' -f2 | tr '#\/\.-' '_')
+          VERSION_NUMBER=${BASE_VERSION}.$(date +%Y%m%d_%H%M%S)_${{ steps.context.outputs.shortCommitId }}_${TAG_NAME//[(\)]}
+        fi
+        echo "Version from POM: ${POM_VERSION}"
+        echo "Base version from POM: ${BASE_VERSION}"
+        echo "Building version: ${VERSION_NUMBER}"
+        echo "version=${VERSION_NUMBER}" >> $GITHUB_OUTPUT
 
 ##########################
 # MAVEN BUILD START
 ##########################
 
-      - name: ⌛️ Build and deploy with Maven
-        run: |-
-          ./mvnw -B -Dstyle.color=always \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -Psign-artifacts,release-judong \
-          -Dmaven.test.skip \
-          -DskipFeaturesValidation \
-          deploy
+    - name: ⌛️ Build and deploy with Maven
+      run: |-
+        ./mvnw -B -Dstyle.color=always \
+        -Drevision=${{ steps.version.outputs.version }} \
+        -Psign-artifacts,release-judong \
+        -Dmaven.test.skip \
+        -DskipFeaturesValidation \
+        deploy
 
       # TODO: Docker image building (authentication)
 #      - name: Build Docker with Maven
@@ -127,16 +118,16 @@ jobs:
 #          -f judo-platform-docker/pom.xml \
 #          install jib:build
 
-      - name: ✏️ Write version to file
-        id: version-to-file
-        run: |-
-          echo "${{ steps.version.outputs.version }}" > ./version.txt
+    - name: ✏️ Write version to file
+      id: version-to-file
+      run: |-
+        echo "${{ steps.version.outputs.version }}" > ./version.txt
 
-      - name: ⬆️ Upload version
-        uses: actions/upload-artifact@v4.4.0
-        with:
-          name: version
-          path: version.txt
+    - name: ⬆️ Upload version
+      uses: actions/upload-artifact@v4.4.0
+      with:
+        name: version
+        path: version.txt
 
 ##########################
 # TESTS AND VERIFY FEATURE PARALLEL
@@ -156,77 +147,68 @@ jobs:
       version: ${{ steps.version.outputs.version }}
 
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 2
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 2
 
-      - name: 🛠 Project context
-        id: context
-        uses: zero88/gh-project-context@v1.2
+    - name: 🛠 Project context
+      id: context
+      uses: zero88/gh-project-context@v1.2
 
-      - name: 🧹 Remove toolchains.xml
-        run: rm $HOME/.m2/toolchains.xml || true
+    - name: 🧹 Remove toolchains.xml
+      run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 21
-        uses: actions/setup-java@v3
-        with:
-          java-version: '21'
-          distribution: 'zulu'
+    - name: 🛠️ Set up JDK 21
+      uses: actions/setup-java@v3
+      with:
+        java-version: '21'
+        distribution: zulu
 
-      - name: 🧹 Remove settings.xml
-        run: rm $HOME/.m2/settings.xml || true
+    - name: 🧹 Remove settings.xml
+      run: rm $HOME/.m2/settings.xml || true
 
-      - name: 🛠️ Setup maven settings.xml
-        uses: whelk-io/maven-settings-xml-action@v21
-        with:
-          servers: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "ossrh",
-                    "username": "${{ secrets.SONATYPE_USERNAME }}",
-                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
-                }
-            ]
+    - name: 🛠️ Setup maven settings.xml
+      uses: whelk-io/maven-settings-xml-action@v21
+      with:
+        servers: >
+          [
+              {
+                  "id": "judong",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "judong-distribution",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "ossrh",
+                  "username": "${{ secrets.SONATYPE_USERNAME }}",
+                  "password": "${{ secrets.SONATYPE_PASSWORD }}"
+              }
+          ]
 
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
+    - name: ⬇️ Download version
+      uses: actions/download-artifact@v4.1.8
+      with:
+        name: version
 
-      - name: ⬇️ Download version
-        uses: actions/download-artifact@v4.1.8
-        with:
-          name: version
+    - name: 🔢 Load version number
+      id: version
+      run: |-
+        VERSION=$(cat ./version.txt)
+        echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: 🔢 Load version number
-        id: version
-        run: |-
-          VERSION=$(cat ./version.txt)
-          echo "version=${VERSION}" >> $GITHUB_OUTPUT
-
-      - name: ⌛️ Build with Maven (feature verify)
-        run: |-
-          ./mvnw -B -Dstyle.color=always \
-          -Drevision=${{ steps.version.outputs.version }} \
-          -DskipModules \
-          -PkarafFeaturesModules \
-          -Dmaven.test.skip \
-          clean install
+    - name: ⌛️ Build with Maven (feature verify)
+      run: |-
+        ./mvnw -B -Dstyle.color=always \
+        -Drevision=${{ steps.version.outputs.version }} \
+        -DskipModules \
+        -PkarafFeaturesModules \
+        -Dmaven.test.skip \
+        clean install
 
   hsqldb_tests:
     name: ⏳ Run Integration HSQLDB tests
@@ -242,137 +224,128 @@ jobs:
       version: ${{ steps.version.outputs.version }}
 
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 2
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 2
 
-      - name: 🛠 Project context
-        id: context
-        uses: zero88/gh-project-context@v1.2
+    - name: 🛠 Project context
+      id: context
+      uses: zero88/gh-project-context@v1.2
 
-      - name: 🧹 Remove toolchains.xml
-        run: rm $HOME/.m2/toolchains.xml || true
+    - name: 🧹 Remove toolchains.xml
+      run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 21
-        uses: actions/setup-java@v3
-        with:
-          java-version: '21'
-          distribution: 'zulu'
+    - name: 🛠️ Set up JDK 21
+      uses: actions/setup-java@v3
+      with:
+        java-version: '21'
+        distribution: zulu
 
-      - name: 🧹 Remove settings.xml
-        run: rm $HOME/.m2/settings.xml || true
+    - name: 🧹 Remove settings.xml
+      run: rm $HOME/.m2/settings.xml || true
 
-      - name: 🛠️ Setup maven settings.xml
-        uses: whelk-io/maven-settings-xml-action@v21
-        with:
-          servers: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "ossrh",
-                    "username": "${{ secrets.SONATYPE_USERNAME }}",
-                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
-                }
-            ]
-
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
-
-      - name: 🔠 Install fontconfig
-        run: |-
-          sudo apt-get -y -qq update || sudo apt-get -y -qq update
-          sudo apt-get -y -qq install fontconfig
-
-      - name: ⬇️ Download version
-        uses: actions/download-artifact@v4.1.8
-        with:
-          name: version
-
-      - name: 🔢 Load version number
-        id: version
-        run: |-
-          VERSION=$(cat ./version.txt)
-          echo "version=${VERSION}" >> $GITHUB_OUTPUT
-
-      - name: ⌛ Calculate free port for keycloak
-        id: ports
-        run: |-
-          PORT=$(netstat -aln | awk '
-            $6 == "LISTEN" {
-              if ($4 ~ "[.:][0-9]+$") {
-                split($4, a, /[:.]/);
-                port = a[length(a)];
-                p[port] = 1
+    - name: 🛠️ Setup maven settings.xml
+      uses: whelk-io/maven-settings-xml-action@v21
+      with:
+        servers: >
+          [
+              {
+                  "id": "judong",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "judong-distribution",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "ossrh",
+                  "username": "${{ secrets.SONATYPE_USERNAME }}",
+                  "password": "${{ secrets.SONATYPE_PASSWORD }}"
               }
-            }
-            END {
-              for (i = 10000; i < 65000 && p[i]; i++){};
-              if (i == 65000) {exit 1};
-              print i
-            }
-          ')
-          echo "port=${PORT}" >> $GITHUB_OUTPUT
+          ]
 
-      - name: 🏁 Start Keycloak
-        id: start-keycloak-service
-        run: |-
-          docker run -d --rm \
-             --name keycloak-${{ github.run_id }}-${{ github.run_number }} \
-             -p ${{ steps.ports.outputs.port }}:8080 \
-             -e KEYCLOAK_ADMIN=admin \
-             -e KEYCLOAK_ADMIN_PASSWORD=judo \
-             -d quay.io/keycloak/keycloak:23.0 \
-             start-dev --http-port=8080 --http-relative-path /auth
-          
-          # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
-          echo "Wait 30sec to ready"
-          timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
+    - name: 🔠 Install fontconfig
+      run: |-
+        sudo apt-get -y -qq update || sudo apt-get -y -qq update
+        sudo apt-get -y -qq install fontconfig
 
-      - name: ⌛ Calculate free port for integration test
-        id: port-for-integration-test
-        run: |-
-          PORT=$(netstat -aln | awk '
-            $6 == "LISTEN" {
-              if ($4 ~ "[.:][0-9]+$") {
-                split($4, a, /[:.]/);
-                port = a[length(a)];
-                p[port] = 1
-              }
+    - name: ⬇️ Download version
+      uses: actions/download-artifact@v4.1.8
+      with:
+        name: version
+
+    - name: 🔢 Load version number
+      id: version
+      run: |-
+        VERSION=$(cat ./version.txt)
+        echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+    - name: ⌛ Calculate free port for keycloak
+      id: ports
+      run: |-
+        PORT=$(netstat -aln | awk '
+          $6 == "LISTEN" {
+            if ($4 ~ "[.:][0-9]+$") {
+              split($4, a, /[:.]/);
+              port = a[length(a)];
+              p[port] = 1
             }
-            END {
-              for (i = 10000; i < 65000 && p[i]; i++){};
-              if (i == 65000) {exit 1};
-              print i
+          }
+          END {
+            for (i = 10000; i < 65000 && p[i]; i++){};
+            if (i == 65000) {exit 1};
+            print i
+          }
+        ')
+        echo "port=${PORT}" >> $GITHUB_OUTPUT
+
+    - name: 🏁 Start Keycloak
+      id: start-keycloak-service
+      run: |-
+        docker run -d --rm \
+           --name keycloak-${{ github.run_id }}-${{ github.run_number }} \
+           -p ${{ steps.ports.outputs.port }}:8080 \
+           -e KEYCLOAK_ADMIN=admin \
+           -e KEYCLOAK_ADMIN_PASSWORD=judo \
+           -d quay.io/keycloak/keycloak:23.0 \
+           start-dev --http-port=8080 --http-relative-path /auth
+
+        # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
+        echo "Wait 30sec to ready"
+        timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
+
+    - name: ⌛ Calculate free port for integration test
+      id: port-for-integration-test
+      run: |-
+        PORT=$(netstat -aln | awk '
+          $6 == "LISTEN" {
+            if ($4 ~ "[.:][0-9]+$") {
+              split($4, a, /[:.]/);
+              port = a[length(a)];
+              p[port] = 1
             }
-          ')
-          echo "port=${PORT}" >> $GITHUB_OUTPUT
+          }
+          END {
+            for (i = 10000; i < 65000 && p[i]; i++){};
+            if (i == 65000) {exit 1};
+            print i
+          }
+        ')
+        echo "port=${PORT}" >> $GITHUB_OUTPUT
 
-      - name: ⌛ Run general integration test (hsqldb)
-        run: |-
-          export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
-          python3 ./judo-platform-itest/postman-integration-test.py -pv ${{ steps.version.outputs.version }} -p ${{ steps.port-for-integration-test.outputs.port }} -ak
+    - name: ⌛ Run general integration test (hsqldb)
+      run: |-
+        export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
+        python3 ./judo-platform-itest/postman-integration-test.py -pv ${{ steps.version.outputs.version }} -p ${{ steps.port-for-integration-test.outputs.port }} -ak
 
-      - name: 🛑 Stop Keycloak
-        id: stop-keycloak-service
-        if: always()
-        run: |-
-          docker stop keycloak-${{ github.run_id }}-${{ github.run_number }}
+    - name: 🛑 Stop Keycloak
+      id: stop-keycloak-service
+      if: always()
+      run: |-
+        docker stop keycloak-${{ github.run_id }}-${{ github.run_number }}
 
   northwind_hsqldb_tests:
     name: ⏳ Run Northwind HSQLDB tests
@@ -388,137 +361,128 @@ jobs:
       version: ${{ steps.version.outputs.version }}
 
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 2
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 2
 
-      - name: 🛠 Project context
-        id: context
-        uses: zero88/gh-project-context@v1.2
+    - name: 🛠 Project context
+      id: context
+      uses: zero88/gh-project-context@v1.2
 
-      - name: 🧹 Remove toolchains.xml
-        run: rm $HOME/.m2/toolchains.xml || true
+    - name: 🧹 Remove toolchains.xml
+      run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 21
-        uses: actions/setup-java@v3
-        with:
-          java-version: '21'
-          distribution: 'zulu'
+    - name: 🛠️ Set up JDK 21
+      uses: actions/setup-java@v3
+      with:
+        java-version: '21'
+        distribution: zulu
 
-      - name: 🧹 Remove settings.xml
-        run: rm $HOME/.m2/settings.xml || true
+    - name: 🧹 Remove settings.xml
+      run: rm $HOME/.m2/settings.xml || true
 
-      - name: 🛠️ Setup maven settings.xml
-        uses: whelk-io/maven-settings-xml-action@v21
-        with:
-          servers: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "ossrh",
-                    "username": "${{ secrets.SONATYPE_USERNAME }}",
-                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
-                }
-            ]
-
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
-
-      - name: 🔠 Install fontconfig
-        run: |-
-          sudo apt-get -y -qq update || sudo apt-get -y -qq update
-          sudo apt-get -y -qq install fontconfig
-
-      - name: ⬇️ Download version
-        uses: actions/download-artifact@v4.1.8
-        with:
-          name: version
-
-      - name: 🔢 Load version number
-        id: version
-        run: |-
-          VERSION=$(cat ./version.txt)
-          echo "version=${VERSION}" >> $GITHUB_OUTPUT
-
-      - name: ⌛ Calculate free port for keycloak
-        id: ports
-        run: |-
-          PORT=$(netstat -aln | awk '
-            $6 == "LISTEN" {
-              if ($4 ~ "[.:][0-9]+$") {
-                split($4, a, /[:.]/);
-                port = a[length(a)];
-                p[port] = 1
+    - name: 🛠️ Setup maven settings.xml
+      uses: whelk-io/maven-settings-xml-action@v21
+      with:
+        servers: >
+          [
+              {
+                  "id": "judong",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "judong-distribution",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "ossrh",
+                  "username": "${{ secrets.SONATYPE_USERNAME }}",
+                  "password": "${{ secrets.SONATYPE_PASSWORD }}"
               }
-            }
-            END {
-              for (i = 10000; i < 65000 && p[i]; i++){};
-              if (i == 65000) {exit 1};
-              print i
-            }
-          ')
-          echo "port=${PORT}" >> $GITHUB_OUTPUT
+          ]
 
-      - name: 🏁 Start Keycloak
-        id: start-keycloak-service
-        run: |-
-          docker run -d --rm \
-             --name keycloak-${{ github.run_id }}-${{ github.run_number }} \
-             -p ${{ steps.ports.outputs.port }}:8080 \
-             -e KEYCLOAK_ADMIN=admin \
-             -e KEYCLOAK_ADMIN_PASSWORD=judo \
-             -d quay.io/keycloak/keycloak:23.0 \
-             start-dev --http-port=8080 --http-relative-path /auth
-          
-          # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
-          echo "Wait 30sec to ready"
-          timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
+    - name: 🔠 Install fontconfig
+      run: |-
+        sudo apt-get -y -qq update || sudo apt-get -y -qq update
+        sudo apt-get -y -qq install fontconfig
 
-      - name: ⌛ Calculate free port for integration test
-        id: port-for-integration-test
-        run: |-
-          PORT=$(netstat -aln | awk '
-            $6 == "LISTEN" {
-              if ($4 ~ "[.:][0-9]+$") {
-                split($4, a, /[:.]/);
-                port = a[length(a)];
-                p[port] = 1
-              }
+    - name: ⬇️ Download version
+      uses: actions/download-artifact@v4.1.8
+      with:
+        name: version
+
+    - name: 🔢 Load version number
+      id: version
+      run: |-
+        VERSION=$(cat ./version.txt)
+        echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+    - name: ⌛ Calculate free port for keycloak
+      id: ports
+      run: |-
+        PORT=$(netstat -aln | awk '
+          $6 == "LISTEN" {
+            if ($4 ~ "[.:][0-9]+$") {
+              split($4, a, /[:.]/);
+              port = a[length(a)];
+              p[port] = 1
             }
-            END {
-              for (i = 10000; i < 65000 && p[i]; i++){};
-              if (i == 65000) {exit 1};
-              print i
+          }
+          END {
+            for (i = 10000; i < 65000 && p[i]; i++){};
+            if (i == 65000) {exit 1};
+            print i
+          }
+        ')
+        echo "port=${PORT}" >> $GITHUB_OUTPUT
+
+    - name: 🏁 Start Keycloak
+      id: start-keycloak-service
+      run: |-
+        docker run -d --rm \
+           --name keycloak-${{ github.run_id }}-${{ github.run_number }} \
+           -p ${{ steps.ports.outputs.port }}:8080 \
+           -e KEYCLOAK_ADMIN=admin \
+           -e KEYCLOAK_ADMIN_PASSWORD=judo \
+           -d quay.io/keycloak/keycloak:23.0 \
+           start-dev --http-port=8080 --http-relative-path /auth
+
+        # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
+        echo "Wait 30sec to ready"
+        timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
+
+    - name: ⌛ Calculate free port for integration test
+      id: port-for-integration-test
+      run: |-
+        PORT=$(netstat -aln | awk '
+          $6 == "LISTEN" {
+            if ($4 ~ "[.:][0-9]+$") {
+              split($4, a, /[:.]/);
+              port = a[length(a)];
+              p[port] = 1
             }
-          ')
-          echo "port=${PORT}" >> $GITHUB_OUTPUT
+          }
+          END {
+            for (i = 10000; i < 65000 && p[i]; i++){};
+            if (i == 65000) {exit 1};
+            print i
+          }
+        ')
+        echo "port=${PORT}" >> $GITHUB_OUTPUT
 
-      - name: ⌛ Run Northwind integration test (hsqldb)
-        run: |-
-          export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
-          python3 ./judo-platform-itest/postman-integration-test.py -pv ${{ steps.version.outputs.version }} -n -p ${{ steps.port-for-integration-test.outputs.port }} -ak
+    - name: ⌛ Run Northwind integration test (hsqldb)
+      run: |-
+        export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
+        python3 ./judo-platform-itest/postman-integration-test.py -pv ${{ steps.version.outputs.version }} -n -p ${{ steps.port-for-integration-test.outputs.port }} -ak
 
-      - name: 🛑 Stop Keycloak
-        id: stop-keycloak-service
-        if: always()
-        run: |-
-          docker stop keycloak-${{ github.run_id }}-${{ github.run_number }}
+    - name: 🛑 Stop Keycloak
+      id: stop-keycloak-service
+      if: always()
+      run: |-
+        docker stop keycloak-${{ github.run_id }}-${{ github.run_number }}
 
   postgresql_tests:
     name: ⏳ Run Integration POSTGRESQL tests
@@ -534,176 +498,167 @@ jobs:
       version: ${{ steps.version.outputs.version }}
 
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 2
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 2
 
-      - name: 🛠 Project context
-        id: context
-        uses: zero88/gh-project-context@v1.2
+    - name: 🛠 Project context
+      id: context
+      uses: zero88/gh-project-context@v1.2
 
-      - name: 🧹 Remove toolchains.xml
-        run: rm $HOME/.m2/toolchains.xml || true
+    - name: 🧹 Remove toolchains.xml
+      run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 21
-        uses: actions/setup-java@v3
-        with:
-          java-version: '21'
-          distribution: 'zulu'
+    - name: 🛠️ Set up JDK 21
+      uses: actions/setup-java@v3
+      with:
+        java-version: '21'
+        distribution: zulu
 
-      - name: 🧹 Remove settings.xml
-        run: rm $HOME/.m2/settings.xml || true
+    - name: 🧹 Remove settings.xml
+      run: rm $HOME/.m2/settings.xml || true
 
-      - name: 🛠️ Setup maven settings.xml
-        uses: whelk-io/maven-settings-xml-action@v21
-        with:
-          servers: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "ossrh",
-                    "username": "${{ secrets.SONATYPE_USERNAME }}",
-                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
-                }
-            ]
-
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
-
-      - name: 🔠 Install fontconfig
-        run: |-
-          sudo apt-get -y -qq update || sudo apt-get -y -qq update
-          sudo apt-get -y -qq install fontconfig
-
-      - name: ⬇️ Download version
-        uses: actions/download-artifact@v4.1.8
-        with:
-          name: version
-
-      - name: 🔢 Load version number
-        id: version
-        run: |-
-          VERSION=$(cat ./version.txt)
-          echo "version=${VERSION}" >> $GITHUB_OUTPUT
-
-      - name: ⌛️ Calculate free port for keycloak
-        id: ports
-        run: |-
-          PORT=$(netstat -aln | awk '
-            $6 == "LISTEN" {
-              if ($4 ~ "[.:][0-9]+$") {
-                split($4, a, /[:.]/);
-                port = a[length(a)];
-                p[port] = 1
+    - name: 🛠️ Setup maven settings.xml
+      uses: whelk-io/maven-settings-xml-action@v21
+      with:
+        servers: >
+          [
+              {
+                  "id": "judong",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "judong-distribution",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "ossrh",
+                  "username": "${{ secrets.SONATYPE_USERNAME }}",
+                  "password": "${{ secrets.SONATYPE_PASSWORD }}"
               }
+          ]
+
+    - name: 🔠 Install fontconfig
+      run: |-
+        sudo apt-get -y -qq update || sudo apt-get -y -qq update
+        sudo apt-get -y -qq install fontconfig
+
+    - name: ⬇️ Download version
+      uses: actions/download-artifact@v4.1.8
+      with:
+        name: version
+
+    - name: 🔢 Load version number
+      id: version
+      run: |-
+        VERSION=$(cat ./version.txt)
+        echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+    - name: ⌛️ Calculate free port for keycloak
+      id: ports
+      run: |-
+        PORT=$(netstat -aln | awk '
+          $6 == "LISTEN" {
+            if ($4 ~ "[.:][0-9]+$") {
+              split($4, a, /[:.]/);
+              port = a[length(a)];
+              p[port] = 1
             }
-            END {
-              for (i = 10000; i < 65000 && p[i]; i++){};
-              if (i == 65000) {exit 1};
-              print i
+          }
+          END {
+            for (i = 10000; i < 65000 && p[i]; i++){};
+            if (i == 65000) {exit 1};
+            print i
+          }
+        ')
+        echo "port=${PORT}" >> $GITHUB_OUTPUT
+
+    - name: 🏁 Start Keycloak
+      id: start-keycloak-service
+      run: |-
+        docker run -d --rm \
+           --name keycloak-${{ github.run_id }}-${{ github.run_number }} \
+           -p ${{ steps.ports.outputs.port }}:8080 \
+           -e KEYCLOAK_ADMIN=admin \
+           -e KEYCLOAK_ADMIN_PASSWORD=judo \
+           -d quay.io/keycloak/keycloak:23.0 \
+           start-dev --http-port=8080 --http-relative-path /auth
+
+        # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
+        echo "Wait 30sec to ready"
+        timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
+
+    - name: ⌛️ Calculate free port for postgresql
+      id: port-for-postgresql
+      run: |-
+        PORT=$(netstat -aln | awk '
+          $6 == "LISTEN" {
+            if ($4 ~ "[.:][0-9]+$") {
+              split($4, a, /[:.]/);
+              port = a[length(a)];
+              p[port] = 1
             }
-          ')
-          echo "port=${PORT}" >> $GITHUB_OUTPUT
+          }
+          END {
+            for (i = 15000; i < 65000 && p[i]; i++){};
+            if (i == 65000) {exit 1};
+            print i
+          }
+        ')
+        echo "port=${PORT}" >> $GITHUB_OUTPUT
 
-      - name: 🏁 Start Keycloak
-        id: start-keycloak-service
-        run: |-
-          docker run -d --rm \
-             --name keycloak-${{ github.run_id }}-${{ github.run_number }} \
-             -p ${{ steps.ports.outputs.port }}:8080 \
-             -e KEYCLOAK_ADMIN=admin \
-             -e KEYCLOAK_ADMIN_PASSWORD=judo \
-             -d quay.io/keycloak/keycloak:23.0 \
-             start-dev --http-port=8080 --http-relative-path /auth
-          
-          # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
-          echo "Wait 30sec to ready"
-          timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
+    - name: 🏁 Start Postgres
+      id: start-postgres-service
+      run: |-
+        docker run -d --rm \
+          --name postgres-${{ github.run_id }}-${{ github.run_number }} \
+          -p ${{ steps.port-for-postgresql.outputs.port }}:5432 \
+          -e POSTGRES_USER=judo \
+          -e POSTGRES_PASSWORD=judo \
+          postgres:14 \
+          postgres -N 40 -c 'max_connections=1000'
 
-      - name: ⌛️ Calculate free port for postgresql
-        id: port-for-postgresql
-        run: |-
-          PORT=$(netstat -aln | awk '
-            $6 == "LISTEN" {
-              if ($4 ~ "[.:][0-9]+$") {
-                split($4, a, /[:.]/);
-                port = a[length(a)];
-                p[port] = 1
-              }
+        echo "Wait 30sec to ready"
+        timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.port-for-postgresql.outputs.port }}
+
+    - name: ⌛️ Calculate free port for integration test
+      id: port-for-integration-test
+      run: |-
+        PORT=$(netstat -aln | awk '
+          $6 == "LISTEN" {
+            if ($4 ~ "[.:][0-9]+$") {
+              split($4, a, /[:.]/);
+              port = a[length(a)];
+              p[port] = 1
             }
-            END {
-              for (i = 15000; i < 65000 && p[i]; i++){};
-              if (i == 65000) {exit 1};
-              print i
-            }
-          ')
-          echo "port=${PORT}" >> $GITHUB_OUTPUT
+          }
+          END {
+            for (i = 10000; i < 65000 && p[i]; i++){};
+            if (i == 65000) {exit 1};
+            print i
+          }
+        ')
+        echo "port=${PORT}" >> $GITHUB_OUTPUT
 
-      - name: 🏁 Start Postgres
-        id: start-postgres-service
-        run: |-
-          docker run -d --rm \
-            --name postgres-${{ github.run_id }}-${{ github.run_number }} \
-            -p ${{ steps.port-for-postgresql.outputs.port }}:5432 \
-            -e POSTGRES_USER=judo \
-            -e POSTGRES_PASSWORD=judo \
-            postgres:14 \
-            postgres -N 40 -c 'max_connections=1000'
-          
-          echo "Wait 30sec to ready"
-          timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.port-for-postgresql.outputs.port }}
+    - name: ⌛️ Run general integration test (postgresql)
+      run: |-
+        export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
+        python3 ./judo-platform-itest/postman-integration-test.py -pv ${{ steps.version.outputs.version }} -p ${{ steps.port-for-integration-test.outputs.port }} -d postgresql -pp ${{ steps.port-for-postgresql.outputs.port }} -ak
 
-      - name: ⌛️ Calculate free port for integration test
-        id: port-for-integration-test
-        run: |-
-          PORT=$(netstat -aln | awk '
-            $6 == "LISTEN" {
-              if ($4 ~ "[.:][0-9]+$") {
-                split($4, a, /[:.]/);
-                port = a[length(a)];
-                p[port] = 1
-              }
-            }
-            END {
-              for (i = 10000; i < 65000 && p[i]; i++){};
-              if (i == 65000) {exit 1};
-              print i
-            }
-          ')
-          echo "port=${PORT}" >> $GITHUB_OUTPUT
+    - name: 🛑 Stop postgresql
+      id: stop-postgres-service
+      if: always()
+      run: |-
+        docker stop postgres-${{ github.run_id }}-${{ github.run_number }}
 
-      - name: ⌛️ Run general integration test (postgresql)
-        run: |-
-          export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
-          python3 ./judo-platform-itest/postman-integration-test.py -pv ${{ steps.version.outputs.version }} -p ${{ steps.port-for-integration-test.outputs.port }} -d postgresql -pp ${{ steps.port-for-postgresql.outputs.port }} -ak
-
-      - name: 🛑 Stop postgresql
-        id: stop-postgres-service
-        if: always()
-        run: |-
-          docker stop postgres-${{ github.run_id }}-${{ github.run_number }}
-
-      - name: 🛑 Stop Keycloak
-        id: stop-keycloak-service
-        if: always()
-        run: |-
-          docker stop keycloak-${{ github.run_id }}-${{ github.run_number }}
+    - name: 🛑 Stop Keycloak
+      id: stop-keycloak-service
+      if: always()
+      run: |-
+        docker stop keycloak-${{ github.run_id }}-${{ github.run_number }}
 
   northwind_postgresql_tests:
     name: ⏳ Run Northwind POSTGRESQL tests
@@ -719,176 +674,167 @@ jobs:
       version: ${{ steps.version.outputs.version }}
 
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 2
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 2
 
-      - name: 🛠 Project context
-        id: context
-        uses: zero88/gh-project-context@v1.2
+    - name: 🛠 Project context
+      id: context
+      uses: zero88/gh-project-context@v1.2
 
-      - name: 🧹 Remove toolchains.xml
-        run: rm $HOME/.m2/toolchains.xml || true
+    - name: 🧹 Remove toolchains.xml
+      run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 21
-        uses: actions/setup-java@v3
-        with:
-          java-version: '21'
-          distribution: 'zulu'
+    - name: 🛠️ Set up JDK 21
+      uses: actions/setup-java@v3
+      with:
+        java-version: '21'
+        distribution: zulu
 
-      - name: 🧹 Remove settings.xml
-        run: rm $HOME/.m2/settings.xml || true
+    - name: 🧹 Remove settings.xml
+      run: rm $HOME/.m2/settings.xml || true
 
-      - name: 🛠️ Setup maven settings.xml
-        uses: whelk-io/maven-settings-xml-action@v21
-        with:
-          servers: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "ossrh",
-                    "username": "${{ secrets.SONATYPE_USERNAME }}",
-                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
-                }
-            ]
-
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
-
-      - name: 🔠 Install fontconfig
-        run: |-
-          sudo apt-get -y -qq update || sudo apt-get -y -qq update
-          sudo apt-get -y -qq install fontconfig
-
-      - name: ⬇️ Download version
-        uses: actions/download-artifact@v4.1.8
-        with:
-          name: version
-
-      - name: 🔢 Load version number
-        id: version
-        run: |-
-          VERSION=$(cat ./version.txt)
-          echo "version=${VERSION}" >> $GITHUB_OUTPUT
-
-      - name: ⌛️ Calculate free port for keycloak
-        id: ports
-        run: |-
-          PORT=$(netstat -aln | awk '
-            $6 == "LISTEN" {
-              if ($4 ~ "[.:][0-9]+$") {
-                split($4, a, /[:.]/);
-                port = a[length(a)];
-                p[port] = 1
+    - name: 🛠️ Setup maven settings.xml
+      uses: whelk-io/maven-settings-xml-action@v21
+      with:
+        servers: >
+          [
+              {
+                  "id": "judong",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "judong-distribution",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "ossrh",
+                  "username": "${{ secrets.SONATYPE_USERNAME }}",
+                  "password": "${{ secrets.SONATYPE_PASSWORD }}"
               }
+          ]
+
+    - name: 🔠 Install fontconfig
+      run: |-
+        sudo apt-get -y -qq update || sudo apt-get -y -qq update
+        sudo apt-get -y -qq install fontconfig
+
+    - name: ⬇️ Download version
+      uses: actions/download-artifact@v4.1.8
+      with:
+        name: version
+
+    - name: 🔢 Load version number
+      id: version
+      run: |-
+        VERSION=$(cat ./version.txt)
+        echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+    - name: ⌛️ Calculate free port for keycloak
+      id: ports
+      run: |-
+        PORT=$(netstat -aln | awk '
+          $6 == "LISTEN" {
+            if ($4 ~ "[.:][0-9]+$") {
+              split($4, a, /[:.]/);
+              port = a[length(a)];
+              p[port] = 1
             }
-            END {
-              for (i = 10000; i < 65000 && p[i]; i++){};
-              if (i == 65000) {exit 1};
-              print i
+          }
+          END {
+            for (i = 10000; i < 65000 && p[i]; i++){};
+            if (i == 65000) {exit 1};
+            print i
+          }
+        ')
+        echo "port=${PORT}" >> $GITHUB_OUTPUT
+
+    - name: 🏁 Start Keycloak
+      id: start-keycloak-service
+      run: |-
+        docker run -d --rm \
+           --name keycloak-${{ github.run_id }}-${{ github.run_number }} \
+           -p ${{ steps.ports.outputs.port }}:8080 \
+           -e KEYCLOAK_ADMIN=admin \
+           -e KEYCLOAK_ADMIN_PASSWORD=judo \
+           -d quay.io/keycloak/keycloak:23.0 \
+           start-dev --http-port=8080 --http-relative-path /auth
+
+        # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
+        echo "Wait 30sec to ready"
+        timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
+
+    - name: ⌛️ Calculate free port for postgresql
+      id: port-for-postgresql
+      run: |-
+        PORT=$(netstat -aln | awk '
+          $6 == "LISTEN" {
+            if ($4 ~ "[.:][0-9]+$") {
+              split($4, a, /[:.]/);
+              port = a[length(a)];
+              p[port] = 1
             }
-          ')
-          echo "port=${PORT}" >> $GITHUB_OUTPUT
+          }
+          END {
+            for (i = 15000; i < 65000 && p[i]; i++){};
+            if (i == 65000) {exit 1};
+            print i
+          }
+        ')
+        echo "port=${PORT}" >> $GITHUB_OUTPUT
 
-      - name: 🏁 Start Keycloak
-        id: start-keycloak-service
-        run: |-
-          docker run -d --rm \
-             --name keycloak-${{ github.run_id }}-${{ github.run_number }} \
-             -p ${{ steps.ports.outputs.port }}:8080 \
-             -e KEYCLOAK_ADMIN=admin \
-             -e KEYCLOAK_ADMIN_PASSWORD=judo \
-             -d quay.io/keycloak/keycloak:23.0 \
-             start-dev --http-port=8080 --http-relative-path /auth
-          
-          # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
-          echo "Wait 30sec to ready"
-          timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
+    - name: 🏁 Start Postgres
+      id: start-postgres-service
+      run: |-
+        docker run -d --rm \
+          --name postgres-${{ github.run_id }}-${{ github.run_number }} \
+          -p ${{ steps.port-for-postgresql.outputs.port }}:5432 \
+          -e POSTGRES_USER=judo \
+          -e POSTGRES_PASSWORD=judo \
+          postgres:14 \
+          postgres -N 40 -c 'max_connections=1000'
 
-      - name: ⌛️ Calculate free port for postgresql
-        id: port-for-postgresql
-        run: |-
-          PORT=$(netstat -aln | awk '
-            $6 == "LISTEN" {
-              if ($4 ~ "[.:][0-9]+$") {
-                split($4, a, /[:.]/);
-                port = a[length(a)];
-                p[port] = 1
-              }
+        echo "Wait 30sec to ready"
+        timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.port-for-postgresql.outputs.port }}
+
+    - name: ⌛️ Calculate free port for integration test
+      id: port-for-integration-test
+      run: |-
+        PORT=$(netstat -aln | awk '
+          $6 == "LISTEN" {
+            if ($4 ~ "[.:][0-9]+$") {
+              split($4, a, /[:.]/);
+              port = a[length(a)];
+              p[port] = 1
             }
-            END {
-              for (i = 15000; i < 65000 && p[i]; i++){};
-              if (i == 65000) {exit 1};
-              print i
-            }
-          ')
-          echo "port=${PORT}" >> $GITHUB_OUTPUT
+          }
+          END {
+            for (i = 10000; i < 65000 && p[i]; i++){};
+            if (i == 65000) {exit 1};
+            print i
+          }
+        ')
+        echo "port=${PORT}" >> $GITHUB_OUTPUT
 
-      - name: 🏁 Start Postgres
-        id: start-postgres-service
-        run: |-
-          docker run -d --rm \
-            --name postgres-${{ github.run_id }}-${{ github.run_number }} \
-            -p ${{ steps.port-for-postgresql.outputs.port }}:5432 \
-            -e POSTGRES_USER=judo \
-            -e POSTGRES_PASSWORD=judo \
-            postgres:14 \
-            postgres -N 40 -c 'max_connections=1000'
-          
-          echo "Wait 30sec to ready"
-          timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.port-for-postgresql.outputs.port }}
+    - name: ⌛️ Run Northwind integration test (postgresql)
+      run: |-
+        export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
+        python3 ./judo-platform-itest/postman-integration-test.py -pv ${{ steps.version.outputs.version }} -n -p ${{ steps.port-for-integration-test.outputs.port }} -d postgresql -pp ${{ steps.port-for-postgresql.outputs.port }} -ak
 
-      - name: ⌛️ Calculate free port for integration test
-        id: port-for-integration-test
-        run: |-
-          PORT=$(netstat -aln | awk '
-            $6 == "LISTEN" {
-              if ($4 ~ "[.:][0-9]+$") {
-                split($4, a, /[:.]/);
-                port = a[length(a)];
-                p[port] = 1
-              }
-            }
-            END {
-              for (i = 10000; i < 65000 && p[i]; i++){};
-              if (i == 65000) {exit 1};
-              print i
-            }
-          ')
-          echo "port=${PORT}" >> $GITHUB_OUTPUT
+    - name: 🛑 Stop postgresql
+      id: stop-postgres-service
+      if: always()
+      run: |-
+        docker stop postgres-${{ github.run_id }}-${{ github.run_number }}
 
-      - name: ⌛️ Run Northwind integration test (postgresql)
-        run: |-
-          export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
-          python3 ./judo-platform-itest/postman-integration-test.py -pv ${{ steps.version.outputs.version }} -n -p ${{ steps.port-for-integration-test.outputs.port }} -d postgresql -pp ${{ steps.port-for-postgresql.outputs.port }} -ak
-
-      - name: 🛑 Stop postgresql
-        id: stop-postgres-service
-        if: always()
-        run: |-
-          docker stop postgres-${{ github.run_id }}-${{ github.run_number }}
-
-      - name: 🛑 Stop Keycloak
-        id: stop-keycloak-service
-        if: always()
-        run: |-
-          docker stop keycloak-${{ github.run_id }}-${{ github.run_number }}
+    - name: 🛑 Stop Keycloak
+      id: stop-keycloak-service
+      if: always()
+      run: |-
+        docker stop keycloak-${{ github.run_id }}-${{ github.run_number }}
 
   ##########################
   # TESTS AND VERIFY FEATURE PARALLEL END
@@ -898,11 +844,11 @@ jobs:
     name: 📌 Create version tag for platform
     runs-on: judong
     needs:
-      - verify_features
-      - hsqldb_tests
-      - postgresql_tests
-      - northwind_postgresql_tests
-      - northwind_hsqldb_tests
+    - verify_features
+    - hsqldb_tests
+    - postgresql_tests
+    - northwind_postgresql_tests
+    - northwind_hsqldb_tests
 
     timeout-minutes: 15
     env:
@@ -914,160 +860,151 @@ jobs:
       version: ${{ steps.version.outputs.version }}
 
     steps:
-      - name: ⬇️ Checkout repository
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 2
+    - name: ⬇️ Checkout repository
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 2
 
-      - name: 🛠 Project context
-        id: context
-        uses: zero88/gh-project-context@v1.2
+    - name: 🛠 Project context
+      id: context
+      uses: zero88/gh-project-context@v1.2
 
-      - name: 🧹 Remove toolchains.xml
-        run: rm $HOME/.m2/toolchains.xml || true
+    - name: 🧹 Remove toolchains.xml
+      run: rm $HOME/.m2/toolchains.xml || true
 
-      - name: 🛠️ Set up JDK 21
-        uses: actions/setup-java@v3
-        with:
-          java-version: '21'
-          distribution: 'zulu'
+    - name: 🛠️ Set up JDK 21
+      uses: actions/setup-java@v3
+      with:
+        java-version: '21'
+        distribution: zulu
 
-      - name: 🔢 Get the current PR number
-        uses: jwalton/gh-find-current-pr@v1
-        id: current-pr
-        with:
-          state: open
+    - name: 🔢 Get the current PR number
+      uses: jwalton/gh-find-current-pr@v1
+      id: current-pr
+      with:
+        state: open
 
-      - name: 🧹 Remove settings.xml
-        run: rm $HOME/.m2/settings.xml || true
+    - name: 🧹 Remove settings.xml
+      run: rm $HOME/.m2/settings.xml || true
 
-      - name: 🛠️ Setup maven settings.xml
-        uses: whelk-io/maven-settings-xml-action@v21
-        with:
-          servers: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "judong-nexus-distribution",
-                    "username": "${{ secrets.JUDONG_NEXUS_USERNAME }}",
-                    "password": "${{ secrets.JUDONG_NEXUS_PASSWORD }}"
-                },
-                {
-                    "id": "ossrh",
-                    "username": "${{ secrets.SONATYPE_USERNAME }}",
-                    "password": "${{ secrets.SONATYPE_PASSWORD }}"
-                }
-            ]
+    - name: 🛠️ Setup maven settings.xml
+      uses: whelk-io/maven-settings-xml-action@v21
+      with:
+        servers: >
+          [
+              {
+                  "id": "judong",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "judong-distribution",
+                  "username": "${{ secrets.JUDONG_REPOSITORY_USER }}",
+                  "password": "${{ secrets.JUDONG_REPOSITORY_PASSWORD }}"
+              },
+              {
+                  "id": "ossrh",
+                  "username": "${{ secrets.SONATYPE_USERNAME }}",
+                  "password": "${{ secrets.SONATYPE_PASSWORD }}"
+              }
+          ]
 
-          mirrors: >
-            [
-                {
-                    "id": "judong-nexus-mirror",
-                    "mirrorOf": "*",
-                    "url": "https://nexus.judo.technology/repository/maven-judong/"
-                 }
-            ]
+    - name: ⬇️ Download version
+      uses: actions/download-artifact@v4.1.8
+      with:
+        name: version
 
-      - name: ⬇️ Download version
-        uses: actions/download-artifact@v4.1.8
-        with:
-          name: version
+    - name: 🔢 Load version number
+      id: version
+      run: |-
+        VERSION=$(cat ./version.txt)
+        echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
-      - name: 🔢 Load version number
-        id: version
-        run: |-
-          VERSION=$(cat ./version.txt)
-          echo "version=${VERSION}" >> $GITHUB_OUTPUT
-
-      - name: 🔎 Sonar Metrics
-        if: steps.context.outputs.branch == 'develop'
-        continue-on-error: true
-        run: |-
-          ./mvnw -B -Dstyle.color=always \
-          -Dsonar.projectKey=judo-platform \
-          -Dsonar.host.url=https://sonar.judo.technology \
-          -Dsonar.login=${{ secrets.JUDO_SONAR_TOKEN }} \
-          sonar:sonar
+    - name: 🔎 Sonar Metrics
+      if: steps.context.outputs.branch == 'develop'
+      continue-on-error: true
+      run: |-
+        ./mvnw -B -Dstyle.color=always \
+        -Dsonar.projectKey=judo-platform \
+        -Dsonar.host.url=https://sonar.judo.technology \
+        -Dsonar.login=${{ secrets.JUDO_SONAR_TOKEN }} \
+        sonar:sonar
 
 ##########################
 # MAVEN BUILD END
 ##########################
 
-      - name: 📌 Create version tag
-        uses: actions/github-script@v6
-        with:
-          github-token: ${{ secrets.OSS_PAT }}
-          script: |
-            github.rest.git.createRef({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              ref: 'refs/tags/v${{ steps.version.outputs.version }}',
-              sha: context.sha
-            })
+    - name: 📌 Create version tag
+      uses: actions/github-script@v6
+      with:
+        github-token: ${{ secrets.OSS_PAT }}
+        script: |
+          github.rest.git.createRef({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            ref: 'refs/tags/v${{ steps.version.outputs.version }}',
+            sha: context.sha
+          })
 
-      - name: 📌 Tag to trigger PR merge on increment / release branch
-        if: |-
-          ${{ always() && 
-          (startsWith(github.head_ref, 'increment') || startsWith(github.head_ref, 'release')) && 
-          job.status == 'success' }}
-        uses: actions/github-script@v6
-        with:
-          github-token: ${{ secrets.OSS_PAT }}
-          script: |
-            github.rest.git.createRef({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              ref: 'refs/tags/merge-pr/${{ steps.current-pr.outputs.pr }}',
-              sha: context.sha
-            })
+    - name: 📌 Tag to trigger PR merge on increment / release branch
+      if: |-
+        ${{ always() && 
+        (startsWith(github.head_ref, 'increment') || startsWith(github.head_ref, 'release')) && 
+        job.status == 'success' }}
+      uses: actions/github-script@v6
+      with:
+        github-token: ${{ secrets.OSS_PAT }}
+        script: |
+          github.rest.git.createRef({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            ref: 'refs/tags/merge-pr/${{ steps.current-pr.outputs.pr }}',
+            sha: context.sha
+          })
 
-      - name: 🏗️ Build Changelog
-        id: create_changelog
-        uses: mikepenz/release-changelog-builder-action@v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          toTag: v${{ steps.version.outputs.version }}
+    - name: 🏗️ Build Changelog
+      id: create_changelog
+      uses: mikepenz/release-changelog-builder-action@v3
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        toTag: v${{ steps.version.outputs.version }}
 
-      - name: 📖 Create release
-        if: |-
-          ${{ always() && 
-          (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') && 
-          job.status == 'success' }}
-        uses: ncipollo/release-action@v1
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          name: v${{ steps.version.outputs.version }}
-          tag: v${{ steps.version.outputs.version }}
-          generateReleaseNotes: false
-          body: ${{steps.create_changelog.outputs.changelog}}
-          draft: false
-          prerelease: true
+    - name: 📖 Create release
+      if: |-
+        ${{ always() && 
+        (startsWith(github.head_ref, 'develop') || github.ref == 'refs/heads/develop') && 
+        job.status == 'success' }}
+      uses: ncipollo/release-action@v1
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+        name: v${{ steps.version.outputs.version }}
+        tag: v${{ steps.version.outputs.version }}
+        generateReleaseNotes: false
+        body: ${{steps.create_changelog.outputs.changelog}}
+        draft: false
+        prerelease: true
 
-      - name: 🎤 Create message
-        id: message
-        if: ${{ always() }}
-        run: |-
-          if [ "${{ job.status }}" == "success" ]; then
-            message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            message="${message} Version: ${{ steps.version.outputs.version }}"
-          fi
-          if [ "${{ job.status }}" == "failure" ]; then
-            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"    
-          fi
-          if [ "${{ job.status }}" == "canceled" ]; then
-            message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"    
-          fi
-          echo "message=${message}" >> $GITHUB_OUTPUT
+    - name: 🎤 Create message
+      id: message
+      if: ${{ always() }}
+      run: |-
+        if [ "${{ job.status }}" == "success" ]; then
+          message=":white_check_mark: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          message="${message} Version: ${{ steps.version.outputs.version }}"
+        fi
+        if [ "${{ job.status }}" == "failure" ]; then
+          message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"    
+        fi
+        if [ "${{ job.status }}" == "canceled" ]; then
+          message=":x: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"    
+        fi
+        echo "message=${message}" >> $GITHUB_OUTPUT
 
-      - name: 📢 Send message to discord
-        uses: sarisia/actions-status-discord@v1
-        if: always()
-        with:
-          webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
-          title: "Github action"
-          description: "${{ steps.message.outputs.message }}"
+    - name: 📢 Send message to discord
+      uses: sarisia/actions-status-discord@v1
+      if: always()
+      with:
+        webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
+        title: Github action
+        description: ${{ steps.message.outputs.message }}
