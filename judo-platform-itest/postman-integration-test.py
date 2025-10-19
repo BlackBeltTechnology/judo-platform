@@ -390,12 +390,17 @@ def search_jar_with_models(jar_dir_path) -> [str]:
 def build_models(model_name: str = "CRUD_*") -> [str]:
     print("Build itest models...", flush=True)
 
+    version = project_version
+    if not version:
+        version = getoutput(get_maven() + f" org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout -f {pom_xml}")
+
+
     pom_xml = join(file_directory, 'pom.xml')
 
     if model_name.endswith('*'):
-        build = get_maven() + f" clean install -P generate-itest-models -D model-name={model_name} -D threads=1 -f {pom_xml}"
+        build = get_maven() + f" clean install -P generate-itest-models -D model-name={model_name} -D version={version} -D threads=1 -f {pom_xml}"
     else:
-        build = get_maven() + f" clean install -P generate-itest-models -D model-names-list=\"{model_name}\" -D threads=1 -f {pom_xml}"
+        build = get_maven() + f" clean install -P generate-itest-models -D model-names-list=\"{model_name}\" -D version={version} -D threads=1 -f {pom_xml}"
 
     if wait_for_process(build, 1200):
         exit(-1)
