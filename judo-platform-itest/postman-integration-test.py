@@ -279,7 +279,7 @@ def unpack_artifact_karaf():
     build = get_maven() + f" install -P unpackKarafFromArtifact -D karaf-dir={karaf_directory} -D revision={version} -f {pom_xml}"
     if wait_for_process(build,  120):
         print(f"{cross_mark}{red_color} Unable to unpack karaf from artifact", flush=True)
-        print(f"{e}{reset_color}", flush=True)
+        print(f"{reset_color}", flush=True)
         exit(-1)
 
     print("Unpack karaf from artifact to itest project was successful.\r", end="", flush=True)
@@ -393,7 +393,7 @@ def build_models(model_name: str = "CRUD_*") -> [str]:
 
     version = project_version
     if not version:
-        version = getoutput(get_maven() + f" org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout -f {pom_xml}")
+        version = getoutput(get_maven() + f" org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout")
 
     print(f"Version: {version}")
 
