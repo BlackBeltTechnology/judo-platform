@@ -78,7 +78,11 @@ def loading(loading_message: str):
 
 
 def clean_line():
-    if not ci:
+    try:
+        is_ci = ci
+    except NameError:
+        is_ci = False
+    if not is_ci:
         line = ""
         for _ in range(get_terminal_size((100, 100)).columns):
             line += " "
@@ -508,11 +512,11 @@ def copy_northwind_deploy():
         #         clean_line()
         #         print(f"{cross_mark}{red_color} Unable to copy northwind feature to deploy directory", flush=True)
         #         exit(-1)
-            build = get_maven() + f" org.apache.maven.plugins:maven-dependency-plugin:3.5.0:copy -Dartifact=hu.blackbelt.judo.platform:judo-platform-sdk-karaf-features:{version}:xml:features-northwind -DoutputDirectory={deploy_directory} -f {pom_xml}"
-            if wait_for_process(build, 1200):
-                clean_line()
-                print(f"{cross_mark}{red_color} Unable to copy northwind feature to deploy directory", flush=True)
-                exit(-1)
+        build = get_maven() + f" org.apache.maven.plugins:maven-dependency-plugin:3.5.0:copy -Dartifact=hu.blackbelt.judo.platform:judo-platform-sdk-karaf-features:{version}:xml:features-northwind -DoutputDirectory={deploy_directory} -f {pom_xml}"
+        if wait_for_process(build, 1200):
+            clean_line()
+            print(f"{cross_mark}{red_color} Unable to copy northwind feature to deploy directory", flush=True)
+            exit(-1)
 
     except Exception as e:
         clean_line()
