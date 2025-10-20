@@ -275,10 +275,11 @@ def unpack_artifact_karaf():
         version = getoutput(
             get_maven() + f" org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout -f {pom_xml}")
 
+    print(f"Version: {version}")
     build = get_maven() + f" install -P unpackKarafFromArtifact -D karaf-dir={karaf_directory} -D revision={version} -f {pom_xml}"
     if wait_for_process(build,  120):
         print(f"{cross_mark}{red_color} Unable to unpack karaf from artifact", flush=True)
-        print(f"{e}{reset_color}", flush=True)
+        print(f"{reset_color}", flush=True)
         exit(-1)
 
     print("Unpack karaf from artifact to itest project was successful.\r", end="", flush=True)
@@ -390,12 +391,18 @@ def search_jar_with_models(jar_dir_path) -> [str]:
 def build_models(model_name: str = "CRUD_*") -> [str]:
     print("Build itest models...", flush=True)
 
+    version = project_version
+    if not version:
+        version = getoutput(get_maven() + f" org.apache.maven.plugins:maven-help-plugin:3.2.0:evaluate -Dtycho.mode=maven -DskipModules=true -Dexpression=project.version -q -DforceStdout")
+
+    print(f"Version: {version}")
+
     pom_xml = join(file_directory, 'pom.xml')
 
     if model_name.endswith('*'):
-        build = get_maven() + f" clean install -P generate-itest-models -D model-name={model_name} -D threads=1 -f {pom_xml}"
+        build = get_maven() + f" clean install -P generate-itest-models -D model-name={model_name} -D revision={version} -D threads=1 -f {pom_xml}"
     else:
-        build = get_maven() + f" clean install -P generate-itest-models -D model-names-list=\"{model_name}\" -D threads=1 -f {pom_xml}"
+        build = get_maven() + f" clean install -P generate-itest-models -D model-names-list=\"{model_name}\" -D revision={version} -D threads=1 -f {pom_xml}"
 
     if wait_for_process(build, 1200):
         exit(-1)
