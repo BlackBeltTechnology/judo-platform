@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 
-public class InternationalOrderInfoReport {
+public class InternationalOrderInfoJasperReport {
 
     public static void generateInternationalOrderInfo(ReportUtil.OutpuType outpuType, InternationalOrderInfo order, File file) {
         try (OutputStream stream = new FileOutputStream(file)) {
@@ -20,12 +20,12 @@ public class InternationalOrderInfoReport {
 
     public static void generateInternationalOrderInfo(ReportUtil.OutpuType outpuType, InternationalOrderInfo order, OutputStream output) {
         Map<String, Object> parameters = new HashMap();
-        parameters.put("subReportPath", ReportUtil.getPrefixedPath(InternationalOrderInfoReport.class));
-        ReportUtil.getReport(InternationalOrderInfoReport.class,
+        parameters.put("subReportPath", ReportUtil.getPrefixedPath(InternationalOrderInfoJasperReport.class));
+        ReportUtil.getReport(InternationalOrderInfoJasperReport.class,
                 "/report/InternationalOrderInfo",
                 "OrderItem");
         ReportUtil.generateReport(outpuType, new InternationalOrderInfoDataSource(order),
-                InternationalOrderInfoReport.class,
+                InternationalOrderInfoJasperReport.class,
                 "/report/InternationalOrderInfo",
                 "InternationalOrderInfo",
                 parameters,
