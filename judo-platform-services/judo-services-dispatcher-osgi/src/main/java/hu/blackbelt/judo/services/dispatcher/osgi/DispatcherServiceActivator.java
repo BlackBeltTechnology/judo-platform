@@ -235,18 +235,9 @@ public class DispatcherServiceActivator implements TrackerBasedComponentConfigur
             result.put("protocol", name + "store");
             result.put("bucketName", props.get("s3Bucket"));
             result.put("region", props.get("s3Region"));
-            String accessKey = props.get("s3AccessKey");
-            if (accessKey != null && !accessKey.isBlank()){
-                result.put("accessKey", accessKey);
-            }
-            String secretKey = props.get("s3SecretKey");
-            if(secretKey != null && !secretKey.isBlank()){
-                result.put("secretKey", secretKey);                                                                                       
-            }                                                                                                                                                                       
-            String endpoint = props.get("s3Endpoint");                                                                                                                              
-            if (endpoint != null && !endpoint.isBlank()) {                                                                                                                          
-                result.put("endpoint", endpoint);                                                                                                                                   
-            }                                                                                                                                                                       
+            result.put("accessKey", props.get("s3AccessKey"));           
+            result.put("secretKey", props.get("s3SecretKey"));
+            result.put("endpoint", props.get("s3Endpoint"));                                                                                                                        
         } else if (FILESTORE_RDBMS.equals(pid)) {
             result.put("protocol", name + "store");
             result.put("table", "STORE_" + (
