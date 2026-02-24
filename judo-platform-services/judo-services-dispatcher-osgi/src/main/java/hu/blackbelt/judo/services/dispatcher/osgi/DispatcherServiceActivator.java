@@ -47,11 +47,13 @@ public class DispatcherServiceActivator implements TrackerBasedComponentConfigur
     private static final String FILESTORE_TYPE = "filestore";
     private static final String FILESTORE_TYPE_FILESYSTEM = "filesystem";
     private static final String FILESTORE_TYPE_RDBMS = "rdbms";
+    private static final String FILESTORE_TYPE_S3 = "s3";
 
     private static final String DEFAULT_KEY_PROVIDER = "hu.blackbelt.osgi.filestore.security.DefaultKeyProvider";
     private static final String DEFAULT_TOKEN_ISSUER = "hu.blackbelt.osgi.filestore.security.DefaultTokenIssuer";
     private static final String DEFAULT_TOKEN_VALIDATOR = "hu.blackbelt.osgi.filestore.security.DefaultTokenValidator";
     private static final String FILESTORE_FILESYSTEM = "hu.blackbelt.osgi.filestore.filesystem.FileSystemFileStoreService";
+    private static final String FILESTORE_S3 = "hu.blackbelt.osgi.filestore.s3.S3FileStoreService";
     private static final String FILESTORE_RDBMS = "hu.blackbelt.osgi.filestore.rdbms.RdbmsFileStoreService";
     private static final String FILESTORE_RDBMS_LIQUIBASE = "hu.blackbelt.osgi.filestore.rdbms.RdbmsFileStoreLiquibaseExecutor";
     private static final String FILESTORE_DOWNLOAD = "hu.blackbelt.osgi.filestore.servlet.DownloadServlet";
@@ -90,6 +92,7 @@ public class DispatcherServiceActivator implements TrackerBasedComponentConfigur
             .put(DEFAULT_TOKEN_ISSUER, Arrays.asList("algorithm"))
             .put(DEFAULT_TOKEN_VALIDATOR, Arrays.asList("algorithm"))
             .put(FILESTORE_FILESYSTEM, Collections.emptySet())
+            .put(FILESTORE_S3, Collections.emptySet())
             .put(FILESTORE_RDBMS, Collections.emptySet())
             .put(FILESTORE_RDBMS_LIQUIBASE, Collections.emptySet())
             .put(FILESTORE_DOWNLOAD, Collections.emptySet())
@@ -112,12 +115,19 @@ public class DispatcherServiceActivator implements TrackerBasedComponentConfigur
         if (FILESTORE_TYPE_FILESYSTEM.equals(props.get(FILESTORE_TYPE))) {
             pids.remove(FILESTORE_RDBMS);
             pids.remove(FILESTORE_RDBMS_LIQUIBASE);
+            pids.remove(FILESTORE_S3);
         } else if (FILESTORE_TYPE_RDBMS.equals(props.get(FILESTORE_TYPE))) {
             pids.remove(FILESTORE_FILESYSTEM);
+            pids.remove(FILESTORE_S3);} 
+            else if (FILESTORE_TYPE_S3.equals(props.get(FILESTORE_TYPE))) {
+            pids.remove(FILESTORE_FILESYSTEM);
+            pids.remove(FILESTORE_RDBMS);
+            pids.remove(FILESTORE_RDBMS_LIQUIBASE);
         } else {
             pids.remove(FILESTORE_FILESYSTEM);
             pids.remove(FILESTORE_RDBMS);
             pids.remove(FILESTORE_RDBMS_LIQUIBASE);
+            pids.remove(FILESTORE_S3);
             pids.remove(FILESTORE_DOWNLOAD);
             pids.remove(FILESTORE_UPLOAD);
         }
@@ -221,6 +231,13 @@ public class DispatcherServiceActivator implements TrackerBasedComponentConfigur
         } else if (FILESTORE_FILESYSTEM.equals(pid)) {
             result.put("protocol", name + "store");
             result.put("fileSystemStoreDirectory", props.get("filestoreDirectory"));
+        } else if (FILESTORE_S3.equals(pid)) {
+            result.put("protocol", name + "store");
+            result.put("bucketName", props.get("s3Bucket"));
+            result.put("region", props.get("s3Region"));
+            result.put("accessKey", props.get("s3AccessKey"));           
+            result.put("secretKey", props.get("s3SecretKey"));
+            result.put("endpoint", props.get("s3Endpoint"));                                                                                                                        
         } else if (FILESTORE_RDBMS.equals(pid)) {
             result.put("protocol", name + "store");
             result.put("table", "STORE_" + (
