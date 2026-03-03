@@ -55,7 +55,7 @@ public class KeycloakCxfSecurityActivator implements TrackerBasedComponentConfig
     }
 
     private static final Map<String, Collection<String>> PIDS = ImmutableMap.<String, Collection<String>>builder()
-            .put(KeycloakLoginInterceptorComponent.class.getName(), Collections.emptySet())
+            .put(KeycloakLoginInterceptorComponent.class.getName(), Arrays.asList("acceptableClients"))
             .build();
 
     private Map<String, Object> props = new HashMap<>();
