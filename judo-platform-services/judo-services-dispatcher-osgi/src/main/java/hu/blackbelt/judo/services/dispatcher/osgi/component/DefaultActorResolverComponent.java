@@ -45,6 +45,9 @@ public class DefaultActorResolverComponent {
 
         @AttributeDefinition(name = "Check/load mapped actors (by default, without needed principal/actor instance for operation)")
         boolean checkMappedActors() default true;
+
+        @AttributeDefinition(name = "Acceptable clients mapping (format: ActorFQN=client1,client2;OtherActor=client3). Client values must use dots, not dashes.")
+        String acceptableClients() default "";
     }
 
     ServiceRegistration serviceRegistration = null;
@@ -69,6 +72,7 @@ public class DefaultActorResolverComponent {
                 .dataTypeManager(dataTypeManager)
                 .authenticationInterceptorProvider(authenticationInterceptorProvider)
                 .checkMappedActors(config.checkMappedActors())
+                .acceptableClients(config.acceptableClients())
                 .build();
         serviceRegistration = componentContext.getBundleContext().registerService(
                 ActorResolver.class,
