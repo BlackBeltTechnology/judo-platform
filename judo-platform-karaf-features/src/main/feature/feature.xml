@@ -933,6 +933,7 @@
 
     <feature name="filestore-full" version="${osgi-filestore-version}" description="Blackbelt :: Filestore :: full" install="false">
         <feature>filestore-filesystem</feature>
+        <feature>filestore-s3</feature>    
         <feature>filestore-rdbms</feature>
         <feature>filestore-servlet</feature>
         <feature>filestore-security</feature>
@@ -944,6 +945,15 @@
         <feature>filestore-base</feature>
 
         <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-filesystem/${osgi-filestore-version}</bundle>
+        <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-urlhandler/${osgi-filestore-version}</bundle>
+    </feature>
+
+    <feature name="filestore-s3" version="${osgi-filestore-version}" description="BlackBelt :: Filestore :: S3" install="false">
+        <feature>guava-30</feature>
+
+        <feature>filestore-base</feature>
+
+        <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-s3/${osgi-filestore-version}</bundle>
         <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-urlhandler/${osgi-filestore-version}</bundle>
     </feature>
 
@@ -975,6 +985,11 @@
 
         <conditional>
             <condition>filestore-filesystem</condition>
+            <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-servlet/${osgi-filestore-version}</bundle>
+        </conditional>
+
+         <conditional>
+            <condition>filestore-s3</condition>
             <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-servlet/${osgi-filestore-version}</bundle>
         </conditional>
 
@@ -1091,6 +1106,7 @@
 
     <feature name="filestore-full" version="${osgi-filestore-version}" description="Blackbelt :: Filestore :: full" install="false">
         <feature>filestore-filesystem</feature>
+        <feature>filestore-s3</feature>
         <feature>filestore-rdbms</feature>
         <feature>filestore-servlet</feature>
         <feature>filestore-security</feature>
@@ -1102,6 +1118,15 @@
         <feature>filestore-base</feature>
 
         <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-filesystem/${osgi-filestore-version}</bundle>
+        <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-urlhandler/${osgi-filestore-version}</bundle>
+    </feature>
+    
+    <feature name="filestore-s3" version="${osgi-filestore-version}" description="BlackBelt :: Filestore :: Filesystem" install="false">
+        <feature>guava-30</feature> <!-- needed to cache metadata -->
+
+        <feature>filestore-base</feature>
+
+        <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-s3/${osgi-filestore-version}</bundle>
         <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-urlhandler/${osgi-filestore-version}</bundle>
     </feature>
 
@@ -1135,6 +1160,11 @@
 
         <conditional>
             <condition>filestore-filesystem</condition>
+            <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-servlet/${osgi-filestore-version}</bundle>
+        </conditional>
+        
+        <conditional>
+            <condition>filestore-s3</condition>
             <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-servlet/${osgi-filestore-version}</bundle>
         </conditional>
 

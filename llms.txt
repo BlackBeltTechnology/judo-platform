@@ -1,0 +1,148 @@
+# JUDO Platform
+
+> Model-driven OSGi runtime platform that transforms EMF/Ecore models (ESM/PSM/ASM) into deployable REST APIs, running inside Apache Karaf with multi-dialect persistence and Keycloak security integration.
+
+Key facts:
+- Java 21 with Maven build (wrapper: `./mvnw`), CI-friendly `${revision}` versioning
+- Maven multi-module reactor with 19 top-level modules and 31 OSGi service bundles
+- Apache Karaf 4.4.8 OSGi container, Apache CXF 3.6.8 JAX-RS, Eclipse EMF/Ecore metamodels
+- Tatami model transformation pipeline (ESM → PSM → ASM → runtime REST services)
+- HSQLDB (dev/test) and PostgreSQL (production) persistence via Liquibase migrations
+- Keycloak 17.0.1 OAuth2/OIDC authentication with CXF security filters
+- License: Apache License 2.0
+
+## Docs
+
+- [README.md](README.md): Project overview, build instructions, and architecture diagrams
+- [AGENTS.md](AGENTS.md): Developer guide with build commands, module inventory, and coding conventions
+- [.github/CIFLOW.md](.github/CIFLOW.md): GitFlow branching strategy and CI/CD workflow
+- [judo-platform-itest/README.md](judo-platform-itest/README.md): Integration test runner guide (Python + Newman)
+- [judo-platform-services/README.md](judo-platform-services/README.md): Services module overview
+
+## Modules — Core Services
+
+- [judo-platform-services/judo-services-core-osgi/pom.xml](judo-platform-services/judo-services-core-osgi/pom.xml): Foundation OSGi services and IdentifierProvider
+- [judo-platform-services/judo-services-dispatcher-osgi/pom.xml](judo-platform-services/judo-services-dispatcher-osgi/pom.xml): Request and operation dispatcher
+- [judo-platform-services/judo-services-simple-function-dispatcher/pom.xml](judo-platform-services/judo-services-simple-function-dispatcher/pom.xml): Function execution dispatcher
+- [judo-platform-services/judo-services-datatypemanager-osgi/pom.xml](judo-platform-services/judo-services-datatypemanager-osgi/pom.xml): Data type validation and management
+- [judo-platform-services/judo-services-accessmanager-osgi/pom.xml](judo-platform-services/judo-services-accessmanager-osgi/pom.xml): Access control management
+- [judo-platform-services/judo-services-application-index/pom.xml](judo-platform-services/judo-services-application-index/pom.xml): Application index registry
+
+## Modules — Data Access & Persistence
+
+- [judo-platform-services/judo-services-dao-compose/pom.xml](judo-platform-services/judo-services-dao-compose/pom.xml): DAO composition for complex queries
+- [judo-platform-services/judo-services-dao-rdbms-osgi/pom.xml](judo-platform-services/judo-services-dao-rdbms-osgi/pom.xml): RDBMS data access (InstanceCollector, RdbmsResolver)
+- [judo-platform-services/judo-services-persistence/pom.xml](judo-platform-services/judo-services-persistence/pom.xml): Schema initialization via Liquibase and datasource pooling
+- [judo-platform-services/judo-services-persistence-hsqldb/pom.xml](judo-platform-services/judo-services-persistence-hsqldb/pom.xml): HSQLDB dialect for development and testing
+- [judo-platform-services/judo-services-persistence-postgresql/pom.xml](judo-platform-services/judo-services-persistence-postgresql/pom.xml): PostgreSQL dialect for production
+- [judo-platform-services/judo-services-hsqldb-server/pom.xml](judo-platform-services/judo-services-hsqldb-server/pom.xml): Embedded HSQLDB server for development
+
+## Modules — Transactions
+
+- [judo-platform-services/judo-services-transaction-api/pom.xml](judo-platform-services/judo-services-transaction-api/pom.xml): Transaction abstraction API
+- [judo-platform-services/judo-services-transaction-spring/pom.xml](judo-platform-services/judo-services-transaction-spring/pom.xml): Spring transaction implementation
+- [judo-platform-services/judo-services-transaction-transx/pom.xml](judo-platform-services/judo-services-transaction-transx/pom.xml): PAX TranX transaction implementation
+- [judo-platform-services/judo-services-transaction-itest/pom.xml](judo-platform-services/judo-services-transaction-itest/pom.xml): Transaction integration tests
+
+## Modules — Security
+
+- [judo-platform-services/judo-services-security-osgi/pom.xml](judo-platform-services/judo-services-security-osgi/pom.xml): RealmExtractor and IdentityManager
+- [judo-platform-services/judo-services-security-cxf-osgi/pom.xml](judo-platform-services/judo-services-security-cxf-osgi/pom.xml): CXF security filters
+- [judo-platform-services/judo-services-security-keycloak-osgi/pom.xml](judo-platform-services/judo-services-security-keycloak-osgi/pom.xml): Keycloak integration
+- [judo-platform-services/judo-services-security-keycloak-cxf-osgi/pom.xml](judo-platform-services/judo-services-security-keycloak-cxf-osgi/pom.xml): Keycloak + CXF integration
+
+## Modules — Web & REST
+
+- [judo-platform-services/judo-services-cxf-osgi/pom.xml](judo-platform-services/judo-services-cxf-osgi/pom.xml): Apache CXF JAX-RS lifecycle management
+- [judo-platform-services/judo-services-jackson-objectmapper/pom.xml](judo-platform-services/judo-services-jackson-objectmapper/pom.xml): Jackson JSON serialization configuration
+- [judo-platform-services/judo-services-export-jxls-osgi/pom.xml](judo-platform-services/judo-services-export-jxls-osgi/pom.xml): Excel and report export via JXLS
+
+## Modules — Deployment & Operations
+
+- [judo-platform-services/judo-services-karaf-model-deployer/pom.xml](judo-platform-services/judo-services-karaf-model-deployer/pom.xml): Runtime model hot-deployment
+- [judo-platform-services/judo-services-model-bundle-deployer/pom.xml](judo-platform-services/judo-services-model-bundle-deployer/pom.xml): Bundle-based model deployment
+- [judo-platform-services/judo-services-karaf-bundle-watch-configurator/pom.xml](judo-platform-services/judo-services-karaf-bundle-watch-configurator/pom.xml): Bundle watch configuration
+- [judo-platform-services/judo-services-karaf-proxy-configurator/pom.xml](judo-platform-services/judo-services-karaf-proxy-configurator/pom.xml): Karaf proxy configuration
+- [judo-platform-services/judo-services-healthcheck-osgi/pom.xml](judo-platform-services/judo-services-healthcheck-osgi/pom.xml): Health check endpoints
+- [judo-platform-services/judo-services-job/pom.xml](judo-platform-services/judo-services-job/pom.xml): Scheduled job execution API
+- [judo-platform-services/judo-services-job-osgi/pom.xml](judo-platform-services/judo-services-job-osgi/pom.xml): Scheduled job OSGi integration
+
+## Modules — Northwind Sample (Enterprise Service Model)
+
+- [judo-platform-northwind-esm-model/pom.xml](judo-platform-northwind-esm-model/pom.xml): Enterprise Service Model definition
+- [judo-platform-northwind-esm-rest/pom.xml](judo-platform-northwind-esm-rest/pom.xml): Generated REST endpoints from ESM
+- [judo-platform-northwind-esm-sdk/pom.xml](judo-platform-northwind-esm-sdk/pom.xml): Generated client SDK from ESM
+- [judo-platform-northwind-esm-internal/pom.xml](judo-platform-northwind-esm-internal/pom.xml): Internal ESM implementation
+- [judo-platform-northwind-esm-app/pom.xml](judo-platform-northwind-esm-app/pom.xml): ESM application bundle
+- [judo-platform-northwind-esm-report/pom.xml](judo-platform-northwind-esm-report/pom.xml): ESM report generation
+
+## Modules — Northwind Sample (Platform Service Model)
+
+- [judo-platform-northwind-psm-model/pom.xml](judo-platform-northwind-psm-model/pom.xml): Platform Service Model definition
+- [judo-platform-northwind-psm-rest/pom.xml](judo-platform-northwind-psm-rest/pom.xml): Generated REST endpoints from PSM
+- [judo-platform-northwind-psm-sdk/pom.xml](judo-platform-northwind-psm-sdk/pom.xml): Generated client SDK from PSM
+- [judo-platform-northwind-psm-internal/pom.xml](judo-platform-northwind-psm-internal/pom.xml): Internal PSM implementation
+
+## Modules — Packaging & Distribution
+
+- [judo-platform-karaf-features/src/main/feature/feature.xml](judo-platform-karaf-features/src/main/feature/feature.xml): Karaf feature descriptors for all service bundles
+- [judo-platform-sdk-karaf-features/src/main/feature/feature.xml](judo-platform-sdk-karaf-features/src/main/feature/feature.xml): SDK-specific Karaf feature descriptors
+- [judo-platform-karaf-offline/pom.xml](judo-platform-karaf-offline/pom.xml): Complete offline Karaf distribution
+- [judo-platform-sdk-karaf-offline/pom.xml](judo-platform-sdk-karaf-offline/pom.xml): SDK offline Karaf distribution
+- [judo-platform-karaf-kar/pom.xml](judo-platform-karaf-kar/pom.xml): Karaf KAR archive
+- [judo-platform-config-templates/pom.xml](judo-platform-config-templates/pom.xml): Default OSGi ConfigurationAdmin templates
+- [judo-platform-console-branding/pom.xml](judo-platform-console-branding/pom.xml): Karaf console branding
+
+## Modules — Testing
+
+- [judo-platform-itest/pom.xml](judo-platform-itest/pom.xml): Integration tests (Python + Postman/Newman)
+- [judo-platform-services/judo-services-tests-aggregator/pom.xml](judo-platform-services/judo-services-tests-aggregator/pom.xml): Test coverage aggregation
+
+## Depends on
+
+- [judo-meta-asm](../../models/judo-meta-asm): models/judo-meta-asm
+- [judo-meta-esm](../../models/judo-meta-esm): models/judo-meta-esm
+- [judo-meta-expression](../../models/judo-meta-expression): models/judo-meta-expression
+- [judo-meta-expression-asm](../../models/judo-meta-expression-asm): models/judo-meta-expression-asm
+- [judo-meta-jql](../../models/judo-meta-jql): models/judo-meta-jql
+- [judo-meta-keycloak](../../models/judo-meta-keycloak): models/judo-meta-keycloak
+- [judo-meta-liquibase](../../models/judo-meta-liquibase): models/judo-meta-liquibase
+- [judo-meta-measure](../../models/judo-meta-measure): models/judo-meta-measure
+- [judo-meta-psm](../../models/judo-meta-psm): models/judo-meta-psm
+- [judo-meta-query](../../models/judo-meta-query): models/judo-meta-query
+- [judo-meta-rdbms](../../models/judo-meta-rdbms): models/judo-meta-rdbms
+- [judo-meta-script](../../models/judo-meta-script): models/judo-meta-script
+- [karaf-features](../../packages/karaf-features): packages/karaf-features
+- [cxf-jaxrs-application-manager](../cxf-jaxrs-application-manager): runtime/cxf-jaxrs-application-manager
+- [judo-dao-api](../judo-dao-api): runtime/judo-dao-api
+- [judo-dispatcher-api](../judo-dispatcher-api): runtime/judo-dispatcher-api
+- [judo-rdbms-schema](../judo-rdbms-schema): runtime/judo-rdbms-schema
+- [judo-runtime-core](../judo-runtime-core): runtime/judo-runtime-core
+- [judo-script-codegen](../judo-script-codegen): runtime/judo-script-codegen
+- [judo-sdk-common](../judo-sdk-common): runtime/judo-sdk-common
+- [judo-tatami](../judo-tatami): runtime/judo-tatami
+- [judo-tatami-base](../judo-tatami-base): runtime/judo-tatami-base
+- [judo-tatami-core](../judo-tatami-core): runtime/judo-tatami-core
+- [mapper](../mapper): runtime/mapper
+- [osgi-configuration-mapper](../osgi-configuration-mapper): runtime/osgi-configuration-mapper
+- [osgi-email](../osgi-email): runtime/osgi-email
+- [osgi-filestore](../osgi-filestore): runtime/osgi-filestore
+- [osgi-liquibase](../osgi-liquibase): runtime/osgi-liquibase
+- [osgi-utils](../osgi-utils): runtime/osgi-utils
+- [judo-psm-generator-jaxrs](../../template/judo-psm-generator-jaxrs): template/judo-psm-generator-jaxrs
+- [judo-psm-generator-sdk-core](../../template/judo-psm-generator-sdk-core): template/judo-psm-generator-sdk-core
+- [epsilon-runtime](../../tools/epsilon-runtime): tools/epsilon-runtime
+- [java-embedded-compiler](../../tools/java-embedded-compiler): tools/java-embedded-compiler
+
+## Used by
+
+- [judo-rdbms-schema](../judo-rdbms-schema): runtime/judo-rdbms-schema
+- [judo-tatami-jsl-tests](../judo-tatami-jsl-tests): runtime/judo-tatami-jsl-tests
+- [judo-tatami-tests](../judo-tatami-tests): runtime/judo-tatami-tests
+
+## Optional
+
+- [.github/workflows/build.yml](.github/workflows/build.yml): CI/CD pipeline (GitHub Actions)
+- [LICENSE.txt](LICENSE.txt): Apache License 2.0 text
+- [logback-test.xml](logback-test.xml): Shared test logging configuration
+- [pom.xml](pom.xml): Root reactor POM with all dependency versions and Maven profiles
