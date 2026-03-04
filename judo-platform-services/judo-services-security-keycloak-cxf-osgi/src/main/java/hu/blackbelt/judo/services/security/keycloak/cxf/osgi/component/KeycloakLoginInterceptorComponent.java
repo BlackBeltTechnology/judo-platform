@@ -21,6 +21,7 @@ package hu.blackbelt.judo.services.security.keycloak.cxf.osgi.component;
  */
 
 import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
+import hu.blackbelt.judo.runtime.core.security.AcceptableClientsParser;
 import hu.blackbelt.judo.runtime.core.security.OpenIdConfigurationProvider;
 import hu.blackbelt.judo.runtime.core.security.RealmExtractor;
 import hu.blackbelt.judo.runtime.core.security.keycloak.cxf.KeycloakLoginInterceptor;
@@ -29,9 +30,22 @@ import org.apache.cxf.interceptor.Interceptor;
 import org.osgi.framework.ServiceRegistration;
 import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
+import org.osgi.service.metatype.annotations.AttributeDefinition;
+import org.osgi.service.metatype.annotations.Designate;
+import org.osgi.service.metatype.annotations.ObjectClassDefinition;
+
+import java.util.Map;
 
 @Component(configurationPolicy = ConfigurationPolicy.REQUIRE, immediate = true)
+@Designate(ocd = KeycloakLoginInterceptorComponent.Config.class)
 public class KeycloakLoginInterceptorComponent {
+
+    @ObjectClassDefinition
+    public @interface Config {
+
+        @AttributeDefinition(name = "Acceptable clients mapping (format: ActorFQN=client1,client2;OtherActor=client3). Client IDs can use dashes or dots.")
+        String acceptableClients() default "";
+    }
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
     RealmExtractor realmExtractor;
@@ -48,12 +62,16 @@ public class KeycloakLoginInterceptorComponent {
     ServiceRegistration serviceRegistration = null;
 
     @Activate
-    public void activate(ComponentContext componentContext) {
+    public void activate(Config config, ComponentContext componentContext) {
+        final Map<String, String> clientToActorMap = AcceptableClientsParser.buildClientToActorMap(
+                AcceptableClientsParser.parseAcceptableClients(config.acceptableClients()));
+
         KeycloakLoginInterceptor keycloakLoginInterceptor = KeycloakLoginInterceptor.builder()
                 .asmModel(asmModel)
                 .openIdConfigurationProvider(openIdConfigurationProvider)
                 .realmExtractor(realmExtractor)
                 .transformationTraceService(transformationTraceService)
+                .clientToActorMap(clientToActorMap)
                 .build();
         serviceRegistration = componentContext.getBundleContext().registerService(
                 Interceptor.class,
