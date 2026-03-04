@@ -1,0 +1,33 @@
+# Configuration Templates Specification
+
+## Purpose
+Provides Freemarker-based configuration templates for all JUDO Platform services, enabling dynamic OSGi ConfigurationAdmin configuration generation.
+
+## Architecture
+The module contains ~50+ `.template` and `.xml` configuration files in `src/main/resources/judo-platform-config-templates/` that define default configurations for security, DAO, persistence, dispatcher, CXF, Keycloak, and other platform services. These templates are processed by the TrackerBasedComponentActivator to generate ConfigurationAdmin factory configurations.
+
+## Requirements
+
+### Requirement: Template-based configuration
+Configuration templates SHALL be processed by Freemarker to generate OSGi ConfigurationAdmin configurations.
+
+#### Scenario: Model deployment
+- **GIVEN** a model is deployed and TrackerBasedComponentActivator creates component configurations
+- **WHEN** the activator references a configuration template
+- **THEN** the template SHALL be rendered with model-specific properties and registered as a ConfigurationAdmin configuration
+
+### Requirement: Default configuration coverage
+Templates SHALL provide default configurations for all platform service components.
+
+#### Scenario: Service defaults
+- **GIVEN** a fresh Karaf installation with no custom configuration
+- **WHEN** a model is deployed
+- **THEN** all required service components SHALL receive valid default configurations from the templates
+
+### Requirement: Configuration overridability
+Template-generated configurations SHALL be overridable by user-provided ConfigurationAdmin configurations.
+
+#### Scenario: Custom configuration
+- **GIVEN** a user has placed a custom `.cfg` file in Karaf's `etc/` directory
+- **WHEN** the template-generated and custom configurations conflict
+- **THEN** the custom configuration SHALL take precedence
