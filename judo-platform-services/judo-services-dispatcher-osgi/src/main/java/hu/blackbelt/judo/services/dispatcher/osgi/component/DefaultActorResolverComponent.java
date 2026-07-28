@@ -45,6 +45,18 @@ public class DefaultActorResolverComponent {
 
         @AttributeDefinition(name = "Check/load mapped actors (by default, without needed principal/actor instance for operation)")
         boolean checkMappedActors() default true;
+
+        @AttributeDefinition(name = "Name of the principal attribute (OIDC claim / stored actor attribute) that carries the user's BCP-47 locale tag. Blank keeps the entire principal-locale feature OFF.", required = false)
+        String principalLocaleAttribute() default "";
+
+        @AttributeDefinition(name = "Comma-separated list of supported BCP-47 language tags (e.g. en-US,hu-HU). Blank disables the filter.", required = false)
+        String supportedLanguages() default "";
+
+        @AttributeDefinition(name = "Default BCP-47 language tag returned when no principal-scoped locale is resolvable.", required = false)
+        String defaultLanguage() default "en-US";
+
+        @AttributeDefinition(name = "Whether the resolver should consult a captured browser Accept-Language header. Off by default; the header-capture interceptor is not wired in this change.", required = false)
+        boolean browserLanguageCheck() default false;
     }
 
     ServiceRegistration serviceRegistration = null;
@@ -69,6 +81,10 @@ public class DefaultActorResolverComponent {
                 .dataTypeManager(dataTypeManager)
                 .authenticationInterceptorProvider(authenticationInterceptorProvider)
                 .checkMappedActors(config.checkMappedActors())
+                .principalLocaleAttribute(config.principalLocaleAttribute())
+                .supportedLanguages(config.supportedLanguages())
+                .defaultLanguage(config.defaultLanguage())
+                .browserLanguageCheck(config.browserLanguageCheck())
                 .build();
         serviceRegistration = componentContext.getBundleContext().registerService(
                 ActorResolver.class,

@@ -70,7 +70,8 @@ public class DispatcherServiceActivator implements TrackerBasedComponentConfigur
     private static final Map<String, Collection<String>> PIDS = ImmutableMap.<String, Collection<String>>builder()
             .put(DefaultDispatcherComponent.class.getName(), Arrays.asList("enableDefaultValidation", "metricsReturned", "trimString", "caseInsensitiveLike"))
             .put(DefaultIdentifierSignerComponent.class.getName(), Arrays.asList("algorithm", "secret", "keys"))
-            .put(DefaultActorResolverComponent.class.getName(), Arrays.asList("checkMappedActors"))
+            .put(DefaultActorResolverComponent.class.getName(), Arrays.asList("checkMappedActors", "principalLocaleAttribute", "supportedLanguages", "defaultLanguage", "browserLanguageCheck"))
+            .put(PrincipalLocaleProviderComponent.class.getName(), Arrays.asList("principalLocaleAttribute", "supportedLanguages", "defaultLanguage"))
             .put(DefaultDispatcherFunctionProvider.class.getName(), Arrays.asList("skipMissingSdkOperationsCheck"))
             .put(DefaultOperationCallInterceptorProvider.class.getName(), Collections.emptySet())
             .put(DefaultMetricsCollectorComponent.class.getName(), Collections.emptySet())
@@ -186,6 +187,8 @@ public class DispatcherServiceActivator implements TrackerBasedComponentConfigur
         } else if (DefaultVariableResolverComponent.class.getName().equals(pid)) {
             result.put("context.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
             result.put("dataTypeManager.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
+        } else if (PrincipalLocaleProviderComponent.class.getName().equals(pid)) {
+            result.put("context.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
         } else if (DefaultPrincipalVariableResolverComponent.class.getName().equals(pid)) {
             result.put("context.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
             result.put("asmModel.target", "(" + TrackerBasedComponentActivator.DEFAULT_SOURCE_NAME_PROPERTY_KEY + "=" + name + ")");
