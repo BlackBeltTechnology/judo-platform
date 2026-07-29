@@ -26,6 +26,7 @@ import hu.blackbelt.judo.runtime.core.DataTypeManager;
 import hu.blackbelt.judo.runtime.core.accessmanager.api.AuthenticationInterceptorProvider;
 import hu.blackbelt.judo.runtime.core.dispatcher.DefaultActorResolver;
 import hu.blackbelt.judo.runtime.core.dispatcher.security.ActorResolver;
+import hu.blackbelt.judo.runtime.core.security.PrincipalLocaleConfig;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.ServiceRegistration;
 import org.osgi.service.component.ComponentContext;
@@ -81,10 +82,12 @@ public class DefaultActorResolverComponent {
                 .dataTypeManager(dataTypeManager)
                 .authenticationInterceptorProvider(authenticationInterceptorProvider)
                 .checkMappedActors(config.checkMappedActors())
-                .principalLocaleAttribute(config.principalLocaleAttribute())
-                .supportedLanguages(config.supportedLanguages())
-                .defaultLanguage(config.defaultLanguage())
-                .browserLanguageCheck(config.browserLanguageCheck())
+                .localeConfig(PrincipalLocaleConfig.builder()
+                        .principalLocaleAttribute(config.principalLocaleAttribute())
+                        .supportedLanguages(config.supportedLanguages())
+                        .defaultLanguage(config.defaultLanguage())
+                        .browserLanguageCheck(config.browserLanguageCheck())
+                        .build())
                 .build();
         serviceRegistration = componentContext.getBundleContext().registerService(
                 ActorResolver.class,

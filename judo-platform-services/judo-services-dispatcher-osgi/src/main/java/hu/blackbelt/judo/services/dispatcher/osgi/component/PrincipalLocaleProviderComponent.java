@@ -22,6 +22,7 @@ package hu.blackbelt.judo.services.dispatcher.osgi.component;
 
 import hu.blackbelt.judo.dispatcher.api.Context;
 import hu.blackbelt.judo.runtime.core.dispatcher.environment.PrincipalLocaleProvider;
+import hu.blackbelt.judo.runtime.core.security.PrincipalLocaleConfig;
 import hu.blackbelt.osgi.i18n.api.LocaleProvider;
 import org.osgi.framework.ServiceRegistration;
 import org.osgi.service.component.ComponentContext;
@@ -67,9 +68,11 @@ public class PrincipalLocaleProviderComponent {
     public void activate(ComponentContext componentContext, Config config) {
         PrincipalLocaleProvider provider = new PrincipalLocaleProvider(
                 context,
-                config.principalLocaleAttribute(),
-                config.supportedLanguages(),
-                config.defaultLanguage());
+                PrincipalLocaleConfig.builder()
+                        .principalLocaleAttribute(config.principalLocaleAttribute())
+                        .supportedLanguages(config.supportedLanguages())
+                        .defaultLanguage(config.defaultLanguage())
+                        .build());
         serviceRegistration = componentContext.getBundleContext().registerService(
                 LocaleProvider.class,
                 provider,
