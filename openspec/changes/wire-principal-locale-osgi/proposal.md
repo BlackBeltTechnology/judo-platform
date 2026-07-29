@@ -80,7 +80,9 @@ Mirrors the `add-acceptable-clients-whitelist` (#363) pattern exactly.
   tier, which we're leaving OFF; the runtime default `true` is harmless when
   `principalLocaleAttribute` is unset because header capture only happens when the gate is on AND
   the feature has an attribute to persist to).
-- `AcceptLanguageCaptureInterceptorComponent` in cxf-osgi (anonymous request path — separate change).
+- `AcceptLanguageCaptureInterceptorComponent` in cxf-osgi (anonymous request path). Delivered by
+  the companion change [`add-anonymous-request-locale`](../add-anonymous-request-locale/proposal.md),
+  same JIRA ticket (JNG-6415).
 - Stored-locale DAO write path — requires `IdentifierProvider @Reference` and a model with a mapped
   `locale` attribute. Out of scope; can be added later without breaking anything wired here.
 - Frontend `i18n-provider` changes — live in a different repo and are covered by a companion change

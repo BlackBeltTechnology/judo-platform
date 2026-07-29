@@ -96,6 +96,7 @@ public class CxfActivator {
     public static final String PAYLOAD_MESSAGE_BODY_WRITER_PID = PayloadMessageBodyWriterComponent.class.getName();
     public static final String EXCHANGE_ID_RESPONSE_WRITER_PID = ExchangeIdResponseWriter.class.getName();
     public static final String FAULT_INTERCEPTOR_PID = FaultInterceptorComponent.class.getName();
+    public static final String ACCEPT_LANGUAGE_CAPTURE_INTERCEPTOR_PID = AcceptLanguageCaptureInterceptorComponent.class.getName();
     public static final String CLIENT_EXCEPTION_MAPPER_PID = ClientExceptionMapperComponent.class.getName();
     public static final String RUNTIME_EXCEPTION_MAPPER_PID = RuntimeExceptionMapperComponent.class.getName();
     public static final String SET_DEFAULT_REQUEST_CONTENT_TYPE_PID = SetDefaultContentTypePreMatchContainerRequestFilterComponent.class.getName();
@@ -157,6 +158,7 @@ public class CxfActivator {
             addExchangeIdResponseWriter(modelName);
             addPayloadMessageBodyWriter(modelName);
             addFaultInterceptor(modelName);
+            addAcceptLanguageCaptureInterceptor(modelName);
             addDefaultRequestContentTypeSetter(modelName);
             addCxfContext(modelName);
         }
@@ -276,6 +278,22 @@ public class CxfActivator {
             log.error("Invalid ASM model - Name: " + modelName, e);
         }
     }
+    private void addAcceptLanguageCaptureInterceptor(final String modelName) {
+        final Dictionary<String, Object> acceptLanguageCaptureProps = new Hashtable<>();
+
+        acceptLanguageCaptureProps.put(CREATED_BY, this.getClass().getName());
+        acceptLanguageCaptureProps.put(JUDO_MODEL_NAME, modelName);
+        acceptLanguageCaptureProps.put(INTERCEPTOR_DIRECTION, INTERCEPTOR_DIRECTION_IN);
+
+        final Configuration acceptLanguageCaptureConfiguration;
+        try {
+            acceptLanguageCaptureConfiguration = configAdmin.createFactoryConfiguration(ACCEPT_LANGUAGE_CAPTURE_INTERCEPTOR_PID, "?");
+            acceptLanguageCaptureConfiguration.update(acceptLanguageCaptureProps);
+        } catch (IOException e) {
+            log.error("Invalid ASM model - Name: " + modelName, e);
+        }
+    }
+
     private void addDefaultRequestContentTypeSetter(final String modelName) {
         final Dictionary<String, Object> defaultContentTypeProps = new Hashtable<>();
 
@@ -343,6 +361,10 @@ public class CxfActivator {
                             + modelName + ")(" + CREATED_BY + "=" + this.getClass().getName() + "))")));
             cfgsToDelete.addAll(Arrays.asList(configAdmin.listConfigurations(
                     "(&(service.factoryPid=" + FAULT_INTERCEPTOR_PID
+                            + ")(" + JUDO_MODEL_NAME + "="
+                            + modelName + ")(" + CREATED_BY + "=" + this.getClass().getName() + "))")));
+            cfgsToDelete.addAll(Arrays.asList(configAdmin.listConfigurations(
+                    "(&(service.factoryPid=" + ACCEPT_LANGUAGE_CAPTURE_INTERCEPTOR_PID
                             + ")(" + JUDO_MODEL_NAME + "="
                             + modelName + ")(" + CREATED_BY + "=" + this.getClass().getName() + "))")));
             cfgsToDelete.addAll(Arrays.asList(configAdmin.listConfigurations(
