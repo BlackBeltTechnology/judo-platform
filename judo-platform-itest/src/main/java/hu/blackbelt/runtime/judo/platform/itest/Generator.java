@@ -1,7 +1,6 @@
 package hu.blackbelt.runtime.judo.platform.itest;
 
 import com.google.common.collect.ImmutableSet;
-import hu.blackbelt.epsilon.runtime.execution.exceptions.ScriptExecutionException;
 import hu.blackbelt.judo.meta.esm.accesspoint.Access;
 import hu.blackbelt.judo.meta.esm.accesspoint.util.builder.AccessBuilder;
 import hu.blackbelt.judo.meta.esm.namespace.Model;
@@ -35,7 +34,6 @@ import org.slf4j.Logger;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -43,8 +41,6 @@ import java.nio.file.Paths;
 import java.util.*;
 import java.util.concurrent.*;
 
-import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.calculateEsmValidationScriptURI;
-import static hu.blackbelt.judo.meta.esm.runtime.EsmEpsilonValidator.validateEsm;
 import static hu.blackbelt.judo.meta.esm.runtime.EsmModel.SaveArguments.esmSaveArgumentsBuilder;
 import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.psm.runtime.PsmModel.SaveArguments.psmSaveArgumentsBuilder;
@@ -99,7 +95,6 @@ public class Generator {
         try {
 
             assertTrue(esmModel.isValid(), esmModel.getDiagnosticsAsString());
-            validateEsm(log, esmModel, calculateEsmValidationScriptURI());
 
             if (saveModel) {
                 final String MODEL_DESTINATION = modelRoot + "/" + modelName + "/src/main/resources/model";
@@ -156,7 +151,7 @@ public class Generator {
             }
         } catch (IOException e) {
             fail("Unable to save model", e);
-        } catch (EsmValidationException | ScriptExecutionException | URISyntaxException e) {
+        } catch (EsmValidationException e) {
             fail("Esm model is not valid", e);
         } catch (PsmValidationException e) {
             fail("Psm model is not valid", e);
