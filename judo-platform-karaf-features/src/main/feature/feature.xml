@@ -214,10 +214,9 @@
     </feature>
 
     <feature name="judo-meta-script-asm" version="${judo-meta-script-version}" description="JUDO Tatami, Script Model for ASM" install="false">
-        <!-- Released judo-meta-script <= 1.0.2 (develop): script.model.adapter.asm imports hu.blackbelt.epsilon.runtime.execution
-             as MANDATORY. The Zeta-branch judo-meta-script has no Epsilon in main code; drop this line once the platform
-             uses it (split-etl-artifacts group 9). Not part of judo-platform-core. -->
-        <feature>epsilon-runtime</feature>
+        <!-- No Epsilon: script.model.adapter.asm imports none since judo-meta-script feature/JNG-6349 (unused Epsilon
+             imports removed from its MANIFEST.MF). Needs judo-meta-script-version with that fix; the released
+             1.0.2.20260511 develop build still imports Epsilon as mandatory. See change: split-etl-artifacts. -->
         <feature>judo-meta-script</feature>
         <feature>judo-meta-measure</feature>
         <bundle>mvn:hu.blackbelt.judo.meta/hu.blackbelt.judo.meta.script.model.adapter.asm/${judo-meta-script-version}</bundle>
@@ -235,6 +234,11 @@
     </feature>
 
     <feature name="judo-tatami-core" version="${judo-tatami-version}" description="JUDO Tatami, Core" install="false">
+        <!-- Formerly reached only via epsilon-runtime -> eclipse-epsilon; tatami stage bundles (e.g. asm2rdbms,
+             rdbms2liquibase) import org.apache.commons.lang3, script2operation imports org.apache.commons.io.
+             See change: split-etl-artifacts. -->
+        <feature>apache-commons-lang3</feature>
+        <feature>apache-commons-io</feature>
         <feature>guava-30</feature>
         <feature>eclipse-emf</feature>
         <feature>gson</feature>

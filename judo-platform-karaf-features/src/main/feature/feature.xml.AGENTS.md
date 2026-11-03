@@ -9,9 +9,10 @@ Platform Karaf feature descriptor (`judo-platform-${project.version}`). Validate
 
 ## Epsilon-free core
 
-- `epsilon-runtime` only on the `-etl` features and on `judo-meta-script-asm`. Reason: released judo-meta-script <= 1.0.2 `script.model.adapter.asm` imports Epsilon MANDATORY. Zeta-branch meta-script has no Epsilon in main code; drop it from `judo-meta-script-asm` then.
+- `epsilon-runtime` only on the `-etl` features. Removed from `judo-meta-script-asm`: judo-meta-script adapter-script-asm/-esm manifests no longer import Epsilon (6 unused Import-Package entries dropped; `model` keeps Require-Bundle, not pulled by this feature). Platform must pin a judo-meta-script build with that fix; released 1.0.2.20260511 develop still imports Epsilon mandatory.
+- `judo-tatami-core` now requires `apache-commons-lang3` + `apache-commons-io`: formerly reached only via `epsilon-runtime` → eclipse-epsilon. asm2rdbms imports commons.lang3; script2operation imports commons.io [1.4,2) satisfied by commons-io 2.x export 1.4.9999.
 - NOT on `judo-meta-script`, `judo-platform-core`, `judo-tatami-util`, `judo-tatami-asm2expression`, `-asm2script`, `-rdbms2liquibase`, `-validation-psm/-asm/-esm/-expression-asm`.
-- XML closure (ElementTree): `judo-platform-core/-default/-all` have 0 Epsilon. `judo-tatami-workflow` reaches Epsilon only via `judo-meta-script-asm` (released metamodel). `judo-platform-etl` brings it.
+- XML closure (ElementTree): `judo-tatami-workflow`, `judo-meta-script-asm`, `judo-platform-core/-default/-all` have 0 Epsilon. Only `judo-platform-etl` / `judo-tatami-etl` umbrellas bring it.
 
 ## Optional ETL features (all `install="false"`, after `judo-tatami-workflow`)
 
@@ -27,6 +28,6 @@ ETL bundles register engines in `EtlEngineRegistry` via DS; mode must also be ET
 ## `pom.xml` verify list
 
 - `verify-feature` entries `judo-platform-core`, `judo-tatami-workflow`, `judo-zeta`, the 12 `-etl`, `judo-tatami-util-etl`, `judo-platform-etl` sit in the ACTIVE part, after the pre-existing `<!-- ... -->` block that disables most entries.
-- `karaf:verify` passes: 42 features, 0 failures. Earlier healthcheck failure (`runtime.core.security`) was a cascade of the missing Zeta bundles, fixed by `judo-zeta`.
+- `karaf:verify` passes: 42/42, 0 failures. Earlier healthcheck failure (`runtime.core.security`) was a cascade of the missing Zeta bundles, fixed by `judo-zeta`.
 
 See change: split-etl-artifacts.
