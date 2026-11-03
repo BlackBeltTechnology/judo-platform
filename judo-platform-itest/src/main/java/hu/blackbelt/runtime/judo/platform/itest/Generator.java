@@ -46,7 +46,6 @@ import static hu.blackbelt.judo.meta.esm.structure.MemberType.*;
 import static hu.blackbelt.judo.meta.psm.runtime.PsmModel.SaveArguments.psmSaveArgumentsBuilder;
 import static hu.blackbelt.judo.tatami.core.workflow.engine.WorkFlowEngineBuilder.aNewWorkFlowEngine;
 import static hu.blackbelt.judo.tatami.core.workflow.flow.SequentialFlow.Builder.aNewSequentialFlow;
-import static hu.blackbelt.judo.tatami.esm2psm.Esm2Psm.calculateEsm2PsmTransformationScriptURI;
 import static hu.blackbelt.judo.tatami.workflow.DefaultWorkflowSave.saveModels;
 import static hu.blackbelt.runtime.judo.platform.itest.Generator.Crud.*;
 import static hu.blackbelt.runtime.judo.platform.itest.Generator.IOParameter.INPUT;
@@ -113,7 +112,7 @@ public class Generator {
                 TransformationContext transformationContext = new TransformationContext(modelName);
                 transformationContext.put(esmModel);
 
-                Esm2PsmWork esm2PsmWork = new Esm2PsmWork(transformationContext, calculateEsm2PsmTransformationScriptURI());
+                Esm2PsmWork esm2PsmWork = new Esm2PsmWork(transformationContext);
                 esmModel.saveEsmModel(esmSaveArgumentsBuilder().file(new File(MODEL_DESTINATION, ESM_MODEL_NAME)).build());
 
                 WorkFlow workflow = aNewSequentialFlow().execute(esm2PsmWork).build();
