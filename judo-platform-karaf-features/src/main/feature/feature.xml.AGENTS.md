@@ -11,6 +11,7 @@ Platform Karaf feature descriptor (`judo-platform-${project.version}`). Validate
 
 - `epsilon-runtime` only on the `-etl` features. Removed from `judo-meta-script-asm`: judo-meta-script adapter-script-asm/-esm manifests no longer import Epsilon (6 unused Import-Package entries dropped; `model` keeps Require-Bundle, not pulled by this feature). Platform must pin a judo-meta-script build with that fix; released 1.0.2.20260511 develop still imports Epsilon mandatory.
 - `judo-tatami-core` now requires `apache-commons-lang3` + `apache-commons-io`: formerly reached only via `epsilon-runtime` → eclipse-epsilon. asm2rdbms imports commons.lang3; script2operation imports commons.io [1.4,2) satisfied by commons-io 2.x export 1.4.9999.
+- `judo-services-sdk` requires `jackson-core` (bundles jackson-annotations): generated SDK model bundles import `com.fasterxml.jackson.annotation`, formerly reached only via `epsilon-runtime` → eclipse-epsilon → jackson-jaxrs. Found by `judo-platform-itest` in CI (`karaf:verify` cannot see model bundles). See change: split-etl-artifacts.
 - NOT on `judo-meta-script`, `judo-platform-core`, `judo-tatami-util`, `judo-tatami-asm2expression`, `-asm2script`, `-rdbms2liquibase`, `-validation-psm/-asm/-esm/-expression-asm`.
 - XML closure (ElementTree): `judo-tatami-workflow`, `judo-meta-script-asm`, `judo-platform-core/-default/-all` have 0 Epsilon. Only `judo-platform-etl` / `judo-tatami-etl` umbrellas bring it.
 
