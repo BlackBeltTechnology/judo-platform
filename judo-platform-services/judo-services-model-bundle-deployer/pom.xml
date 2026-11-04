@@ -122,5 +122,39 @@
             <artifactId>judo-tatami-core</artifactId>
         </dependency>
 
+        <!-- Test only: produce real Zeta (JSON) traces to load through the deployer. See change: split-etl-artifacts. -->
+        <dependency>
+            <groupId>hu.blackbelt.judo.tatami</groupId>
+            <artifactId>judo-tatami-psm2asm</artifactId>
+            <version>${judo-tatami-base-version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.tatami</groupId>
+            <artifactId>judo-tatami-asm2rdbms</artifactId>
+            <version>${judo-tatami-base-version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.tatami</groupId>
+            <artifactId>judo-tatami-asm2keycloak</artifactId>
+            <version>${judo-tatami-base-version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.meta</groupId>
+            <artifactId>hu.blackbelt.judo.meta.psm.model.northwind</artifactId>
+            <version>${judo-meta-psm-version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- judo-tatami-core's pom brings gson 2.8.2; ZetaTraceLoader needs >= 2.8.6 (JsonParser.parseReader).
+             The Karaf gson feature is 2.13.1 (tatami-core imports [2.10,3)); match it for the tests. -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.13.1</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 </project>
