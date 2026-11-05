@@ -254,11 +254,21 @@ public class Asm2RdbmsTransformationTrace implements TransformationTrace {
 
         checkArgument(asmModel.getName().equals(rdbmsModel.getName()), "Model name does not match");
 
+        // Zeta traces are written as JSON by tatami; ETL traces as XMI. See change: split-etl-artifacts.
+        java.io.BufferedInputStream traceStream = ZetaJsonTraceSupport.markable(traceModelInputStream);
+        if (ZetaJsonTraceSupport.isJson(traceStream)) {
+            return Asm2RdbmsTransformationTrace.asm2RdbmsTransformationTraceBuilder()
+                    .rdbmsModel(rdbmsModel)
+                    .asmModel(asmModel)
+                    .trace(ZetaJsonTraceSupport.load(traceStream, asmModel.getResourceSet(), rdbmsModel.getResourceSet()))
+                    .build();
+        }
+
         Resource traceResoureLoaded = createAsm2RdbmsTraceResource(
                 URI.createURI(ASM_2_RDBMS_TRACE_URI_PREFIX + modelName),
                 null);
 
-        traceResoureLoaded.load(traceModelInputStream, ImmutableMap.of());
+        traceResoureLoaded.load(traceStream, ImmutableMap.of());
 
         return Asm2RdbmsTransformationTrace.asm2RdbmsTransformationTraceBuilder()
                 .rdbmsModel(rdbmsModel)
