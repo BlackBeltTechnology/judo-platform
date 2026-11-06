@@ -2,6 +2,13 @@
 
 Platform Karaf feature descriptor (`judo-platform-${project.version}`). Validated by `verify-feature` (list in `../../../pom.xml`).
 
+## Query transformation feature (persisted-query-model)
+
+- NEW `judo-tatami-asm2query` (version `${judo-tatami-version}`, bundle `${judo-tatami-base-version}`, modelled on `judo-tatami-asm2expression`): features `judo-meta-asm`, `-expression`, `-expression-asm`, `-measure`, `-jql`, `-query`, `judo-tatami-core`, plus `judo-tatami-asm2expression` and `apache-commons-lang3` (the bundle imports `hu.blackbelt.judo.tatami.asm2expression`, `org.apache.commons.lang3`).
+- `judo-services-expression` drops the `judo-runtime-core-expression` bundle (module removed) and depends on it; `judo-services-persistence` drops the same bundle and depends on it; `judo-tatami-workflow` and `judo-services-model-bundle-deployer` (imports `PersistedQueryModel`) depend on it.
+- The `pom.xml` verify list got `judo-tatami-asm2query`, `judo-services-expression`, `-query`, `-persistence` (46 features pass).
+- A standalone Karaf with only the dao/deployer features also needs `antlr3` (no feature of the platform pulls it except `judo-services-application-index`), `http` and `serviceRequirements=disable`; see `judo-platform-itest` `PersistedQueryModelKarafTest`.
+
 ## Zeta feature
 
 - NEW `judo-zeta` (version `${judo-zeta-version}`, property in `judo-platform/pom.xml`). Bundles `hu.blackbelt.judo.zeta` annotations, common, validation-core, transformation-core. Requires `eclipse-emf`, `guava-30`, `gson`.

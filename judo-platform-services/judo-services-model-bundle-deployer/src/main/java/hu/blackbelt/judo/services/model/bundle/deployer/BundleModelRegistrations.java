@@ -27,6 +27,7 @@ import hu.blackbelt.judo.meta.keycloak.runtime.KeycloakModel;
 import hu.blackbelt.judo.meta.liquibase.runtime.LiquibaseModel;
 import hu.blackbelt.judo.meta.measure.runtime.MeasureModel;
 import hu.blackbelt.judo.meta.rdbms.runtime.RdbmsModel;
+import hu.blackbelt.judo.tatami.asm2query.PersistedQueryModel;
 import hu.blackbelt.judo.tatami.core.TransformationTrace;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -45,6 +46,19 @@ import static hu.blackbelt.judo.services.model.bundle.deployer.AnsiColor.yellow;
 
 @Slf4j
 public class BundleModelRegistrations {
+
+    /**
+     * Service property of the {@link PersistedQueryModel} service: the model name, the key every model service carries
+     * ({@code name}); {@code QueryFactoryComponent} selects the artifact of its model by it.
+     */
+    public static final String PERSISTED_QUERY_MODEL_NAME = "name";
+    /** Service property: SHA-256 hex of the ASM model file the bundle was loaded with. */
+    public static final String ASM_DIGEST = "asmDigest";
+    /** Service property: SHA-256 hex of the measure model file, {@code none} when the bundle has no measure model. */
+    public static final String MEASURE_DIGEST = "measureDigest";
+    /** Service property: SHA-256 hex of the expression model file the bundle was loaded with. */
+    public static final String EXPRESSION_DIGEST = "expressionDigest";
+
     Map<Object, ServiceRegistration> serviceRegistrationMap = Maps.newConcurrentMap();
     Map<Object, Bundle> bundleRegistrationMap = Maps.newConcurrentMap();
 
@@ -123,6 +137,30 @@ public class BundleModelRegistrations {
         }
     }
 
+    /**
+     * Registers the locator of the persisted query model. The digests of the model files the bundle was loaded with travel
+     * as service properties: the artifact is only usable together with them, so a bundle without the artifact has no
+     * service (and no digests are needed, the query model is built).
+     */
+    public void registerPersistedQueryModel(PersistedQueryModel persistedQueryModel, BundleModelHolder holder) {
+        final Dictionary<String, Object> props = new Hashtable<>();
+        props.put(PERSISTED_QUERY_MODEL_NAME, persistedQueryModel.getName());
+        if (holder.getAsmDigest() != null) {
+            props.put(ASM_DIGEST, holder.getAsmDigest());
+        }
+        if (holder.getMeasureDigest() != null) {
+            props.put(MEASURE_DIGEST, holder.getMeasureDigest());
+        }
+        if (holder.getExpressionDigest() != null) {
+            props.put(EXPRESSION_DIGEST, holder.getExpressionDigest());
+        }
+        registerModel(persistedQueryModel, props);
+    }
+
+    public void unregisterPersistedQueryModel(PersistedQueryModel persistedQueryModel) {
+        unregisterModel(persistedQueryModel);
+    }
+
     public void registerAsmModel(AsmModel asmModel) {
         registerModel(asmModel, asmModel.toDictionary());
     }
@@ -184,6 +222,9 @@ public class BundleModelRegistrations {
 
     @SneakyThrows
     public void registerModels(BundleModelHolder bundleModelHolder) {
+        // First: QueryFactoryComponent has an optional static reference to it, which has to be satisfied before the model
+        // services (and so the component) activate.
+        bundleModelHolder.getPersistedQueryModel().ifPresent(p -> registerPersistedQueryModel(p, bundleModelHolder));
         bundleModelHolder.getAsmModel().ifPresent(this::registerAsmModel);
         bundleModelHolder.getMeasureModel().ifPresent(this::registerMeasureModel);
         bundleModelHolder.getExpressionModel().ifPresent(this::registerExpressionModel);
@@ -220,5 +261,7 @@ public class BundleModelRegistrations {
         bundleModelHolder.getExpressionModel().ifPresent(this::unregisterExpressionModel);
         bundleModelHolder.getMeasureModel().ifPresent(this::unregisterMeasureModel);
         bundleModelHolder.getAsmModel().ifPresent(this::unregisterAsmModel);
+        // Last: the component has to be gone before it, a static reference going away would re-activate it.
+        bundleModelHolder.getPersistedQueryModel().ifPresent(this::unregisterPersistedQueryModel);
     }
 }

@@ -5,7 +5,7 @@
 ### Requirement: Query transformation feature
 `judo-platform-karaf-features` SHALL declare a feature `judo-tatami-asm2query`, modelled on
 `judo-tatami-asm2expression`, carrying the `judo-tatami-asm2query` bundle and the features meta asm, expression,
-expression-asm, measure, jql, query and tatami-core. It SHALL use `${judo-tatami-version}` as its feature version and
+expression-asm, measure, jql, query and tatami-core (plus `judo-tatami-asm2expression` and `apache-commons-lang3`, which the bundle imports). It SHALL use `${judo-tatami-version}` as its feature version and
 `${judo-tatami-base-version}` for the bundle.
 
 #### Scenario: Feature resolves
@@ -21,8 +21,9 @@ SHALL depend on the `judo-tatami-asm2query` feature instead.
 - **THEN** no `judo-runtime-core-expression` bundle is required and `judo-tatami-asm2query` is installed
 
 ### Requirement: Dependent features install the query transformation feature
-The features `judo-services-expression`, `judo-services-persistence` and `judo-tatami-workflow` SHALL depend on
-`judo-tatami-asm2query`.
+The features `judo-services-expression`, `judo-services-persistence`, `judo-tatami-workflow` and
+`judo-services-model-bundle-deployer` (its bundle imports `PersistedQueryModel`) SHALL depend on `judo-tatami-asm2query`;
+`judo-services-persistence` SHALL NOT carry the removed `judo-runtime-core-expression` bundle either.
 
 #### Scenario: Platform install
 - **WHEN** the platform features are installed

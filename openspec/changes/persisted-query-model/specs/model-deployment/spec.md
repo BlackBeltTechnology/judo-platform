@@ -43,6 +43,11 @@ registers the model services of the bundle, and SHALL unregister it after unregi
 - **WHEN** the model bundle is undeployed
 - **THEN** the `PersistedQueryModel` service is unregistered after the model services
 
+#### Scenario: Digests travel with the service
+- **WHEN** the `PersistedQueryModel` service is registered
+- **THEN** it carries the service properties `name`, `asmDigest`, `measureDigest` and `expressionDigest` (the digests of the files the
+  holder loaded, `none` without a measure model); `QueryFactoryComponent` hands them to the load-or-build decision
+
 #### Scenario: Bundle without the artifact
 - **WHEN** a model bundle has no query artifact
 - **THEN** no `PersistedQueryModel` service is registered for it

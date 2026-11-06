@@ -46,11 +46,14 @@ through the `PIDS` entry for `QueryFactoryComponent`. `judo-platform-config-temp
 
 #### Scenario: Config templates carry the property
 - **WHEN** `judo-platform-config-templates` is inspected
-- **THEN** both the `.template` and the `.xml` files contain `queryModelMode` and `PlatformTemplatedConfigSetTest` passes
+- **THEN** both `.template` files set `queryModelMode` (default `auto`, variable `queryModelMode`), both `.xml` files document it (the
+  configuration mapper schema has no property element: the `.xml` carries the condition only), and `PlatformTemplatedConfigSetTest`
+  asserts the default and the override and passes (it runs in the build: the module's surefire uses the JUnit 4 provider)
 
 #### Scenario: Mode per model
-- **WHEN** model A is configured with `load` and model B with `auto`, and B's artifact is corrupt
-- **THEN** B builds its query model and A is unaffected
+- **WHEN** model A is configured with `load` (through `RdbmsDaoActivator`) and model B with `auto` (through
+  `SingleDatasourceRdbmsDaoActivator` with `targetDatasourceModelName` A), and B's artifact is corrupt
+- **THEN** B builds its query model and A is unaffected; a corrupt artifact of A (`load`) leaves A without a `QueryFactory` and B unaffected
 
 ### Requirement: Query factory component is activated once per model deployment
 `QueryFactoryComponent` SHALL activate exactly once on deployment of a model bundle, and SHALL NOT re-activate before

@@ -68,11 +68,11 @@ modules and are **not** active by default: `itest` and `karafFeaturesModules`.
 | `judo-platform-northwind-esm-internal` | `bundle` | Generated internal SDK wrapper backing the ESM SDK API. Development dependency, not deployed. |
 | `judo-platform-northwind-esm-app` | `bundle` | Hand-written application bundle on top of the ESM SDK — the worked example of custom business logic riding a generated model. |
 | `judo-platform-northwind-esm-report` | `bundle` | JasperReports definitions and their compiled artifacts (`jasperreports-plugin`) for the ESM sample, demonstrating report export through `judo-services-export-jxls-osgi`. |
-| `judo-platform-karaf-features` | `feature` | The Karaf feature XML that names every platform bundle and its third-party prerequisites — the contract the offline assemblies resolve against. Validated by `verify-feature` unless skipped. Core features Epsilon-free; new `judo-zeta` feature (`${judo-zeta-version}`) carries Zeta bundles; optional `judo-platform-etl` for `judo.transformation.mode=ETL`; `karaf:verify` 42 features pass (`src/main/feature/AGENTS.md`). |
+| `judo-platform-karaf-features` | `feature` | The Karaf feature XML that names every platform bundle and its third-party prerequisites — the contract the offline assemblies resolve against. Validated by `verify-feature` unless skipped. Core features Epsilon-free; new `judo-zeta` feature (`${judo-zeta-version}`) carries Zeta bundles; optional `judo-platform-etl` for `judo.transformation.mode=ETL`; `karaf:verify` 46 features pass (`src/main/feature/AGENTS.md`). |
 | `judo-platform-sdk-karaf-features` | `feature` | Feature XML for the SDK flavour: the subset plus SDK-only bundles used when the container hosts a developer SDK build. |
 | `judo-platform-karaf-offline` | `karaf-assembly` | Assembles a complete, network-free Karaf distribution with all features pre-provisioned — the artifact `run-offline.sh` starts. |
 | `judo-platform-sdk-karaf-offline` | `karaf-assembly` | The SDK counterpart offline Karaf assembly, built from the SDK feature set. |
-| `judo-platform-itest` (profile `itest`) | `jar` | Not in the default reactor. Python-driven integration harness: builds a model, boots Karaf, deploys, then runs Postman collections through Newman. |
+| `judo-platform-itest` (profile `itest`) | `jar` | Python-driven integration harness: builds a model, boots Karaf, deploys, then runs Postman collections through Newman. Also Pax Exam Karaf tests of the persisted query model (`src/test`, run by surefire under `-P itest`; the Postman profiles skip them). See change: persisted-query-model. |
 
 `judo-platform-karaf-kar/` exists on disk but is **not** listed in any
 `<modules>` block — it does not build as part of this reactor.
@@ -121,7 +121,7 @@ Further runner scripts live at the repo root: `run-northwind-postgres.sh`,
 | Profile | Purpose |
 |---------|---------|
 | `modules` | All production modules. Active unless `-DskipModules=true`. |
-| `itest` | Adds the integration test module (`judo-platform-itest`). Opt-in. |
+| `itest` | Adds the integration test module (`judo-platform-itest`); it is also in `modules` since persisted-query-model. |
 | `karafFeaturesModules` | Builds only the two feature descriptor modules. Opt-in. |
 | `sign-artifacts` | GPG-sign artifacts for release |
 | `release-dummy` | Deploy to local filesystem |

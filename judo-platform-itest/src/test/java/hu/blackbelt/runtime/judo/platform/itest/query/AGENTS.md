@@ -1,0 +1,8 @@
+# AGENTS.md — `judo-platform-itest/src/test/.../itest/query`
+
+Pax Exam Karaf itests of the persisted query model (run by the default build: surefire JUnit 4 provider; the Postman runner profiles `generate-itest-models` / `unpackKarafFromArtifact` set `skipTests`).
+
+| File | Purpose |
+|---|---|
+| `PersistedQueryModelKarafTest.java` | One class (a Pax Exam probe carries only the test class: no inner/anonymous classes). Karaf 4.4.x + platform features (`judo-services-datatypemanager`, `judo-services-dao-rdbms`, `judo-platform-bundle-model-deployer`, `antlr3`, `http`, `serviceRequirements=disable`) with DS configuration built through ConfigAdmin. t01 TP-26 two model bundles (`demo`, `tiny`) restore their own artifact (INFO restored, no WARN, `QueryModelInfo.modelName`); t02 TP-53 `judo-tatami-asm2query` bundle active, `judo-runtime-core-expression` gone; t03 TP-44 A `load` via `RdbmsDaoActivator` + datasource, B `auto` via `SingleDatasourceRdbmsDaoActivator` (`targetDatasourceModelName` A): both restored, corrupt B falls back, stale B falls back, corrupt A (load) has no factory, B unaffected; t04 TP-45 one `QueryFactory` registration per deployment, `PersistedQueryModel` registered before `AsmModel`, unregistered after it and after the factory, no re-activation; t05 bundle built before the change builds at boot (INFO). 5 tests. Reads `data/log/karaf.log`. See change: persisted-query-model. |
+| `QueryModelBundles.java` | Driver-side generator: model build (`PsmDefaultWorkflow` + `DefaultWorkflowSave.saveModels`, so the bundle carries the real `-query.model`) of Northwind or a tiny PSM, packed as `valid` / `corrupt` (query file cut) / `stale` (expression file changed) / `old` (no query file) bundle jars. See change: persisted-query-model. |

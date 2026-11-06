@@ -307,6 +307,22 @@
         <bundle>mvn:hu.blackbelt.judo.tatami/judo-tatami-asm2expression/${judo-tatami-base-version}</bundle>
     </feature>
 
+    <feature name="judo-tatami-asm2query" version="${judo-tatami-version}" description="JUDO Tatami, ASM to Query" install="false">
+        <!-- Modelled on judo-tatami-asm2expression; the bundle also imports hu.blackbelt.judo.tatami.asm2expression
+             (query model is built over the expression model) and org.apache.commons.lang3.
+             See change: persisted-query-model. -->
+        <feature>apache-commons-lang3</feature>
+        <feature>judo-meta-asm</feature>
+        <feature>judo-meta-expression</feature>
+        <feature>judo-meta-expression-asm</feature>
+        <feature>judo-meta-measure</feature>
+        <feature>judo-meta-jql</feature>
+        <feature>judo-meta-query</feature>
+        <feature>judo-tatami-core</feature>
+        <feature>judo-tatami-asm2expression</feature>
+        <bundle>mvn:hu.blackbelt.judo.tatami/judo-tatami-asm2query/${judo-tatami-base-version}</bundle>
+    </feature>
+
     <feature name="judo-tatami-asm2script" version="${judo-tatami-version}" description="JUDO Tatami, ASM to Script" install="false">
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.script.runtime.ScriptModel</capability>
         <feature>judo-meta-asm</feature>
@@ -430,6 +446,7 @@
         <feature>judo-tatami-psm2asm</feature>
         <feature>judo-tatami-psm2measure</feature>
         <feature>judo-tatami-asm2expression</feature>
+        <feature>judo-tatami-asm2query</feature>
         <feature>judo-tatami-asm2script</feature>
         <feature>judo-tatami-asm2rdbms</feature>
         <feature>judo-tatami-rdbms2liquibase</feature>
@@ -636,7 +653,7 @@
 <!--        <feature>judo-meta-psm</feature>-->
         <feature>judo-meta-jql</feature>
 <!--        <feature>judo-meta-measure</feature>-->
-        <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-expression/${judo-runtime-core-version}</bundle>
+        <feature>judo-tatami-asm2query</feature>
     </feature>
 
     <feature name="judo-services-query" version="${project.version}" description="JUDO services, Query builder">
@@ -663,12 +680,12 @@
         <feature>judo-meta-expression</feature>
         <feature>judo-meta-expression-asm</feature>
         <feature>judo-meta-query</feature>
+        <feature>judo-tatami-asm2query</feature>
         <feature>judo-services-datatypemanager</feature>
         <feature>judo-services-transaction-api</feature>
 
         <bundle>mvn:hu.blackbelt.osgi.liquibase/osgi-liquibase/${osgi-liquibase-version}</bundle>
 
-        <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-expression/${judo-runtime-core-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-query/${judo-runtime-core-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-dao-core/${judo-runtime-core-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-dao-rdbms/${judo-runtime-core-version}</bundle>
@@ -766,6 +783,9 @@
         <feature>judo-meta-jql</feature>
         <feature>judo-meta-expression-asm</feature>
         <feature>judo-tatami-core</feature>
+        <!-- BundleModelHolder / BundleModelRegistrations import hu.blackbelt.judo.tatami.asm2query (PersistedQueryModel).
+             See change: persisted-query-model. -->
+        <feature>judo-tatami-asm2query</feature>
         <feature>judo-services-core</feature>
         <bundle>mvn:hu.blackbelt.judo.platform/judo-services-model-bundle-deployer/${project.version}</bundle>
     </feature>
