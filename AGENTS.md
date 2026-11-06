@@ -1,140 +1,85 @@
-# JUDO Platform - Project Documentation
+# judo-platform — module agent doctrine
 
-## Project Overview
+## Module purpose
 
+`judo-platform` is the runnable end of the estate: it is the Apache Karaf 4.4.8
+distribution in which a generated JUDO application actually serves traffic. The
+reactor assembles three things that only make sense together — (1) the OSGi
+service layer (`judo-platform-services`, 30 bundles) that turns a deployed
+ASM/RDBMS model into live behaviour: request dispatch, DAO over RDBMS,
+datasource + Liquibase schema init per dialect, transaction demarcation,
+CXF JAX-RS publishing, Keycloak-backed identity and access decisions, health
+checks, jobs and hot model deployment; (2) the Karaf packaging around it —
+feature descriptors, ConfigurationAdmin templates, console branding and two
+self-contained offline distributions (plain and SDK); and (3) the Northwind
+reference application, built twice (from an ESM source model and from a PSM
+source model) through the Tatami workflow, which is simultaneously the demo,
+the SDK example and the fixture the Postman/Newman integration suite drives.
 
-**Repository:** BlackBeltTechnology/judo-platform
-**License:** Apache License, Version 2.0
-**Java Version:** 21
-**Build System:** Maven with wrapper (`./mvnw`), CI-friendly versioning via `${revision}` and flatten-maven-plugin
+Nothing downstream depends on this repo as a library. It is the terminal
+consumer: judo-meta-*, judo-tatami-*, judo-dao-rdbms, judo-dispatcher and the
+generators all converge here, so a breakage first becomes visible as a Karaf
+bundle that will not resolve or an itest that will not go green.
 
-1. **OSGi runtime platform** that runs model-driven REST APIs inside Apache Karaf 4.4.8
-2. **Model transformation pipeline** that converts EMF/Ecore models (ESM → PSM → ASM) into deployable REST services using the Tatami framework
-3. **Multi-dialect persistence layer** with HSQLDB (dev/test) and PostgreSQL (production) support, schema management via Liquibase
-4. **Security integration** with Keycloak for OAuth2/OpenID Connect authentication, plus CXF-based security filters
-5. **Sample Northwind application** demonstrating both ESM and PSM model approaches with generated REST APIs, SDKs, and reports
+**Repository:** BlackBeltTechnology/judo-platform ·
+**Artifact:** `hu.blackbelt.judo:judo-platform` (packaging `pom`, version
+`${revision}` = `2.0.1-SNAPSHOT`) · **License:** Apache-2.0 · **Java:** 21 ·
+**Build:** Maven wrapper (`./mvnw`), CI-friendly `${revision}` +
+flatten-maven-plugin.
 
-## Code Instructions
+## Reactor map
 
-1. First think through the problem, read the codebase for relevant files.
-2. Before you make any major changes, check in with me and I will verify the plan.
-3. Please every step of the way just give me a high level explanation of what changes you made.
-4. Make every task and code change you do as simple as possible. We want to avoid making any massive or complex changes. Every change should impact as little code as possible. Everything is about simplicity.
-5. Maintain a documentation file that describes how the architecture of the app works inside and out.
-6. Never speculate about code you have not opened. If the user references a specific file, you MUST read the file before answering. Make sure to investigate and read relevant files BEFORE answering questions about the codebase. Never make any claims about code before investigating unless you are certain of the correct answer - give grounded and hallucination-free answers.
-7. For implementation use TDD (Test-Driven Development): write or update tests first to define the expected behaviour, verify they fail, then write the minimal implementation to make them pass.
-8. Use DRY (Don't Repeat Yourself): extract reusable logic into separate classes, utilities, or components. If the same pattern appears in multiple places, refactor it into a shared helper.
+The root `pom.xml` declares its `<modules>` inside the `modules` profile, which
+is active unless `-DskipModules=true` is passed. Two further profiles contribute
+modules and are **not** active by default: `itest` and `karafFeaturesModules`.
 
-## Directory Structure
+<modules>
+  <module>judo-platform-services</module>
+  <module>judo-platform-config-templates</module>
+  <module>judo-platform-console-branding</module>
+  <module>judo-platform-northwind-psm-model</module>
+  <module>judo-platform-northwind-psm-rest</module>
+  <module>judo-platform-northwind-psm-sdk</module>
+  <module>judo-platform-northwind-psm-internal</module>
+  <module>judo-platform-northwind-esm-model</module>
+  <module>judo-platform-northwind-esm-rest</module>
+  <module>judo-platform-northwind-esm-sdk</module>
+  <module>judo-platform-northwind-esm-internal</module>
+  <module>judo-platform-northwind-esm-app</module>
+  <module>judo-platform-northwind-esm-report</module>
+  <module>judo-platform-karaf-features</module>
+  <module>judo-platform-sdk-karaf-features</module>
+  <module>judo-platform-karaf-offline</module>
+  <module>judo-platform-sdk-karaf-offline</module>
+</modules>
 
-```
-judo-platform/
-├── pom.xml                              # Root reactor POM (Java 21, version 2.0.1-SNAPSHOT)
-├── judo-platform-services/              # 31 OSGi service bundles (core runtime)
-├── judo-platform-config-templates/      # Default OSGi ConfigurationAdmin templates
-├── judo-platform-console-branding/      # Karaf console branding
-├── judo-platform-northwind-esm-*/       # Northwind sample app (Enterprise Service Model)
-├── judo-platform-northwind-psm-*/       # Northwind sample app (Platform Service Model)
-├── judo-platform-karaf-features/        # Karaf feature descriptors
-├── judo-platform-sdk-karaf-features/    # SDK-specific Karaf features
-├── judo-platform-karaf-offline/         # Karaf offline distribution
-├── judo-platform-sdk-karaf-offline/     # SDK Karaf offline distribution
-├── judo-platform-karaf-kar/             # Karaf KAR archive
-├── judo-platform-itest/                 # Integration tests (Python + Postman/Newman)
-├── run-offline.sh / Run-Offline.ps1     # Run Karaf offline
-├── run-northwind.sh / Run-Northwind.ps1 # Run Northwind sample
-├── run-deployer.sh                      # Model deployer script
-├── run-bundledeployer.sh                # Bundle deployer script
-├── run-postgres.sh                      # Run with PostgreSQL
-├── override/                            # Configuration overrides
-└── logback-test.xml                     # Test logging config (referenced by all modules)
-```
+| Module | Packaging | What it contributes |
+|---|---|---|
+| `judo-platform-services` | `pom` | Aggregator over the 30 runtime bundles — core/dispatcher/datatype manager, DAO (`dao-compose`, `dao-rdbms-osgi`), persistence (`persistence`, `-hsqldb`, `-postgresql`) and transactions (`transaction-api`, `-transx`, `-spring`), security (`security-osgi`, `-cxf-osgi`, `-keycloak-osgi`, `-keycloak-cxf-osgi`, `accessmanager-osgi`), web (`cxf-osgi`, `jackson-objectmapper`, `export-jxls-osgi`), deployment (`karaf-model-deployer`, `model-bundle-deployer`, `karaf-proxy-configurator`, `karaf-bundle-watch-configurator`), ops (`healthcheck-osgi`, `application-index`, `job`, `job-osgi`, `hsqldb-server`, `simple-function-dispatcher`) and `judo-services-tests-aggregator` for coverage. This is the code that makes a deployed model executable. |
+| `judo-platform-config-templates` | `bundle` | Ships the default OSGi ConfigurationAdmin `.cfg` templates the distributions boot with — datasource, dispatcher, security and CXF settings — so a fresh Karaf starts configured rather than blank. |
+| `judo-platform-console-branding` | `bundle` | Overrides the Karaf shell banner/branding so an operator can see at a glance that the container is a JUDO platform instance. |
+| `judo-platform-northwind-psm-model` | `bundle` | Runs the Tatami workflow from the Northwind **PSM** source model down to the deployable ASM/RDBMS/measure/expression artifacts, and packages them as a model bundle the deployer can install. |
+| `judo-platform-northwind-psm-rest` | `bundle` | JAX-RS API types generated from the PSM model by `judo-psm-generator-maven-plugin`. Development-time dependency for IDE use; not part of the runtime distribution. |
+| `judo-platform-northwind-psm-sdk` | `bundle` | Generated PSM SDK API — the typed client surface a developer codes against. Development dependency, not deployed. |
+| `judo-platform-northwind-psm-internal` | `bundle` | Generated internal SDK wrapper backing the PSM SDK API. Development dependency, not deployed. |
+| `judo-platform-northwind-esm-model` | `bundle` | Same Northwind domain expressed as an **ESM** source model, transformed by the Tatami workflow (ESM → PSM → ASM/RDBMS) and packaged as a deployable model bundle. The ESM path is the one the itest suite exercises. |
+| `judo-platform-northwind-esm-rest` | `bundle` | Generated JAX-RS API types for the ESM variant. Development dependency, not deployed. |
+| `judo-platform-northwind-esm-sdk` | `bundle` | Generated ESM SDK API surface. Development dependency, not deployed. |
+| `judo-platform-northwind-esm-internal` | `bundle` | Generated internal SDK wrapper backing the ESM SDK API. Development dependency, not deployed. |
+| `judo-platform-northwind-esm-app` | `bundle` | Hand-written application bundle on top of the ESM SDK — the worked example of custom business logic riding a generated model. |
+| `judo-platform-northwind-esm-report` | `bundle` | JasperReports definitions and their compiled artifacts (`jasperreports-plugin`) for the ESM sample, demonstrating report export through `judo-services-export-jxls-osgi`. |
+| `judo-platform-karaf-features` | `feature` | The Karaf feature XML that names every platform bundle and its third-party prerequisites — the contract the offline assemblies resolve against. Validated by `verify-feature` unless skipped. Core features Epsilon-free; new `judo-zeta` feature (`${judo-zeta-version}`) carries Zeta bundles; optional `judo-platform-etl` for `judo.transformation.mode=ETL`; `karaf:verify` 46 features pass (`src/main/feature/AGENTS.md`). |
+| `judo-platform-sdk-karaf-features` | `feature` | Feature XML for the SDK flavour: the subset plus SDK-only bundles used when the container hosts a developer SDK build. |
+| `judo-platform-karaf-offline` | `karaf-assembly` | Assembles a complete, network-free Karaf distribution with all features pre-provisioned — the artifact `run-offline.sh` starts. |
+| `judo-platform-sdk-karaf-offline` | `karaf-assembly` | The SDK counterpart offline Karaf assembly, built from the SDK feature set. |
+| `judo-platform-itest` (profile `itest`) | `jar` | Python-driven integration harness: builds a model, boots Karaf, deploys, then runs Postman collections through Newman. Also Pax Exam Karaf tests of the persisted query model (`src/test`, run by surefire under `-P itest`; the Postman profiles skip them). See change: persisted-query-model. |
 
-## Core Modules
+`judo-platform-karaf-kar/` exists on disk but is **not** listed in any
+`<modules>` block — it does not build as part of this reactor.
 
-### Platform Services (`judo-platform-services/`)
+## Build commands
 
-The heart of the runtime — 31 OSGi bundles organized into layers:
-
-| Module | Type | Purpose |
-|--------|------|---------|
-| `judo-services-core-osgi` | Core | Foundation services, IdentifierProvider |
-| `judo-services-dispatcher-osgi` | Core | Request/operation dispatcher |
-| `judo-services-simple-function-dispatcher` | Core | Function execution |
-| `judo-services-datatypemanager-osgi` | Core | Data type validation |
-| `judo-services-dao-compose` | Data | DAO composition for complex queries |
-| `judo-services-dao-rdbms-osgi` | Data | RDBMS data access (InstanceCollector, RdbmsResolver) |
-| `judo-services-persistence` | Data | Schema init via Liquibase, datasource pooling |
-| `judo-services-persistence-hsqldb` | Data | HSQLDB dialect |
-| `judo-services-persistence-postgresql` | Data | PostgreSQL dialect |
-| `judo-services-transaction-api` | Data | Transaction abstraction |
-| `judo-services-transaction-spring` | Data | Spring transaction impl |
-| `judo-services-transaction-transx` | Data | PAX TranX transaction impl |
-| `judo-services-security-osgi` | Security | RealmExtractor, IdentityManager |
-| `judo-services-security-cxf-osgi` | Security | CXF security filters |
-| `judo-services-security-keycloak-osgi` | Security | Keycloak integration |
-| `judo-services-security-keycloak-cxf-osgi` | Security | Keycloak + CXF |
-| `judo-services-accessmanager-osgi` | Security | Access control |
-| `judo-services-cxf-osgi` | Web | Apache CXF JAX-RS lifecycle |
-| `judo-services-jackson-objectmapper` | Web | JSON serialization config |
-| `judo-services-export-jxls-osgi` | Web | Excel/report export |
-| `judo-services-karaf-model-deployer` | Deploy | Runtime model deployment |
-| `judo-services-model-bundle-deployer` | Deploy | Bundle-based deployment |
-| `judo-services-healthcheck-osgi` | Ops | Health check endpoints |
-| `judo-services-job` / `job-osgi` | Jobs | Scheduled job execution |
-| `judo-services-hsqldb-server` | Dev | Embedded HSQLDB for development |
-
-### Northwind Sample Applications
-
-| Module | Layer | Purpose |
-|--------|-------|---------|
-| `judo-platform-northwind-esm-model` | ESM | Enterprise Service Model definition |
-| `judo-platform-northwind-esm-rest` | ESM | Generated REST endpoints |
-| `judo-platform-northwind-esm-sdk` | ESM | Generated client SDK |
-| `judo-platform-northwind-esm-internal` | ESM | Internal implementation |
-| `judo-platform-northwind-esm-app` | ESM | Application bundle |
-| `judo-platform-northwind-esm-report` | ESM | Report generation |
-| `judo-platform-northwind-psm-model` | PSM | Platform Service Model definition |
-| `judo-platform-northwind-psm-rest` | PSM | Generated REST endpoints |
-| `judo-platform-northwind-psm-sdk` | PSM | Generated client SDK |
-| `judo-platform-northwind-psm-internal` | PSM | Internal implementation |
-
-### Packaging & Deployment
-
-| Module | Purpose |
-|--------|---------|
-| `judo-platform-karaf-features` | Karaf feature XML descriptors for all service bundles |
-| `judo-platform-sdk-karaf-features` | SDK-specific feature descriptors |
-| `judo-platform-karaf-offline` | Complete offline Karaf distribution |
-| `judo-platform-sdk-karaf-offline` | SDK offline Karaf distribution |
-| `judo-platform-config-templates` | Default configuration properties |
-| `judo-platform-console-branding` | Karaf shell branding |
-
-## Technology Stack
-
-### Core Technologies
-- **Java 21** — source and target
-- **Apache Karaf 4.4.8** — OSGi container and runtime
-- **Apache CXF 3.6.8** — JAX-RS REST framework
-- **Eclipse EMF/Ecore** — metadata and model management
-- **Tatami** — model transformation pipeline (ESM → PSM → ASM → runtime)
-- **Liquibase** — database schema versioning and migration
-- **Keycloak 17.0.1** — OAuth2/OIDC authentication
-- **Jackson 2.19.2** — JSON serialization
-- **Resilience4j 1.7.1** — circuit breakers and retry patterns
-- **Spring 5.2.0** — transaction management (via Spring JDBC)
-
-### Build & Quality
-- **Maven** with wrapper (`./mvnw`) — CI-friendly `${revision}` versioning
-- **JUnit 5** (5.7.2) — unit testing
-- **Pax Exam 4.13.5** — OSGi container testing
-- **Newman/Postman** — API contract integration testing
-- **JaCoCo 0.8.12** — code coverage
-- **SonarQube** — static analysis (sonar.judo.technology)
-- **Lombok 1.18.34** — boilerplate reduction
-- **Maven Bundle Plugin 6.0.0** — OSGi bundle generation
-
-## Build Commands
+Use the bundled Maven wrapper (`./mvnw`), never a repo-root `mvn`.
 
 ```bash
 # Full build
@@ -145,7 +90,7 @@ The heart of the runtime — 31 OSGi bundles organized into layers:
 # or
 ./mvnw clean install -DskipFeaturesValidation
 
-# Skip all module compilation
+# Skip all module compilation (parent POM only)
 ./mvnw -DskipModules=true
 
 # Run a single test
@@ -167,13 +112,17 @@ cd judo-platform-itest && python3 postman-integration-test.py -n
 ./run-postgres.sh
 ```
 
-### Maven Profiles
+Further runner scripts live at the repo root: `run-northwind-postgres.sh`,
+`run-deployer.sh`, `run-bundledeployer.sh`, and the PowerShell equivalents
+`Run-Offline.ps1`, `Run-Northwind.ps1`, `Run-BundleDeployer.ps1`.
+
+### Maven profiles
 
 | Profile | Purpose |
 |---------|---------|
-| `modules` (default) | All production modules |
-| `itest` | Integration test module (`judo-platform-itest`) |
-| `karafFeaturesModules` | Karaf feature descriptors only |
+| `modules` | All production modules. Active unless `-DskipModules=true`. |
+| `itest` | Adds the integration test module (`judo-platform-itest`); it is also in `modules` since persisted-query-model. |
+| `karafFeaturesModules` | Builds only the two feature descriptor modules. Opt-in. |
 | `sign-artifacts` | GPG-sign artifacts for release |
 | `release-dummy` | Deploy to local filesystem |
 | `release-judong` | Deploy to Judong Nexus (nexus.judo.technology) |
@@ -181,51 +130,153 @@ cd judo-platform-itest && python3 postman-integration-test.py -n
 | `generate-github-asciidoc-diagrams` | Generate architecture diagrams |
 | `update-source-code-license` | Update EPL-2.0 headers in source |
 
-## Key Configuration Files
+### Build-affecting configuration
 
-| File | Purpose |
-|------|---------|
-| `pom.xml` | Root reactor POM with all dependency versions and profiles |
-| `logback-test.xml` | Shared test logging configuration (referenced by all modules via `${maven.multiModuleProjectDirectory}`) |
-| `.mvn/jvm.config` | JVM args: heap 1-2GB, UTF-8, Java module opens for reflection |
-| `.mvn/extensions.xml` | Maven extensions (Wagon file, Wagon WebDAV) |
-| `judo-platform-config-templates/` | Default OSGi configuration templates |
-| `override/` | Configuration overrides for local development |
-| `.github/workflows/build.yml` | Main CI/CD workflow |
-| `.github/CIFLOW.md` | Branching strategy and CI flow documentation |
+- The root `pom.xml` is the single place dependency versions and all profiles
+  above are declared.
+- `logback-test.xml` at the repo root is the shared test logging config; every
+  module references it via `${maven.multiModuleProjectDirectory}`, so moving or
+  renaming it breaks every surefire run.
+- `.mvn/jvm.config` sets heap 1–2 GB, UTF-8, and the Java module `--add-opens`
+  needed for reflection; `.mvn/extensions.xml` registers the Wagon file and
+  Wagon WebDAV extensions used by the release profiles.
+- `judo-platform-config-templates/` supplies default OSGi configuration;
+  `override/` holds local-development configuration overrides.
+- CI lives in `.github/workflows/build.yml`; the branching/CI contract is
+  documented in `.github/CIFLOW.md`.
 
-## Development Environment
+## Technology stack
 
-**Required:**
-- Java 21 JDK
-- Maven 3.6.0+ (or use bundled `./mvnw`)
-- For integration tests: Python 3.9+, Newman 5.1.2+, Docker (for Keycloak)
+**Core:** Java 21 · Apache Karaf 4.4.8 (OSGi container) · Apache CXF 3.6.8
+(JAX-RS) · Eclipse EMF/Ecore · Tatami (ESM → PSM → ASM → runtime) ·
+Liquibase (schema versioning) · Keycloak 17.0.1 (OAuth2/OIDC) ·
+Jackson 2.19.2 · Resilience4j 1.7.1 · Spring 5.2.0 (Spring JDBC transactions).
 
-**Supported Databases:**
-- HSQLDB 2.5.1 (embedded, for development and testing)
-- PostgreSQL 14 (production)
+**Build & quality:** Maven wrapper with `${revision}` versioning · JUnit 5.7.2 ·
+Pax Exam 4.13.5 (OSGi container tests) · Newman/Postman (API contract itests) ·
+JaCoCo 0.8.12 · SonarQube (sonar.judo.technology) · Lombok 1.18.34 ·
+Maven Bundle Plugin 6.0.0.
 
-## Git Workflow
+## Development environment
 
-- **Main Branch:** `develop`
-- **Versioning:** 2.0.1-SNAPSHOT (CI-friendly via `${revision}`)
-- **Branching:** GitFlow — `develop`, `feature/JNG-XXX_summary`, `release/X.Y.Z`, `bugfix/JNG-XXX_summary`, `master`
-- **Commit rule:** Every commit and PR must include a JIRA ticket number (`JNG-XXX`)
-- **CI:** GitHub Actions — build on push to develop, PR validation, automatic Nexus deployment, SonarQube analysis
+**Required:** Java 21 JDK; Maven 3.6.0+ (or the bundled `./mvnw`); for
+integration tests Python 3.9+, Newman 5.1.2+, and Docker (for Keycloak).
 
-## Important Notes
+**Supported databases:** HSQLDB 2.5.1 (embedded, development and testing) and
+PostgreSQL 14 (production).
 
-1. **OSGi Declarative Services** — all service modules use `@Component` and `@Reference` annotations. The `TrackerBasedComponentActivator` pattern handles dynamic service loading.
-2. **Model deployment is hot** — models can be deployed at runtime without restarting Karaf, via the model-deployer and bundle-watch services.
-3. **CXF logging must be enabled before model deployment** — the logging feature must be installed first; already-running apps won't pick up config changes.
-4. **Dual database support** — the `dialectList` property (`hsqldb,postgresql`) controls which SQL dialects are generated. Both are always built.
-5. **Integration tests are Python-driven** — the itest module uses a Python script that orchestrates Maven builds, Karaf startup, model deployment, and Newman test execution.
-6. **Karaf feature validation can be slow** — use `-P!verify-feature` or `-DskipFeaturesValidation` for faster development builds.
-7. **JVM module opens required** — Java 21 requires `--add-opens` for `java.lang`, `java.util`, `java.time`, and `java.net` (configured in `.mvn/jvm.config` and surefire plugin).
+## Git workflow
 
-## Related Documentation
+- **Main branch:** `develop`
+- **Versioning:** 2.0.1-SNAPSHOT, CI-friendly via `${revision}`
+- **Branching:** GitFlow — `develop`, `feature/JNG-XXX_summary`,
+  `release/X.Y.Z`, `bugfix/JNG-XXX_summary`, `master`
+- **Commit rule:** every commit and PR must include a JIRA ticket (`JNG-XXX`)
+- **CI:** GitHub Actions — build on push to develop, PR validation, automatic
+  Nexus deployment, SonarQube analysis
+
+## Important notes
+
+1. **OSGi Declarative Services** — all service modules use `@Component` and
+   `@Reference`. The `TrackerBasedComponentActivator` pattern handles dynamic
+   service loading.
+2. **Model deployment is hot** — models can be deployed at runtime without
+   restarting Karaf, via the model-deployer and bundle-watch services.
+3. **CXF logging must be enabled before model deployment** — the logging feature
+   must be installed first; already-running apps won't pick up config changes.
+4. **Dual database support** — the `dialectList` property
+   (`hsqldb,postgresql`) controls which SQL dialects are generated. Both are
+   always built.
+5. **Integration tests are Python-driven** — the itest module uses a Python
+   script that orchestrates Maven builds, Karaf startup, model deployment and
+   Newman test execution.
+6. **Karaf feature validation can be slow** — use `-P!verify-feature` or
+   `-DskipFeaturesValidation` for faster development builds.
+7. **JVM module opens required** — Java 21 requires `--add-opens` for
+   `java.lang`, `java.util`, `java.time` and `java.net` (configured in
+   `.mvn/jvm.config` and the surefire plugin).
+
+## Code instructions
+
+1. First think through the problem, read the codebase for relevant files.
+2. Before you make any major changes, check in with me and I will verify the plan.
+3. Please every step of the way just give me a high level explanation of what changes you made.
+4. Make every task and code change you do as simple as possible. We want to avoid making any massive or complex changes. Every change should impact as little code as possible. Everything is about simplicity.
+5. Maintain a documentation file that describes how the architecture of the app works inside and out.
+6. Never speculate about code you have not opened. If the user references a specific file, you MUST read the file before answering. Make sure to investigate and read relevant files BEFORE answering questions about the codebase. Never make any claims about code before investigating unless you are certain of the correct answer - give grounded and hallucination-free answers.
+7. For implementation use TDD (Test-Driven Development): write or update tests first to define the expected behaviour, verify they fail, then write the minimal implementation to make them pass.
+8. Use DRY (Don't Repeat Yourself): extract reusable logic into separate classes, utilities, or components. If the same pattern appears in multiple places, refactor it into a shared helper.
+
+## Related documentation
 
 - [README.md](README.md) — Project overview, build instructions, architecture diagrams
 - [.github/CIFLOW.md](.github/CIFLOW.md) — GitFlow branching and CI/CD workflow details
 - [judo-platform-itest/README.md](judo-platform-itest/README.md) — Integration test runner guide
 - [judo-platform-services/README.md](judo-platform-services/README.md) — Services module overview
+
+<!-- dox-doctrine -->
+## Documentation Update Protocol (WRITE discipline)
+
+Per-directory `AGENTS.md` files form a tree. Each directory `AGENTS.md` is the
+per-file record for the files in that directory. This module-root `AGENTS.md`
+holds doctrine + architecture pointers only — never a per-file index.
+
+**Keep the root lean.** This file loads into every agent turn — every byte costs
+tokens on every turn. A verbose root file buries the rules the model must follow
+(signal dilution) and measurably degrades adherence; a lean file keeps doctrine
+salient. Default assumption: your update does NOT belong in the root — route it
+by the table below.
+
+**Route every doc update by kind:**
+
+| Kind of update | Goes in |
+|---|---|
+| New file in a directory, or its per-file detail / change history | Nearest directory `AGENTS.md`. Add a `` | `<basename>` | <purpose> | `` row, path-alphabetical. |
+| Data flow, protocol, architecture rationale | `docs/architecture.md` or a `docs/<topic>.md` |
+| End-user / developer setup | `README.md` |
+| Cross-cutting rule every agent needs every turn (rare) | this module-root `AGENTS.md` |
+
+**Read before editing (chain walk).** Before editing a file, read the nearest
+`AGENTS.md` chain root→leaf so you know the file's recorded purpose, contracts,
+and change history. Do not edit blind.
+
+**Update after editing (closeout pass).** After changing a file, update its row
+in the nearest directory `AGENTS.md`: find the file's row, update its purpose in
+place; if absent, add it in path-alphabetical order. New directory → scaffold
+its `AGENTS.md`. One row per file. The purpose carries a one-line summary, key
+exported symbols, contracts/invariants, and `See change: <id>` history.
+
+**Row style (caveman).** Short declarative fragments. Drop articles. Subject →
+verb → object, present tense. One fact per row. Prefer concrete tokens (paths,
+symbols, env vars) over prose. Keep identifiers verbatim.
+
+**Size rule — split an over-large directory `AGENTS.md` file-based.** pi
+auto-injects a directory `AGENTS.md` on every turn when cwd sits at/below it, so
+an over-large directory `AGENTS.md` is not supported. Split it file-based: a row
+exceeding the length threshold promotes to a per-file `<File>.AGENTS.md`
+sidecar carrying that file's full detail (including every `See change:`). The
+sidecar is pull-only — its name is not `AGENTS.md`, so pi never auto-injects it
+— yet it stays search-indexed (`agents` doc_type). The directory `AGENTS.md`
+keeps a one-line summary plus a `→ see `<File>.AGENTS.md`` pointer. Rows within
+the threshold stay verbatim (lossless).
+
+## Finding docs (READ discipline)
+
+`kb_*` tools are faster and cheaper than raw search — they return a one-line
+purpose + key exports per file, not raw bytes. **This fires on the ACTION, not
+the intent** — before you `grep`/`rg` for a symbol, `cat`/read a file to learn
+what it does, or chase an import, the kb call goes first. It fires **even
+mid-task when you already know the file**; knowing the file does not exempt you.
+When your reflex is the left column, run the right column instead:
+
+| You're about to… | Do this FIRST instead |
+|---|---|
+| `grep -rn "SymbolName" src/` — find where a fn / type / const lives | `kb_search --doc-type agents "SymbolName"` — tree indexes key exports per file |
+| `grep -rn "feature\|topic" src/` — how does X work / where's X handled | `kb_search "feature topic"` |
+| `cat` / read a file just to learn its purpose before editing | `kb agents <path>` — one-line purpose + exports + change history |
+| chase imports / callers across files | `kb_neighbors <path\|heading>` |
+| read one doc section in full | `kb_get <path> <section>` |
+
+**Fall-through (explicit):** if the kb call returns nothing relevant, `rg` /
+source read is allowed — then add the missing directory `AGENTS.md` row per the
+WRITE discipline. kb does NOT replace grep; it goes first.
