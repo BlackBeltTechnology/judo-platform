@@ -131,106 +131,103 @@
             <version>${logback-version}</version>
             <scope>provided</scope>
         </dependency>
-
-
-        <!-- ===== Karaf itests of the persisted query model (see change: persisted-query-model) ===== -->
-        <dependency>
-            <groupId>hu.blackbelt.judo.meta</groupId>
-            <artifactId>hu.blackbelt.judo.meta.psm.model.northwind</artifactId>
-            <version>${judo-meta-psm-version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.karaf</groupId>
-            <artifactId>apache-karaf</artifactId>
-            <version>${karaf-version}</version>
-            <type>zip</type>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>hu.blackbelt.judo.runtime</groupId>
-            <artifactId>judo-runtime-core-query</artifactId>
-            <version>${judo-runtime-core-version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>hu.blackbelt.judo.tatami</groupId>
-            <artifactId>judo-tatami-asm2query</artifactId>
-            <version>${judo-tatami-base-version}</version>
-        </dependency>
-        <!-- Makes the reactor build the platform features before this module, and puts them into the local repository the Karaf resolves from. -->
-        <dependency>
-            <groupId>hu.blackbelt.judo.platform</groupId>
-            <artifactId>judo-platform-karaf-features</artifactId>
-            <version>${project.version}</version>
-            <classifier>features</classifier>
-            <type>xml</type>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.ops4j.pax.exam</groupId>
-            <artifactId>pax-exam-container-karaf</artifactId>
-            <version>${pax-exam-version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.ops4j.pax.exam</groupId>
-            <artifactId>pax-exam-junit4</artifactId>
-            <version>${pax-exam-version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.ops4j.pax.exam</groupId>
-            <artifactId>pax-exam</artifactId>
-            <version>${pax-exam-version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.ops4j.pax.exam</groupId>
-            <artifactId>pax-exam-cm</artifactId>
-            <version>${pax-exam-version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.ops4j.pax.exam</groupId>
-            <artifactId>pax-exam-inject</artifactId>
-            <version>${pax-exam-version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.ops4j.pax.url</groupId>
-            <artifactId>pax-url-aether</artifactId>
-            <version>2.6.7</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>javax.inject</groupId>
-            <artifactId>javax.inject</artifactId>
-            <version>1</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <version>4.12</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.servicemix.bundles</groupId>
-            <artifactId>org.apache.servicemix.bundles.hamcrest</artifactId>
-            <version>1.3_1</version>
-            <scope>test</scope>
-        </dependency>
-        <!-- judo-tatami-core's pom brings gson 2.8.2; the Zeta transformations need >= 2.8.6 -->
-        <dependency>
-            <groupId>com.google.code.gson</groupId>
-            <artifactId>gson</artifactId>
-            <version>2.13.1</version>
-            <scope>test</scope>
-        </dependency>
     </dependencies>
 
     <profiles>
+        <!-- Karaf itests of the persisted query model (see change: persisted-query-model). In a profile so that their
+             test-scoped dependencies (javax.inject, pax-exam -> ops4j-base) do not override the compile-scoped ones the
+             exec:java model generator needs: activeByDefault turns it off whenever the Postman runner activates
+             generate-itest-models or unpackKarafFromArtifact, which also skip compiling the tests. -->
+        <profile>
+            <id>query-model-karaf-itest</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <dependencies>
+                <dependency>
+                    <groupId>hu.blackbelt.judo.meta</groupId>
+                    <artifactId>hu.blackbelt.judo.meta.psm.model.northwind</artifactId>
+                    <version>${judo-meta-psm-version}</version>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>org.apache.karaf</groupId>
+                    <artifactId>apache-karaf</artifactId>
+                    <version>${karaf-version}</version>
+                    <type>zip</type>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>hu.blackbelt.judo.runtime</groupId>
+                    <artifactId>judo-runtime-core-query</artifactId>
+                    <version>${judo-runtime-core-version}</version>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>hu.blackbelt.judo.platform</groupId>
+                    <artifactId>judo-platform-karaf-features</artifactId>
+                    <version>${project.version}</version>
+                    <classifier>features</classifier>
+                    <type>xml</type>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>org.ops4j.pax.exam</groupId>
+                    <artifactId>pax-exam-container-karaf</artifactId>
+                    <version>${pax-exam-version}</version>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>org.ops4j.pax.exam</groupId>
+                    <artifactId>pax-exam-junit4</artifactId>
+                    <version>${pax-exam-version}</version>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>org.ops4j.pax.exam</groupId>
+                    <artifactId>pax-exam</artifactId>
+                    <version>${pax-exam-version}</version>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>org.ops4j.pax.exam</groupId>
+                    <artifactId>pax-exam-cm</artifactId>
+                    <version>${pax-exam-version}</version>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>org.ops4j.pax.exam</groupId>
+                    <artifactId>pax-exam-inject</artifactId>
+                    <version>${pax-exam-version}</version>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>org.ops4j.pax.url</groupId>
+                    <artifactId>pax-url-aether</artifactId>
+                    <version>2.6.7</version>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>javax.inject</groupId>
+                    <artifactId>javax.inject</artifactId>
+                    <version>1</version>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>junit</groupId>
+                    <artifactId>junit</artifactId>
+                    <version>4.12</version>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>org.apache.servicemix.bundles</groupId>
+                    <artifactId>org.apache.servicemix.bundles.hamcrest</artifactId>
+                    <version>1.3_1</version>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+        </profile>
+
         <profile>
             <id>generate-itest-models</id>
             <activation>
@@ -239,6 +236,7 @@
             <properties>
                 <!-- the Postman runner only generates models here -->
                 <skipTests>true</skipTests>
+                <maven.test.skip>true</maven.test.skip>
             </properties>
             <build>
                 <plugins>
@@ -332,6 +330,7 @@
             </activation>
             <properties>
                 <skipTests>true</skipTests>
+                <maven.test.skip>true</maven.test.skip>
             </properties>
             <build>
                 <plugins>
