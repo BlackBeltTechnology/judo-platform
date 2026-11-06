@@ -31,6 +31,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.ConfigurationPolicy;
 import org.osgi.service.metatype.annotations.AttributeDefinition;
 import org.osgi.service.metatype.annotations.AttributeType;
+import org.osgi.service.metatype.annotations.Option;
 import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 
 import java.util.*;
@@ -62,13 +63,21 @@ public class SingleDatasourceRdbmsDaoActivator implements TrackerBasedComponentC
         @AttributeDefinition(name = "maximumRecursionCount", description = "Maximum recursion count.")
         int maximumRecursionCount() default 3;
 
+        @AttributeDefinition(name = "queryModelMode", description = "How the query model of a model is obtained: auto (restore the persisted query model of the model bundle when it is usable, otherwise build it), load (restore it, fail when it cannot be used) or build (always build it).",
+                options = {
+                        @Option(label = "auto", value = "auto"),
+                        @Option(label = "load", value = "load"),
+                        @Option(label = "build", value = "build")
+                })
+        String queryModelMode() default "auto";
+
     }
 
     private static final Map<String, Collection<String>> PIDS = ImmutableMap.<String, Collection<String>>builder()
             .put(RdbmsDaoComponent.class.getName(), Collections.emptySet())
             .put(RdbmsInstanceCollectorComponent.class.getName(), Collections.emptySet())
             .put(RdbmsResolverComponent.class.getName(), Collections.emptySet())
-            .put(QueryFactoryComponent.class.getName(), Collections.emptySet())
+            .put(QueryFactoryComponent.class.getName(), Collections.singleton(QueryFactoryComponent.QUERY_MODEL_MODE))
             .put(SelectStatementExecutorComponent.class.getName(), Arrays.asList("chunkSize", "maximumRecursionCount"))
             .put(ModifyStatementExecutorComponent.class.getName(), Collections.emptySet())
             .put(RdbmsBuilderComponent.class.getName(), Collections.emptySet())
@@ -157,6 +166,9 @@ public class SingleDatasourceRdbmsDaoActivator implements TrackerBasedComponentC
             result.put("asmModel.target", "(" + TrackerBasedComponentActivator.DEFAULT_SOURCE_NAME_PROPERTY_KEY + "=" + name + ")");
             result.put("measureModel.target", "(" + TrackerBasedComponentActivator.DEFAULT_SOURCE_NAME_PROPERTY_KEY + "=" + name + ")");
             result.put("expressionModel.target", "(" + TrackerBasedComponentActivator.DEFAULT_SOURCE_NAME_PROPERTY_KEY + "=" + name + ")");
+            // Only this model's persisted query model (optional reference); the mode comes from this activator's configuration.
+            result.put("persistedQueryModel.target", "(" + TrackerBasedComponentActivator.DEFAULT_SOURCE_NAME_PROPERTY_KEY + "=" + name + ")");
+            result.put(QueryFactoryComponent.QUERY_MODEL_MODE, config.queryModelMode());
         } else if (RdbmsBuilderComponent.class.getName().equals(pid)) {
             result.put("asmModel.target", "(" + TrackerBasedComponentActivator.DEFAULT_SOURCE_NAME_PROPERTY_KEY + "=" + name + ")");
             result.put("rdbmsModel.target", "(" + TrackerBasedComponentActivator.DEFAULT_SOURCE_NAME_PROPERTY_KEY + "=" + name + ")");

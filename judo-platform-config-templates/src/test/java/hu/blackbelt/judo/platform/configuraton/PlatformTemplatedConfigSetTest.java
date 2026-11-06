@@ -61,6 +61,7 @@ public class PlatformTemplatedConfigSetTest {
     public static final String HEALTH_CHECK_ACTIVATOR = "hu.blackbelt.judo.services.healthcheck.osgi.HealthCheckActivator";
     public static final String UUIDIDENTIFIER_PROVIDER = "hu.blackbelt.judo.services.core.osgi.component.UUIDIdentifierProviderComponent";
     public static final String DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER = "hu.blackbelt.judo.services.dao.rdbms.osgi.RdbmsDaoActivator";
+    public static final String SINGLE_DATASOURCE_RDBMS_DAO_ACTIVATOR = "hu.blackbelt.judo.services.dao.rdbms.osgi.SingleDatasourceRdbmsDaoActivator";
     public static final String KEYCLOAK_SECURITY_ACTIVATOR = "hu.blackbelt.judo.services.security.keycloak.osgi.KeycloakSecurityActivator";
     public static final String THREAD_CONTEXT_ACTIVATOR = "hu.blackbelt.judo.services.dispatcher.osgi.ThreadContextActivator";
     public static final String CXF_SECURITY_ACTIVATOR = "hu.blackbelt.judo.services.security.cxf.osgi.CxfSecurityActivator";
@@ -120,7 +121,7 @@ public class PlatformTemplatedConfigSetTest {
 
                 // Dependencies
                 mavenBundle("com.google.guava", "failureaccess", "1.0.1"),
-                mavenBundle("com.google.guava", "guava", "27.1-jre"),
+                mavenBundle("com.google.guava", "guava", "30.0-jre"),
                 mavenBundle("org.apache.servicemix.bundles", "org.apache.servicemix.bundles.jsr305", "3.0.2_1"),
                 mavenBundle("org.apache.servicemix.bundles", "org.apache.servicemix.bundles.freemarker", "2.3.30_1"),
 
@@ -239,6 +240,52 @@ public class PlatformTemplatedConfigSetTest {
                 hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_MONITOR))),
                 hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_ACTIVATOR)))
                 );
+    }
+
+    /**
+     * The query model mode of the DAO activators: {@code auto} unless set. See change: persisted-query-model.
+     */
+    @Test
+    public void testQueryModelModeDefaultsToAutoInBothDaoActivators() throws Exception {
+        createConfigSet(null, null);
+        assertThatWithinSeconds(() -> queryModelMode(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER), 10, equalTo("auto"));
+
+        createConfigSet("dao", "rdbms-dao-datasource-single");
+        assertThatWithinSeconds(() -> queryModelMode(SINGLE_DATASOURCE_RDBMS_DAO_ACTIVATOR), 10, equalTo("auto"));
+    }
+
+    @Test
+    public void testQueryModelModeIsSetFromTheConfigSetVariable() throws Exception {
+        final org.osgi.service.cm.Configuration configuration = createConfigSet("queryModelMode", "load");
+        assertThatWithinSeconds(() -> queryModelMode(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER), 10, equalTo("load"));
+
+        final Dictionary props = configuration.getProperties();
+        props.put("dao", "rdbms-dao-datasource-single");
+        props.put("queryModelMode", "build");
+        configuration.update(props);
+        assertThatWithinSeconds(() -> queryModelMode(SINGLE_DATASOURCE_RDBMS_DAO_ACTIVATOR), 10, equalTo("build"));
+    }
+
+    private org.osgi.service.cm.Configuration createConfigSet(String extraKey, String extraValue) throws IOException {
+        org.osgi.service.cm.Configuration configuration = configAdmin.createFactoryConfiguration(CONFIGSET_PID, null);
+        Dictionary props = new Hashtable();
+        props.put("templatePath", "/judo-platform-config-templates");
+        props.put("envPrefix", "JUDO_PLATFORM_");
+        props.put("variableScopePrecedence", "environment,system,osgi");
+        if (extraKey != null) {
+            props.put(extraKey, extraValue);
+        }
+        configuration.update(props);
+        return configuration;
+    }
+
+    private String queryModelMode(String pid) throws IOException, InvalidSyntaxException {
+        return getAllPids().stream()
+                .filter(c -> pid.equals(c.getPid()) && c.getProperties() != null)
+                .map(c -> (String) c.getProperties().get("queryModelMode"))
+                .filter(Objects::nonNull)
+                .findFirst()
+                .orElse(null);
     }
 
     private Set<org.osgi.service.cm.Configuration> getAllPids() throws IOException, InvalidSyntaxException {
