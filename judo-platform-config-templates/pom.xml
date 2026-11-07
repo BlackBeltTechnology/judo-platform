@@ -24,6 +24,20 @@
 
     <build>
         <plugins>
+            <!-- PlatformTemplatedConfigSetTest is a JUnit 4 / Pax Exam test; with JUnit 5 on the classpath surefire picks the
+                 JUnit platform provider and silently runs nothing. See change: persisted-query-model. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire-version}</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.apache.maven.surefire</groupId>
+                        <artifactId>surefire-junit47</artifactId>
+                        <version>${surefire-version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
             <plugin>
                 <groupId>org.apache.servicemix.tooling</groupId>
                 <artifactId>depends-maven-plugin</artifactId>

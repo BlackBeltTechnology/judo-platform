@@ -254,11 +254,21 @@ public class Asm2KeycloakTransformationTrace implements TransformationTrace {
 
         checkArgument(asmModel.getName().equals(keycloakModel.getName()), "Model name does not match");
 
+        // Zeta traces are written as JSON by tatami; ETL traces as XMI. See change: split-etl-artifacts.
+        java.io.BufferedInputStream traceStream = ZetaJsonTraceSupport.markable(traceModelInputStream);
+        if (ZetaJsonTraceSupport.isJson(traceStream)) {
+            return Asm2KeycloakTransformationTrace.asm2KeycloakTransformationTraceBuilder()
+                    .keycloakModel(keycloakModel)
+                    .asmModel(asmModel)
+                    .trace(ZetaJsonTraceSupport.load(traceStream, asmModel.getResourceSet(), keycloakModel.getResourceSet()))
+                    .build();
+        }
+
         Resource traceResoureLoaded = createAsm2KeycloakTraceResource(
                 URI.createURI(ASM_2_KEYCLOAK_TRACE_URI_PREFIX + modelName),
                 null);
 
-        traceResoureLoaded.load(traceModelInputStream, ImmutableMap.of());
+        traceResoureLoaded.load(traceStream, ImmutableMap.of());
 
         return Asm2KeycloakTransformationTrace.asm2KeycloakTransformationTraceBuilder()
                 .keycloakModel(keycloakModel)

@@ -15,6 +15,28 @@ config:property-set -p org.apache.cxf.features.logging enabled true
 
 > **Important:** Logging must be enabled **before** deploying models. An already-running application is not triggered by configuration changes after deployment.
 
+## Query model: persisted artifact and `queryModelMode`
+
+A model bundle built after `persisted-query-model` carries `model/<name>-query.model`, the persisted logical query model of
+the model (written by the model build, last, stamped with the SHA-256 of the ASM, measure and expression model files, the
+generator of `judo-tatami-asm2query` and the model name). `BundleModelHolder` only *locates* it; the `QueryFactory` of a model
+is obtained by `QueryModelLoadOrBuild` in `QueryFactoryComponent`, which restores it when every stamp matches, otherwise builds
+the query model from the expression model of the bundle, as before. Bundles without the file build at boot.
+
+`queryModelMode` (configuration of `RdbmsDaoActivator` and `SingleDatasourceRdbmsDaoActivator`, template variable
+`queryModelMode`, environment `JUDO_PLATFORM_QUERY_MODEL_MODE`, default `auto`) is propagated to every `QueryFactoryComponent`
+the activator creates:
+
+| Mode | Behaviour |
+|------|-----------|
+| `auto` | restore a usable artifact, otherwise build (INFO when the file is absent, WARN when it is corrupt or stale) |
+| `load` | restore it, fail the activation of the component (no `QueryFactory` of that model) when it cannot be used |
+| `build` | always build, the artifact is never opened |
+
+The mode is a property of the activator configuration: different models get different modes through different activators
+(e.g. `RdbmsDaoActivator` for the datasource model, `SingleDatasourceRdbmsDaoActivator` with `targetDatasourceModelName` for
+the others). Rollback: `queryModelMode=build`, or leave the file out of the model bundle.
+
 ## Building
 
 ### Full Build
@@ -191,7 +213,7 @@ graph LR
 | Profile | Purpose |
 |---------|---------|
 | `modules` (default) | Includes all production modules |
-| `itest` | Includes the `judo-platform-itest` integration test module |
+| `itest` | Includes the `judo-platform-itest` integration test module (it is also part of `modules`: its Karaf tests run in the default build) |
 | `karafFeaturesModules` | Builds only Karaf feature descriptors |
 | `sign-artifacts` | GPG-signs artifacts for release |
 | `release-dummy` | Deploys to local filesystem (for testing) |
