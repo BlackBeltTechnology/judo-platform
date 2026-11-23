@@ -55,7 +55,7 @@ import static hu.blackbelt.judo.meta.psm.type.util.builder.TypeBuilders.newStrin
  * Driver-side generator of the model bundles of {@link SchemaCompatibilityKarafTest}: a tiny model ({@code Person} with a
  * {@code name} attribute), and the same model with one more column ({@code Person.nickname}). Both carry the real RDBMS
  * and Liquibase models of the HSQLDB dialect. Runs in the test driver JVM only. See change:
- * rdbms-incremental-without-epsilon (stopgap).
+ * rdbms-incremental-without-epsilon.
  */
 public final class SchemaModelBundles {
 
