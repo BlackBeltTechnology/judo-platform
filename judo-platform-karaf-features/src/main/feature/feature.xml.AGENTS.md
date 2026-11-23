@@ -39,3 +39,12 @@ ETL bundles register engines in `EtlEngineRegistry` via DS; mode must also be ET
 - `karaf:verify` passes: 42/42, 0 failures. Earlier healthcheck failure (`runtime.core.security`) was a cascade of the missing Zeta bundles, fixed by `judo-zeta`.
 
 See change: split-etl-artifacts.
+
+## Persistence installs no Epsilon (rdbms-incremental-without-epsilon)
+
+- `judo-services-persistence` has no `epsilon-runtime` feature. Stopgap (feature + mandatory `hu.blackbelt.epsilon.runtime.execution.impl` bundle import) reverted in group 5.
+- Reason: startup schema check (`LiquibaseModelDataSourcePrehook` -> `CheckRdbmsModelCompatibility`) runs Java `RdbmsIncrementalTransformation` from `judo-meta-rdbms` (pinned feature build); loads no Epsilon class.
+- `judo-platform-core` carries 0 Epsilon again. Epsilon only on `-etl` features.
+- Guard: `SchemaCompatibilityKarafTest.t01` (TP-32) asserts no `hu.blackbelt.epsilon*` / `org.eclipse.epsilon*` bundle after installing the persistence feature; `karaf:verify` on `judo-platform-core`.
+- Prerequisites formerly via `epsilon-runtime` (commons-lang3, commons-io, jackson-core) are explicit features already (see Epsilon-free core above).
+See change: rdbms-incremental-without-epsilon.

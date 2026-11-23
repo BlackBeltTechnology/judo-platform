@@ -224,10 +224,16 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
 
                 CompletableFuture future = CompletableFuture
                         .runAsync(task).whenComplete((v, e) -> {
-                            if (e != null) {
-                                log.error("Could not find compatible schema model", e);
-                            } else {
-                                schemaIsReady();
+                            switch (classifyCompletion(e)) {
+                                case READY:
+                                    schemaIsReady();
+                                    break;
+                                case CHECK_COULD_NOT_RUN:
+                                    log.error(CHECK_COULD_NOT_RUN_MESSAGE, e);
+                                    break;
+                                default:
+                                    log.error(NO_COMPATIBLE_SCHEMA_MESSAGE, e);
+                                    break;
                             }
                         });
                 currentRetryTasks.put(dataSource, future);
@@ -236,6 +242,43 @@ public class LiquibaseModelDataSourcePrehook implements PreHook {
             log.error("Could not execute liquibase script", e);
         }
 
+    }
+
+    static final String CHECK_COULD_NOT_RUN_MESSAGE = "RDBMS schema compatibility check could not run";
+    static final String NO_COMPATIBLE_SCHEMA_MESSAGE = "Could not find compatible schema model";
+
+    /**
+     * Outcome of the asynchronous schema compatibility check.
+     */
+    enum CheckOutcome {
+        /** The check finished without failure: the schema is ready. */
+        READY,
+        /** The check itself failed with an {@link Error} (linkage problem, missing class, ...): no decision was made. */
+        CHECK_COULD_NOT_RUN,
+        /** The check ran and found no compatible schema model. */
+        NO_COMPATIBLE_SCHEMA
+    }
+
+    /**
+     * Sorts the completion cause of the compatibility check. The first matching rule wins:
+     * <ol>
+     *     <li>{@code null}: ready;</li>
+     *     <li>any {@link Error} anywhere in the cause chain (also inside a {@code CompletionException}
+     *     or an {@code IllegalStateException}): the check could not run;</li>
+     *     <li>otherwise: no compatible schema model.</li>
+     * </ol>
+     */
+    static CheckOutcome classifyCompletion(Throwable cause) {
+        if (cause == null) {
+            return CheckOutcome.READY;
+        }
+        Set<Throwable> visited = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (Throwable t = cause; t != null && visited.add(t); t = t.getCause()) {
+            if (t instanceof Error) {
+                return CheckOutcome.CHECK_COULD_NOT_RUN;
+            }
+        }
+        return CheckOutcome.NO_COMPATIBLE_SCHEMA;
     }
 
     private void schemaIsReady() {
