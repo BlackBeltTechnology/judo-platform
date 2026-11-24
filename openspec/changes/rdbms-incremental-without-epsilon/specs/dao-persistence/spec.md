@@ -40,3 +40,17 @@ no cause is ready; any `java.lang.Error` anywhere in the cause chain (also insid
 #### Scenario: Check succeeded
 - **WHEN** the check completes with no failure
 - **THEN** `SchemaIsReady` is registered
+
+### Requirement: Compatibility check runs without Epsilon
+The startup schema compatibility check (`CheckRdbmsModelCompatibility`) SHALL run on the Java `RdbmsIncrementalTransformation`
+of `judo-meta-rdbms` and SHALL load no Epsilon class. The `judo-services-persistence` feature SHALL install no Epsilon bundle.
+
+#### Scenario: Persistence feature installed without Epsilon
+- **GIVEN** a Karaf with `judo-meta-rdbms` and no Epsilon bundle
+- **WHEN** the feature `judo-services-persistence-hsqldb` is installed
+- **THEN** no `hu.blackbelt.epsilon*` or `org.eclipse.epsilon*` bundle is installed
+
+#### Scenario: Decision without Epsilon
+- **GIVEN** the persistence feature installed with no Epsilon bundle and a database with the stored version of model M
+- **WHEN** the pre-hook starts with M, then restarts with M
+- **THEN** `SchemaIsReady` is registered after each start and no ERROR is logged by the pre-hook

@@ -75,14 +75,14 @@ import static org.ops4j.pax.exam.karaf.options.KarafDistributionOption.logLevel;
 
 /**
  * Karaf itest of the schema compatibility decision at startup (the {@code LiquibaseModelDataSourcePrehook}) on a file
- * HSQLDB: first start, restart with the identical model, restart with a changed model, and the upgrade of a Karaf that
- * already runs {@code judo-meta-rdbms} without Epsilon. The test imports no {@code hu.blackbelt.epsilon.*} class: the
+ * HSQLDB: first start, restart with the identical model, restart with a changed model, and that installing the
+ * persistence feature on a Karaf running {@code judo-meta-rdbms} installs no Epsilon bundle. The test imports no {@code hu.blackbelt.epsilon.*} class: the
  * decision is observed through the {@code SchemaIsReady} service, the model store table and the Karaf log only.
  *
  * <p>The persistence configurations (the HSQLDB server, which registers the pax-jdbc datasource, and the pre-hook
  * factory configuration) are created here, because the HSQLDB tracker moves the database path on every install. A
  * restart deletes and re-creates them over the same database file. One class, no inner or anonymous classes (a Pax Exam
- * probe carries only the test class). See change: rdbms-incremental-without-epsilon (TP-28, TP-29, TP-30, TP-37).</p>
+ * probe carries only the test class). See change: rdbms-incremental-without-epsilon (TP-28, TP-29, TP-30, TP-32).</p>
  */
 @RunWith(PaxExam.class)
 @ExamReactorStrategy(PerClass.class)
@@ -98,7 +98,7 @@ public class SchemaCompatibilityKarafTest {
     private static final String SCHEMA_IS_READY = "hu.blackbelt.judo.services.persistence.SchemaIsReady";
     private static final String META_RDBMS_BUNDLE = "hu.blackbelt.judo.meta.rdbms.osgi";
     private static final String CREATED_BY = "test.__createdBy";
-    /** Epsilon packages hu.blackbelt.judo.meta.rdbms.osgi imports with resolution:=optional (execution.impl is the one the ETL check uses). */
+    /** Epsilon packages hu.blackbelt.judo.meta.rdbms.osgi imports with resolution:=optional; none may be wired. */
     private static final List<String> EPSILON_IMPORTS_OF_META_RDBMS = java.util.Arrays.asList(
             "hu.blackbelt.epsilon.runtime.execution.impl", "org.eclipse.epsilon.common.util");
 
@@ -198,7 +198,7 @@ public class SchemaCompatibilityKarafTest {
             options.add(editConfigurationFileExtend("etc/org.apache.karaf.features.cfg", "featuresRepositories", repository));
         }
         // Only the model deployer is installed at boot (it brings judo-meta-rdbms, without Epsilon). The persistence
-        // features are installed by the tests (TP-37 installs them on a running Karaf).
+        // features are installed by the tests (TP-32 installs them on a running Karaf).
         options.add(features(maven().groupId("hu.blackbelt.judo.platform").artifactId("judo-platform-karaf-features")
                         .version(platformVersion).type("xml").classifier("features"),
                 "(wrap)", "scr", "http", "eventadmin", "antlr3",
@@ -220,38 +220,33 @@ public class SchemaCompatibilityKarafTest {
     }
 
     // ---------------------------------------------------------------------------------------------------------------
-    // TP-37: upgrade of a running Karaf (runs first: it needs judo-meta-rdbms resolved without Epsilon)
+    // TP-32: the persistence feature installs no Epsilon (runs first: it observes the bundles before any other test)
     // ---------------------------------------------------------------------------------------------------------------
 
     /**
-     * TP-37 [ST resolved-without to rewired]: judo-meta-rdbms is installed without Epsilon (its Epsilon imports are
-     * optional, so it resolves unwired). Installing the persistence feature through the FeaturesService brings the
-     * epsilon-runtime feature, and the bundle is rewired. The TP-29 flow then registers SchemaIsReady.
+     * TP-32 [EP]: installing the persistence feature through the FeaturesService brings no Epsilon bundle (neither
+     * {@code hu.blackbelt.epsilon*} nor {@code org.eclipse.epsilon*}), and the TP-29 flow still registers SchemaIsReady:
+     * the compatibility check runs on the Java {@code RdbmsIncrementalTransformation}.
      */
     @Test
-    public void t01_upgradeRewiresMetaRdbmsOptionalEpsilonImports() throws Exception {
+    public void t01_persistenceInstallsNoEpsilonAndDecides() throws Exception {
         configureBase();
         assertNotNull("feature judo-meta-rdbms exists", featuresService.getFeature("judo-meta-rdbms"));
         assertTrue("feature judo-meta-rdbms is installed", featuresService.isInstalled(featuresService.getFeature("judo-meta-rdbms")));
-
         final Bundle metaRdbms = bundle(META_RDBMS_BUNDLE);
         assertNotNull(META_RDBMS_BUNDLE + " is installed", metaRdbms);
         assertTrue(META_RDBMS_BUNDLE + " is resolved", metaRdbms.getState() >= Bundle.RESOLVED);
         assertTrue("no Epsilon bundle before: " + epsilonBundles(), epsilonBundles().isEmpty());
-        for (String epsilonImport : EPSILON_IMPORTS_OF_META_RDBMS) {
-            assertFalse("not wired to " + epsilonImport + " before: " + importedPackages(metaRdbms), importedPackages(metaRdbms).contains(epsilonImport));
-        }
 
         featuresService.installFeature("judo-services-persistence-hsqldb", EnumSet.noneOf(FeaturesService.Option.class));
 
-        await("hu.blackbelt.judo.meta.rdbms.osgi wired to its Epsilon imports", () ->
-                importedPackages(bundle(META_RDBMS_BUNDLE)).containsAll(EPSILON_IMPORTS_OF_META_RDBMS) ? Boolean.TRUE : null, READY_TIMEOUT_MS);
-        // the execution bundle the meta bundle is now wired to brings the Epsilon ETL
-        assertTrue("the Epsilon execution bundle is wired to org.eclipse.epsilon.etl: " + importedPackages(bundle("hu.blackbelt.epsilon.runtime-execution")),
-                importedPackages(bundle("hu.blackbelt.epsilon.runtime-execution")).contains("org.eclipse.epsilon.etl"));
-        assertFalse("Epsilon bundles are installed after: " + epsilonBundles(), epsilonBundles().isEmpty());
+        assertNotNull("bundle judo-services-persistence is installed", bundle("hu.blackbelt.judo.platform.judo-services-persistence"));
+        assertTrue("no Epsilon bundle after the persistence feature: " + epsilonBundles(), epsilonBundles().isEmpty());
+        for (String epsilonImport : EPSILON_IMPORTS_OF_META_RDBMS) {
+            assertFalse("meta-rdbms is not wired to " + epsilonImport + ": " + importedPackages(metaRdbms), importedPackages(metaRdbms).contains(epsilonImport));
+        }
 
-        // the TP-29 flow on the upgraded Karaf: first start, then restart with the identical model
+        // the TP-29 flow: first start, then restart with the identical model
         resetPersistence();
         deleteDatabase("db-upgrade");
         installModel(SchemaModelBundles.Shape.BASE);
@@ -262,6 +257,7 @@ public class SchemaCompatibilityKarafTest {
         startPersistence("db-upgrade");
         assertTrue("SchemaIsReady after the restart", schemaIsReady());
         assertEquals("no ERROR from the pre-hook: " + persistenceErrors(mark), 0, persistenceErrors(mark).size());
+        assertTrue("no Epsilon bundle after the decision: " + epsilonBundles(), epsilonBundles().isEmpty());
     }
 
     // ---------------------------------------------------------------------------------------------------------------
