@@ -40,10 +40,11 @@ ETL bundles register engines in `EtlEngineRegistry` via DS; mode must also be ET
 
 See change: split-etl-artifacts.
 
-## Persistence requires Epsilon (rdbms-incremental-without-epsilon, stopgap)
+## Persistence installs no Epsilon (rdbms-incremental-without-epsilon)
 
-- `judo-services-persistence` gets `<feature>epsilon-runtime</feature>` with comment `JNG-6446 stopgap: RdbmsIncremental is ETL until rdbms-incremental-without-epsilon group 5`.
-- Reason: startup schema check (`LiquibaseModelDataSourcePrehook` -> `CheckRdbmsModelCompatibility`) runs the ETL; `judo-platform-core` carries no Epsilon since JNG-6349.
-- `judo-platform-core` includes the feature, so it carries Epsilon while the stopgap is in force.
-- Guard: `judo-services-persistence` bundle imports `hu.blackbelt.epsilon.runtime.execution.impl` without `resolution:=optional`; dropping the feature makes `karaf:verify` fail (TP-34).
-- Revert in group 5 of the master change. See change: rdbms-incremental-without-epsilon (stopgap).
+- `judo-services-persistence` has no `epsilon-runtime` feature. Stopgap (feature + mandatory `hu.blackbelt.epsilon.runtime.execution.impl` bundle import) reverted in group 5.
+- Reason: startup schema check (`LiquibaseModelDataSourcePrehook` -> `CheckRdbmsModelCompatibility`) runs Java `RdbmsIncrementalTransformation` from `judo-meta-rdbms` (pinned feature build); loads no Epsilon class.
+- `judo-platform-core` carries 0 Epsilon again. Epsilon only on `-etl` features.
+- Guard: `SchemaCompatibilityKarafTest.t01` (TP-32) asserts no `hu.blackbelt.epsilon*` / `org.eclipse.epsilon*` bundle after installing the persistence feature; `karaf:verify` on `judo-platform-core`.
+- Prerequisites formerly via `epsilon-runtime` (commons-lang3, commons-io, jackson-core) are explicit features already (see Epsilon-free core above).
+See change: rdbms-incremental-without-epsilon.
