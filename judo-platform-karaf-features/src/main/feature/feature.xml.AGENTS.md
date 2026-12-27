@@ -11,7 +11,7 @@ Platform Karaf feature descriptor (`judo-platform-${project.version}`). Validate
 
 ## Zeta feature
 
-- NEW `judo-zeta` (version `${judo-zeta-version}`, property in `judo-platform/pom.xml`). Bundles `hu.blackbelt.judo.zeta` annotations, common, validation-core, transformation-core. Requires `eclipse-emf`, `guava-30`, `gson`.
+- NEW `judo-zeta` (version `${judo-zeta-version}`, property in `judo-platform/pom.xml`). Bundles `hu.blackbelt.judo.zeta` annotations, common, validation-core, transformation-core. Requires `eclipse-emf`, `guava-33`, `gson`.
 - Referenced by `judo-meta-asm/-psm/-measure/-rdbms/-keycloak/-query` and `judo-tatami-esm2psm/-psm2asm/-psm2measure/-asm2rdbms/-asm2keycloak/-rdbms2liquibase/-validation-psm/-workflow`. Their Zeta-branch bundles import `hu.blackbelt.judo.zeta.*`.
 
 ## Epsilon-free core
@@ -48,3 +48,5 @@ See change: split-etl-artifacts.
 - Guard: `SchemaCompatibilityKarafTest.t01` (TP-32) asserts no `hu.blackbelt.epsilon*` / `org.eclipse.epsilon*` bundle after installing the persistence feature; `karaf:verify` on `judo-platform-core`.
 - Prerequisites formerly via `epsilon-runtime` (commons-lang3, commons-io, jackson-core) are explicit features already (see Epsilon-free core above).
 See change: rdbms-incremental-without-epsilon.
+
+- **JNG-6488** Guava/Guice features: `guava-33` (was `guava-30`), `guice` = `guice-6`.
