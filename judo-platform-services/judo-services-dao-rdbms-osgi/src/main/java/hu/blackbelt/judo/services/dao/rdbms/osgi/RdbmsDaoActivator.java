@@ -84,7 +84,7 @@ public class RdbmsDaoActivator implements TrackerBasedComponentConfigurator<Data
             .put(QueryFactoryComponent.class.getName(), Collections.singleton(QueryFactoryComponent.QUERY_MODEL_MODE))
             .put(SelectStatementExecutorComponent.class.getName(), Arrays.asList("chunkSize", "maximumRecursionCount"))
             .put(ModifyStatementExecutorComponent.class.getName(), Collections.emptySet())
-            .put(RdbmsBuilderComponent.class.getName(), Collections.emptySet())
+            .put(RdbmsBuilderComponent.class.getName(), Arrays.asList("zoneId"))
             .build();
 
     private Map<String, Object> props = new HashMap<>();

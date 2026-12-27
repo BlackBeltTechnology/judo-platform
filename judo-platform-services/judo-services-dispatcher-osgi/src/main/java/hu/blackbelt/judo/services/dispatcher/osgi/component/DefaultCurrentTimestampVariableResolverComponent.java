@@ -20,6 +20,7 @@ package hu.blackbelt.judo.services.dispatcher.osgi.component;
  * #L%
  */
 
+import hu.blackbelt.judo.runtime.core.PlatformTimeZone;
 import hu.blackbelt.judo.runtime.core.dispatcher.VariableResolverManager;
 import hu.blackbelt.judo.runtime.core.dispatcher.environment.CurrentTimestampProvider;
 import org.osgi.service.component.ComponentContext;
@@ -28,7 +29,6 @@ import org.osgi.service.metatype.annotations.AttributeDefinition;
 import org.osgi.service.metatype.annotations.Designate;
 import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 
-import java.time.ZoneId;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
 @Designate(ocd = DefaultCurrentTimestampVariableResolverComponent.Config.class)
@@ -40,8 +40,8 @@ public class DefaultCurrentTimestampVariableResolverComponent {
     @ObjectClassDefinition
     public @interface Config {
 
-        @AttributeDefinition(name = "Zone ID")
-        String zoneId();
+        @AttributeDefinition(name = "Zone ID", description = "Default time zone of the JVM is used if it is empty")
+        String zoneId() default "";
     }
 
     @Reference(policyOption = ReferencePolicyOption.GREEDY)
@@ -49,16 +49,10 @@ public class DefaultCurrentTimestampVariableResolverComponent {
 
     CurrentTimestampProvider currentTimestampProvider;
 
-    private ZoneId zoneId = ZoneId.systemDefault();
-
     @Activate
     public void activate(Config config, ComponentContext componentContext) {
-        if (config.zoneId() != null) {
-            zoneId = ZoneId.of(config.zoneId());
-        }
-
         currentTimestampProvider =
-                new CurrentTimestampProvider(zoneId);
+                new CurrentTimestampProvider(PlatformTimeZone.resolve(config.zoneId()));
         variableResolverManager.registerSupplier(CATEGORY, KEY, currentTimestampProvider, false);
     }
 
