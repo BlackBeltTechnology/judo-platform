@@ -80,7 +80,7 @@ public class SingleDatasourceRdbmsDaoActivator implements TrackerBasedComponentC
             .put(QueryFactoryComponent.class.getName(), Collections.singleton(QueryFactoryComponent.QUERY_MODEL_MODE))
             .put(SelectStatementExecutorComponent.class.getName(), Arrays.asList("chunkSize", "maximumRecursionCount"))
             .put(ModifyStatementExecutorComponent.class.getName(), Collections.emptySet())
-            .put(RdbmsBuilderComponent.class.getName(), Collections.emptySet())
+            .put(RdbmsBuilderComponent.class.getName(), Arrays.asList("zoneId"))
             .put(HU_BLACKBELT_JUDO_SERVICES_PERSISTENCE_COMPONENT_SINGLE_DATASOURCE_PERSISTENCE_READY_COMPONENT, Collections.emptySet())
             .build();
 
