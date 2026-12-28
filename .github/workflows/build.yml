@@ -340,9 +340,14 @@ jobs:
              -d quay.io/keycloak/keycloak:23.0 \
              start-dev --http-port=8080 --http-relative-path /auth
           
-          # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
-          echo "Wait 30sec to ready"
-          timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
+          # Docker opens the port at once, long before Keycloak answers, so an open port is not enough
+          echo "Wait up to 300 sec until Keycloak answers"
+          if ! timeout 300 bash -c 'until curl -sf --max-time 5 -o /dev/null "$0"; do sleep 1; done' http://localhost:${{ steps.ports.outputs.port }}/auth/realms/master; then
+            docker logs --tail 100 keycloak-${{ github.run_id }}-${{ github.run_number }}
+            echo "::error::Keycloak did not answer in 300 sec"
+            exit 1
+          fi
+          echo "Keycloak is ready after ${SECONDS} sec"
 
       - name: ⌛ Calculate free port for integration test
         id: port-for-integration-test
@@ -486,9 +491,14 @@ jobs:
              -d quay.io/keycloak/keycloak:23.0 \
              start-dev --http-port=8080 --http-relative-path /auth
           
-          # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
-          echo "Wait 30sec to ready"
-          timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
+          # Docker opens the port at once, long before Keycloak answers, so an open port is not enough
+          echo "Wait up to 300 sec until Keycloak answers"
+          if ! timeout 300 bash -c 'until curl -sf --max-time 5 -o /dev/null "$0"; do sleep 1; done' http://localhost:${{ steps.ports.outputs.port }}/auth/realms/master; then
+            docker logs --tail 100 keycloak-${{ github.run_id }}-${{ github.run_number }}
+            echo "::error::Keycloak did not answer in 300 sec"
+            exit 1
+          fi
+          echo "Keycloak is ready after ${SECONDS} sec"
 
       - name: ⌛ Calculate free port for integration test
         id: port-for-integration-test
@@ -632,9 +642,14 @@ jobs:
              -d quay.io/keycloak/keycloak:23.0 \
              start-dev --http-port=8080 --http-relative-path /auth
           
-          # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
-          echo "Wait 30sec to ready"
-          timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
+          # Docker opens the port at once, long before Keycloak answers, so an open port is not enough
+          echo "Wait up to 300 sec until Keycloak answers"
+          if ! timeout 300 bash -c 'until curl -sf --max-time 5 -o /dev/null "$0"; do sleep 1; done' http://localhost:${{ steps.ports.outputs.port }}/auth/realms/master; then
+            docker logs --tail 100 keycloak-${{ github.run_id }}-${{ github.run_number }}
+            echo "::error::Keycloak did not answer in 300 sec"
+            exit 1
+          fi
+          echo "Keycloak is ready after ${SECONDS} sec"
 
       - name: ⌛️ Calculate free port for postgresql
         id: port-for-postgresql
@@ -817,9 +832,14 @@ jobs:
              -d quay.io/keycloak/keycloak:23.0 \
              start-dev --http-port=8080 --http-relative-path /auth
           
-          # timeout 30 sh -c 'until nc -z $0 $1; do sleep 1; done' localhost 443
-          echo "Wait 30sec to ready"
-          timeout 30 bash -c 'until printf "" 2>>/dev/null >>/dev/tcp/$0/$1; do sleep 1; done' localhost ${{ steps.ports.outputs.port }}
+          # Docker opens the port at once, long before Keycloak answers, so an open port is not enough
+          echo "Wait up to 300 sec until Keycloak answers"
+          if ! timeout 300 bash -c 'until curl -sf --max-time 5 -o /dev/null "$0"; do sleep 1; done' http://localhost:${{ steps.ports.outputs.port }}/auth/realms/master; then
+            docker logs --tail 100 keycloak-${{ github.run_id }}-${{ github.run_number }}
+            echo "::error::Keycloak did not answer in 300 sec"
+            exit 1
+          fi
+          echo "Keycloak is ready after ${SECONDS} sec"
 
       - name: ⌛️ Calculate free port for postgresql
         id: port-for-postgresql
