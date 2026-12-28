@@ -20,20 +20,33 @@ package hu.blackbelt.judo.services.export.jxls.osgi.component;
  * #L%
  */
 
+import hu.blackbelt.judo.runtime.core.PlatformTimeZone;
 import hu.blackbelt.judo.runtime.core.dispatcher.Export;
 import hu.blackbelt.judo.runtime.core.export.JxlsExport;
 import org.osgi.framework.ServiceRegistration;
 import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
+import org.osgi.service.metatype.annotations.AttributeDefinition;
+import org.osgi.service.metatype.annotations.Designate;
+import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE)
+@Designate(ocd = DefaultJxlsExportComponent.Config.class)
 public class DefaultJxlsExportComponent {
+
+    @ObjectClassDefinition
+    public @interface Config {
+
+        @AttributeDefinition(name = "Zone ID", description = "Time zone of exported timestamps, default time zone of the JVM is used if it is empty")
+        String zoneId() default "";
+    }
+
     ServiceRegistration<Export> serviceRegistration = null;
 
     @Activate
-    public void activate(ComponentContext componentContext) {
+    public void activate(Config config, ComponentContext componentContext) {
 
-        JxlsExport jxlsExport = new JxlsExport();
+        JxlsExport jxlsExport = new JxlsExport(PlatformTimeZone.resolve(config.zoneId()));
 
         serviceRegistration = componentContext.getBundleContext().registerService(
                 Export.class,

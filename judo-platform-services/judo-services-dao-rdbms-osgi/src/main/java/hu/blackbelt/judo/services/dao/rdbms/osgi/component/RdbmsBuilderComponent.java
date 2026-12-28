@@ -20,6 +20,7 @@ package hu.blackbelt.judo.services.dao.rdbms.osgi.component;
  * #L%
  */
 
+import hu.blackbelt.judo.runtime.core.PlatformTimeZone;
 import hu.blackbelt.judo.dao.api.IdentifierProvider;
 import hu.blackbelt.judo.dispatcher.api.VariableResolver;
 import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
@@ -40,6 +41,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.eclipse.emf.ecore.EClass;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.ServiceRegistration;
+import org.osgi.service.metatype.annotations.AttributeDefinition;
+import org.osgi.service.metatype.annotations.Designate;
+import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 import org.osgi.service.component.ComponentContext;
 import org.osgi.service.component.annotations.*;
 
@@ -47,9 +51,17 @@ import java.util.Hashtable;
 
 @Component(configurationPolicy = ConfigurationPolicy.REQUIRE,
         immediate = true)
+@Designate(ocd = RdbmsBuilderComponent.Config.class)
 @NoArgsConstructor
 @Slf4j
 public class RdbmsBuilderComponent {
+
+    @ObjectClassDefinition()
+    public @interface Config {
+
+        @AttributeDefinition(name = "Zone ID", description = "Time zone of expressions, default time zone of the JVM is used if it is empty")
+        String zoneId() default "";
+    }
 
     ServiceRegistration serviceRegistration = null;
 
@@ -81,7 +93,8 @@ public class RdbmsBuilderComponent {
     Dialect dialect;
 
     @Activate
-    public void activate(ComponentContext componentContext) {
+    public void activate(Config config, ComponentContext componentContext) {
+        PlatformTimeZone.logResolved(config.zoneId());
         AsmUtils asmUtils = new AsmUtils(asmModel.getResourceSet());
         RdbmsBuilder rdbmsBuilder = RdbmsBuilder.builder()
                 .rdbmsModel(rdbmsModel)
@@ -95,6 +108,7 @@ public class RdbmsBuilderComponent {
                 .parameterMapper(rdbmsParameterMapper)
                 .identifierProvider(identifierProvider)
                 .variableResolver(variableResolver)
+                .zoneId(PlatformTimeZone.resolve(config.zoneId()))
                 .build();
 
         serviceRegistration = componentContext.getBundleContext().registerService(
