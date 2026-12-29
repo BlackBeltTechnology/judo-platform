@@ -164,7 +164,7 @@ final class PlatformSettings {
             "index page of the frontends", "webApplicationIndex.*");
 
     /** Settings that show that the application is meant to use the service. */
-    private static final Map<String, String> SERVICE_IN_USE = Map.of("filestore", "file store", "mailSmtpHost", "email service");
+    private static final Map<String, String> SERVICE_IN_USE = Map.of("filestore", "file store", "mailSmtpHost", "email service", "logSmtpServer", "email service");
 
     static final String WITHOUT_EFFECT = "applicationBanner.*|bundleWatcher|dbcp.*|influx.*|modelPipeline.*|narayana.*|transxPool.*";
 
@@ -190,11 +190,15 @@ final class PlatformSettings {
         if (!errors.isEmpty()) {
             throw new IllegalArgumentException("Settings that work only on Karaf:\n  " + String.join("\n  ", errors));
         }
-        new TreeMap<>(SERVICE_IN_USE).forEach((name, service) -> {
-            if (!variables.getVariableAsString(name, "").isEmpty()) {
-                log.warn("{} has no effect: the standalone application has no {} yet", variable(name), service);
-            }
-        });
+        withoutService().forEach(name -> log.warn("{} has no effect: the standalone application has no {} yet", variable(name), SERVICE_IN_USE.get(name)));
+    }
+
+    /** The settings that turn on a service that is not available. */
+    List<String> withoutService() {
+        return SERVICE_IN_USE.keySet().stream().sorted().filter(name -> {
+            final String value = variables.getVariableAsString(name, "");
+            return !value.isEmpty() && !value.equalsIgnoreCase("false");
+        }).toList();
     }
 
     String text(final String name) {

@@ -33,6 +33,8 @@ final class DatabaseConnection {
     /** As on Karaf: with exponential backoff the wait grows by half each time. */
     private static final double BACKOFF = 1.5;
     private static final long LONGEST_WAIT = 60_000;
+    /** Seconds. Without it a server that accepts the connection but stops answering would block the start for ever. */
+    private static final int ANSWER_TIMEOUT = 10;
 
     private final PGSimpleDataSource database = new PGSimpleDataSource();
     private final String description;
@@ -41,6 +43,12 @@ final class DatabaseConnection {
     private final boolean backoff;
 
     DatabaseConnection(final PlatformSettings settings) {
+        this(settings, ANSWER_TIMEOUT);
+    }
+
+    DatabaseConnection(final PlatformSettings settings, final int answerTimeout) {
+        database.setLoginTimeout(answerTimeout);
+        database.setSocketTimeout(answerTimeout);
         database.setServerNames(new String[]{settings.text("rdbmsDbHost")});
         database.setPortNumbers(new int[]{settings.integer("rdbmsDbPort")});
         database.setDatabaseName(settings.text("rdbmsDbDatabase"));
