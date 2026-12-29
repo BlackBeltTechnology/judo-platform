@@ -39,7 +39,9 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.net.ConnectException;
 import java.net.ServerSocket;
+import java.net.Socket;
 import java.net.URI;
 import java.net.URL;
 import java.net.http.HttpClient;
@@ -56,8 +58,10 @@ import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 /** Runs the Northwind jars, the same as on Karaf, on an embedded database and without a Keycloak server. */
 class NorthwindTest {
@@ -96,8 +100,7 @@ class NorthwindTest {
             public Object preCall(final EOperation operation, final Object payload) {
                 running.countDown();
                 try {
-                    stopping.await(10, TimeUnit.SECONDS);
-                    Thread.sleep(500);
+                    stopping.await(20, TimeUnit.SECONDS);
                 } catch (InterruptedException e) {
                     throw new IllegalStateException(e);
                 }
@@ -109,17 +112,35 @@ class NorthwindTest {
                 return result;
             }
         };
-        final StandaloneApplication application = start(port, Map.of());
-        application.getInstance(OperationCallInterceptorProvider.class).getCallOperationInterceptors().add(slow);
+        try (StandaloneApplication application = start(port, Map.of())) {
+            application.getInstance(OperationCallInterceptorProvider.class).getCallOperationInterceptors().add(slow);
 
-        final CompletableFuture<HttpResponse<String>> request = CompletableFuture.supplyAsync(() -> post(port, "/api/northwind/ExternalUser/ExternalUser/allCategories/~list", "{}"));
-        assertTrue(running.await(10, TimeUnit.SECONDS), "the interceptor was not called");
-        final CompletableFuture<Void> stop = CompletableFuture.runAsync(application::close);
-        stopping.countDown();
+            final CompletableFuture<HttpResponse<String>> request = CompletableFuture.supplyAsync(() -> post(port, "/api/northwind/ExternalUser/ExternalUser/allCategories/~list", "{}"));
+            assertTrue(running.await(10, TimeUnit.SECONDS), "the interceptor was not called");
+            final CompletableFuture<Void> stop = CompletableFuture.runAsync(application::close);
+            waitUntilRefused(port);
+            assertFalse(stop.isDone(), "the stop did not wait for the request");
+            assertFalse(request.isDone(), "the request ended before its operation");
+            stopping.countDown();
 
-        assertEquals(200, request.get(20, TimeUnit.SECONDS).statusCode());
-        stop.get(20, TimeUnit.SECONDS);
-        assertThrows(UncheckedIOException.class, () -> post(port, "/", "{}"));
+            assertEquals(200, request.get(20, TimeUnit.SECONDS).statusCode());
+            stop.get(20, TimeUnit.SECONDS);
+            assertThrows(UncheckedIOException.class, () -> post(port, "/", "{}"));
+        } finally {
+            stopping.countDown();
+        }
+    }
+
+    /** The web server closes its port first when it stops. */
+    private static void waitUntilRefused(final int port) throws Exception {
+        for (int i = 0; i < 200; i++) {
+            try (Socket socket = new Socket("localhost", port)) {
+                Thread.sleep(50);
+            } catch (ConnectException e) {
+                return;
+            }
+        }
+        fail("the stop did not begin");
     }
 
     @Test

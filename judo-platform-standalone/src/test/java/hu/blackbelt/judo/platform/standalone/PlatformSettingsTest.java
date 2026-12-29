@@ -163,6 +163,13 @@ class PlatformSettingsTest {
     }
 
     @Test
+    void servicesThatAreTurnedOnButMissingAreNamed() {
+        assertEquals(List.of(), settings(Map.of("JUDO_PLATFORM_LOG_SMTP_SERVER", "false")).withoutService());
+        assertEquals(List.of("filestore", "logSmtpServer"),
+                settings(Map.of("JUDO_PLATFORM_LOG_SMTP_SERVER", "true", "JUDO_PLATFORM_FILESTORE", "filesystem")).withoutService());
+    }
+
+    @Test
     void valuesThatWorkOnlyOnKarafAreErrors() {
         final IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> settings(Map.of("JUDO_PLATFORM_RDBMS_DB_XA", "true",
                 "JUDO_PLATFORM_IDENTIFIER_SIGNER_KEYS", "secret-value", "JUDO_PLATFORM_SCHEMA_RETRY_MAX_ATTEMPTS", "5")));

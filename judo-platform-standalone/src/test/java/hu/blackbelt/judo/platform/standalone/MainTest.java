@@ -45,14 +45,15 @@ class MainTest {
         final Path app = Files.createDirectories(home.resolve("real/with space/app"));
         final Path link = Files.createSymbolicLink(home.resolve("link"), home.resolve("real/with space"));
         final URL application = jar(app.resolve("a.jar"));
+        final URL linked = Files.createSymbolicLink(app.resolve("b.jar"), Path.of(jar(Files.createDirectories(home.resolve("shared")).resolve("s.jar")).toURI())).toUri().toURL();
         final URL library = jar(Files.createDirectories(home.resolve("real/with space/lib")).resolve("l.jar"));
-        try (URLClassLoader loader = new URLClassLoader(new URL[]{application, library}, null)) {
+        try (URLClassLoader loader = new URLClassLoader(new URL[]{application, linked, library}, null)) {
             final List<URL> all = Collections.list(loader.findResources("META-INF/MANIFEST.MF"));
-            assertEquals(2, all.size());
+            assertEquals(3, all.size());
             for (Path directory : List.of(app, link.resolve("app"))) {
                 final List<URL> selected = all.stream().filter(Main.jarsIn(directory)).toList();
-                assertEquals(1, selected.size());
-                assertEquals(true, selected.get(0).toString().endsWith("a.jar!/META-INF/MANIFEST.MF"));
+                assertEquals(2, selected.size());
+                assertEquals(true, selected.stream().noneMatch(manifest -> manifest.toString().contains("l.jar")));
             }
         }
     }

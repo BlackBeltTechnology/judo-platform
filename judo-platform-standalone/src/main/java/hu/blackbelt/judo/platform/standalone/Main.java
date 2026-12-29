@@ -63,13 +63,13 @@ public final class Main {
         }
     }
 
-    /** Compares paths, not text: the same file can be file:/a or file:///a, and a directory can be a symbolic link. */
+    /** Compares paths, not text: the same file can be file:/a or file:///a, and a directory or a jar can be a symbolic link. */
     static Predicate<URL> jarsIn(final Path directory) throws IOException {
         final Path real = directory.toRealPath();
         return manifest -> {
             try {
                 return manifest.openConnection() instanceof JarURLConnection jar
-                        && real.equals(Path.of(jar.getJarFileURL().toURI()).toRealPath().getParent());
+                        && real.equals(Path.of(jar.getJarFileURL().toURI()).getParent().toRealPath());
             } catch (IOException | URISyntaxException e) {
                 throw new IllegalStateException("Could not read " + manifest, e);
             }
