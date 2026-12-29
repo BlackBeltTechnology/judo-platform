@@ -21,10 +21,35 @@
                <groupId>org.apache.felix</groupId>
                 <artifactId>maven-bundle-plugin</artifactId>
                 <extensions>true</extensions>
+                <configuration>
+                    <instructions>
+                        <!-- the generated Guice modules are only for judo-platform-standalone, on Karaf nothing uses them -->
+                        <Judo-Guice-Modules>${project.groupId}.northwind.esm.guice.NorthwindAppModule</Judo-Guice-Modules>
+                        <_exportcontents>!${project.groupId}.northwind.esm.guice, *</_exportcontents>
+                        <Import-Package>!com.google.inject.*, !hu.blackbelt.judo.runtime.core.component.*, ${osgi-default-import}, *</Import-Package>
+                    </instructions>
+                </configuration>
            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <compilerArgs>
+                        <arg>-Ajudo.component.module=${project.groupId}.northwind.esm.guice.NorthwindAppModule</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
     <dependencies>
+        <!-- annotation processor: generates the Guice module of the components from the OSGi annotations -->
+        <dependency>
+            <groupId>hu.blackbelt.judo.runtime</groupId>
+            <artifactId>judo-runtime-core-component</artifactId>
+            <version>${judo-runtime-core-version}</version>
+            <scope>provided</scope>
+        </dependency>
+
         <dependency>
             <groupId>${project.groupId}</groupId>
             <artifactId>judo-platform-northwind-esm-sdk</artifactId>

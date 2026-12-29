@@ -1,0 +1,55 @@
+# standalone-application Specification
+
+## Purpose
+
+Runs a JUDO application in a plain Java process, on the Guice runtime of `judo-runtime-core`. The jars also run on Karaf. Module `judo-platform-standalone`. See JNG-6510.
+
+## Requirements
+
+### Requirement: Start order
+The application SHALL open the HTTP port only after the schema, the Keycloak realm, all components, the operations and the initializer scripts are ready. If a step fails, it SHALL stop everything that was started, name the cause and end with exit code 1.
+
+#### Scenario: Occupied port
+- **WHEN** the HTTP port is in use
+- **THEN** the process SHALL end with exit code 1 and the log SHALL name the port
+
+#### Scenario: Operation without implementation
+- **WHEN** an operation of the model has neither a Java implementation nor a script
+- **THEN** the start SHALL fail and name the operation, unless `skipMissingSdkOperationsCheck` is true
+
+#### Scenario: Database starts later
+- **WHEN** PostgreSQL does not accept connections yet
+- **THEN** the application SHALL try again as set by `databaseRetryMaxAttempts`, `databaseRetryWaitDuration` and `databaseRetryExponentialBackoff`
+
+### Requirement: Static wiring
+The application SHALL connect its components, operations and REST services with the Guice modules that the manifest header `Judo-Guice-Modules` of its jars names. These are generated when the application is built.
+
+#### Scenario: Jar without generated modules
+- **WHEN** a jar of the application has components for Karaf but no such header
+- **THEN** the start SHALL fail and name the jar
+
+#### Scenario: Missing service
+- **WHEN** components need services that neither the platform nor the application provides
+- **THEN** the start SHALL fail and name all these components and services
+
+### Requirement: Settings of Karaf
+The application SHALL read the `JUDO_PLATFORM_*` settings with the names and defaults of Karaf.
+
+#### Scenario: Value that works only on Karaf
+- **WHEN** a setting has a value that the standalone application cannot fulfil, for example `JUDO_PLATFORM_RDBMS_DB_XA=true`
+- **THEN** the start SHALL fail and name all such settings
+
+#### Scenario: Setting of a part of Karaf
+- **WHEN** a setting configures only a part of Karaf, for example `JUDO_PLATFORM_BUNDLE_WATCHER`
+- **THEN** it SHALL have no effect
+
+#### Scenario: Service that is not available yet
+- **WHEN** the file store or the email service is configured
+- **THEN** the log SHALL contain a warning, and the start SHALL fail only if a component of the application needs the service
+
+### Requirement: Stop
+On SIGTERM the application SHALL accept no more requests, wait up to `httpStopTimeout` seconds for the running ones, then stop the components and close the database connections.
+
+#### Scenario: Request is running
+- **WHEN** the stop begins while a request is running
+- **THEN** the request SHALL get its answer
