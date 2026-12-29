@@ -21,6 +21,14 @@
                <groupId>org.apache.felix</groupId>
                 <artifactId>maven-bundle-plugin</artifactId>
                 <extensions>true</extensions>
+                <configuration>
+                    <instructions>
+                        <!-- the generated Guice modules are only for judo-platform-standalone, on Karaf nothing uses them -->
+                        <Judo-Guice-Modules>${project.groupId}.test.guice.NorthwindDaoModules,${project.groupId}.test.guice.NorthwindOperationModules</Judo-Guice-Modules>
+                        <_exportcontents>!${project.groupId}.test.guice, !*.internal*, !*.impl*, *</_exportcontents>
+                        <Import-Package>!com.google.inject.*, !hu.blackbelt.judo.runtime.core.component.*, ${osgi-default-import}, *</Import-Package>
+                    </instructions>
+                </configuration>
            </plugin>
             <plugin>
                 <groupId>hu.blackbelt.judo.meta</groupId>
@@ -34,6 +42,8 @@
                         <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-impl:${judo-psm-generator-sdk-core-version}</uri>
                         <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-osgi:${judo-psm-generator-sdk-core-version}</uri>
                         <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-internal-wrapper:${judo-psm-generator-sdk-core-version}</uri>
+                        <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-guice:${judo-psm-generator-sdk-core-version}</uri>
+                        <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-guice-operation:${judo-psm-generator-sdk-core-version}</uri>
                     </uris>
                     <type>psm-sdk-core</type>
                     <templateParameters>
@@ -41,6 +51,7 @@
                         <implPrefix>${project.groupId}.test.impl</implPrefix>
                         <operationPrefix>${project.groupId}.test.operation</operationPrefix>
                         <internalWrapperPrefix>${project.groupId}.test.internal</internalWrapperPrefix>
+                        <guicePrefix>${project.groupId}.test.guice</guicePrefix>
                         <osgiPrefix>${project.groupId}.test.osgi</osgiPrefix>
                         <generateOptionalTypes>true</generateOptionalTypes>
                         <generatePayloadValidator>true</generatePayloadValidator>
@@ -81,6 +92,27 @@
         </plugins>
     </build>
     <dependencies>
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-sdk-core-guice</artifactId>
+            <version>${judo-psm-generator-sdk-core-version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-sdk-core-guice-operation</artifactId>
+            <version>${judo-psm-generator-sdk-core-version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.google.inject</groupId>
+            <artifactId>guice</artifactId>
+            <version>${guice-version}</version>
+            <scope>provided</scope>
+        </dependency>
+
         <dependency>
             <groupId>${project.groupId}</groupId>
             <artifactId>judo-platform-northwind-esm-model</artifactId>
