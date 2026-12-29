@@ -22,6 +22,10 @@
                 <artifactId>maven-bundle-plugin</artifactId>
                 <configuration>
                     <instructions>
+                        <!-- the generated Guice module is only for judo-platform-standalone, on Karaf nothing uses it -->
+                        <Judo-Guice-Modules>${project.groupId}.test.guice.rest.NorthwindRestModules</Judo-Guice-Modules>
+                        <_exportcontents>!${project.groupId}.test.guice.rest, !*.internal*, !*.impl*, *</_exportcontents>
+                        <Import-Package>!com.google.inject.*, ${osgi-default-import}, *</Import-Package>
                         <Provide-Capability>
                             osgi.service;effective:=active;objectClass=javax.ws.rs.ext.ExceptionMapper,
                             osgi.service;effective:=active;objectClass=org.apache.cxf.interceptor.Interceptor
@@ -44,6 +48,7 @@
                         <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-jaxrs-api:${judo-psm-generator-jaxrs-version}</uri>
                         <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-jaxrs-impl:${judo-psm-generator-jaxrs-version}</uri>
                         <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-jaxrs-osgi:${judo-psm-generator-jaxrs-version}</uri>
+                        <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-jaxrs-guice:${judo-psm-generator-jaxrs-version}</uri>
                     </uris>
                     <type>psm-jaxrs</type>
                     <contextAccessor>hu.blackbelt.judo.psm.generator.jaxrs.api.StoredVariableHelper</contextAccessor>
@@ -54,6 +59,7 @@
                     <templateParameters>
                         <apiPrefix>${project.groupId}.test.api</apiPrefix>
                         <implPrefix>${project.groupId}.test.impl</implPrefix>
+                        <guicePrefix>${project.groupId}.test.guice.rest</guicePrefix>
                         <osgiPrefix>${project.groupId}.test.osgi</osgiPrefix>
                     </templateParameters>
                 </configuration>
@@ -90,6 +96,20 @@
     </build>
 
     <dependencies>
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-jaxrs-guice</artifactId>
+            <version>${judo-psm-generator-jaxrs-version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.google.inject</groupId>
+            <artifactId>guice</artifactId>
+            <version>${guice-version}</version>
+            <scope>provided</scope>
+        </dependency>
+
         <dependency>
             <groupId>${project.groupId}</groupId>
             <artifactId>judo-platform-northwind-esm-model</artifactId>

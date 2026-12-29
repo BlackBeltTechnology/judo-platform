@@ -47,6 +47,7 @@ modules and are **not** active by default: `itest` and `karafFeaturesModules`.
   <module>judo-platform-northwind-esm-internal</module>
   <module>judo-platform-northwind-esm-app</module>
   <module>judo-platform-northwind-esm-report</module>
+  <module>judo-platform-standalone</module>
   <module>judo-platform-karaf-features</module>
   <module>judo-platform-sdk-karaf-features</module>
   <module>judo-platform-karaf-offline</module>
@@ -68,6 +69,7 @@ modules and are **not** active by default: `itest` and `karafFeaturesModules`.
 | `judo-platform-northwind-esm-internal` | `bundle` | Generated internal SDK wrapper backing the ESM SDK API. Development dependency, not deployed. |
 | `judo-platform-northwind-esm-app` | `bundle` | Hand-written application bundle on top of the ESM SDK — the worked example of custom business logic riding a generated model. |
 | `judo-platform-northwind-esm-report` | `bundle` | JasperReports definitions and their compiled artifacts (`jasperreports-plugin`) for the ESM sample, demonstrating report export through `judo-services-export-jxls-osgi`. |
+| `judo-platform-standalone` | `jar` | Runs an application in a plain Java process on the Guice runtime, from jars that also run on Karaf, with the `JUDO_PLATFORM_*` settings of Karaf. Not an OSGi bundle and not part of the Karaf distributions. |
 | `judo-platform-karaf-features` | `feature` | The Karaf feature XML that names every platform bundle and its third-party prerequisites — the contract the offline assemblies resolve against. Validated by `verify-feature` unless skipped. Core features Epsilon-free; new `judo-zeta` feature (`${judo-zeta-version}`) carries Zeta bundles; optional `judo-platform-etl` for `judo.transformation.mode=ETL`; `karaf:verify` 46 features pass (`src/main/feature/AGENTS.md`). |
 | `judo-platform-sdk-karaf-features` | `feature` | Feature XML for the SDK flavour: the subset plus SDK-only bundles used when the container hosts a developer SDK build. |
 | `judo-platform-karaf-offline` | `karaf-assembly` | Assembles a complete, network-free Karaf distribution with all features pre-provisioned — the artifact `run-offline.sh` starts. |
