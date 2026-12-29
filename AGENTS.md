@@ -154,7 +154,7 @@ Jackson 2.19.2 · Resilience4j 1.7.1 · Spring 5.2.0 (Spring JDBC transactions).
 
 **Build & quality:** Maven wrapper with `${revision}` versioning · JUnit 5.7.2 ·
 Pax Exam 4.13.5 (OSGi container tests) · Newman/Postman (API contract itests) ·
-JaCoCo 0.8.12 · SonarQube (sonar.judo.technology) · Lombok 1.18.34 ·
+JaCoCo 0.8.16 · SonarQube (sonar.judo.technology) · Lombok 1.18.48 ·
 Maven Bundle Plugin 6.0.0.
 
 ## Development environment
