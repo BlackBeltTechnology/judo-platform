@@ -148,10 +148,22 @@ class FrontendsTest {
     }
 
     @Test
+    void indexPageOnTheRoot() throws Exception {
+        start("", frontend("admin", "/shop_react/admin"));
+
+        assertTrue(get("/").headers().firstValue("Location").orElseThrow().matches("http://localhost:\\d+/index.html"), get("/").headers().toString());
+        assertTrue(get("/index.html").body().contains("application_list.json"));
+        assertTrue(get("/application_list.json").body().contains("test.admin"));
+        assertEquals("admin index.html", get("/shop_react/admin/").body());
+    }
+
+    @Test
     void samePathTwiceIsAnError() throws Exception {
         final URL[] jars = {frontend("a", "/shop"), frontend("b", "/shop/")};
         assertEquals("Several frontends have the path /shop/: test.a, test.b", assertThrows(IllegalStateException.class, () -> start("/apps", jars)).getMessage());
+        final URL root = frontend("d", "/");
+        assertEquals("The frontend test.d has the path of the index page: /", assertThrows(IllegalStateException.class, () -> start("", root)).getMessage());
         final URL apps = frontend("c", "/apps");
-        assertEquals("The frontend test.c has the path of the index page: /apps", assertThrows(IllegalStateException.class, () -> start("/apps", apps)).getMessage());
+        assertEquals("The frontend test.c has the path of the index page: /apps/", assertThrows(IllegalStateException.class, () -> start("/apps", apps)).getMessage());
     }
 }

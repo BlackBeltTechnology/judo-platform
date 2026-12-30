@@ -108,11 +108,11 @@ final class Frontends {
                 manifest.getValue("Bundle-Description"), name == null ? "" : name.split(" - ")[0], location.substring(0, location.length() - MANIFEST.length()));
     }
 
-    /** @param indexRoot path of the page that lists the frontends, null for none */
+    /** @param indexRoot path of the page that lists the frontends without the slash at the end, null for none */
     void mount(final ServletContextHandler server, final String indexRoot) {
         for (Frontend frontend : all) {
             if (frontend.path().equals(indexRoot)) {
-                throw new IllegalStateException("The frontend " + frontend.bundleSymbolicName() + " has the path of the index page: " + indexRoot);
+                throw new IllegalStateException("The frontend " + frontend.bundleSymbolicName() + " has the path of the index page: " + frontend.url());
             }
             mount(server, new Files(frontend.path()), frontend.path(), frontend.files());
             log.info("Frontend {} on {}", frontend.bundleSymbolicName(), frontend.url());
@@ -181,7 +181,7 @@ final class Frontends {
 
         @Override
         protected void doGet(final HttpServletRequest request, final HttpServletResponse response) throws ServletException, IOException {
-            final String file = request.getPathInfo();
+            final String file = path.isEmpty() ? request.getServletPath() : request.getPathInfo();
             if (file == null || file.equals("/")) {
                 response.sendRedirect(path + "/index.html");
             } else if (file.equals("/application_list.json")) {

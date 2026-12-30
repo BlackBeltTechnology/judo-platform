@@ -20,8 +20,14 @@ package hu.blackbelt.judo.platform.standalone;
  * #L%
  */
 
+import hu.blackbelt.judo.platform.standalone.HealthCheck.Result;
+import hu.blackbelt.judo.platform.standalone.HealthCheck.Status;
 import hu.blackbelt.judo.runtime.core.dispatcher.DispatcherFunctionProvider;
 import hu.blackbelt.judo.runtime.core.security.OpenIdConfigurationProvider;
+import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EOperation;
+import org.eclipse.emf.ecore.EPackage;
+import org.eclipse.emf.ecore.EcoreFactory;
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.server.ServerConnector;
 import org.eclipse.jetty.servlet.ServletContextHandler;
@@ -48,7 +54,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class HealthServletTest {
 
     private final AtomicInteger pings = new AtomicInteger();
-    private Runnable keycloak = () -> { };
+    private volatile Runnable keycloak = () -> { };
     private final HealthCheck health = new HealthCheck(stub(DispatcherFunctionProvider.class, List::of), false, stub(OpenIdConfigurationProvider.class, () -> {
         pings.incrementAndGet();
         keycloak.run();
@@ -142,6 +148,56 @@ class HealthServletTest {
         end.countDown();
         Thread.sleep(2100);
         assertEquals("OK", get("/system/health.txt").body());
+    }
+
+    /** Karaf reports the end of a slow check at the next question too. */
+    @Test
+    void slowFailureIsReportedUntilASuccess() throws Exception {
+        keycloak = () -> {
+            try {
+                Thread.sleep(3000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            throw new IllegalStateException("slow failure");
+        };
+        assertEquals("WARN", get("/system/health.txt").body());
+        Thread.sleep(2100);
+        for (int i = 0; i < 3; i++) {
+            assertEquals("TEMPORARILY_UNAVAILABLE", get("/system/health.txt").body());
+            Thread.sleep(2100);
+        }
+        keycloak = () -> { };
+        Thread.sleep(3000);
+        get("/system/health.txt");
+        Thread.sleep(2100);
+        assertEquals("OK", get("/system/health.txt").body());
+    }
+
+    /** The setting is only for operations in Java. */
+    @Test
+    void missingOperations() {
+        final EOperation operation = EcoreFactory.eINSTANCE.createEOperation();
+        operation.setName("ship");
+        final EClass order = EcoreFactory.eINSTANCE.createEClass();
+        order.setName("Order");
+        order.getEOperations().add(operation);
+        final EPackage shop = EcoreFactory.eINSTANCE.createEPackage();
+        shop.setName("shop");
+        shop.getEClassifiers().add(order);
+
+        assertEquals(Status.TEMPORARILY_UNAVAILABLE, operations(List.of(operation), List.of(), true).status());
+        assertEquals(Status.WARN, operations(List.of(), List.of(operation), true).status());
+        assertEquals(Status.TEMPORARILY_UNAVAILABLE, operations(List.of(), List.of(operation), false).status());
+        assertEquals("Missing SDK operations: shop.Order#ship", operations(List.of(), List.of(operation), true).message());
+    }
+
+    private static Result operations(final List<EOperation> scripts, final List<EOperation> java, final boolean skipMissing) {
+        final DispatcherFunctionProvider provider = DispatcherFunctionProvider.class.cast(Proxy.newProxyInstance(HealthServletTest.class.getClassLoader(),
+                new Class<?>[]{DispatcherFunctionProvider.class}, (proxy, method, arguments) -> method.getName().equals("getMissingScripts") ? scripts : java));
+        try (HealthCheck check = new HealthCheck(provider, skipMissing, stub(OpenIdConfigurationProvider.class, () -> null))) {
+            return check.results().get(1);
+        }
     }
 
     @Test

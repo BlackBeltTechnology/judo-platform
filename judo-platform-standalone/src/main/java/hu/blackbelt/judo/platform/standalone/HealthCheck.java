@@ -68,6 +68,8 @@ final class HealthCheck implements AutoCloseable {
         return worker;
     });
     private Future<?> ping;
+    /** Of the last ping that ended, null if it was successful. */
+    private Throwable lastFailure;
     private long pingBegin;
     private Status lastStatus = Status.OK;
     private List<Result> results;
@@ -99,8 +101,8 @@ final class HealthCheck implements AutoCloseable {
             status = Status.OK;
             message = "All operations are active";
         } else {
-            // without the setting the application does not start at all
-            status = skipMissing ? Status.WARN : Status.TEMPORARILY_UNAVAILABLE;
+            // as on Karaf, the setting is only for operations in Java
+            status = skipMissing && !java.isEmpty() ? Status.WARN : Status.TEMPORARILY_UNAVAILABLE;
             message = (scripts.isEmpty() ? "" : "Missing scripts: " + scripts + "; ") + "Missing SDK operations: " + java;
         }
         return new Result("OperationsCheck", status, message, 0, LocalDateTime.now());
@@ -112,37 +114,61 @@ final class HealthCheck implements AutoCloseable {
 
     /** The result has no stack trace, unlike on Karaf: it is public, and the log has it. */
     private Result platform() {
-        if (ping == null || ping.isDone()) {
+        if (ping != null && ping.isDone()) {
+            // it can have ended after the timeout
+            endOfPing(Duration.ZERO);
+            ping = null;
+        }
+        if (ping == null) {
             pingBegin = System.nanoTime();
             ping = thread.submit(keycloak::ping);
         }
-        Status status = Status.OK;
-        String message = "All platform components are active";
-        Throwable cause = null;
-        try {
-            ping.get(TIMEOUT.toMillis(), TimeUnit.MILLISECONDS);
-        } catch (TimeoutException e) {
-            final Duration running = Duration.ofNanos(System.nanoTime() - pingBegin);
-            status = running.compareTo(CRITICAL_AFTER) > 0 ? Status.CRITICAL : Status.WARN;
-            message = String.format(Locale.ROOT, "Timeout: Check still running after %.1fsec", running.toMillis() / 1000.0);
-        } catch (ExecutionException e) {
+        final boolean ended = endOfPing(TIMEOUT);
+        final Duration running = Duration.ofNanos(System.nanoTime() - pingBegin);
+        final Status status;
+        final String message;
+        if (!ended && running.compareTo(CRITICAL_AFTER) > 0) {
+            status = Status.CRITICAL;
+            message = timeout(running);
+        } else if (lastFailure != null) {
             status = Status.TEMPORARILY_UNAVAILABLE;
             message = "Missing platform components: [IdentityManager]";
-            cause = e.getCause();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            status = Status.TEMPORARILY_UNAVAILABLE;
-            message = "Interrupted";
+        } else if (!ended) {
+            status = Status.WARN;
+            message = timeout(running);
+        } else {
+            status = Status.OK;
+            message = "All platform components are active";
         }
         if (status != lastStatus) {
             if (status == Status.OK) {
                 log.info("Health: {}", message);
             } else {
-                log.warn("Health: {}", message, cause);
+                log.warn("Health: {}", message, lastFailure);
             }
             lastStatus = status;
         }
-        return new Result("PlatformComponentsCheck", status, message, (System.nanoTime() - pingBegin) / 1_000_000, LocalDateTime.now());
+        return new Result("PlatformComponentsCheck", status, message, running.toMillis(), LocalDateTime.now());
+    }
+
+    private static String timeout(final Duration running) {
+        return String.format(Locale.ROOT, "Timeout: Check still running after %.1fsec", running.toMillis() / 1000.0);
+    }
+
+    /** @return false if the ping still runs */
+    private boolean endOfPing(final Duration timeout) {
+        try {
+            ping.get(timeout.toMillis(), TimeUnit.MILLISECONDS);
+            lastFailure = null;
+        } catch (TimeoutException e) {
+            return false;
+        } catch (ExecutionException e) {
+            lastFailure = e.getCause();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return false;
+        }
+        return true;
     }
 
     @Override

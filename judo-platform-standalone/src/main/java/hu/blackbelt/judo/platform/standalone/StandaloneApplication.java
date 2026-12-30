@@ -182,8 +182,10 @@ public final class StandaloneApplication implements AutoCloseable {
         return health;
     }
 
+    /** Without the slash at the end, empty for the root. */
     private String path(final String setting) {
-        return "/" + settings.text(setting).replaceAll("^/+|/+$", "");
+        final String path = settings.text(setting).replaceAll("^/+|/+$", "");
+        return path.isEmpty() ? "" : "/" + path;
     }
 
     private void registerOperations(final ScriptOperations scripts) {
