@@ -76,6 +76,13 @@ Jars of the application with the header `Web-ContextPath` SHALL be served on tha
 - **WHEN** Keycloak does not answer within two seconds
 - **THEN** the result SHALL be `WARN` with status 200, and `CRITICAL` with status 503 after five minutes
 
+### Requirement: Excel export
+Lists SHALL be exported to Excel with the same content as on Karaf. Timestamps SHALL be in the time zone of `JUDO_PLATFORM_DEFAULT_ZONE_ID`, or in the zone of the JVM without this setting. A value of `JUDO_PLATFORM_DEFAULT_EXPORTER` other than `jxls` SHALL turn the export off, as on Karaf.
+
+#### Scenario: Time zone
+- **WHEN** an order of 22:30 UTC is exported with the time zone `Asia/Tokyo`
+- **THEN** the cell SHALL contain 07:30 of the next day
+
 ### Requirement: Stop
 On SIGTERM the application SHALL accept no more requests, wait up to `httpStopTimeout` seconds for the running ones, then stop the components and close the database connections.
 
