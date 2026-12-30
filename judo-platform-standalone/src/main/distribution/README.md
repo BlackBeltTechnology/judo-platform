@@ -12,6 +12,12 @@ Runs a JUDO application in one Java process, without Karaf. It needs Java 21.
 ## Start
 
 1. Copy the jars of the application (model, internal, REST, custom code, frontends) and the libraries they need to `app`. They have to be built with the Guice generators: a jar with generated code has the header `Judo-Guice-Modules` in its manifest.
+
+   With all runtime dependencies of the application in one directory, this command copies the right ones. It stops if two jars contain different classes with the same name. Exclude one of these jars, or add the artifact id of one of them as the last argument (`a,b`) to accept it:
+
+   ```bash
+   java -cp 'lib/*' hu.blackbelt.judo.platform.standalone.ApplicationAssembly . <directory>
+   ```
 2. Set the variables `JUDO_PLATFORM_...`. They have the names and defaults of Karaf. A setting that works only on Karaf ends the start with a message.
 3. Run `bin/judo`. It stays in the foreground and logs to the standard output.
 

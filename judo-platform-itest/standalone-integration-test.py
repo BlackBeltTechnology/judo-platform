@@ -6,7 +6,6 @@ JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL. The other JUDO_PLATFORM_ variables of th
 """
 
 import json
-import re
 import shutil
 import socket
 import subprocess
@@ -24,6 +23,9 @@ TARGET = ITEST / "standalone" / "target"
 HOME = TARGET / "judo-platform-standalone"
 START_TIMEOUT = 180
 
+# libraries of the reports that contain the same classes, on Karaf they are together too
+ACCEPTED_CONFLICTS = "fop,fr.opensagres.poi.xwpf.converter.pdf,jcl-over-slf4j"
+
 # the values of postman-integration-test.py, which runs the same collection on Karaf
 SETTINGS = {
     "JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL": "http://localhost:10000/auth",
@@ -37,19 +39,13 @@ SETTINGS = {
 }
 
 
-def artifact(jar):
-    return re.sub(r"-\d[\w.\-]*\.jar$", "", jar.name)
-
-
 def assemble(version):
     shutil.rmtree(TARGET, ignore_errors=True)
     subprocess.run([str(ITEST.parent / "mvnw"), "-B", "-ntp", "-q", "process-resources", f"-Drevision={version}",
                     "-f", str(ITEST / "standalone" / "pom.xml")], check=True)
-    libraries = {artifact(jar) for jar in (HOME / "lib").glob("*.jar")}
-    for jar in (TARGET / "application").glob("*.jar"):
-        if artifact(jar) not in libraries:
-            shutil.move(str(jar), str(HOME / "app"))
-    print(f"{len(libraries)} libraries of the platform, {len(list((HOME / 'app').glob('*.jar')))} jars of the application")
+    java = Path(environ["JAVA_HOME"]) / "bin" / "java" if "JAVA_HOME" in environ else "java"
+    subprocess.run([str(java), "-cp", str(HOME / "lib" / "*"), "hu.blackbelt.judo.platform.standalone.ApplicationAssembly",
+                    str(HOME), str(TARGET / "application"), ACCEPTED_CONFLICTS], check=True)
 
 
 def wait_until_ready(process, port):

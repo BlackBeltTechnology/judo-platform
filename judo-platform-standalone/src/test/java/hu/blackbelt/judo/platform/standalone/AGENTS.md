@@ -2,6 +2,7 @@
 
 | File | Purpose |
 |---|---|
+| `ApplicationAssemblyTest.java` | Selection of jars, conflicts, accepted conflicts, second build. See change: standalone-guice-runtime. |
 | `DatabaseConnectionTest.java` | Server that answers the encryption question of the PostgreSQL driver, then nothing: start fails after the attempts. See change: standalone-guice-runtime. |
 | `FrontendsTest.java` | Built jars on a real Jetty: paths, redirect, cache, hidden files, index page. Expected answers recorded on Karaf. See JNG-6053. |
 | `HealthServletTest.java` | Formats, tags, Keycloak missing or hanging. Expected JSON recorded on Karaf. See JNG-6063. |
