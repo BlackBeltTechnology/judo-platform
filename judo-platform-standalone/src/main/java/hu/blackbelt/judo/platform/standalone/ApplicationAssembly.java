@@ -35,10 +35,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
 /**
@@ -67,7 +68,7 @@ public final class ApplicationAssembly {
 
     /**
      * @param home     directory of the distribution
-     * @param accepted artifact ids whose classes may differ from the same classes of another jar
+     * @param accepted artifact ids whose classes may differ from the same classes of other jars
      */
     ApplicationAssembly(final Path home, final Set<String> accepted) {
         this.libraries = home.resolve("lib");
@@ -104,6 +105,10 @@ public final class ApplicationAssembly {
 
     /** @return false if classes are in conflict, then nothing is copied */
     boolean assemble(final Path directory) throws IOException {
+        Files.createDirectories(application);
+        if (Files.isSameFile(directory, application)) {
+            throw new IOException("The jars of the application must be in another directory: " + directory);
+        }
         final Map<String, Jar> platform = new LinkedHashMap<>();
         for (Jar jar : read(libraries)) {
             platform.put(jar.artifact(), jar);
@@ -133,7 +138,6 @@ public final class ApplicationAssembly {
             messages.add("Exclude one of the jars, or accept the conflict with the artifact id of one of them. The jar that comes first wins: lib before app, then by name.");
             return false;
         }
-        Files.createDirectories(application);
         for (Path old : jars(application)) {
             Files.delete(old);
         }
@@ -156,9 +160,11 @@ public final class ApplicationAssembly {
             }));
         }
         byClass.forEach((name, jars) -> {
-            final boolean different = jars.stream().map(jar -> jar.classes().get(name)).distinct().count() > 1;
-            if (different && jars.stream().noneMatch(jar -> accepted.contains(jar.artifact()))) {
-                conflicts.computeIfAbsent(jars.stream().map(Jar::name).sorted().toList(), key -> new ArrayList<>()).add(name);
+            final List<Jar> checked = jars.stream().filter(jar -> !accepted.contains(jar.artifact())).toList();
+            // the libraries of the platform were tested together
+            final boolean application = checked.stream().anyMatch(jar -> !jar.file().startsWith(libraries));
+            if (application && checked.stream().map(jar -> jar.classes().get(name)).distinct().count() > 1) {
+                conflicts.computeIfAbsent(checked.stream().map(Jar::name).sorted().toList(), key -> new ArrayList<>()).add(name);
             }
         });
         conflicts.values().forEach(Collections::sort);
@@ -178,11 +184,12 @@ public final class ApplicationAssembly {
         for (Path file : jars(directory)) {
             final Map<String, Long> classes = new HashMap<>();
             boolean services = false;
-            try (ZipFile zip = new ZipFile(file.toFile())) {
-                for (ZipEntry entry : Collections.list(zip.entries())) {
+            // the entries that this version of Java uses of a multi-release jar
+            try (JarFile jar = new JarFile(file.toFile(), false, ZipFile.OPEN_READ, Runtime.version())) {
+                for (JarEntry entry : jar.versionedStream().toList()) {
                     final String name = entry.getName();
                     services |= name.startsWith("META-INF/services/") && !entry.isDirectory();
-                    // other versions of a multi-release jar follow the main one, the two infos are never loaded by name
+                    // the two infos are never loaded by name
                     if (name.endsWith(".class") && !name.startsWith("META-INF/") && !name.endsWith("module-info.class") && !name.endsWith("package-info.class")) {
                         classes.put(name.substring(0, name.length() - ".class".length()).replace('/', '.'), entry.getCrc());
                     }

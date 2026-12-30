@@ -63,7 +63,7 @@ class ApplicationAssemblyTest {
         try (ZipOutputStream zip = new ZipOutputStream(Files.newOutputStream(file))) {
             for (String entry : entries) {
                 zip.putNextEntry(new ZipEntry(entry.split("=")[0]));
-                zip.write(entry.split("=")[1].getBytes(StandardCharsets.UTF_8));
+                zip.write(entry.split("=", 2)[1].getBytes(StandardCharsets.UTF_8));
                 zip.closeEntry();
             }
         }
@@ -151,6 +151,50 @@ class ApplicationAssemblyTest {
         jar(jars.resolve("b-1.0.jar"), "x/Same.class=1", "module-info.class=b", "x/package-info.class=b", "META-INF/versions/11/x/Same.class=b");
 
         assertTrue(assembly().assemble(jars));
+    }
+
+    @Test
+    void classesForTheRunningJavaAreCompared() throws IOException {
+        final String release = "META-INF/MANIFEST.MF=Manifest-Version: 1.0\nMulti-Release: true\n";
+        jar(jars.resolve("a-1.0.jar"), release, "x/Same.class=1", "META-INF/versions/11/x/Same.class=a", "META-INF/versions/99/x/Same.class=c");
+        jar(jars.resolve("b-1.0.jar"), release, "x/Same.class=2", "META-INF/versions/11/x/Same.class=a", "META-INF/versions/99/x/Same.class=d");
+        assertTrue(assembly().assemble(jars));
+
+        jar(jars.resolve("c-1.0.jar"), release, "x/Same.class=1", "META-INF/versions/11/x/Same.class=b");
+        assertFalse(assembly().assemble(jars));
+    }
+
+    @Test
+    void acceptedJarDoesNotHideAnotherConflict() throws IOException {
+        jar(jars.resolve("a-1.0.jar"), "x/Same.class=1");
+        jar(jars.resolve("b-1.0.jar"), "x/Same.class=1");
+        jar(jars.resolve("c-1.0.jar"), "x/Same.class=2");
+
+        final ApplicationAssembly assembly = assembly("a");
+        assertFalse(assembly.assemble(jars));
+        assertTrue(assembly.messages().get(0).startsWith("Different classes with the same name in b-1.0.jar and c-1.0.jar:"));
+        assertTrue(assembly("a", "b").assemble(jars));
+        assertTrue(assembly("c").assemble(jars));
+    }
+
+    @Test
+    void conflictInsideThePlatformIsNotReported() throws IOException {
+        jar(home.resolve("lib/commons-logging-1.2.jar"), "logging/Log.class=1");
+        jar(home.resolve("lib/spring-jcl-6.2.7.jar"), "logging/Log.class=2");
+        jar(jars.resolve("jcl-over-slf4j-1.7.jar"), "logging/Log.class=3", "logging/Own.class=3");
+
+        assertFalse(assembly().assemble(jars));
+        assertTrue(assembly("jcl-over-slf4j").assemble(jars));
+    }
+
+    @Test
+    void directoryOfTheDistributionIsRefusedAsSource() throws IOException {
+        jar(home.resolve("app/shop-1.0.jar"), "shop/Order.class=1");
+        final Path link = Files.createSymbolicLink(directory.resolve("link"), home.resolve("app"));
+
+        assertThrows(IOException.class, () -> assembly().assemble(home.resolve("app")));
+        assertThrows(IOException.class, () -> assembly().assemble(link));
+        assertEquals(List.of("README.txt", "shop-1.0.jar"), application());
     }
 
     @Test

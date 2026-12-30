@@ -24,7 +24,7 @@ HOME = TARGET / "judo-platform-standalone"
 START_TIMEOUT = 180
 
 # libraries of the reports that contain the same classes, on Karaf they are together too
-ACCEPTED_CONFLICTS = "fop,fr.opensagres.poi.xwpf.converter.pdf,jcl-over-slf4j"
+ACCEPTED_CONFLICTS = "fop,fop-core,fr.opensagres.poi.xwpf.converter.pdf,jcl-over-slf4j"
 
 # the values of postman-integration-test.py, which runs the same collection on Karaf
 SETTINGS = {
