@@ -74,6 +74,17 @@ final class PlatformSettings {
             Map.entry("defaultZoneId", ""),
             Map.entry("targetDatasourceModelName", ""),
             Map.entry("identifierSignerSecret", ""),
+            Map.entry("filestore", ""),
+            Map.entry("filestoreDirectory", ""),
+            Map.entry("filestoreTokenExpiry", "1440"),
+            Map.entry("uploadMaxSize", "52428800"),
+            Map.entry("uploadNoDataTimeout", "20000"),
+            Map.entry("slowUploadDelay", "0"),
+            Map.entry("s3Bucket", ""),
+            Map.entry("s3Region", "us-east-1"),
+            Map.entry("s3AccessKey", ""),
+            Map.entry("s3SecretKey", ""),
+            Map.entry("s3Endpoint", ""),
             Map.entry("checkMappedActors", "true"),
             Map.entry("acceptableClients", ""),
             Map.entry("skipMissingSdkOperationsCheck", "false"),
@@ -158,13 +169,12 @@ final class PlatformSettings {
 
     /** Name patterns by service. An application that needs the service does not start: the start names the missing service. */
     static final Map<String, String> NOT_AVAILABLE = Map.of(
-            "file store", "filestore.*|s3.*|upload.*|slowUploadDelay",
             "email service", "mail.*|logSmtpServer.*",
             "export service", "defaultExporter",
             "index page of the frontends", "webApplicationIndex.*");
 
     /** Settings that show that the application is meant to use the service. */
-    private static final Map<String, String> SERVICE_IN_USE = Map.of("filestore", "file store", "mailSmtpHost", "email service", "logSmtpServer", "email service");
+    private static final Map<String, String> SERVICE_IN_USE = Map.of("mailSmtpHost", "email service", "logSmtpServer", "email service");
 
     static final String WITHOUT_EFFECT = "applicationBanner.*|bundleWatcher|dbcp.*|influx.*|modelPipeline.*|narayana.*|transxPool.*";
 
@@ -209,6 +219,11 @@ final class PlatformSettings {
     String optionalText(final String name) {
         final String value = text(name);
         return value.isBlank() ? null : value;
+    }
+
+    /** For the settings that have another default in one part of the platform. */
+    String text(final String name, final String otherDefault) {
+        return variables.getVariableAsString(name, otherDefault);
     }
 
     boolean flag(final String name) {
