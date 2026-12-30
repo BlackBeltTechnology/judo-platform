@@ -33,6 +33,7 @@ import com.google.inject.util.Modules;
 import hu.blackbelt.jaxrs.CxfContext;
 import hu.blackbelt.judo.dao.api.Payload;
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
+import hu.blackbelt.judo.runtime.core.security.OpenIdConfigurationProvider;
 import hu.blackbelt.judo.runtime.core.filestore.guice.FileStoreType;
 import hu.blackbelt.judo.runtime.core.filestore.guice.JudoFileStoreModule;
 import hu.blackbelt.judo.runtime.core.filestore.guice.JudoFileStoreModule.JudoFileStoreModuleConfiguration;
@@ -145,6 +146,7 @@ public final class StandaloneApplication implements AutoCloseable {
 
         final JudoModelLoader models = JudoModelLoader.loadFromClassloader(modelName, loader, dialect, false, true);
         final ApplicationModule application = new ApplicationModule(modelName, Map.of()).scan(loader, applicationManifests);
+        final Frontends frontends = Frontends.scan(loader, applicationManifests);
         final ScriptOperations scripts = ScriptOperations.load(modelName, models.getAsmModel(), loader);
         onClose("script operations", scripts);
 
@@ -163,11 +165,27 @@ public final class StandaloneApplication implements AutoCloseable {
         injector.getInstance(InitializerScriptExecutor.class).execute();
 
         final JettyContainer server = injector.getInstance(JettyContainer.class);
+        new HealthServlet(health(), modelName).mount(server.getServletContextHandler());
+        frontends.mount(server.getServletContextHandler(), settings.flag("webApplicationIndex") ? path("webApplicationIndexRoot") : null);
+
         final CxfJaxrsServerProvider.ServerHolder endpoints = injector.getInstance(CxfJaxrsServerProvider.ServerHolder.class);
         onClose("REST applications", () -> endpoints.getServers().values().forEach(Server::destroy));
         onClose("web server", server::stop);
         server.start();
         log.info("{} is ready on port {} after {} ms", modelName, server.getPort(), (System.nanoTime() - begin) / 1_000_000);
+    }
+
+    private HealthCheck health() {
+        final HealthCheck health = new HealthCheck(injector.getInstance(DispatcherFunctionProvider.class), settings.flag("skipMissingSdkOperationsCheck"),
+                injector.getInstance(OpenIdConfigurationProvider.class));
+        onClose("health check", health);
+        return health;
+    }
+
+    /** Without the slash at the end, empty for the root. */
+    private String path(final String setting) {
+        final String path = settings.text(setting).replaceAll("^/+|/+$", "");
+        return path.isEmpty() ? "" : "/" + path;
     }
 
     private void registerOperations(final ScriptOperations scripts) {

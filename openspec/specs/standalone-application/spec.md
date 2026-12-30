@@ -54,6 +54,28 @@ The file store SHALL work with the settings of Karaf: `JUDO_PLATFORM_FILESTORE` 
 - **WHEN** a client gets an upload token from the application and posts a file to `/<model>/upload`
 - **THEN** the token in the answer SHALL open the file at `/<model>/download`
 
+### Requirement: Frontends
+Jars of the application with the header `Web-ContextPath` SHALL be served on that path as on Karaf. Files that describe the jar (`META-INF`, `WEB-INF`) SHALL NOT be served. With `JUDO_PLATFORM_WEB_APPLICATION_INDEX`, which is on by default, `JUDO_PLATFORM_WEB_APPLICATION_INDEX_ROOT` (`/apps`) SHALL list the frontends.
+
+#### Scenario: Frontend on the root path
+- **WHEN** a jar of the application has `Web-ContextPath: /`
+- **THEN** `/` SHALL answer with its `index.html`, and `/api` SHALL still be the REST API
+
+#### Scenario: Same path twice
+- **WHEN** two frontends have the same path
+- **THEN** the start SHALL fail and name both
+
+### Requirement: Health
+`/system/health` SHALL answer with the checks, status codes and JSON of Karaf, in the formats `html`, `json` and `txt`. It SHALL NOT contain stack traces. Many requests SHALL NOT cause many requests to Keycloak.
+
+#### Scenario: Keycloak is not available
+- **WHEN** the application runs and Keycloak refuses connections
+- **THEN** the status SHALL be 503 with `TEMPORARILY_UNAVAILABLE`
+
+#### Scenario: Keycloak does not answer
+- **WHEN** Keycloak does not answer within two seconds
+- **THEN** the result SHALL be `WARN` with status 200, and `CRITICAL` with status 503 after five minutes
+
 ### Requirement: Stop
 On SIGTERM the application SHALL accept no more requests, wait up to `httpStopTimeout` seconds for the running ones, then stop the components and close the database connections.
 
