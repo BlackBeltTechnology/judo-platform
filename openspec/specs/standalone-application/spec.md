@@ -44,8 +44,15 @@ The application SHALL read the `JUDO_PLATFORM_*` settings with the names and def
 - **THEN** it SHALL have no effect
 
 #### Scenario: Service that is not available yet
-- **WHEN** the file store or the email service is configured
+- **WHEN** the email service is configured
 - **THEN** the log SHALL contain a warning, and the start SHALL fail only if a component of the application needs the service
+
+### Requirement: File store
+The file store SHALL work with the settings of Karaf: `JUDO_PLATFORM_FILESTORE` is `filesystem`, `rdbms` or `s3`, and another value SHALL be an error. Files, table and tokens SHALL be those of Karaf, so an application can switch in both directions.
+
+#### Scenario: Upload and download
+- **WHEN** a client gets an upload token from the application and posts a file to `/<model>/upload`
+- **THEN** the token in the answer SHALL open the file at `/<model>/download`
 
 ### Requirement: Stop
 On SIGTERM the application SHALL accept no more requests, wait up to `httpStopTimeout` seconds for the running ones, then stop the components and close the database connections.
