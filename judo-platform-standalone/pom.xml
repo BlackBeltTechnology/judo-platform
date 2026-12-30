@@ -27,6 +27,7 @@
         <standalone-commons-compress-version>1.27.1</standalone-commons-compress-version>
         <standalone-commons-io-version>2.19.0</standalone-commons-io-version>
         <standalone-commons-lang3-version>3.17.0</standalone-commons-lang3-version>
+        <standalone-snakeyaml-version>2.2</standalone-snakeyaml-version>
     </properties>
 
     <build>
@@ -43,6 +44,30 @@
                 </excludes>
             </resource>
         </resources>
+        <plugins>
+            <!-- The archive for running applications. Built here and not in a module of its own: another module would get
+                 other versions of the libraries, because dependencyManagement works only in this one. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.7.1</version>
+                <executions>
+                    <execution>
+                        <id>distribution</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                        <configuration>
+                            <descriptors>
+                                <descriptor>src/main/assembly/distribution.xml</descriptor>
+                            </descriptors>
+                            <tarLongFileMode>posix</tarLongFileMode>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
     </build>
 
     <!-- one class path has one version of a library, so the versions of the platform win over those of the application -->
@@ -123,6 +148,11 @@
                 <groupId>org.apache.commons</groupId>
                 <artifactId>commons-lang3</artifactId>
                 <version>${standalone-commons-lang3-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.yaml</groupId>
+                <artifactId>snakeyaml</artifactId>
+                <version>${standalone-snakeyaml-version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

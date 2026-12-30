@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Writes to the standard output. The columns are those of karaf.log, without the bundle. -->
+<configuration>
+    <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSS} | %X{RequestExchangeId} | %X{operation} | %X{user} | %-5level | %-16thread | %-32logger{0} | %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- DEBUG writes a line with the measured times for each request, on Karaf it goes to metrics.log -->
+    <logger name="metrics" level="INFO"/>
+
+    <root level="${JUDO_LOG_LEVEL:-INFO}">
+        <appender-ref ref="console"/>
+    </root>
+</configuration>
