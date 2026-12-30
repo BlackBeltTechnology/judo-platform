@@ -26,6 +26,7 @@ import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.util.Modules;
 import com.google.inject.util.Providers;
+import hu.blackbelt.osgi.filestore.api.FileStoreService;
 import hu.blackbelt.judo.dao.api.Payload;
 import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
@@ -36,6 +37,9 @@ import hu.blackbelt.judo.runtime.core.dispatcher.OperationCallInterceptorProvide
 import hu.blackbelt.judo.runtime.core.security.keycloak.KeycloakRealmSynchronizer;
 import org.eclipse.emf.ecore.EOperation;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -47,6 +51,7 @@ import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.file.Path;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -56,9 +61,13 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -67,6 +76,9 @@ import static org.junit.jupiter.api.Assertions.fail;
 class NorthwindTest {
 
     private static final Predicate<URL> NORTHWIND = manifest -> manifest.toString().contains("northwind");
+    @TempDir
+    private Path directory;
+
     private final HttpClient client = HttpClient.newHttpClient();
 
     @Test
@@ -77,6 +89,45 @@ class NorthwindTest {
             assertEquals(200, response.statusCode(), response.body());
         }
         assertThrows(UncheckedIOException.class, () -> post(port, "/", "{}"));
+    }
+
+    /** The token of an attribute, upload, download with the token of the answer. */
+    @ParameterizedTest
+    @ValueSource(strings = {"filesystem", "rdbms"})
+    void uploadsAndDownloadsFiles(final String type) throws Exception {
+        final int port = freePort();
+        final byte[] photo = {(byte) 0xff, (byte) 0xd8, 1, 2, 3};
+        try (StandaloneApplication application = start(port, Map.of("JUDO_PLATFORM_FILESTORE", type, "JUDO_PLATFORM_FILESTORE_DIRECTORY", directory.toString()))) {
+            final HttpResponse<String> uploadToken = post(port, "/api/northwind/ExternalUser/services/ProductInfo/photo/~upload-token", "");
+            assertEquals(200, uploadToken.statusCode(), uploadToken.body());
+
+            final HttpRequest.Builder upload = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/northwind/upload"))
+                    .header("Content-Type", "multipart/form-data; boundary=limit").POST(HttpRequest.BodyPublishers.concat(
+                            HttpRequest.BodyPublishers.ofString("--limit\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"a.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n"),
+                            HttpRequest.BodyPublishers.ofByteArray(photo), HttpRequest.BodyPublishers.ofString("\r\n--limit--\r\n")));
+            assertEquals(403, client.send(upload.build(), HttpResponse.BodyHandlers.ofString()).statusCode(), "without a token");
+            final HttpResponse<String> uploaded = client.send(upload.header("X-Token", token(uploadToken.body())).build(), HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, uploaded.statusCode(), uploaded.body());
+
+            final HttpResponse<byte[]> downloaded = client.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/northwind/download"))
+                    .header("X-Token", token(uploaded.body())).build(), HttpResponse.BodyHandlers.ofByteArray());
+            assertEquals(200, downloaded.statusCode());
+            assertArrayEquals(photo, downloaded.body());
+            // components of the application can use the store too
+            assertNotNull(application.getInstance(FileStoreService.class));
+        }
+    }
+
+    private static String token(final String json) {
+        final Matcher token = Pattern.compile("\"token\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+        assertTrue(token.find(), json);
+        return token.group(1);
+    }
+
+    @Test
+    void unknownTypeOfTheFileStoreIsAnError() {
+        final IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> start(freePort(), Map.of("JUDO_PLATFORM_FILESTORE", "database")));
+        assertEquals("JUDO_PLATFORM_FILESTORE=database (supported: filesystem, rdbms, s3)", e.getMessage());
     }
 
     /** A request that runs when the stop begins gets its answer, a later one is refused. */
