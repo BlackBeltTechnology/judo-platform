@@ -11,7 +11,8 @@ jobs:
   prepare:
     name: ⏳ Build artifacts
     runs-on: judong
-    timeout-minutes: 20
+    # Normally 10-12 minutes. Uploading the four 125 MB archives alone takes up to 40 when Nexus is slow.
+    timeout-minutes: 60
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
       SIGN_KEY_PASS: ${{ secrets.GPG_PASSPHRASE }}
