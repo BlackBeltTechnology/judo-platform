@@ -525,6 +525,11 @@ jobs:
           export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
           python3 ./judo-platform-itest/postman-integration-test.py -pv ${{ steps.version.outputs.version }} -n -p ${{ steps.port-for-integration-test.outputs.port }} -ak
 
+      - name: ⌛ Run Northwind integration test without Karaf (hsqldb)
+        run: |-
+          export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
+          python3 ./judo-platform-itest/standalone-integration-test.py -pv ${{ steps.version.outputs.version }} -p ${{ steps.port-for-integration-test.outputs.port }}
+
       - name: 🛑 Stop Keycloak
         id: stop-keycloak-service
         if: always()

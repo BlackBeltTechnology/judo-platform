@@ -89,3 +89,18 @@ On SIGTERM the application SHALL accept no more requests, wait up to `httpStopTi
 #### Scenario: Request is running
 - **WHEN** the stop begins while a request is running
 - **THEN** the request SHALL get its answer
+
+### Requirement: Distribution
+The build SHALL produce an archive with the libraries of the platform, a start script, settings of the log and a Dockerfile. An application SHALL need only its own jars and the libraries that are not in the archive.
+
+#### Scenario: Library in both directories
+- **WHEN** the application brings another copy of a library of the platform
+- **THEN** the classes of the platform library SHALL be used, on every machine
+
+#### Scenario: Container with limited rights
+- **WHEN** the image runs as another user than root, with a read-only file system and a writable `/tmp`
+- **THEN** the application SHALL work, including reports
+
+#### Scenario: Stop of the container
+- **WHEN** the container gets SIGTERM
+- **THEN** the application SHALL finish the running requests and stop
