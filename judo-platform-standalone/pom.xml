@@ -20,6 +20,22 @@
         <standalone-postgresql-version>42.7.6</standalone-postgresql-version>
     </properties>
 
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!-- the page that lists the frontends. Its jar has old versions of libraries inside, so only the files are used -->
+            <resource>
+                <directory>../judo-platform-services/judo-services-application-index/src/main/resources</directory>
+                <targetPath>frontend-index</targetPath>
+                <excludes>
+                    <exclude>application_list.json</exclude>
+                </excludes>
+            </resource>
+        </resources>
+    </build>
+
     <!-- one class path has one version of a library, so the versions of the platform win over those of the application -->
     <dependencyManagement>
         <dependencies>

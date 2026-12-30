@@ -20,6 +20,7 @@ package hu.blackbelt.judo.platform.standalone;
  * #L%
  */
 
+import com.sun.net.httpserver.HttpServer;
 import com.google.inject.AbstractModule;
 import com.google.inject.Module;
 import com.google.inject.Provides;
@@ -44,6 +45,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.ConnectException;
+import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URI;
@@ -92,6 +94,33 @@ class NorthwindTest {
     }
 
     /** The token of an attribute, upload, download with the token of the answer. */
+    @Test
+    void healthDependsOnKeycloakAndTheIndexPageIsThere() throws Exception {
+        final int port = freePort();
+        final HttpServer keycloak = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
+        keycloak.createContext("/", exchange -> {
+            exchange.sendResponseHeaders(200, -1);
+            exchange.close();
+        });
+        keycloak.start();
+        try (StandaloneApplication application = start(port, Map.of("JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL", "http://localhost:" + keycloak.getAddress().getPort() + "/auth"))) {
+            assertEquals(200, get(port, "/system/health?tags=northwind").statusCode());
+            assertEquals("[]", get(port, "/apps/application_list.json").body());
+            keycloak.stop(0);
+            Thread.sleep(2100);
+            assertEquals(503, get(port, "/system/health?tags=northwind").statusCode());
+        } finally {
+            keycloak.stop(0);
+        }
+        try (StandaloneApplication application = start(port, Map.of("JUDO_PLATFORM_WEB_APPLICATION_INDEX", "false"))) {
+            assertEquals(404, get(port, "/apps/index.html").statusCode());
+        }
+    }
+
+    private HttpResponse<String> get(final int port, final String path) throws Exception {
+        return client.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + path)).build(), HttpResponse.BodyHandlers.ofString());
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {"filesystem", "rdbms"})
     void uploadsAndDownloadsFiles(final String type) throws Exception {
