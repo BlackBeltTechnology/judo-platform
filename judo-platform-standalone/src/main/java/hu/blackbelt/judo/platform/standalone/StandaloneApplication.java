@@ -33,6 +33,9 @@ import com.google.inject.util.Modules;
 import hu.blackbelt.jaxrs.CxfContext;
 import hu.blackbelt.judo.dao.api.Payload;
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
+import hu.blackbelt.judo.runtime.core.filestore.guice.FileStoreType;
+import hu.blackbelt.judo.runtime.core.filestore.guice.JudoFileStoreModule;
+import hu.blackbelt.judo.runtime.core.filestore.guice.JudoFileStoreModule.JudoFileStoreModuleConfiguration;
 import hu.blackbelt.judo.runtime.core.accessmanager.api.AuthenticationInterceptor;
 import hu.blackbelt.judo.runtime.core.accessmanager.api.AuthenticationInterceptorProvider;
 import hu.blackbelt.judo.runtime.core.component.ApplicationModule;
@@ -230,6 +233,36 @@ public final class StandaloneApplication implements AutoCloseable {
     }
 
     /** The order is important: the schema is checked before the realm is written to Keycloak. */
+    /** The names of the types are those of Karaf. There another name turns the file store off without a message. */
+    private JudoFileStoreModuleConfiguration fileStore(final String modelName) {
+        final String type = settings.text("filestore");
+        final Map<String, FileStoreType> types = Map.of("filesystem", FileStoreType.FILESYSTEM, "rdbms", FileStoreType.RDBMS, "s3", FileStoreType.S3);
+        if (!type.isEmpty() && !types.containsKey(type)) {
+            throw new IllegalArgumentException(PlatformSettings.variable("filestore") + "=" + type + " (supported: filesystem, rdbms, s3)");
+        }
+        return JudoFileStoreModuleConfiguration.builder()
+                .name(modelName)
+                .type(types.get(type))
+                .directory(settings.text("filestoreDirectory"))
+                .s3Bucket(settings.text("s3Bucket"))
+                .s3Region(settings.text("s3Region"))
+                .s3AccessKey(settings.text("s3AccessKey"))
+                .s3SecretKey(settings.text("s3SecretKey"))
+                .s3Endpoint(settings.text("s3Endpoint"))
+                .tokenSecret(settings.text("identifierSignerSecret"))
+                .tokenExpiry(settings.integer("filestoreTokenExpiry"))
+                .uploadMaxSize(settings.longInteger("uploadMaxSize"))
+                .slowUploadDelay(settings.integer("slowUploadDelay"))
+                .uploadNoDataTimeout(settings.integer("uploadNoDataTimeout"))
+                .corsAllowOrigin(settings.text("corsAllowOrigin"))
+                .corsAllowCredentials(settings.flag("corsAllowCredentials"))
+                .corsAllowHeaders(settings.text("corsAllowHeaders", "Content-Type,Origin,Accept,Authorization"))
+                .corsExposeHeaders(settings.text("corsExposeHeaders", "Content-Disposition,Content-Type"))
+                .corsMaxAge(settings.integer("corsMaxAge"))
+                .corsPreflightErrorStatus(settings.integer("corsPrefligthErrorStatus"))
+                .build();
+    }
+
     private List<Module> modules(final JudoModelLoader models, final Dialect dialect) {
         final List<Module> modules = new ArrayList<>();
         modules.add(JudoDefaultModule.builder()
@@ -262,6 +295,7 @@ public final class StandaloneApplication implements AutoCloseable {
                 .stopTimeout(settings.integer("httpStopTimeout"))
                 .autoStart(false)
                 .build());
+        modules.add(new JudoFileStoreModule(fileStore(models.getAsmModel().getName())));
         modules.add(keycloak());
         // the REST applications answer only after the components have started, so the server must not be created eagerly
         modules.add(Modules.override(cxf()).with((Binder binder) ->

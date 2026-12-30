@@ -165,8 +165,8 @@ class PlatformSettingsTest {
     @Test
     void servicesThatAreTurnedOnButMissingAreNamed() {
         assertEquals(List.of(), settings(Map.of("JUDO_PLATFORM_LOG_SMTP_SERVER", "false")).withoutService());
-        assertEquals(List.of("filestore", "logSmtpServer"),
-                settings(Map.of("JUDO_PLATFORM_LOG_SMTP_SERVER", "true", "JUDO_PLATFORM_FILESTORE", "filesystem")).withoutService());
+        assertEquals(List.of("logSmtpServer", "mailSmtpHost"),
+                settings(Map.of("JUDO_PLATFORM_LOG_SMTP_SERVER", "true", "JUDO_PLATFORM_MAIL_SMTP_HOST", "localhost")).withoutService());
     }
 
     @Test
