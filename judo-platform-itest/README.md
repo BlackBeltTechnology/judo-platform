@@ -153,7 +153,7 @@ Two approaches:
 
 ## Without Karaf
 
-`standalone-integration-test.py` runs the Northwind collection on the distribution of `judo-platform-standalone`. It takes all artifacts of one version from the local repository or Nexus, and uses the embedded database.
+`standalone-integration-test.py` runs the Northwind collection on the distribution of `judo-platform-standalone`. It takes all artifacts of one version from the local repository or Nexus, and uses the embedded database. It needs Java 21 and Newman.
 
 ```bash
 export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:10000/auth

@@ -8,6 +8,7 @@ JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL. The other JUDO_PLATFORM_ variables of th
 import json
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -84,6 +85,10 @@ def main():
     arguments.add_argument("-p", "--port", type=int, default=8181, help="port of the application")
     options = arguments.parse_args()
 
+    # another application on this port would answer the requests of the test
+    with socket.socket() as probe:
+        if probe.connect_ex(("localhost", options.port)) == 0:
+            sys.exit(f"Port {options.port} is already used")
     assemble(options.project_version)
     log = TARGET / "application.log"
     failed = True
