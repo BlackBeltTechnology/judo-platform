@@ -18,6 +18,16 @@
         <standalone-spring-version>6.2.7</standalone-spring-version>
         <standalone-hikari-version>4.0.3</standalone-hikari-version>
         <standalone-postgresql-version>42.7.6</standalone-postgresql-version>
+        <!-- jxls and judo-runtime-core bring older ones, which do not work together: these are the versions of the Karaf features -->
+        <standalone-poi-version>5.4.1</standalone-poi-version>
+        <standalone-commons-jexl3-version>3.5.0</standalone-commons-jexl3-version>
+        <standalone-commons-beanutils-version>1.11.0</standalone-commons-beanutils-version>
+        <standalone-commons-codec-version>1.18.0</standalone-commons-codec-version>
+        <standalone-commons-collections4-version>4.5.0</standalone-commons-collections4-version>
+        <standalone-commons-compress-version>1.27.1</standalone-commons-compress-version>
+        <standalone-commons-io-version>2.19.0</standalone-commons-io-version>
+        <standalone-commons-lang3-version>3.17.0</standalone-commons-lang3-version>
+        <standalone-snakeyaml-version>2.2</standalone-snakeyaml-version>
     </properties>
 
     <build>
@@ -34,6 +44,30 @@
                 </excludes>
             </resource>
         </resources>
+        <plugins>
+            <!-- The archive for running applications. Built here and not in a module of its own: another module would get
+                 other versions of the libraries, because dependencyManagement works only in this one. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.7.1</version>
+                <executions>
+                    <execution>
+                        <id>distribution</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                        <configuration>
+                            <descriptors>
+                                <descriptor>src/main/assembly/distribution.xml</descriptor>
+                            </descriptors>
+                            <tarLongFileMode>posix</tarLongFileMode>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
     </build>
 
     <!-- one class path has one version of a library, so the versions of the platform win over those of the application -->
@@ -64,6 +98,61 @@
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-api</artifactId>
                 <version>${slf4j-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi</artifactId>
+                <version>${standalone-poi-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${standalone-poi-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-jexl3</artifactId>
+                <version>${standalone-commons-jexl3-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-beanutils</groupId>
+                <artifactId>commons-beanutils</artifactId>
+                <version>${standalone-commons-beanutils-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml-full</artifactId>
+                <version>${standalone-poi-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-codec</groupId>
+                <artifactId>commons-codec</artifactId>
+                <version>${standalone-commons-codec-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>${standalone-commons-io-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-collections4</artifactId>
+                <version>${standalone-commons-collections4-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-compress</artifactId>
+                <version>${standalone-commons-compress-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>${standalone-commons-lang3-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.yaml</groupId>
+                <artifactId>snakeyaml</artifactId>
+                <version>${standalone-snakeyaml-version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -117,6 +206,11 @@
         <dependency>
             <groupId>hu.blackbelt.judo.runtime</groupId>
             <artifactId>judo-runtime-core-guice-filestore</artifactId>
+            <version>${judo-runtime-core-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.runtime</groupId>
+            <artifactId>judo-runtime-core-export-jxls</artifactId>
             <version>${judo-runtime-core-version}</version>
         </dependency>
         <dependency>

@@ -37,6 +37,7 @@ import hu.blackbelt.judo.runtime.core.security.OpenIdConfigurationProvider;
 import hu.blackbelt.judo.runtime.core.filestore.guice.FileStoreType;
 import hu.blackbelt.judo.runtime.core.filestore.guice.JudoFileStoreModule;
 import hu.blackbelt.judo.runtime.core.filestore.guice.JudoFileStoreModule.JudoFileStoreModuleConfiguration;
+import hu.blackbelt.judo.runtime.core.PlatformTimeZone;
 import hu.blackbelt.judo.runtime.core.accessmanager.api.AuthenticationInterceptor;
 import hu.blackbelt.judo.runtime.core.accessmanager.api.AuthenticationInterceptorProvider;
 import hu.blackbelt.judo.runtime.core.component.ApplicationModule;
@@ -47,6 +48,7 @@ import hu.blackbelt.judo.runtime.core.dispatcher.DispatcherFunctionProvider;
 import hu.blackbelt.judo.runtime.core.dispatcher.DispatcherFunctionRegistry;
 import hu.blackbelt.judo.runtime.core.dispatcher.OperationCallInterceptor;
 import hu.blackbelt.judo.runtime.core.dispatcher.OperationCallInterceptorProvider;
+import hu.blackbelt.judo.runtime.core.export.JxlsExport;
 import hu.blackbelt.judo.runtime.core.guice.JudoDefaultModule;
 import hu.blackbelt.judo.runtime.core.guice.JudoModelLoader;
 import hu.blackbelt.judo.runtime.core.guice.dao.rdbms.hsqldb.JudoHsqldbModule;
@@ -287,6 +289,8 @@ public final class StandaloneApplication implements AutoCloseable {
                 .judoModelLoader(models)
                 .queryModelMode(settings.text("queryModelMode"))
                 .platformZoneId(settings.optionalText("defaultZoneId"))
+                // another name turns the export off, as on Karaf
+                .export(settings.text("defaultExporter").equals("jxls") ? new JxlsExport(PlatformTimeZone.resolve(settings.text("defaultZoneId"))) : null)
                 .rdbmsDaoOptimisticLockEnabled(settings.flag("optimisticLockEnabled"))
                 .rdbmsDaoChunkSize(settings.integer("daoChunkSize"))
                 .rdbmsDaoMaximumRecursionCount(settings.integer("daoMaximumRecursionCount"))

@@ -76,9 +76,35 @@ Jars of the application with the header `Web-ContextPath` SHALL be served on tha
 - **WHEN** Keycloak does not answer within two seconds
 - **THEN** the result SHALL be `WARN` with status 200, and `CRITICAL` with status 503 after five minutes
 
+### Requirement: Excel export
+Lists SHALL be exported to Excel with the same content as on Karaf. Timestamps SHALL be in the time zone of `JUDO_PLATFORM_DEFAULT_ZONE_ID`, or in the zone of the JVM without this setting. A value of `JUDO_PLATFORM_DEFAULT_EXPORTER` other than `jxls` SHALL turn the export off, as on Karaf.
+
+#### Scenario: Time zone
+- **WHEN** an order of 22:30 UTC is exported with the time zone `Asia/Tokyo`
+- **THEN** the cell SHALL contain 07:30 of the next day
+
 ### Requirement: Stop
 On SIGTERM the application SHALL accept no more requests, wait up to `httpStopTimeout` seconds for the running ones, then stop the components and close the database connections.
 
 #### Scenario: Request is running
 - **WHEN** the stop begins while a request is running
 - **THEN** the request SHALL get its answer
+
+### Requirement: Distribution
+The build SHALL produce an archive with the libraries of the platform, a start script, settings of the log and a Dockerfile. An application SHALL need only its own jars and the libraries that are not in the archive.
+
+#### Scenario: Library in both directories
+- **WHEN** the application brings another copy of a library of the platform
+- **THEN** the classes of the platform library SHALL be used, on every machine
+
+#### Scenario: Conflict of libraries
+- **WHEN** jars of the application are put into the archive, and two jars contain different classes with the same name
+- **THEN** the build SHALL stop and name the jars, unless the conflict was accepted
+
+#### Scenario: Container with limited rights
+- **WHEN** the image runs as another user than root, with a read-only file system and a writable `/tmp`
+- **THEN** the application SHALL work, including reports
+
+#### Scenario: Stop of the container
+- **WHEN** the container gets SIGTERM
+- **THEN** the application SHALL finish the running requests and stop

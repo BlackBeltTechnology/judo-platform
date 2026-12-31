@@ -1,0 +1,39 @@
+# JUDO standalone application
+
+Runs a JUDO application in one Java process, without Karaf. It needs Java 21.
+
+| Directory | Content |
+|---|---|
+| `app` | jars of the application, and its libraries that are not in `lib` |
+| `lib` | libraries of the platform |
+| `etc` | `judo.properties` (optional settings), `logback.xml` (log) |
+| `bin` | `judo`, the start script |
+
+## Start
+
+1. Copy the jars of the application (model, internal, REST, custom code, frontends) and the libraries they need to `app`. They have to be built with the Guice generators: a jar with generated code has the header `Judo-Guice-Modules` in its manifest.
+
+   With all runtime dependencies of the application in one directory, this command copies the right ones. It stops if two jars contain different classes with the same name. Exclude one of these jars, or add the artifact id of one of them as the last argument (`a,b`) to accept it:
+
+   ```bash
+   java -cp 'lib/*' hu.blackbelt.judo.platform.standalone.ApplicationAssembly . <directory>
+   ```
+2. Set the variables `JUDO_PLATFORM_...`. They have the names and defaults of Karaf. A setting that works only on Karaf ends the start with a message.
+3. Run `bin/judo`. It stays in the foreground and logs to the standard output.
+
+The application is ready when the log contains `is ready on port`, and `/system/health` answers with 200. Exit code 1 means that it did not start.
+
+| Variable | Default | |
+|---|---|---|
+| `JUDO_PLATFORM_HTTP_PORT` | `8181` | |
+| `JUDO_PLATFORM_HTTP_STOP_TIMEOUT` | `10` | seconds for running requests after SIGTERM |
+| `JUDO_LOG_LEVEL` | `INFO` | |
+| `JAVA_OPTS`, `EXTRA_JAVA_OPTS` | | options of Java, for example `-Xmx1g`. Without them the heap can use 70% of the memory of the container. |
+
+## Docker
+
+`docker build -t my-application .` in this directory.
+
+- The process runs as user 1000 and writes only to `/tmp`. With `JUDO_PLATFORM_FILESTORE=filesystem` mount a volume that this user can write, and set `JUDO_PLATFORM_FILESTORE_DIRECTORY` to it.
+- The embedded database is lost with the container. Use `JUDO_PLATFORM_RDBMS_DIALECT=postgresql`.
+- `docker stop` kills the process after 10 seconds. Give it more time than `JUDO_PLATFORM_HTTP_STOP_TIMEOUT`, for example `docker stop -t 20`.

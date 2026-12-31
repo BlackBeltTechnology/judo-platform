@@ -232,7 +232,8 @@ jobs:
   hsqldb_tests:
     name: ⏳ Run Integration HSQLDB tests
     runs-on: judong
-    timeout-minutes: 15
+    # 9 to 14 minutes, depending on the load of the runners
+    timeout-minutes: 30
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}
@@ -525,6 +526,11 @@ jobs:
           export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
           python3 ./judo-platform-itest/postman-integration-test.py -pv ${{ steps.version.outputs.version }} -n -p ${{ steps.port-for-integration-test.outputs.port }} -ak
 
+      - name: ⌛ Run Northwind integration test without Karaf (hsqldb)
+        run: |-
+          export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:${{ steps.ports.outputs.port }}/auth
+          python3 ./judo-platform-itest/standalone-integration-test.py -pv ${{ steps.version.outputs.version }} -p ${{ steps.port-for-integration-test.outputs.port }}
+
       - name: 🛑 Stop Keycloak
         id: stop-keycloak-service
         if: always()
@@ -534,7 +540,8 @@ jobs:
   postgresql_tests:
     name: ⏳ Run Integration POSTGRESQL tests
     runs-on: judong
-    timeout-minutes: 15
+    # 9 to 14 minutes, depending on the load of the runners
+    timeout-minutes: 30
     needs: prepare
     env:
       SIGN_KEY_ID: ${{ secrets.GPG_KEYNAME }}

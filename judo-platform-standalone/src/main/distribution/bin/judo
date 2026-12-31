@@ -1,0 +1,40 @@
+#!/bin/sh
+# Starts the application in the foreground and becomes the Java process, so that signals reach it.
+# JAVA_HOME, JAVA_OPTS and EXTRA_JAVA_OPTS work as on Karaf.
+set -e
+
+script=$0
+while [ -h "$script" ]; do
+    target=$(readlink "$script")
+    case $target in
+        /*) script=$target ;;
+        *) script=$(dirname "$script")/$target ;;
+    esac
+done
+home=$(cd "$(dirname "$script")/.." && pwd -P)
+
+# without a locale Java cannot use file names with accents, and a file store in a directory needs them
+if [ -z "$LC_ALL$LC_CTYPE$LANG" ]; then
+    export LC_ALL=C.UTF-8
+fi
+
+if [ -n "$JAVA_HOME" ]; then
+    java=$JAVA_HOME/bin/java
+else
+    java=java
+fi
+command -v "$java" > /dev/null || { echo "Java was not found: $java" >&2; exit 1; }
+
+# Not "lib/*": Java reads it in the order of the file system, and some libraries contain the same classes.
+# The libraries of the platform come first, so an older copy in app is not used.
+class_path=$(
+    LC_ALL=C
+    for jar in "$home"/lib/*.jar "$home"/app/*.jar; do
+        if [ -f "$jar" ]; then printf '%s:' "$jar"; fi
+    done
+)
+
+# the later option wins: JAVA_OPTS and EXTRA_JAVA_OPTS can replace the defaults, for example with -Xmx
+# shellcheck disable=SC2086
+exec "$java" -XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError -Dlogback.configurationFile="$home/etc/logback.xml" \
+    $JAVA_OPTS $EXTRA_JAVA_OPTS -cp "${class_path%:}" hu.blackbelt.judo.platform.standalone.Main "$home"

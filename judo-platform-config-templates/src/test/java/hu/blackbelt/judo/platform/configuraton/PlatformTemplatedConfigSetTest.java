@@ -39,6 +39,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.platform.configuraton.TimeoutMatcherAssert.assertThatWithinSeconds;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 import static org.ops4j.pax.exam.CoreOptions.*;
 
@@ -77,6 +78,9 @@ public class PlatformTemplatedConfigSetTest {
     public static final String DISPATCHER_SERVICE_ACTIVATOR = "hu.blackbelt.judo.services.dispatcher.osgi.DispatcherServiceActivator";
 
     public static final String JAVA_MAIL_SENDER_ACTIVATOR = "hu.blackbelt.email.impl.JavaMailSenderActivator";
+    private static final Map<String, String> DATABASE_TRACKERS = Map.of(
+            "hsqldb", "hu.blackbelt.judo.services.persistence.hsqldb.LiquibaseModelToEmbeddedHsqlDatabaseServiceTracker",
+            "postgresql", "hu.blackbelt.judo.services.persistence.postgresql.LiquibaseModelToPostgresqlDatabaseServiceTracker");
     public static final String LOG_SMTP_SERVER = "hu.blackbelt.email.impl.LogSmtpServer";
     public static final String TRACKER_BASED_COMPONENT_ACTIVATOR = "hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentActivator";
 
@@ -247,7 +251,7 @@ public class PlatformTemplatedConfigSetTest {
      */
     @Test
     public void testQueryModelModeDefaultsToAutoInBothDaoActivators() throws Exception {
-        createConfigSet(null, null);
+        createConfigSet();
         assertThatWithinSeconds(() -> queryModelMode(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER), 10, equalTo("auto"));
 
         createConfigSet("dao", "rdbms-dao-datasource-single");
@@ -266,29 +270,69 @@ public class PlatformTemplatedConfigSetTest {
         assertThatWithinSeconds(() -> queryModelMode(SINGLE_DATASOURCE_RDBMS_DAO_ACTIVATOR), 10, equalTo("build"));
     }
 
-    private org.osgi.service.cm.Configuration createConfigSet(String extraKey, String extraValue) throws IOException {
+    /**
+     * Only the pools the platform installs can be selected. See change: JNG-6538.
+     */
+    @Test
+    public void testHikariIsTheDefaultPool() throws Exception {
+        for (String dialect : DATABASE_TRACKERS.keySet()) {
+            createConfigSet("rdbmsDialect", dialect);
+            assertThatWithinSeconds(() -> property(DATABASE_TRACKERS.get(dialect), "pax-jdbc.pool"), 10, equalTo("hikari"));
+        }
+    }
+
+    @Test
+    public void testDatabaseIsConfiguredWithoutPool() throws Exception {
+        for (String dialect : DATABASE_TRACKERS.keySet()) {
+            createConfigSet("rdbmsDialect", dialect, "rdbmsDbPool", "none");
+            assertThatWithinSeconds(() -> property(DATABASE_TRACKERS.get(dialect), "pax-jdbc.xa"), 10, equalTo("false"));
+            assertThat(property(DATABASE_TRACKERS.get(dialect), "pax-jdbc.pool"), nullValue());
+        }
+    }
+
+    @Test
+    public void testDatabaseIsNotConfiguredWithUnknownPool() throws Exception {
+        for (String dialect : DATABASE_TRACKERS.keySet()) {
+            for (String pool : new String[] {"dbcp2", "transx", "other"}) {
+                final org.osgi.service.cm.Configuration configuration = createConfigSet("rdbmsDialect", dialect, "rdbmsDbPool", pool);
+                // the health check is configured after the same config set was processed
+                assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_ACTIVATOR))));
+                assertThatWithinSeconds(() -> queryModelMode(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER), 10, equalTo("auto"));
+                assertThat(property(DATABASE_TRACKERS.get(dialect), "pax-jdbc.xa"), nullValue());
+                configuration.delete();
+                assertThatWithinSeconds(() -> queryModelMode(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER), 10, nullValue());
+            }
+        }
+    }
+
+    private org.osgi.service.cm.Configuration createConfigSet(String... extraKeysAndValues) throws IOException {
         org.osgi.service.cm.Configuration configuration = configAdmin.createFactoryConfiguration(CONFIGSET_PID, null);
         Dictionary props = new Hashtable();
         props.put("templatePath", "/judo-platform-config-templates");
         props.put("envPrefix", "JUDO_PLATFORM_");
         props.put("variableScopePrecedence", "environment,system,osgi");
-        if (extraKey != null) {
-            props.put(extraKey, extraValue);
+        for (int i = 0; i < extraKeysAndValues.length; i += 2) {
+            props.put(extraKeysAndValues[i], extraKeysAndValues[i + 1]);
         }
         configuration.update(props);
         return configuration;
     }
 
     private String queryModelMode(String pid) throws IOException, InvalidSyntaxException {
+        return property(pid, "queryModelMode");
+    }
+
+    private String property(String pid, String name) throws IOException, InvalidSyntaxException {
         return getAllPids().stream()
                 .filter(c -> pid.equals(c.getPid()) && c.getProperties() != null)
-                .map(c -> (String) c.getProperties().get("queryModelMode"))
+                .map(c -> (String) c.getProperties().get(name))
                 .filter(Objects::nonNull)
                 .findFirst()
                 .orElse(null);
     }
 
     private Set<org.osgi.service.cm.Configuration> getAllPids() throws IOException, InvalidSyntaxException {
-        return Arrays.stream(configAdmin.listConfigurations(null)).collect(Collectors.toSet());
+        final org.osgi.service.cm.Configuration[] configurations = configAdmin.listConfigurations(null);
+        return configurations == null ? Set.of() : Arrays.stream(configurations).collect(Collectors.toSet());
     }
 }
