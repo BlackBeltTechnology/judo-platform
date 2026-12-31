@@ -78,6 +78,7 @@ public class KeycloakSecurityActivator implements TrackerBasedComponentConfigura
     private static final String SAME_EMAIL_POLICY_NAME = "SAME_EMAIL";
     private static final String SAME_USERNAME_POLICY_NAME = "SAME_USERNAME";
     private static final String PASSWORD_POLICY_ID_KEY = "policy";
+    static final String ENABLE_USER_MANAGER = "enableUserManager";
 
     private static final Map<String, Collection<String>> PIDS = ImmutableMap.<String, Collection<String>>builder()
             .put(KeycloakConnectorComponent.class.getName(), Arrays.asList("serverUrl", "publicUrl", "adminUser", "adminPassword", "clientSecret"))
@@ -139,7 +140,8 @@ public class KeycloakSecurityActivator implements TrackerBasedComponentConfigura
             result.put("keycloakConnector.target", "(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")");
             result.put("defaultPasswordPolicy.target", "(&(" + TrackerBasedComponentActivator.DEFAULT_TARGET_NAME_PROPERTY_KEY + "=" + name + ")(policy=" + props.getOrDefault("defaultPasswordPolicy", NO_PASSWORD_POLICY_NAME) + "))");
 
-            result.put("enabled", props.get("enabledUserManager"));
+            // the name is the one written by KeycloakSecurityActivator.template
+            result.put("enabled", props.getOrDefault(ENABLE_USER_MANAGER, true));
         } else if (NoPasswordPolicyComponent.class.getName().equals(pid)) {
             result.put(PASSWORD_POLICY_ID_KEY, NO_PASSWORD_POLICY_NAME);
         } else if (SameEmailPasswordPolicyComponent.class.getName().equals(pid)) {
