@@ -24,6 +24,22 @@ Templates SHALL provide default configurations for all platform service componen
 - **WHEN** a model is deployed
 - **THEN** all required service components SHALL receive valid default configurations from the templates
 
+### Requirement: Conditions belong to a template
+Every condition file `<name>.xml` SHALL have a template `<name>.template`, otherwise the mapper ignores the condition.
+
+#### Scenario: Index page switched off
+- **GIVEN** `webApplicationIndex` is `false`
+- **WHEN** the config set is processed
+- **THEN** the index servlet component gets no configuration and the page is not registered
+
+### Requirement: Name of the connection pool
+`pax-jdbc.hikari.poolName` SHALL be written only when `hikariPoolName` is set.
+
+#### Scenario: No name given
+- **GIVEN** `hikariPoolName` is not set
+- **WHEN** the config set is processed
+- **THEN** HikariCP gives each pool its own name (`HikariPool-1`)
+
 ### Requirement: Connection pool selection
 The variable `rdbmsDbPool` SHALL accept only `hikari` (default) and `none`, for the HSQLDB and the PostgreSQL database.
 
