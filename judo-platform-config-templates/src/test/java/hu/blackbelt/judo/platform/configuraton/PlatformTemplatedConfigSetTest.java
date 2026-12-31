@@ -321,15 +321,23 @@ public class PlatformTemplatedConfigSetTest {
 
     /** The component of the index page needs a configuration, without one there is no page. See change: JNG-6539. */
     @Test
-    public void testIndexPageIsConfiguredUnlessSwitchedOff() throws Exception {
-        final org.osgi.service.cm.Configuration configuration = createConfigSet();
+    public void testIndexPageIsConfiguredByDefault() throws Exception {
+        createConfigSet();
         assertThatWithinSeconds(() -> property(WEB_APPLICATION_INDEX, "webApplicationIndexRoot"), 10, equalTo("/apps"));
+    }
 
-        final Dictionary props = configuration.getProperties();
-        props.put("webApplicationIndex", "false");
-        configuration.update(props);
-        assertThatWithinSeconds(() -> property(WEB_APPLICATION_INDEX, "webApplicationIndexRoot"), 10, nullValue());
-        assertThat(queryModelMode(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER), equalTo("auto"));
+    @Test
+    public void testIndexPageIsNotConfiguredWhenSwitchedOff() throws Exception {
+        createConfigSet("webApplicationIndex", "false");
+        assertThatWithinSeconds(() -> queryModelMode(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER), 10, equalTo("auto"));
+        assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_ACTIVATOR))));
+        // the config set is processed in one go: wait until no configuration was added for a second
+        int before;
+        do {
+            before = getAllPids().size();
+            Thread.sleep(1000);
+        } while (getAllPids().size() != before);
+        assertThat(property(WEB_APPLICATION_INDEX, "webApplicationIndexRoot"), nullValue());
     }
 
     /** The mapper pairs files by name. A condition without a template of the same name has no effect. */
