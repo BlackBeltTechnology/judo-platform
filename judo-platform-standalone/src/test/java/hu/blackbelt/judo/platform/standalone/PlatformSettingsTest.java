@@ -127,8 +127,7 @@ class PlatformSettingsTest {
         PropertyElf.setTargetFromProperties(pool, properties(settings(Map.of()).pool()));
         final Map<String, String> wrong = new TreeMap<>();
         settingsOfKaraf().forEach((name, defaults) -> {
-            // Karaf names every pool "false"
-            if (PlatformSettings.POOL.contains(name) && !defaults.isEmpty() && !name.equals("hikariPoolName")) {
+            if (PlatformSettings.POOL.contains(name) && !defaults.isEmpty()) {
                 final String property = name.substring(6, 7).toLowerCase() + name.substring(7);
                 final Object value = PropertyElf.getProperty(property, pool);
                 // -1: the pool uses 10 then
