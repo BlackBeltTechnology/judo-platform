@@ -374,11 +374,20 @@ public class PlatformTemplatedConfigSetTest {
 
     private String property(String pid, String name) throws IOException, InvalidSyntaxException {
         return getAllPids().stream()
-                .filter(c -> pid.equals(c.getPid()) && c.getProperties() != null)
-                .map(c -> (String) c.getProperties().get(name))
+                .map(c -> propertyIfExists(c, pid, name))
                 .filter(Objects::nonNull)
                 .findFirst()
                 .orElse(null);
+    }
+
+    /** The mapper deletes configurations in the background: one of the list may be gone when it is read. */
+    private static String propertyIfExists(org.osgi.service.cm.Configuration configuration, String pid, String name) {
+        try {
+            final Dictionary<String, Object> properties = pid.equals(configuration.getPid()) ? configuration.getProperties() : null;
+            return properties == null ? null : (String) properties.get(name);
+        } catch (IllegalStateException deleted) {
+            return null;
+        }
     }
 
     private Set<org.osgi.service.cm.Configuration> getAllPids() throws IOException, InvalidSyntaxException {
