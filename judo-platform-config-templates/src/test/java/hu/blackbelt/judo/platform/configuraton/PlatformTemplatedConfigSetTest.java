@@ -104,10 +104,13 @@ public class PlatformTemplatedConfigSetTest {
                         "osgi.ee;osgi.ee=JavaSE;version=1.4," +
                         "osgi.ee;osgi.ee=JavaSE;version=1.3"),
                 /* Base container with XML support */
-                mavenBundle("org.apache.servicemix.specs", "org.apache.servicemix.specs.activation-api-1.2.1", "1.2.1_3"),
-                mavenBundle("org.apache.servicemix.specs", "org.apache.servicemix.specs.stax-api-1.0", "2.9.0"),
-                mavenBundle("org.apache.servicemix.specs", "org.apache.servicemix.specs.jaxb-api-2.2", "2.2.0"),
-                mavenBundle("org.apache.servicemix.bundles", "org.apache.servicemix.bundles.jaxb-impl", "2.2.11_1"),
+                // the versions of Karaf 4.5
+                mavenBundle("jakarta.activation", "jakarta.activation-api", "2.1.4"),
+                mavenBundle("jakarta.xml.bind", "jakarta.xml.bind-api", "4.0.6"),
+                mavenBundle("com.sun.istack", "istack-commons-runtime", "4.1.3"),
+                mavenBundle("org.glassfish.jaxb", "txw2", "4.0.10"),
+                mavenBundle("org.glassfish.jaxb", "jaxb-core", "4.0.10"),
+                mavenBundle("org.glassfish.jaxb", "jaxb-runtime", "4.0.10"),
 
                 mavenBundle("org.osgi", "org.osgi.util.promise", "1.1.1"),
                 mavenBundle("org.osgi", "org.osgi.util.function", "1.1.0"),

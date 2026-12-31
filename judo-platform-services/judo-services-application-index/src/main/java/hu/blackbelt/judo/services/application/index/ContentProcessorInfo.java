@@ -23,8 +23,8 @@ package hu.blackbelt.judo.services.application.index;
 import lombok.Builder;
 import lombok.Getter;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.InputStream;
 
 @SuppressWarnings("checkstyle:missingctor")
