@@ -29,7 +29,7 @@ public class KarafFeatureProvider {
     public static final String HAMCREST = "org.apache.servicemix.bundles.hamcrest";
 
     public static final Integer SERVICE_TIMEOUT = 30000;
-    public static final String KARAF_VERSION = "4.3.6";
+    public static final String KARAF_VERSION = "4.5.1";
 
     public static MavenArtifactUrlReference  karafUrl() {
         return maven()
@@ -107,18 +107,6 @@ public class KarafFeatureProvider {
     public static Option[] configureVmOptions() {
         return options(
                 systemProperty("pax.exam.osgi.`unresolved.fail").value("true"),
-                vmOption("--add-reads=java.xml=java.logging"),
-                vmOption("--add-exports=java.base/org.apache.karaf.specs.locator=java.xml,ALL-UNNAMED"),
-                vmOption("--patch-module"),
-                vmOption(
-                        "java.base=lib/endorsed/org.apache.karaf.specs.locator-"
-                                + System.getProperty("karafVersion", KARAF_VERSION)
-                                + ".jar"),
-                vmOption("--patch-module"),
-                vmOption(
-                        "java.xml=lib/endorsed/org.apache.karaf.specs.java.xml-"
-                                + System.getProperty("karafVersion", KARAF_VERSION)
-                                + ".jar"),
                 vmOption("--add-opens"),
                 vmOption("java.base/java.security=ALL-UNNAMED"),
                 vmOption("--add-opens"),
@@ -138,8 +126,7 @@ public class KarafFeatureProvider {
                 vmOption("--add-exports=java.base/sun.net.www.protocol.jar=ALL-UNNAMED"),
                 vmOption("--add-exports=jdk.naming.rmi/com.sun.jndi.url.rmi=ALL-UNNAMED"),
                 vmOption("-classpath"),
-                vmOption("lib/jdk9plus/*" + File.pathSeparator + "lib/boot/*"
-                        + File.pathSeparator + "lib/endorsed/*"),
+                vmOption("lib/jdk9plus/*" + File.pathSeparator + "lib/boot/*"),
                 vmOption("-Xmx2048M"),
                 // avoid integration tests stealing focus on OS X
                 vmOption("-Djava.awt.headless=true"),

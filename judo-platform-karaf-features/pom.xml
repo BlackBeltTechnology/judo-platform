@@ -43,6 +43,34 @@
                 </configuration>
             </plugin>
 
+            <!-- Copies spring-legacy without its repositories: they bring Karaf 4.4 and Jetty 9 into Karaf 4.5 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>spring-legacy-features</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <copy file="${org.apache.karaf.features:spring-legacy:xml:features}"
+                                      tofile="${project.build.directory}/feature/feature-spring-legacy.xml" encoding="UTF-8" overwrite="true">
+                                    <filterchain>
+                                        <linecontains negate="true">
+                                            <contains value="&lt;repository&gt;"/>
+                                        </linecontains>
+                                    </filterchain>
+                                </copy>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
             <!-- TODO: remove later -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
@@ -61,6 +89,12 @@
                                     <file>${project.build.directory}/feature/feature-sdk.xml</file>
                                     <type>xml</type>
                                     <classifier>features-sdk</classifier>
+                                </artifact>
+                                <!-- used by the offline distributions and the Karaf tests -->
+                                <artifact>
+                                    <file>${project.build.directory}/feature/feature-spring-legacy.xml</file>
+                                    <type>xml</type>
+                                    <classifier>features-spring-legacy</classifier>
                                 </artifact>
                             </artifacts>
                         </configuration>
@@ -101,8 +135,8 @@
                                         <descriptor>mvn:org.apache.karaf.features/standard/${karaf-version}/xml/features</descriptor>
                                         <descriptor>mvn:org.apache.karaf.features/specs/${karaf-version}/xml/features</descriptor>
                                         <descriptor>mvn:org.apache.karaf.features/enterprise/${karaf-version}/xml/features</descriptor>
-                                        <descriptor>mvn:org.apache.karaf.features/spring-legacy/${karaf-version}/xml/features</descriptor>
-                                        <descriptor>mvn:org.apache.cxf.karaf/apache-cxf/${cxf-version}/xml/features</descriptor>
+                                        <descriptor>file:${project.build.directory}/feature/feature-spring-legacy.xml</descriptor>
+                                        <descriptor>mvn:hu.blackbelt.karaf.features/apache-cxf-features/${karaf-features-version}/xml/features</descriptor>
                                         <descriptor>mvn:org.ops4j.pax.transx/pax-transx-features/${transx-version}/xml/features</descriptor>
                                         <descriptor>mvn:org.apache.karaf.decanter/apache-karaf-decanter/${decanter-version}/xml/features</descriptor>
                                         <descriptor>mvn:hu.blackbelt.karaf.features/bouncycastle-features/${karaf-features-version}/xml/features</descriptor>
@@ -313,16 +347,16 @@
             <artifactId>spring-legacy</artifactId>
             <classifier>features</classifier>
             <type>xml</type>
-            <scope>runtime</scope>
-            <version>${karaf-version}</version>
+            <scope>provided</scope>
+            <version>${spring-legacy-version}</version>
         </dependency>
         <dependency>
-            <groupId>org.apache.cxf.karaf</groupId>
-            <artifactId>apache-cxf</artifactId>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>apache-cxf-features</artifactId>
             <classifier>features</classifier>
             <type>xml</type>
             <scope>runtime</scope>
-            <version>${cxf-version}</version>
+            <version>${karaf-features-version}</version>
         </dependency>
         <dependency>
             <groupId>org.ops4j.pax.transx</groupId>
