@@ -875,24 +875,8 @@
         <bundle>mvn:hu.blackbelt.judo.platform/judo-services-security-keycloak-osgi/${project.version}</bundle>
     </feature>
 
-    <feature name="judo-services-keycloak-adapter-core" version="${project.version}" description="JUDO services, Keycloak adapter">
-        <feature>apache-httpclient4</feature>
-        <feature>cxf-jaxrs</feature>
-        <bundle>mvn:hu.blackbelt.bundles.keycloak-adapter/org.keycloak-adapter/17.0.1_0</bundle>
-
-        <!--
-        <bundle>mvn:org.keycloak/keycloak-common/${keycloak-version}</bundle>
-        <bundle>mvn:org.keycloak/keycloak-core/${keycloak-version}</bundle>
-        <bundle>mvn:org.keycloak/keycloak-authz-client/${keycloak-version}</bundle>
-        <bundle>mvn:org.keycloak/keycloak-adapter-spi/${keycloak-version}</bundle>
-        <bundle>mvn:org.keycloak/keycloak-adapter-core/${keycloak-version}</bundle> -->
-
-        <!--<bundle>mvn:org.keycloak/keycloak-policy-enforcer/${keycloak-version}</bundle> -->
-    </feature>
-
     <feature name="judo-services-security-keycloak-cxf" version="${project.version}" description="JUDO services, Keycloak Security adapter for CXF">
         <feature>cxf-core</feature>
-        <feature>judo-services-keycloak-adapter-core</feature>
         <feature>judo-services-core</feature>
         <feature>judo-services-security-keycloak</feature>
         <!-- keep-javax: jose4j still uses javax.activation -->
@@ -1047,7 +1031,6 @@ org.ops4j.pax.web.resource.cache.maxEntries = 0
         <feature>judo-platform-model-capabilities</feature>
         <capability>osgi.service;effective:=active;objectClass=hu.blackbelt.judo.meta.keycloak.runtime.KeycloakModel</capability>
         <!-- <feature>judo-platform-cxf-jaxrs</feature> -->
-        <feature>judo-services-keycloak-adapter-core</feature>
         <feature>judo-services-security-keycloak</feature>
         <feature>judo-services-security-keycloak-cxf</feature>
     </feature>
