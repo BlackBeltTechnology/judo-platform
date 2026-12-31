@@ -22,7 +22,7 @@ package hu.blackbelt.judo.platform.standalone;
 
 import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.server.ServerConnector;
-import org.eclipse.jetty.servlet.ServletContextHandler;
+import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -37,9 +37,15 @@ import java.net.URLClassLoader;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 import java.util.jar.JarOutputStream;
 import java.util.jar.Manifest;
 import java.util.zip.ZipEntry;
@@ -93,11 +99,15 @@ class FrontendsTest {
     }
 
     private HttpResponse<String> get(final String path, final String... headers) throws Exception {
+        return client.send(request(path, headers), HttpResponse.BodyHandlers.ofString());
+    }
+
+    private HttpRequest request(final String path, final String... headers) {
         final HttpRequest.Builder request = HttpRequest.newBuilder(URI.create("http://localhost:" + ((ServerConnector) server.getConnectors()[0]).getLocalPort() + path));
         if (headers.length > 0) {
             request.headers(headers);
         }
-        return client.send(request.build(), HttpResponse.BodyHandlers.ofString());
+        return request.build();
     }
 
     @Test
@@ -132,6 +142,47 @@ class FrontendsTest {
 
         assertTrue(get(path).statusCode() >= 400, path + ": " + get(path).body());
         assertTrue(get("/admin" + path).statusCode() >= 400, "/admin" + path + ": " + get("/admin" + path).body());
+    }
+
+    /**
+     * A browser asks for all files of a page at once. Until jetty.project#16234 is fixed, the cache of Jetty breaks on this when it reads a file
+     * from a URL, as Karaf does. Here the files are paths in a jar, which is safe. This test guards that.
+     */
+    @Test
+    void firstRequestsAtTheSameTimeGetTheirFiles() throws Exception {
+        final int files = 30;
+        final Path jar = directory.resolve("large.jar");
+        final Manifest manifest = new Manifest();
+        Map.of("Manifest-Version", "1.0", "Bundle-SymbolicName", "test.large", "Bundle-Name", "shop - large frontend", "Bundle-Version", "1.2.3", "Web-ContextPath", "/")
+                .forEach(manifest.getMainAttributes()::putValue);
+        try (OutputStream file = Files.newOutputStream(jar); JarOutputStream out = new JarOutputStream(file, manifest)) {
+            for (int i = 0; i < files; i++) {
+                out.putNextEntry(new ZipEntry("assets/" + i + ".js"));
+                out.write(content(i));
+            }
+        }
+        start(null, jar.toUri().toURL());
+
+        final Map<String, CompletableFuture<HttpResponse<byte[]>>> responses = new LinkedHashMap<>();
+        for (int i = 0; i < files; i++) {
+            for (int client = 0; client < 16; client++) {
+                responses.put(i + " " + client, this.client.sendAsync(request("/assets/" + i + ".js"), HttpResponse.BodyHandlers.ofByteArray()));
+            }
+        }
+        final List<String> wrong = new ArrayList<>();
+        responses.forEach((name, response) -> {
+            final HttpResponse<byte[]> answer = response.join();
+            if (answer.statusCode() != 200) {
+                wrong.add(name + ": " + answer.statusCode());
+            } else if (!Arrays.equals(content(Integer.parseInt(name.split(" ")[0])), answer.body())) {
+                wrong.add(name + ": other content");
+            }
+        });
+        assertEquals(List.of(), wrong);
+    }
+
+    private static byte[] content(final int file) {
+        return ("file " + file + "\n").repeat(25_000).getBytes(StandardCharsets.UTF_8);
     }
 
     @Test

@@ -65,7 +65,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import javax.sql.DataSource;
-import javax.ws.rs.core.Application;
+import jakarta.ws.rs.core.Application;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayDeque;
