@@ -23,7 +23,7 @@ package hu.blackbelt.judo.services.application.index;
 import com.google.common.base.Optional;
 import com.google.common.base.Strings;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 public final class ServletUtils {
 
