@@ -97,6 +97,10 @@ The build SHALL produce an archive with the libraries of the platform, a start s
 - **WHEN** the application brings another copy of a library of the platform
 - **THEN** the classes of the platform library SHALL be used, on every machine
 
+#### Scenario: Conflict of libraries
+- **WHEN** jars of the application are put into the archive, and two jars contain different classes with the same name
+- **THEN** the build SHALL stop and name the jars, unless the conflict was accepted
+
 #### Scenario: Container with limited rights
 - **WHEN** the image runs as another user than root, with a read-only file system and a writable `/tmp`
 - **THEN** the application SHALL work, including reports
