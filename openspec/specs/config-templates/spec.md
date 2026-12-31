@@ -24,6 +24,14 @@ Templates SHALL provide default configurations for all platform service componen
 - **WHEN** a model is deployed
 - **THEN** all required service components SHALL receive valid default configurations from the templates
 
+### Requirement: Connection pool selection
+The variable `rdbmsDbPool` SHALL accept only `hikari` (default) and `none`, for the HSQLDB and the PostgreSQL database.
+
+#### Scenario: Unknown pool
+- **GIVEN** `rdbmsDbPool` has any other value, for example `dbcp2` or `transx`
+- **WHEN** the templates are processed
+- **THEN** the database SHALL NOT be configured, and an error in the log SHALL name the value and the allowed ones
+
 ### Requirement: Configuration overridability
 Template-generated configurations SHALL be overridable by user-provided ConfigurationAdmin configurations.
 
