@@ -2,7 +2,7 @@
 
 ## Module purpose
 
-`judo-platform` is the runnable end of the estate: it is the Apache Karaf 4.4.8
+`judo-platform` is the runnable end of the estate: it is the Apache Karaf 4.5.1
 distribution in which a generated JUDO application actually serves traffic. The
 reactor assembles three things that only make sense together — (1) the OSGi
 service layer (`judo-platform-services`, 30 bundles) that turns a deployed
@@ -23,7 +23,7 @@ bundle that will not resolve or an itest that will not go green.
 
 **Repository:** BlackBeltTechnology/judo-platform ·
 **Artifact:** `hu.blackbelt.judo:judo-platform` (packaging `pom`, version
-`${revision}` = `2.0.1-SNAPSHOT`) · **License:** Apache-2.0 · **Java:** 21 ·
+`${revision}` = `3.0.0-SNAPSHOT`) · **License:** Apache-2.0 · **Java:** 21 ·
 **Build:** Maven wrapper (`./mvnw`), CI-friendly `${revision}` +
 flatten-maven-plugin.
 
@@ -149,10 +149,10 @@ Further runner scripts live at the repo root: `run-northwind-postgres.sh`,
 
 ## Technology stack
 
-**Core:** Java 21 · Apache Karaf 4.4.8 (OSGi container) · Apache CXF 3.6.8
+**Core:** Java 21 · Apache Karaf 4.5.1 (OSGi container) · Apache CXF 4.2.5
 (JAX-RS) · Eclipse EMF/Ecore · Tatami (ESM → PSM → ASM → runtime) ·
 Liquibase (schema versioning) · Keycloak 17.0.1 (OAuth2/OIDC) ·
-Jackson 2.19.2 · Resilience4j 1.7.1 · Spring 5.2.0 (Spring JDBC transactions).
+Jackson 2.23.1 · Resilience4j 1.7.1 · Spring 5.3 (Spring JDBC transactions).
 
 **Build & quality:** Maven wrapper with `${revision}` versioning · JUnit 5.7.2 ·
 Pax Exam 4.13.5 (OSGi container tests) · Newman/Postman (API contract itests) ·
@@ -170,7 +170,7 @@ PostgreSQL 14 (production).
 ## Git workflow
 
 - **Main branch:** `develop`
-- **Versioning:** 2.0.1-SNAPSHOT, CI-friendly via `${revision}`
+- **Versioning:** 3.0.0-SNAPSHOT, CI-friendly via `${revision}`
 - **Branching:** GitFlow — `develop`, `feature/JNG-XXX_summary`,
   `release/X.Y.Z`, `bugfix/JNG-XXX_summary`, `master`
 - **Commit rule:** every commit and PR must include a JIRA ticket (`JNG-XXX`)

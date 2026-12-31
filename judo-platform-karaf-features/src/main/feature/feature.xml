@@ -849,6 +849,8 @@
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-validator/${judo-runtime-core-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-dispatcher/${judo-runtime-core-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.platform/judo-services-dispatcher-osgi/${project.version}</bundle>
+        <!-- keep-javax: jose4j still uses javax.activation -->
+        <bundle dependency="true">mvn:com.sun.activation/javax.activation/1.2.0</bundle>
         <bundle>mvn:org.bitbucket.b_c/jose4j/${jose4j-version}</bundle>
         <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-security-api/${osgi-filestore-version}</bundle>
     </feature>
@@ -877,8 +879,10 @@
         <feature>cxf-core</feature>
         <feature>judo-services-core</feature>
         <feature>judo-services-security-keycloak</feature>
-        <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-security-keycloak-cxf/${judo-runtime-core-version}</bundle>
+        <!-- keep-javax: jose4j still uses javax.activation -->
+        <bundle dependency="true">mvn:com.sun.activation/javax.activation/1.2.0</bundle>
         <bundle>mvn:org.bitbucket.b_c/jose4j/${jose4j-version}</bundle>
+        <bundle>mvn:hu.blackbelt.judo.runtime/judo-runtime-core-security-keycloak-cxf/${judo-runtime-core-version}</bundle>
         <bundle>mvn:hu.blackbelt.judo.platform/judo-services-security-keycloak-cxf-osgi/${project.version}</bundle>
     </feature>
 
@@ -898,7 +902,7 @@
     </feature>
 
     <feature name="judo-services-jaxrs-cxf" version="${project.version}" description="JUDO services, JAX-RS">
-        <!-- <bundle>mvn:com.fasterxml.jackson.module/jackson-module-jaxb-annotations/${jackson-version}</bundle> -->
+        <!-- <bundle>mvn:com.fasterxml.jackson.module/jackson-module-jakarta-xmlbind-annotations/${jackson-version}</bundle> -->
         <feature>cxf-jaxrs</feature>
         <feature>cxf-features-logging</feature>
         <feature>cxf-features-metrics</feature>
@@ -921,8 +925,10 @@
         <feature>jackson-objectmapper</feature>
         <feature>judo-services-dispatcher</feature>
         <bundle>mvn:hu.blackbelt/bannersnatch/1.0.1</bundle>
-        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.api/2.0.4</bundle>
-        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.core/2.0.14</bundle>
+        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.api/${felix-healthcheck-api-version}</bundle>
+        <bundle dependency="true">mvn:org.osgi/org.osgi.service.condition/1.0.0</bundle>
+        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.core/${felix-healthcheck-core-version}</bundle>
+        <bundle dependency="true">mvn:jakarta.ws.rs/jakarta.ws.rs-api/4.0.0</bundle>
         <bundle>mvn:hu.blackbelt.judo.platform/judo-services-healthcheck-osgi/${project.version}</bundle>
     </feature>
 
@@ -943,6 +949,13 @@
     </feature>
 
     <feature name="judo-platform-cxf-jaxrs" version="${project.version}" description="JUDO Platform - CXF JAXRS" install="false">
+        <feature>http</feature>
+        <!-- No cache for static files: with the cache, Jetty up to 12.1.16 answers parallel requests with 500 or with wrong
+             content (https://github.com/jetty/jetty.project/issues/16234). Remove this when Karaf has a newer Jetty.
+             No port here: the assembly appends these lines, so a port would replace the one of the application. -->
+        <config name="org.ops4j.pax.web" append="true">
+org.ops4j.pax.web.resource.cache.maxEntries = 0
+        </config>
         <feature>judo-platform-core</feature>
         <feature>judo-platform-model-capabilities</feature>
         <feature>cxf-jackson</feature>
@@ -951,7 +964,7 @@
         <feature>cxf-features-metrics</feature>
         <feature>cxf-rs-security-cors</feature>
         <feature>judo-services-jaxrs-cxf</feature>
-        <capability>osgi.service;effective:=active;objectClass=javax.ws.rs.core.Application</capability>
+        <capability>osgi.service;effective:=active;objectClass=jakarta.ws.rs.core.Application</capability>
 <!--        <bundle>mvn:io.swagger.core.v3/swagger-annotations/2.2.19</bundle>-->
     </feature>
 
@@ -1085,6 +1098,8 @@
         <feature>activation</feature>
         <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-security-api/${osgi-filestore-version}</bundle>
         <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-security/${osgi-filestore-version}</bundle>
+        <!-- keep-javax: jose4j still uses javax.activation -->
+        <bundle dependency="true">mvn:com.sun.activation/javax.activation/1.2.0</bundle>
         <bundle>mvn:org.bitbucket.b_c/jose4j/${jose4j-version}</bundle>
     </feature>
 
@@ -1153,10 +1168,12 @@
     </feature>
 
     <feature name="judo-platform-healthcheck" version="${project.version}" description="JUDO Platform - healthcheck" install="false">
-        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.webconsoleplugin/2.0.2</bundle>
-        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.api/2.0.4</bundle>
-        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.core/2.0.14</bundle>
-        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.generalchecks/3.0.4</bundle>
+        <bundle dependency="true">mvn:org.owasp.encoder/encoder/1.3.1</bundle>
+        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.webconsoleplugin/2.2.0</bundle>
+        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.api/${felix-healthcheck-api-version}</bundle>
+        <bundle dependency="true">mvn:org.osgi/org.osgi.service.condition/1.0.0</bundle>
+        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.core/${felix-healthcheck-core-version}</bundle>
+        <bundle>mvn:org.apache.felix/org.apache.felix.healthcheck.generalchecks/3.0.8</bundle>
         <feature>judo-services-healthcheck</feature>
     </feature>
 
@@ -1188,6 +1205,8 @@
         <feature>guava-33</feature>
         <feature>subethamail</feature>
 
+        <!-- keep-javax: Handlebars still uses javax.servlet -->
+        <bundle dependency="true">mvn:javax.servlet/javax.servlet-api/3.1.0</bundle>
         <bundle>mvn:com.github.jknack/handlebars/4.2.0</bundle>
 
         <bundle>mvn:hu.blackbelt/osgi-email-api/${osgi-email-version}</bundle>
@@ -1258,8 +1277,9 @@
     <feature name="filestore-security" version="${osgi-filestore-version}" description="BlackBelt :: Filestore :: Security" install="false">
         <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-security-api/${osgi-filestore-version}</bundle>
         <bundle>mvn:hu.blackbelt.osgi.filestore/filestore-security/${osgi-filestore-version}</bundle>
+        <!-- keep-javax: jose4j still uses javax.activation -->
+        <bundle dependency="true">mvn:com.sun.activation/javax.activation/1.2.0</bundle>
         <bundle>mvn:org.bitbucket.b_c/jose4j/${jose4j-version}</bundle>
-        <bundle>mvn:com.sun.activation/javax.activation/1.2.0</bundle>
     </feature>
 
     <feature name="filestore-servlet" version="${osgi-filestore-version}" description="BlackBelt :: Filestore :: Servlet" install="false">

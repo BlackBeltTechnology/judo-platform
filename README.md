@@ -73,7 +73,7 @@ or:
 
 ## Architecture Overview
 
-The platform is organized as a Maven multi-module project targeting Java 21. The runtime is deployed into Apache Karaf 4.4.8 as OSGi bundles.
+The platform is organized as a Maven multi-module project targeting Java 21. The runtime is deployed into Apache Karaf 4.5.1 as OSGi bundles.
 
 ```mermaid
 graph TD
@@ -181,8 +181,8 @@ sequenceDiagram
 ```mermaid
 graph LR
     subgraph "External Frameworks"
-        KARAF[Apache Karaf 4.4.8]
-        CXF_EXT[Apache CXF 3.6.8]
+        KARAF[Apache Karaf 4.5.1]
+        CXF_EXT[Apache CXF 4.2.5]
         EMF[Eclipse EMF]
         KEYCLOAK[Keycloak 17.0.1]
         LIQUIBASE[Liquibase]

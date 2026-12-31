@@ -23,17 +23,16 @@ package hu.blackbelt.judo.platform.standalone;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.eclipse.jetty.servlet.DefaultServlet;
-import org.eclipse.jetty.servlet.ServletContextHandler;
-import org.eclipse.jetty.servlet.ServletHolder;
+import org.eclipse.jetty.ee10.servlet.ResourceServlet;
+import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
+import org.eclipse.jetty.ee10.servlet.ServletHolder;
 import org.eclipse.jetty.util.URIUtil;
-import org.eclipse.jetty.util.resource.Resource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -126,20 +125,19 @@ final class Frontends {
     private static void mount(final ServletContextHandler server, final Files servlet, final String path, final String files) {
         final ServletHolder holder = new ServletHolder("frontend " + path + "/", servlet);
         holder.setInitParameters(Map.of(
-                "resourceBase", files,
+                "baseResource", files,
                 "pathInfoOnly", String.valueOf(!path.isEmpty()),
                 "dirAllowed", "false",
                 "etags", "true",
                 // without a cache every request opens the jar
                 "maxCacheSize", String.valueOf(64 * 1024 * 1024),
                 "maxCachedFileSize", String.valueOf(8 * 1024 * 1024),
-                "maxCachedFiles", "4096",
-                "useFileMappedBuffer", "false"));
+                "maxCachedFiles", "4096"));
         server.setWelcomeFiles(new String[]{"index.html"});
         server.addServlet(holder, path.isEmpty() ? "/" : path + "/*");
     }
 
-    private static class Files extends DefaultServlet {
+    private static class Files extends ResourceServlet {
 
         private final String path;
 
@@ -151,16 +149,21 @@ final class Frontends {
         protected void doGet(final HttpServletRequest request, final HttpServletResponse response) throws ServletException, IOException {
             if (!path.isEmpty() && request.getPathInfo() == null) {
                 // the page has relative links
-                response.sendRedirect(path + "/" + (request.getQueryString() == null ? "" : "?" + request.getQueryString()));
+                redirect(request, response, path + "/" + (request.getQueryString() == null ? "" : "?" + request.getQueryString()));
+                return;
+            }
+            final String file = URIUtil.canonicalPath(URIUtil.decodePath(getEncodedPathInContext(request, false)));
+            if (file == null || INTERNAL.matcher(file.toLowerCase(Locale.ROOT)).matches()) {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND);
                 return;
             }
             super.doGet(request, response);
         }
 
-        @Override
-        public Resource getResource(final String pathInContext) {
-            final String canonical = URIUtil.canonicalPath(pathInContext);
-            return canonical == null || INTERNAL.matcher(canonical.toLowerCase(Locale.ROOT)).matches() ? null : super.getResource(pathInContext);
+        /** With the address of the server: Jetty 12 would send only the path. */
+        static void redirect(final HttpServletRequest request, final HttpServletResponse response, final String target) throws IOException {
+            final String url = request.getRequestURL().toString();
+            response.sendRedirect(url.substring(0, url.length() - request.getRequestURI().length()) + target);
         }
     }
 
@@ -183,7 +186,7 @@ final class Frontends {
         protected void doGet(final HttpServletRequest request, final HttpServletResponse response) throws ServletException, IOException {
             final String file = path.isEmpty() ? request.getServletPath() : request.getPathInfo();
             if (file == null || file.equals("/")) {
-                response.sendRedirect(path + "/index.html");
+                redirect(request, response, path + "/index.html");
             } else if (file.equals("/application_list.json")) {
                 response.setHeader("Cache-Control", "no-cache");
                 response.setContentType("application/json;charset=utf-8");
