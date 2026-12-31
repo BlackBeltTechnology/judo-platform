@@ -70,6 +70,7 @@ public class PlatformTemplatedConfigSetTest {
     public static final String ESM_2_PSM_TRANSFORMATION_ESM_MODEL_TRACKER = "hu.blackbelt.judo.tatami.esm2psm.osgi.Esm2PsmTransformationEsmModelTracker";
     public static final String KEYCLOAK_CXF_SECURITY_ACTIVATOR = "hu.blackbelt.judo.services.security.keycloak.cxf.osgi.KeycloakCxfSecurityActivator";
     public static final String CXF_ACTIVATOR = "hu.blackbelt.judo.services.cxf.osgi.CxfActivator";
+    public static final String WEB_APPLICATION_INDEX = "hu.blackbelt.judo.services.application.index.WebApplicationIndexServletBundleTracker";
     public static final String JOB_ACTIVATOR = "hu.blackbelt.judo.services.job.osgi.JobActivator";
     public static final String PSM_WORKFLOW_DEFAULT_PSM_MODEL_TRACKER = "hu.blackbelt.judo.tatami.workflow.osgi.PsmWorkflowDefaultPsmModelTracker";
     public static final String HSQLDB_DATA_SOURCE_INIT_TRACKER = "hu.blackbelt.judo.services.persistence.hsqldb.ModelDataSourceHsqldbInitTracker";
@@ -302,6 +303,44 @@ public class PlatformTemplatedConfigSetTest {
                 configuration.delete();
                 assertThatWithinSeconds(() -> queryModelMode(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER), 10, nullValue());
             }
+        }
+    }
+
+    /** Without a name HikariCP numbers the pools (HikariPool-1). See change: JNG-6540. */
+    @Test
+    public void testHikariPoolNameIsSetOnlyWhenConfigured() throws Exception {
+        for (String dialect : DATABASE_TRACKERS.keySet()) {
+            createConfigSet("rdbmsDialect", dialect);
+            assertThatWithinSeconds(() -> property(DATABASE_TRACKERS.get(dialect), "pax-jdbc.pool"), 10, equalTo("hikari"));
+            assertThat(property(DATABASE_TRACKERS.get(dialect), "pax-jdbc.hikari.poolName"), nullValue());
+
+            createConfigSet("rdbmsDialect", dialect, "hikariPoolName", "orders");
+            assertThatWithinSeconds(() -> property(DATABASE_TRACKERS.get(dialect), "pax-jdbc.hikari.poolName"), 10, equalTo("orders"));
+        }
+    }
+
+    /** The component of the index page needs a configuration, without one there is no page. See change: JNG-6539. */
+    @Test
+    public void testIndexPageIsConfiguredUnlessSwitchedOff() throws Exception {
+        final org.osgi.service.cm.Configuration configuration = createConfigSet();
+        assertThatWithinSeconds(() -> property(WEB_APPLICATION_INDEX, "webApplicationIndexRoot"), 10, equalTo("/apps"));
+
+        final Dictionary props = configuration.getProperties();
+        props.put("webApplicationIndex", "false");
+        configuration.update(props);
+        assertThatWithinSeconds(() -> property(WEB_APPLICATION_INDEX, "webApplicationIndexRoot"), 10, nullValue());
+        assertThat(queryModelMode(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER), equalTo("auto"));
+    }
+
+    /** The mapper pairs files by name. A condition without a template of the same name has no effect. */
+    @Test
+    public void testEveryConditionHasATemplate() {
+        final String[] conditions = new File("src/main/resources/judo-platform-config-templates").list((dir, name) -> name.endsWith(".xml"));
+        assertThat(conditions, notNullValue());
+        assertThat(conditions.length, greaterThan(0));
+        for (String condition : conditions) {
+            final String template = condition.substring(0, condition.length() - ".xml".length()) + ".template";
+            assertThat(template, new File("src/main/resources/judo-platform-config-templates", template).isFile(), is(true));
         }
     }
 
