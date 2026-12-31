@@ -13,6 +13,7 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.Constants;
 import org.osgi.framework.ServiceReference;
+import org.osgi.service.cm.ConfigurationAdmin;
 import org.osgi.service.component.runtime.ServiceComponentRuntime;
 import org.osgi.service.component.runtime.dto.ComponentConfigurationDTO;
 import org.osgi.service.component.runtime.dto.ComponentDescriptionDTO;
@@ -23,6 +24,7 @@ import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Dictionary;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
@@ -199,6 +201,15 @@ public class PlatformStartKarafTest {
             Thread.sleep(500);
         }
         assertEquals(url.toString(), 200, status);
+    }
+
+    /** The cache of Jetty answers parallel requests with errors or wrong content, so the platform switches it off and keeps the other settings. */
+    @Test
+    public void t04_staticFilesAreNotCached() throws Exception {
+        final ConfigurationAdmin configurations = bundleContext.getService(bundleContext.getServiceReference(ConfigurationAdmin.class));
+        final Dictionary<String, Object> web = configurations.getConfiguration("org.ops4j.pax.web", null).getProperties();
+        assertEquals("0", web.get("org.ops4j.pax.web.resource.cache.maxEntries"));
+        assertEquals(System.getProperty("itestHttpPort"), web.get("org.osgi.service.http.port"));
     }
 
     private Set<String> notStarted() {

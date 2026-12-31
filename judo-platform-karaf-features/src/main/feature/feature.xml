@@ -962,6 +962,13 @@
     </feature>
 
     <feature name="judo-platform-cxf-jaxrs" version="${project.version}" description="JUDO Platform - CXF JAXRS" install="false">
+        <feature>http</feature>
+        <!-- No cache for static files: with the cache, Jetty up to 12.1.16 answers parallel requests with 500 or with wrong
+             content (https://github.com/jetty/jetty.project/issues/16234). Remove this when Karaf has a newer Jetty.
+             No port here: the assembly appends these lines, so a port would replace the one of the application. -->
+        <config name="org.ops4j.pax.web" append="true">
+org.ops4j.pax.web.resource.cache.maxEntries = 0
+        </config>
         <feature>judo-platform-core</feature>
         <feature>judo-platform-model-capabilities</feature>
         <feature>cxf-jackson</feature>
