@@ -24,7 +24,8 @@ HOME = TARGET / "judo-platform-standalone"
 START_TIMEOUT = 180
 
 # libraries of the reports that contain the same classes, on Karaf they are together too
-ACCEPTED_CONFLICTS = "fop,fop-core,fr.opensagres.poi.xwpf.converter.pdf,jcl-over-slf4j"
+# jaxb-impl: docx4j needs the old JAXB, its helper classes (istack, txw2) are also in the new one of the archive
+ACCEPTED_CONFLICTS = "fop,fop-core,fr.opensagres.poi.xwpf.converter.pdf,jaxb-impl,jcl-over-slf4j"
 
 # the values of postman-integration-test.py, which runs the same collection on Karaf
 SETTINGS = {

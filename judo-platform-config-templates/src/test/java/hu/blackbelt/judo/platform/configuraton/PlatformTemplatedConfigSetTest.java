@@ -105,10 +105,13 @@ public class PlatformTemplatedConfigSetTest {
                         "osgi.ee;osgi.ee=JavaSE;version=1.4," +
                         "osgi.ee;osgi.ee=JavaSE;version=1.3"),
                 /* Base container with XML support */
-                mavenBundle("org.apache.servicemix.specs", "org.apache.servicemix.specs.activation-api-1.2.1", "1.2.1_3"),
-                mavenBundle("org.apache.servicemix.specs", "org.apache.servicemix.specs.stax-api-1.0", "2.9.0"),
-                mavenBundle("org.apache.servicemix.specs", "org.apache.servicemix.specs.jaxb-api-2.2", "2.2.0"),
-                mavenBundle("org.apache.servicemix.bundles", "org.apache.servicemix.bundles.jaxb-impl", "2.2.11_1"),
+                // the versions of Karaf 4.5
+                mavenBundle("jakarta.activation", "jakarta.activation-api", "2.1.4"),
+                mavenBundle("jakarta.xml.bind", "jakarta.xml.bind-api", "4.0.6"),
+                mavenBundle("com.sun.istack", "istack-commons-runtime", "4.1.3"),
+                mavenBundle("org.glassfish.jaxb", "txw2", "4.0.10"),
+                mavenBundle("org.glassfish.jaxb", "jaxb-core", "4.0.10"),
+                mavenBundle("org.glassfish.jaxb", "jaxb-runtime", "4.0.10"),
 
                 mavenBundle("org.osgi", "org.osgi.util.promise", "1.1.1"),
                 mavenBundle("org.osgi", "org.osgi.util.function", "1.1.0"),
@@ -371,11 +374,20 @@ public class PlatformTemplatedConfigSetTest {
 
     private String property(String pid, String name) throws IOException, InvalidSyntaxException {
         return getAllPids().stream()
-                .filter(c -> pid.equals(c.getPid()) && c.getProperties() != null)
-                .map(c -> (String) c.getProperties().get(name))
+                .map(c -> propertyIfExists(c, pid, name))
                 .filter(Objects::nonNull)
                 .findFirst()
                 .orElse(null);
+    }
+
+    /** The mapper deletes configurations in the background: one of the list may be gone when it is read. */
+    private static String propertyIfExists(org.osgi.service.cm.Configuration configuration, String pid, String name) {
+        try {
+            final Dictionary<String, Object> properties = pid.equals(configuration.getPid()) ? configuration.getProperties() : null;
+            return properties == null ? null : (String) properties.get(name);
+        } catch (IllegalStateException deleted) {
+            return null;
+        }
     }
 
     private Set<org.osgi.service.cm.Configuration> getAllPids() throws IOException, InvalidSyntaxException {

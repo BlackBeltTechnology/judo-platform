@@ -50,4 +50,6 @@ See change: split-etl-artifacts.
 See change: rdbms-incremental-without-epsilon.
 
 - **JNG-6488** Guava/Guice features: `guava-33` (was `guava-30`), `guice` = `guice-6`.
+- **JNG-6548** Karaf 4.5, Jakarta. CXF features from `apache-cxf-features` of `karaf-features`, CXF 4 has none. Feature `activation` of Karaf is `jakarta.activation` now: features with `jose4j` add `javax.activation` bundle themselves. `osgi-email` adds `javax.servlet-api` for Handlebars. Felix health check core 2.3.0 needs `org.osgi.service.condition`, web console plugin 2.2.0 needs OWASP encoder. `judo-services-healthcheck` adds `jakarta.ws.rs-api`.
+- **JNG-6548** Spring stays 5.3: Karaf 4.5 has only Spring 6, Pax TransX uses `javax.transaction`. `pom.xml` copies `spring-legacy` 4.4.8 without `<repository>` lines (they bring Karaf 4.4 and Jetty 9), attaches it with classifier `features-spring-legacy`. Offline distributions list it in `bootRepositories`, Karaf tests in `featuresRepositories`.
 - **JNG-6538** `judo-platform-pool-dbcp` and `judo-platform-pool-transx` removed: not installed since JNG-4419. Only `judo-platform-pool-hikari`. `judo-services-transaction-transx` (transaction manager) stays.

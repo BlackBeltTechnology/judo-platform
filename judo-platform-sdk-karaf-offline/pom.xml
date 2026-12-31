@@ -67,11 +67,42 @@
             </plugin>
 
             <plugin>
+                <groupId>com.google.code.maven-replacer-plugin</groupId>
+                <artifactId>replacer</artifactId>
+                <version>1.5.3</version>
+                <executions>
+                    <execution>
+                        <!-- keep-javax: Karaf 4.5 still lists javax.xml.bind as a package of Java, but no longer contains it. A library that
+                             needs it (docx4j) gets the bundle of karaf-features only when the system bundle does not offer it. -->
+                        <id>remove-javax-xml-bind-from-jre-properties</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>replace</goal>
+                        </goals>
+                        <configuration>
+                            <ignoreMissingFile>false</ignoreMissingFile>
+                            <includes>
+                                <include>${project.build.directory}/assembly/etc/jre.properties</include>
+                            </includes>
+                            <replacements>
+                                <replacement>
+                                    <token>[ \t]*javax\.xml\.bind[^\r\n]*\r?\n</token>
+                                    <value/>
+                                </replacement>
+                            </replacements>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
                 <groupId>org.apache.karaf.tooling</groupId>
                 <artifactId>karaf-maven-plugin</artifactId>
                 <extensions>true</extensions>
 
                 <configuration>
+                    <bootRepositories>
+                        <repository>mvn:hu.blackbelt.judo.platform/judo-platform-karaf-features/${project.version}/xml/features-spring-legacy</repository>
+                    </bootRepositories>
                     <startupFeatures>
                         <feature>eventadmin</feature>
                         <feature>scr</feature>
@@ -117,23 +148,14 @@
             <scope>runtime</scope>
             <version>${karaf-version}</version>
         </dependency>
-        <dependency>
-            <groupId>org.apache.karaf.features</groupId>
-            <artifactId>spring-legacy</artifactId>
-            <classifier>features</classifier>
-            <type>xml</type>
-            <scope>runtime</scope>
-            <version>${karaf-version}</version>
-        </dependency>
-        <!-- TODO: Temporal while Cxf is updated to 3.6.2 -->
         <!--
         <dependency>
-            <groupId>org.apache.cxf.karaf</groupId>
-            <artifactId>apache-cxf</artifactId>
+            <groupId>hu.blackbelt.karaf.features</groupId>
+            <artifactId>apache-cxf-features</artifactId>
             <classifier>features</classifier>
             <type>xml</type>
             <scope>runtime</scope>
-            <version>${cxf-version}</version>
+            <version>${karaf-features-version}</version>
         </dependency>
         -->
         <dependency>
