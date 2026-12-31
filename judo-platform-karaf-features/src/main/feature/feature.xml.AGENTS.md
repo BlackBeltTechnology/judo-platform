@@ -50,3 +50,4 @@ See change: split-etl-artifacts.
 See change: rdbms-incremental-without-epsilon.
 
 - **JNG-6488** Guava/Guice features: `guava-33` (was `guava-30`), `guice` = `guice-6`.
+- **JNG-6538** `judo-platform-pool-dbcp` and `judo-platform-pool-transx` removed: not installed since JNG-4419. Only `judo-platform-pool-hikari`. `judo-services-transaction-transx` (transaction manager) stays.

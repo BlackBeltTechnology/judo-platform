@@ -1,37 +1,7 @@
+<#if !["hikari", "none"]?seq_contains(rdbmsDbPool!"hikari")><#stop "Unknown rdbmsDbPool: '" + rdbmsDbPool + "'. Use 'hikari' or 'none'. The database is not configured."></#if>
 ignoreVersionCheck=${rdbmsIgnoreVersionCheck!"true"}
 pax-jdbc.xa=${rdbmsDbXa!"false"}
 <#if (rdbmsDbPool!"hikari") != "none">pax-jdbc.pool=${rdbmsDbPool!"hikari"}</#if>
-<#if (rdbmsDbPool!"hikari") == "dbcp2">
-# Pool settings. For more details please read:
-# https://ops4j1.jira.com/wiki/display/PAXJDBC/Pooling+and+XA+support+for+DataSourceFactory
-# http://commons.apache.org/proper/commons-dbcp/configuration.html
-pax-jdbc.factory.cacheState=${dbcpFactoryCacheState ! "true"}
-<#if dbcpFactoryDefaultAutoCommit??>>pax-jdbc.factory.defaultAutoCommit=${dbcpFactoryDefaultAutoCommit ! ""}</#if>
-<#if dbcpFactoryDefaultCatalog??>>pax-jdbc.factory.defaultCatalog=${dbcpFactoryDefaultCatalog ! ""}</#if>
-<#if dbcpFactoryDefaultReadOnly??>>pax-jdbc.factory.defaultReadOnly=${dbcpFactoryDefaultReadOnly ! ""}</#if>
-<#if dbcpFactoryDefaultTransactionIsolation??>>pax-jdbc.factory.defaultTransactionIsolation=${dbcpFactoryDefaultTransactionIsolation ! ""}</#if>
-pax-jdbc.factory.maxConnLifetimeMillis=${dbcpFactoryMaxConnLifetimeMillis ! "-1"}
-<#if dbcpFactoryValidationQuery??>pax-jdbc.factory.validationQuery=${dbcpFactoryValidationQuery ! ""}</#if>
-pax-jdbc.factory.validationQueryTimeout=${dbcpFactoryValidationQueryTimeout ! "-1"}
-<#if dbcpFactoryDbConnectionInitSqls??>pax-jdbc.factory.connectionInitSqls=${dbcpFactoryDbConnectionInitSqls  ! ""}</#if>
-pax-jdbc.factory.maxOpenPrepatedStatements=${dbcpFactoryMaxOpenPreparedStatements ! "-1"}
-pax-jdbc.factory.fastFailValidation=${dbcpFactoryFastFailValidation ! "false"}
-<#if dbcpFactoryDisconnectionSqlCodes??>pax-jdbc.factory.disconnectionSqlCodes=${dbcpFactoryDisconnectionSqlCodes ! ""}</#if>
-
-pax-jdbc.pool.maxTotal=${dbcpPoolMaxTotal ! "8"}
-pax-jdbc.pool.maxIdle=${dbcpPoolMaxIdle ! "8"}
-pax-jdbc.pool.minIdle=${dbcpPoolMinIdle ! "0"}
-pax-jdbc.pool.maxWaitMillis=${dbcpPoolMaxWaitMillis ! "-1"}
-pax-jdbc.pool.blockWhenExhausted=${dbcpPoolBlockWhenExhausted ! "true"}
-pax-jdbc.pool.testOnCreate=${dbcpPoolTestOnCreate ! "false"}
-pax-jdbc.pool.testOnBorrow=${dbcpPoolTestOnBorrow ! "true"}
-pax-jdbc.pool.testWhileIdle=${dbcpPoolTestWhileIdle ! "false"}
-pax-jdbc.pool.timeBetweenEvictionRunsMillis=${dbcpPoolTimeBetweenEvictionRunsMillis ! "-1"}
-pax-jdbc.pool.numTestsPerEvictionRun=${dbcpPoolNumTestsPerEvictionRun ! "3"}
-pax-jdbc.pool.minEvictableIdleTimeMillis=${dbcpPoolMinEvictableIdleTimeMillis ! "1800000"}
-pax-jdbc.pool.lifo=${dbcpPoolLifo ! "false"}
-</#if>
-
 <#if (rdbmsDbPool!"hikari") == "hikari">
 pax-jdbc.hikari.connectionTimeout=${hikariConnectionTimeout ! "30000"}
 pax-jdbc.hikari.idleTimeout=${hikariIdleTimeout ! "600000"}
