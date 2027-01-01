@@ -34,6 +34,7 @@ import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 import org.osgi.util.tracker.ServiceTracker;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 import static hu.blackbelt.bannersnatch.figlet.FigFontResources.*;
@@ -129,7 +130,7 @@ public class ApplicationListener {
 
 
     ServiceTracker serviceTracker;
-    Set<String> startedServices = new HashSet<>();
+    Set<String> startedServices = ConcurrentHashMap.newKeySet();
 
     volatile ServiceRegistration applicationReady;
 
@@ -158,8 +159,8 @@ public class ApplicationListener {
         this.bannerEnabled = config.bannerEnabled();
 
         serviceTracker = new ApplicationServiceTracker(componentContext.getBundleContext(), osgiFilter);
+        startedServices.clear(); // before open, which adds the services that are there already
         serviceTracker.open(true);
-        startedServices.clear();
     }
 
     private Hsl parseHsl(String hslStr) {
