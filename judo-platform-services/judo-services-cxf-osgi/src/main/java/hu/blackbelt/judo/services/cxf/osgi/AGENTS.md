@@ -1,6 +1,6 @@
 # AGENTS.md — `judo-platform-services/judo-services-cxf-osgi/src/main/java/hu/blackbelt/judo/services/cxf/osgi`
 
-OSGi activator of the CXF service layer. Creates per-model CXF configurations when an `AsmModel` appears; the DS components it configures are in `component`.
+OSGi activator of the CXF service layer. Creates per-model CXF configurations when an `AsmModel` appears; `component` holds its exception mapper, fault interceptor, body writer and request filter components; `CxfContext` and the exchange id interceptors come from `hu.blackbelt.jaxrs`.
 
 | File | Purpose |
 | --- | --- |

@@ -1,6 +1,6 @@
 # AGENTS.md — `judo-platform-services/judo-services-accessmanager-osgi/src/main/java/hu/blackbelt/judo/services/accessmanager/osgi/component`
 
-OSGi DS components of the access manager service. They are created per model PID by `AccessManagerServiceActivator`.
+OSGi DS components of the access manager service, created per model by `AccessManagerServiceActivator`, plus the interceptor tracker used by the provider component.
 
 | File | Purpose |
 | --- | --- |
