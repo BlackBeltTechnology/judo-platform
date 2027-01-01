@@ -66,7 +66,7 @@ public class ApplicationListener {
 
     }
 
-    private String modelName;
+    String modelName;
 
     private Hsl hslStart;
     private Hsl hslEnd;
@@ -185,6 +185,7 @@ public class ApplicationListener {
                 applicationReady.unregister();
             } catch (Exception e) {
             }
+            applicationReady = null;
         }
         try {
             if (serviceTracker != null) {
@@ -230,8 +231,6 @@ public class ApplicationListener {
 
     public class ApplicationServiceTracker extends ServiceTracker {
 
-        private BundleContext bundleContext;
-
         private String getClassName(ServiceReference reference) {
             for (final String key : reference.getPropertyKeys()) {
                 if (key.startsWith("objectClass")) {
@@ -253,24 +252,9 @@ public class ApplicationListener {
         @Override
         public Object addingService(ServiceReference reference) {
             try {
-                String className = getClassName(reference);
-                if (className != null && !startedServices.contains(className)) {
-                    startedServices.add(className);
-                    if (startedServices.containsAll(classesToMonitor)) {
-                        if (bannerEnabled) {
-                            printBanner();
-                        } else {
-                            log.info(String.format("'{}' application started successfully.", modelName));
-                        }
-                        Dictionary props = new Hashtable();
-                        props.put("modelName", modelName);
-                        applicationReady = bundleContext.registerService(
-                                JudoApplicationReady.class,
-                                new JudoApplicationReady() {},
-                                props);
-                    }
-                }
-            } catch (Throwable e) {
+                added(getClassName(reference));
+            } catch (RuntimeException e) {
+                log.error("Could not report application '{}' as ready", modelName, e);
             }
             return super.addingService(reference);
         }
@@ -278,18 +262,38 @@ public class ApplicationListener {
         @Override
         public void removedService(ServiceReference reference, Object service) {
             try {
-                String className = getClassName(reference);
-                if (className != null) {
-                    startedServices.remove(className);
-                    if (applicationReady != null) {
-                        applicationReady.unregister();
-                        applicationReady = null;
-                    }
-                }
-            } catch (Throwable e) {
+                removed(getClassName(reference));
+            } catch (RuntimeException e) {
+                log.error("Could not withdraw the ready state of application '{}'", modelName, e);
             }
-
             super.removedService(reference, service);
+        }
+
+        // Services come and go on several threads, the application is reported as ready only once
+        private synchronized void added(final String className) {
+            if (className == null || !startedServices.add(className) || applicationReady != null || !startedServices.containsAll(classesToMonitor)) {
+                return;
+            }
+            if (bannerEnabled) {
+                printBanner();
+            } else {
+                log.info("'{}' application started successfully.", modelName);
+            }
+            final Dictionary<String, Object> props = new Hashtable<>();
+            props.put("modelName", modelName);
+            applicationReady = context.registerService(JudoApplicationReady.class, new JudoApplicationReady() {}, props);
+        }
+
+        private synchronized void removed(final String className) {
+            if (className == null) {
+                return;
+            }
+            startedServices.remove(className);
+            if (applicationReady != null) {
+                final ServiceRegistration<?> ready = applicationReady;
+                applicationReady = null;
+                ready.unregister();
+            }
         }
     }
 
