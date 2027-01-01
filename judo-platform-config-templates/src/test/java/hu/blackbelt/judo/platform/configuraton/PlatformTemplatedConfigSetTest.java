@@ -245,7 +245,8 @@ public class PlatformTemplatedConfigSetTest {
         return allOf(
                 hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_EXECUTOR_IMPL))),
                 hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_EXECUTOR_SERVLET))),
-                hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_MONITOR))),
+                // it would occupy ForkJoinPool.commonPool. See change: JNG-6570.
+                not(hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_MONITOR)))),
                 hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_ACTIVATOR)))
                 );
     }
