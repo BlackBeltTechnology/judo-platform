@@ -83,6 +83,28 @@ Lists SHALL be exported to Excel with the same content as on Karaf. Timestamps S
 - **WHEN** an order of 22:30 UTC is exported with the time zone `Asia/Tokyo`
 - **THEN** the cell SHALL contain 07:30 of the next day
 
+### Requirement: Component configurations
+The application SHALL read the configurations of its components from `etc/<name>.cfg`, with the content of the `<config>` elements of Karaf and the same values for `${env:NAME:-default}`. A component that requires a configuration SHALL NOT start without one.
+
+#### Scenario: Default of a variable
+- **WHEN** a configuration contains `${env:NAME:-10}` and the variable is not set
+- **THEN** the component gets `10`
+
+### Requirement: Scheduled jobs
+The application SHALL run its `Runnable` components by the schedule in their properties (`scheduler.expression`, or `scheduler.period` with `scheduler.times` and `scheduler.immediate`; `scheduler.concurrent`) at the times of the Karaf scheduler. Jobs SHALL NOT begin before the application is ready. An invalid schedule SHALL stop the start.
+
+#### Scenario: Job takes longer than its period
+- **WHEN** a job with `scheduler.concurrent=false` still runs at its next time
+- **THEN** the next run begins when the current one ends
+
+#### Scenario: Job fails
+- **WHEN** a job throws an exception
+- **THEN** it is logged and the job runs again at its next time
+
+#### Scenario: Stop during a job
+- **WHEN** the process gets SIGTERM while a job runs
+- **THEN** no other job begins, and the database connections stay open until the job ends or `JUDO_PLATFORM_HTTP_STOP_TIMEOUT` is over
+
 ### Requirement: Stop
 On SIGTERM the application SHALL accept no more requests, wait up to `httpStopTimeout` seconds for the running ones, then stop the components and close the database connections.
 
