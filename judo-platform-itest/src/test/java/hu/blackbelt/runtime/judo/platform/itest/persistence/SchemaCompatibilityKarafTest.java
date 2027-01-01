@@ -136,7 +136,6 @@ public class SchemaCompatibilityKarafTest {
                 "mvn:org.apache.karaf.features/enterprise/" + karafVersion + "/xml/features",
                 "mvn:org.apache.karaf.features/specs/" + karafVersion + "/xml/features",
                 "mvn:hu.blackbelt.karaf.features/apache-cxf-features/" + featuresVersion + "/xml/features",
-                "mvn:org.ops4j.pax.transx/pax-transx-features/" + System.getProperty("transxVersion") + "/xml/features",
                 "mvn:org.apache.karaf.decanter/apache-karaf-decanter/" + System.getProperty("decanterVersion") + "/xml/features",
                 "mvn:hu.blackbelt.osgi.utils/features/" + System.getProperty("osgiUtilsVersion") + "/xml/features",
                 "mvn:hu.blackbelt.karaf.features/bouncycastle-features/" + featuresVersion + "/xml/features",

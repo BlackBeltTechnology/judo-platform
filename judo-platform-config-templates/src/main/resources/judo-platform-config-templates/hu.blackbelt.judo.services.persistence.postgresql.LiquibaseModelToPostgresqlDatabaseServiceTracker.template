@@ -1,4 +1,5 @@
 <#if !["hikari", "none"]?seq_contains(rdbmsDbPool!"hikari")><#stop "Unknown rdbmsDbPool: '" + rdbmsDbPool + "'. Use 'hikari' or 'none'. The database is not configured."></#if>
+<#if (managedDatasourceFactory!"none") != "none"><#stop "Unknown managedDatasourceFactory: '" + managedDatasourceFactory + "'. Only 'none' is supported. The database is not configured."></#if>
 ignoreVersionCheck=${rdbmsIgnoreVersionCheck!"false"}
 
 pax-jdbc.url=jdbc:postgresql://${rdbmsDbHost!"localhost"}:${rdbmsDbPort!"5432"}/${rdbmsDbDatabase!"judo"}

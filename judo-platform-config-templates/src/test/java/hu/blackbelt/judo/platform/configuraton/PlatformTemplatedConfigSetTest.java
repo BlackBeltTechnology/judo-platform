@@ -296,16 +296,28 @@ public class PlatformTemplatedConfigSetTest {
 
     @Test
     public void testDatabaseIsNotConfiguredWithUnknownPool() throws Exception {
+        for (String pool : new String[] {"dbcp2", "transx", "other"}) {
+            assertDatabaseIsNotConfigured("rdbmsDbPool", pool);
+        }
+    }
+
+    /** The transaction manager transx does not exist any more. See change: JNG-6556. */
+    @Test
+    public void testDatabaseIsNotConfiguredWithUnknownDatasourceFactory() throws Exception {
+        for (String factory : new String[] {"transx", "other"}) {
+            assertDatabaseIsNotConfigured("managedDatasourceFactory", factory);
+        }
+    }
+
+    private void assertDatabaseIsNotConfigured(String name, String value) throws Exception {
         for (String dialect : DATABASE_TRACKERS.keySet()) {
-            for (String pool : new String[] {"dbcp2", "transx", "other"}) {
-                final org.osgi.service.cm.Configuration configuration = createConfigSet("rdbmsDialect", dialect, "rdbmsDbPool", pool);
-                // the health check is configured after the same config set was processed
-                assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_ACTIVATOR))));
-                assertThatWithinSeconds(() -> queryModelMode(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER), 10, equalTo("auto"));
-                assertThat(property(DATABASE_TRACKERS.get(dialect), "pax-jdbc.xa"), nullValue());
-                configuration.delete();
-                assertThatWithinSeconds(() -> queryModelMode(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER), 10, nullValue());
-            }
+            final org.osgi.service.cm.Configuration configuration = createConfigSet("rdbmsDialect", dialect, name, value);
+            // the health check is configured after the same config set was processed
+            assertThatWithinSeconds(() -> getAllPids(), 10, hasItem(hasProperty(PID, equalTo(HEALTH_CHECK_ACTIVATOR))));
+            assertThatWithinSeconds(() -> queryModelMode(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER), 10, equalTo("auto"));
+            assertThat(property(DATABASE_TRACKERS.get(dialect), "pax-jdbc.xa"), nullValue());
+            configuration.delete();
+            assertThatWithinSeconds(() -> queryModelMode(DAO_DATA_SOURCE_TO_RDBMS_DAOTRACKER), 10, nullValue());
         }
     }
 
