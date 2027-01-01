@@ -104,7 +104,6 @@ Every `.template` / `.xml` file has a row. `.template` holds the properties of o
 | `org.apache.cxf.osgi.template` | CXF servlet: `org.apache.cxf.servlet.context` from `restApiRoot` (default `/api`); service list at fixed `/services`, not hidden. |
 | `org.apache.cxf.osgi.xml` | Condition `jaxrs` (default `cxf`) equals `cxf`; without it the `restApiRoot` context is not configured. |
 | `org.apache.felix.hc.core.impl.executor.HealthCheckExecutorImpl.template` | Fixed `autoLogging=false` for the Felix health check executor. No `.xml` condition beside it. |
-| `org.apache.felix.hc.core.impl.monitor.HealthCheckMonitor.template` | Fixed values: `intervalInSec=60`, `logResults=NONE`, `isDynamic=true`. No variables. No `.xml` condition beside it. |
 | `org.apache.karaf.decanter.appender.influxdb.template` | Decanter InfluxDB appender: `url`, `username`, `password`, `database` from `influxUrl`, `influxUsername`, `influxPassword`, `influxDatabase`. No defaults; an empty variable leaves its line out. |
 | `org.apache.karaf.decanter.appender.influxdb.xml` | Condition `metricsInfluxdb` (default `false`), read as boolean; does not check that `influxUrl` is set. |
 | `org.apache.sling.commons.mime.internal.MimeTypeServiceImpl.template` | Only `placeholder = true`; no settings for the Sling MIME type service. No `.xml` condition beside it. |
