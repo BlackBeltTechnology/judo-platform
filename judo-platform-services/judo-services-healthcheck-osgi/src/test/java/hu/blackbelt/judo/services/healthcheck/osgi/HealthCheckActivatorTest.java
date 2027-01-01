@@ -30,6 +30,7 @@ import org.osgi.service.cm.Configuration;
 import org.osgi.service.cm.ConfigurationAdmin;
 import org.osgi.service.event.Event;
 
+import java.io.IOException;
 import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -167,5 +168,18 @@ class HealthCheckActivatorTest {
         activator.stop();
         event("DEPLOY");
         assertEquals(0, configurations.size());
+    }
+
+    @Test
+    void failedChecksAreTriedAgain() throws Exception {
+        activator.start(context, config);
+        final ConfigurationAdmin working = activator.configAdmin;
+        activator.configAdmin = mock(ConfigurationAdmin.class);
+        when(activator.configAdmin.createFactoryConfiguration(anyString(), any())).thenThrow(new IOException("disk full"));
+        event("DEPLOY");
+        assertEquals(0, configurations.size());
+        activator.configAdmin = working;
+        modelAppears();
+        assertEquals(CHECKS_OF_A_MODEL, configurations.size());
     }
 }

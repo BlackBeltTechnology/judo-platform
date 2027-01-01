@@ -224,6 +224,7 @@ public class HealthCheckActivator implements EventHandler {
             return;
         }
 
+        final Collection<Class> failed = new HashSet<>();
         getPids(modelName).forEach(pid -> {
             final Configuration configuration;
             try {
@@ -274,8 +275,12 @@ public class HealthCheckActivator implements EventHandler {
                 configuration.update(props);
             } catch (IOException e) {
                 log.error("Failed to register health check service {}", pid.getName() + ":" + modelName, e);
+                failed.add(pid);
             }
         });
+        if (!failed.isEmpty()) {
+            unregisterHealthCheck(modelName); // all or nothing, so that the next event or service of the model can try again
+        }
     }
 
     private synchronized void unregisterHealthCheck(final String modelName) {
