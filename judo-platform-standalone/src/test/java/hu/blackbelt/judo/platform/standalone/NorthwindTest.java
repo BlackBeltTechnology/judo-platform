@@ -273,8 +273,10 @@ class NorthwindTest {
                 final Integer first = JobModule.ANSWERS.poll(10, TimeUnit.SECONDS);
                 assertNotNull(first, "the job did not run");
                 assertTrue(first > 0, "the first run was without the web server or the database");
+                // the web server stops before the running jobs end, the database after them
+                JobModule.request = () -> 1;
             }
-            assertTrue(JobModule.ANSWERS.stream().allMatch(answer -> answer > 0), "the job ran without the web server");
+            assertTrue(JobModule.ANSWERS.stream().allMatch(answer -> answer > 0), "the job ran without the database");
             JobModule.ANSWERS.clear();
             assertNull(JobModule.ANSWERS.poll(1500, TimeUnit.MILLISECONDS), "the job ran after the stop");
         }

@@ -66,16 +66,22 @@ class ScheduledJobsTest {
     void overlapsOnlyIfAllowed(final String concurrent, final int expected) throws Exception {
         final AtomicInteger running = new AtomicInteger();
         final AtomicInteger most = new AtomicInteger();
+        final CountDownLatch begun = new CountDownLatch(expected);
         final CountDownLatch end = new CountDownLatch(1);
         try (ScheduledJobs jobs = jobs(10, job(() -> {
             most.accumulateAndGet(running.incrementAndGet(), Math::max);
+            begun.countDown();
             await(end);
             running.decrementAndGet();
         }, "scheduler.expression", EVERY_SECOND, "scheduler.concurrent", concurrent))) {
             jobs.start();
-            Thread.sleep(3500);
-            assertEquals(expected, Math.min(most.get(), 2));
-            end.countDown();
+            try {
+                assertTrue(begun.await(10, TimeUnit.SECONDS));
+                Thread.sleep(2500);
+                assertEquals(expected, Math.min(most.get(), 2));
+            } finally {
+                end.countDown();
+            }
         }
     }
 
@@ -83,13 +89,18 @@ class ScheduledJobsTest {
     void periodAndNumberOfRuns() throws Exception {
         final AtomicInteger once = new AtomicInteger();
         final AtomicInteger twice = new AtomicInteger();
+        final CountDownLatch second = new CountDownLatch(2);
         final AtomicInteger later = new AtomicInteger();
         try (ScheduledJobs jobs = jobs(10,
                 job(once::incrementAndGet, "scheduler.period", "1", "scheduler.times", "1", "scheduler.immediate", "true"),
-                job(twice::incrementAndGet, "scheduler.period", 1L, "scheduler.times", 2, "scheduler.immediate", true),
+                job(() -> {
+                    twice.incrementAndGet();
+                    second.countDown();
+                }, "scheduler.period", 1L, "scheduler.times", 2, "scheduler.immediate", true),
                 job(later::incrementAndGet, "scheduler.period", "60"))) {
             jobs.start();
-            Thread.sleep(3500);
+            assertTrue(second.await(10, TimeUnit.SECONDS));
+            Thread.sleep(1500);
         }
         assertEquals(List.of(1, 2, 0), List.of(once.get(), twice.get(), later.get()));
     }
@@ -106,7 +117,12 @@ class ScheduledJobsTest {
         }, "scheduler.expression", EVERY_SECOND, "scheduler.concurrent", "false"));
         jobs.start();
         assertTrue(running.await(5, TimeUnit.SECONDS));
-        final CompletableFuture<Void> stop = CompletableFuture.runAsync(() -> close(jobs));
+        final CountDownLatch stopping = new CountDownLatch(1);
+        final CompletableFuture<Void> stop = CompletableFuture.runAsync(() -> {
+            stopping.countDown();
+            close(jobs);
+        });
+        await(stopping);
         Thread.sleep(1500);
         assertFalse(stop.isDone(), "the stop did not wait for the job");
         end.countDown();

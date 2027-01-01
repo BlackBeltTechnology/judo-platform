@@ -38,7 +38,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.text.ParseException;
-import java.util.Collection;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -69,6 +69,9 @@ final class ScheduledJobs implements AutoCloseable {
     private final long stopTimeout;
     /** Null if there are no jobs. */
     private final Scheduler scheduler;
+    /** Names, one for each run. This and the following are guarded by the monitor of this object. */
+    private final List<String> running = new ArrayList<>();
+    private boolean paused;
     private long stopDeadline;
 
     /**
@@ -167,11 +170,15 @@ final class ScheduledJobs implements AutoCloseable {
 
     /** From now on no job begins. The time for the running ones begins too, so that the web server can stop meanwhile. */
     void pause() throws SchedulerException {
-        if (stopDeadline == 0) {
-            stopDeadline = System.nanoTime() + stopTimeout;
-            if (scheduler != null) {
-                scheduler.standby();
+        synchronized (this) {
+            if (paused) {
+                return;
             }
+            paused = true;
+            stopDeadline = System.nanoTime() + stopTimeout;
+        }
+        if (scheduler != null) {
+            scheduler.standby();
         }
     }
 
@@ -179,23 +186,32 @@ final class ScheduledJobs implements AutoCloseable {
     @Override
     public void close() throws SchedulerException, InterruptedException {
         pause();
-        if (scheduler == null) {
-            return;
+        synchronized (this) {
+            long left = stopDeadline - System.nanoTime();
+            while (!running.isEmpty() && left > 0) {
+                TimeUnit.NANOSECONDS.timedWait(this, left);
+                left = stopDeadline - System.nanoTime();
+            }
+            if (!running.isEmpty()) {
+                log.warn("Jobs that did not end in time: {}", running);
+            }
         }
-        Collection<JobExecutionContext> running;
-        do {
-            // also before the first look: a job that Quartz was just about to begin appears a moment later
-            Thread.sleep(50);
-            running = scheduler.getCurrentlyExecutingJobs();
-        } while (!running.isEmpty() && System.nanoTime() - stopDeadline < 0);
-        if (!running.isEmpty()) {
-            log.warn("Jobs that did not end in time: {}", running.stream().map(job -> job.getJobDetail().getKey().getName()).sorted().toList());
+        if (scheduler != null) {
+            scheduler.shutdown(false);
         }
-        scheduler.shutdown(false);
     }
 
-    /** Public, because Quartz wants it, but only the job factory creates it. */
-    public static class Run implements Job {
+    /** Quartz can still hand over a job when it is paused already. */
+    private synchronized boolean begin(final String name) {
+        return !paused && running.add(name);
+    }
+
+    private synchronized void end(final String name) {
+        running.remove(name);
+        notifyAll();
+    }
+
+    private class Run implements Job {
 
         private final Runnable job;
 
@@ -205,18 +221,23 @@ final class ScheduledJobs implements AutoCloseable {
 
         @Override
         public void execute(final JobExecutionContext context) {
-            try {
-                job.run();
-            } catch (Throwable e) {
-                // as on Karaf: the next run is not affected
-                log.error("The job {} failed", context.getJobDetail().getKey().getName(), e);
+            final String name = context.getJobDetail().getKey().getName();
+            if (begin(name)) {
+                try {
+                    job.run();
+                } catch (Throwable e) {
+                    // as on Karaf: the next run is not affected
+                    log.error("The job {} failed", name, e);
+                } finally {
+                    end(name);
+                }
             }
         }
     }
 
     /** The next run waits for the end of this one. */
     @DisallowConcurrentExecution
-    public static final class SerialRun extends Run {
+    private final class SerialRun extends Run {
 
         SerialRun(final Runnable job) {
             super(job);
