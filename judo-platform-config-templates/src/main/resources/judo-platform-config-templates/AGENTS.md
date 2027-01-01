@@ -1,5 +1,7 @@
 # AGENTS.md — `judo-platform-config-templates/.../judo-platform-config-templates`
 
+No template for `org.apache.felix.hc.core.impl.monitor.HealthCheckMonitor`: it waits for checks in `ForkJoinPool.commonPool`, JDK HTTP client needs same pool, all checks time out. See change: JNG-6570.
+
 Every `.template` / `.xml` file has a row. `.template` holds the properties of one OSGi component, `.xml` the condition of its configuration. Template variable `rdbmsDialect` is env `JUDO_PLATFORM_RDBMS_DIALECT`, and so on (`envPrefix`).
 
 | File | Purpose |

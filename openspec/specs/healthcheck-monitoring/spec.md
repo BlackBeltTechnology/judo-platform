@@ -48,6 +48,14 @@ HealthCheckExecutorServlet SHALL expose health check results via HTTP.
 - **WHEN** a GET request is made to the health check endpoint with Accept: text/plain
 - **THEN** ResultTxtSerializer SHALL return health check results as plain text
 
+### Requirement: Checks run only on request
+The platform SHALL NOT configure the `HealthCheckMonitor` of Felix. It waits for the checks in the threads of `ForkJoinPool.commonPool`, where the HTTP client of the JDK completes the requests the checks wait for.
+
+#### Scenario: Running application
+- **GIVEN** a started platform with many models
+- **WHEN** `/system/health` is requested regularly
+- **THEN** the checks SHALL NOT run into their timeout while Keycloak is available
+
 ### Requirement: JMX monitoring
 ApplicationInfoMBean SHALL expose application status and information via JMX.
 
