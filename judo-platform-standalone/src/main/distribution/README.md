@@ -46,6 +46,8 @@ scheduler.concurrent=false
 - With several instances each one runs all jobs, as with the `SingleInstanceSchedulerActivator` of the applications on Karaf. A job store in the database is not supported.
 - Leave out the configurations of `SingleInstanceSchedulerActivator` and `RdbmsBasedSchedulerActivator`: they configure the scheduler of Karaf.
 
+Emails: without `JUDO_PLATFORM_MAIL_SMTP_HOST` they are written to the log, as on Karaf. The settings `JUDO_PLATFORM_MAIL_SMTP_...` are those of Karaf.
+
 ## Docker
 
 `docker build -t my-application .` in this directory.

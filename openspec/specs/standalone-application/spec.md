@@ -43,10 +43,6 @@ The application SHALL read the `JUDO_PLATFORM_*` settings with the names and def
 - **WHEN** a setting configures only a part of Karaf, for example `JUDO_PLATFORM_BUNDLE_WATCHER`
 - **THEN** it SHALL have no effect
 
-#### Scenario: Service that is not available yet
-- **WHEN** the email service is configured
-- **THEN** the log SHALL contain a warning, and the start SHALL fail only if a component of the application needs the service
-
 ### Requirement: File store
 The file store SHALL work with the settings of Karaf: `JUDO_PLATFORM_FILESTORE` is `filesystem`, `rdbms` or `s3`, and another value SHALL be an error. Files, table and tokens SHALL be those of Karaf, so an application can switch in both directions.
 
@@ -104,6 +100,21 @@ The application SHALL run its `Runnable` components by the schedule in their pro
 #### Scenario: Stop during a job
 - **WHEN** the process gets SIGTERM while a job runs
 - **THEN** no other job begins, and the database connections stay open until the job ends or `JUDO_PLATFORM_HTTP_STOP_TIMEOUT` is over
+
+### Requirement: Email and messages
+The application SHALL provide `EmailService`, `I18nService` and `EnumI18nService` to its components. The settings `JUDO_PLATFORM_MAIL_...` and `JUDO_PLATFORM_LOG_SMTP_SERVER...` SHALL have the meaning and defaults of Karaf.
+
+#### Scenario: No mail server
+- **WHEN** the application starts with the defaults and sends an email
+- **THEN** the email is written to the log
+
+#### Scenario: Mail server
+- **WHEN** `JUDO_PLATFORM_MAIL_SMTP_HOST` is set
+- **THEN** emails are sent to this server with the configured user
+
+#### Scenario: Messages of the application
+- **WHEN** a component registers a message interface with `I18nService` and declares it with `@Capability`
+- **THEN** the other components get it by `@Reference`
 
 ### Requirement: Stop
 On SIGTERM the application SHALL accept no more requests, wait up to `httpStopTimeout` seconds for the running ones, then stop the components and close the database connections.

@@ -21,8 +21,6 @@ package hu.blackbelt.judo.platform.standalone;
  */
 
 import hu.blackbelt.judo.runtime.core.utils.RuntimeVariableResolver;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -32,20 +30,18 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.stream.Stream;
 
 /**
  * The settings of the platform on Karaf (environment variables {@code JUDO_PLATFORM_*}) with the same names and defaults.
  * Every setting of the Karaf configuration templates belongs to exactly one group, see {@code PlatformSettingsTest}:
  * <ul>
- * <li>{@link #DEFAULTS} and {@link #POOL}: supported;</li>
+ * <li>{@link #DEFAULTS}, {@link #POOL}, {@link #MAIL} and {@link #MAIL_SERVER}: supported;</li>
  * <li>{@link #FIXED}: only the listed values are supported, another value is an error;</li>
- * <li>{@link #NOT_AVAILABLE}: belongs to a service that the standalone application does not have yet;</li>
  * <li>{@link #WITHOUT_EFFECT}: configures parts of Karaf that do not exist here.</li>
  * </ul>
  */
 final class PlatformSettings {
-
-    private static final Logger log = LoggerFactory.getLogger(PlatformSettings.class);
 
     /** Settings that do not exist on Karaf: there the port is in org.ops4j.pax.web.cfg, and every model is a bundle. */
     static final Map<String, String> OWN = Map.of(
@@ -73,6 +69,9 @@ final class PlatformSettings {
             Map.entry("queryModelMode", "auto"),
             Map.entry("defaultZoneId", ""),
             Map.entry("defaultExporter", "jxls"),
+            Map.entry("logSmtpServer", "true"),
+            Map.entry("logSmtpServerHost", "localhost"),
+            Map.entry("logSmtpServerPort", "10025"),
             Map.entry("targetDatasourceModelName", ""),
             Map.entry("identifierSignerSecret", ""),
             Map.entry("filestore", ""),
@@ -170,11 +169,21 @@ final class PlatformSettings {
     /** A schema of another version ends the start at once, nothing waits for its migration. */
     static final List<String> REJECTED = List.of("schemaRetryMaxAttempts", "schemaRetryExponentialBackoff", "schemaRetryWaitDuration");
 
-    /** Name patterns by service. An application that needs the service does not start: the start names the missing service. */
-    static final Map<String, String> NOT_AVAILABLE = Map.of("email service", "mail.*|logSmtpServer.*");
+    /** Properties of Jakarta Mail, see {@link #mail()}. Not set if they are empty. */
+    static final List<String> MAIL = List.of(
+            "mailSmtpConnectiontimeout", "mailSmtpTimeout", "mailSmtpWritetimeout", "mailSmtpFrom", "mailSmtpLocalhost", "mailSmtpLocaladdress",
+            "mailSmtpLocalport", "mailSmtpEhlo", "mailSmtpAuth", "mailSmtpAuthMechanisms", "mailSmtpAuthLoginDisable", "mailSmtpAuthPlainDisable",
+            "mailSmtpAuthDigestMd5Disable", "mailSmtpAuthNtlmDisable", "mailSmtpAuthNtlmDomain", "mailSmtpAuthNtlmFlags",
+            "mailSmtpAuthXoauth2Disable", "mailSmtpSubmitter", "mailSmtpDsnNotify", "mailSmtpDsnRet", "mailSmtpAllow8bitmime", "mailSmtpSendpartial",
+            "mailSmtpSaslEnable", "mailSmtpSaslMechanisms", "mailSmtpSaslAuthorizationid", "mailSmtpSaslRealm", "mailSmtpSaslUsecanonicalhostname",
+            "mailSmtpQuitwait", "mailSmtpReportsuccess", "mailSmtpSocketFactoryClass", "mailSmtpSocketFactoryFallback", "mailSmtpSocketFactoryPort",
+            "mailSmtpSslEnable", "mailSmtpSslCheckserveridentity", "mailSmtpSslTrust", "mailSmtpSslSocketFactoryClass",
+            "mailSmtpSslSocketFactoryPort", "mailSmtpSslProtocols", "mailSmtpSslCiphersuites", "mailSmtpStarttlsEnable", "mailSmtpStarttlsRequired",
+            "mailSmtpProxyHost", "mailSmtpProxyPort", "mailSmtpProxyUser", "mailSmtpProxyPassword", "mailSmtpSocksHost", "mailSmtpSocksPort",
+            "mailSmtpMailextension", "mailSmtpUserset", "mailSmtpNoopStrict", "mailDebug");
 
-    /** Settings that show that the application is meant to use the service. */
-    private static final Map<String, String> SERVICE_IN_USE = Map.of("mailSmtpHost", "email service", "logSmtpServer", "email service");
+    /** Their default depends on logSmtpServer, see {@link #mail()}. */
+    static final List<String> MAIL_SERVER = List.of("mailSmtpHost", "mailSmtpPort", "mailSmtpUser", "mailSmtpPassword");
 
     static final String WITHOUT_EFFECT = "applicationBanner.*|bundleWatcher|influx.*|modelPipeline.*";
 
@@ -200,15 +209,6 @@ final class PlatformSettings {
         if (!errors.isEmpty()) {
             throw new IllegalArgumentException("Settings that work only on Karaf:\n  " + String.join("\n  ", errors));
         }
-        withoutService().forEach(name -> log.warn("{} has no effect: the standalone application has no {} yet", variable(name), SERVICE_IN_USE.get(name)));
-    }
-
-    /** The settings that turn on a service that is not available. */
-    List<String> withoutService() {
-        return SERVICE_IN_USE.keySet().stream().sorted().filter(name -> {
-            final String value = variables.getVariableAsString(name, "");
-            return !value.isEmpty() && !value.equalsIgnoreCase("false");
-        }).toList();
     }
 
     String text(final String name) {
@@ -249,6 +249,34 @@ final class PlatformSettings {
             }
         }
         return pool;
+    }
+
+    /**
+     * The properties of the mail server with the rules of Karaf. Empty if there is no email service: without the log
+     * server it needs a host, a user and a password.
+     */
+    Map<String, Object> mail() {
+        final boolean log = flag("logSmtpServer");
+        if (!log && Stream.of("mailSmtpHost", "mailSmtpUser", "mailSmtpPassword").anyMatch(name -> variables.getVariableAsString(name, "").isEmpty())) {
+            return Map.of();
+        }
+        final Map<String, Object> mail = new HashMap<>();
+        mail.put("mail.smtp.user", variables.getVariableAsString("mailSmtpUser", "user"));
+        mail.put("mail.smtp.password", variables.getVariableAsString("mailSmtpPassword", "password"));
+        mail.put("mail.smtp.host", variables.getVariableAsString("mailSmtpHost", "localhost"));
+        mail.put("mail.smtp.port", variables.getVariableAsString("mailSmtpPort", log ? "10025" : "25"));
+        for (String name : MAIL) {
+            final String value = variables.getVariableAsString(name, null);
+            if (value != null && !value.isEmpty()) {
+                mail.put(mailProperty(name), value);
+            }
+        }
+        return mail;
+    }
+
+    /** mailSmtpStarttlsEnable to mail.smtp.starttls.enable. */
+    static String mailProperty(final String name) {
+        return name.replaceAll("([A-Z])", ".$1").toLowerCase(Locale.ROOT).replace("digest.md5", "digest-md5").replace("socket.factory", "socketFactory");
     }
 
     private String defaultOf(final String name) {
