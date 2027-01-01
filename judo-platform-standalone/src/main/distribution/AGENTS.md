@@ -4,6 +4,7 @@ Content of `judo-platform-standalone-<version>-distribution.tar.gz` (`src/main/a
 
 | File | Purpose |
 |---|---|
+| `.dockerignore` | Keeps `Dockerfile` and README files out of the Docker build context. |
 | `Dockerfile` | Image of an application: built in unpacked archive after jars were copied to `app`. JRE 21, fonts for reports, user 1000, `HOME=/tmp` (docx4j writes temporary fonts there), read-only root works with tmpfs `/tmp`. Layer per part. |
 | `README.md` | Start, settings, Docker. |
 | `app/README.txt` | Keeps empty `app` in archive. |
