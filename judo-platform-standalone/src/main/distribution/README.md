@@ -6,7 +6,7 @@ Runs a JUDO application in one Java process, without Karaf. It needs Java 21.
 |---|---|
 | `app` | jars of the application, and its libraries that are not in `lib` |
 | `lib` | libraries of the platform |
-| `etc` | `judo.properties` (optional settings), `logback.xml` (log) |
+| `etc` | `judo.properties` (optional settings), `<name>.cfg` (configurations of components), `logback.xml` (log) |
 | `bin` | `judo`, the start script |
 
 ## Start
@@ -26,9 +26,27 @@ The application is ready when the log contains `is ready on port`, and `/system/
 | Variable | Default | |
 |---|---|---|
 | `JUDO_PLATFORM_HTTP_PORT` | `8181` | |
-| `JUDO_PLATFORM_HTTP_STOP_TIMEOUT` | `10` | seconds for running requests after SIGTERM |
+| `JUDO_PLATFORM_HTTP_STOP_TIMEOUT` | `10` | seconds for running requests and jobs after SIGTERM |
 | `JUDO_LOG_LEVEL` | `INFO` | |
 | `JAVA_OPTS`, `EXTRA_JAVA_OPTS` | | options of Java, for example `-Xmx1g`. Without them the heap can use 70% of the memory of the container. |
+
+## Components and jobs
+
+A component with a configuration gets it from `etc/<name>.cfg`. The content is that of `<config name="<name>">` in the `feature.xml` of Karaf, also with `${env:NAME:-default}`. Encoding: UTF-8. A component that requires a configuration does not start without the file.
+
+A component that provides `Runnable` is a job if it has a schedule in its properties. The properties are those of the Karaf scheduler:
+
+```properties
+scheduler.expression=0 0/5 * * * ?
+scheduler.concurrent=false
+```
+
+- Instead of an expression: `scheduler.period` (seconds), with `scheduler.times` and `scheduler.immediate`.
+- Jobs begin when the application is ready. An invalid schedule stops the start.
+- With several instances each one runs all jobs, as with the `SingleInstanceSchedulerActivator` of the applications on Karaf. A job store in the database is not supported.
+- Leave out the configurations of `SingleInstanceSchedulerActivator` and `RdbmsBasedSchedulerActivator`: they configure the scheduler of Karaf.
+
+Emails: without `JUDO_PLATFORM_MAIL_SMTP_HOST` they are written to the log, as on Karaf. The settings `JUDO_PLATFORM_MAIL_SMTP_...` are those of Karaf.
 
 ## Docker
 

@@ -83,7 +83,8 @@ class PlatformSettingsTest {
                 PlatformSettings.POOL.contains(name) ? "pool" : null,
                 PlatformSettings.FIXED.containsKey(name) ? "fixed" : null,
                 PlatformSettings.REJECTED.contains(name) ? "rejected" : null,
-                PlatformSettings.NOT_AVAILABLE.values().stream().anyMatch(name::matches) ? "not available" : null,
+                PlatformSettings.MAIL.contains(name) ? "mail" : null,
+                PlatformSettings.MAIL_SERVER.contains(name) ? "mail server" : null,
                 name.matches(PlatformSettings.WITHOUT_EFFECT) ? "without effect" : null).filter(group -> group != null).toList();
     }
 
@@ -162,10 +163,25 @@ class PlatformSettingsTest {
     }
 
     @Test
-    void servicesThatAreTurnedOnButMissingAreNamed() {
-        assertEquals(List.of(), settings(Map.of("JUDO_PLATFORM_LOG_SMTP_SERVER", "false")).withoutService());
-        assertEquals(List.of("logSmtpServer", "mailSmtpHost"),
-                settings(Map.of("JUDO_PLATFORM_LOG_SMTP_SERVER", "true", "JUDO_PLATFORM_MAIL_SMTP_HOST", "localhost")).withoutService());
+    void mailPropertiesAreThoseOfKaraf() throws IOException {
+        final Matcher property = Pattern.compile("^(mail\\S*) = \\$\\{(\\w+)", Pattern.MULTILINE)
+                .matcher(Files.readString(TEMPLATES.resolve("hu.blackbelt.email.impl.JavaMailSenderActivator.template")));
+        final Map<String, String> karaf = new TreeMap<>();
+        while (property.find()) {
+            karaf.put(property.group(2), property.group(1));
+        }
+        final Map<String, String> standalone = new TreeMap<>();
+        Stream.of(PlatformSettings.MAIL, PlatformSettings.MAIL_SERVER).flatMap(List::stream).forEach(name -> standalone.put(name, PlatformSettings.mailProperty(name)));
+        assertEquals(karaf, standalone);
+    }
+
+    @Test
+    void mailServer() {
+        assertEquals(Map.of("mail.smtp.host", "localhost", "mail.smtp.port", "10025", "mail.smtp.user", "user", "mail.smtp.password", "password"), settings(Map.of()).mail());
+        assertEquals(Map.of(), settings(Map.of("JUDO_PLATFORM_LOG_SMTP_SERVER", "false", "JUDO_PLATFORM_MAIL_SMTP_HOST", "smtp")).mail());
+        assertEquals(Map.of("mail.smtp.host", "smtp", "mail.smtp.port", "25", "mail.smtp.user", "u", "mail.smtp.password", "p", "mail.smtp.auth.digest-md5.disable", "true"),
+                settings(Map.of("JUDO_PLATFORM_LOG_SMTP_SERVER", "false", "JUDO_PLATFORM_MAIL_SMTP_HOST", "smtp", "JUDO_PLATFORM_MAIL_SMTP_USER", "u",
+                        "JUDO_PLATFORM_MAIL_SMTP_PASSWORD", "p", "JUDO_PLATFORM_MAIL_SMTP_AUTH_DIGEST_MD5_DISABLE", "true", "JUDO_PLATFORM_MAIL_SMTP_FROM", "")).mail());
     }
 
     @Test

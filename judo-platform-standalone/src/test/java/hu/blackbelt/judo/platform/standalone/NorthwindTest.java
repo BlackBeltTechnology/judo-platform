@@ -27,10 +27,16 @@ import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.util.Modules;
 import com.google.inject.util.Providers;
+import com.icegreen.greenmail.util.GreenMail;
+import com.icegreen.greenmail.util.ServerSetup;
+import hu.blackbelt.email.api.EmailService;
+import hu.blackbelt.osgi.i18n.api.I18nService;
 import hu.blackbelt.osgi.filestore.api.FileStoreService;
 import hu.blackbelt.judo.dao.api.Payload;
 import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
+import hu.blackbelt.judo.runtime.core.component.ApplicationComponent;
+import hu.blackbelt.judo.runtime.core.component.ComponentModule;
 import hu.blackbelt.judo.runtime.core.dispatcher.DispatcherFunctionProvider;
 import hu.blackbelt.judo.runtime.core.dispatcher.DispatcherFunctionRegistry;
 import hu.blackbelt.judo.runtime.core.dispatcher.Export;
@@ -49,6 +55,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -58,21 +65,29 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URI;
 import java.net.URL;
+import java.net.URLClassLoader;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.sql.Connection;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
+import java.util.jar.JarOutputStream;
+import java.util.jar.Manifest;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -81,6 +96,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -243,6 +259,166 @@ class NorthwindTest {
         }
     }
 
+    /** A component as the annotation processor generates it, from a jar of the application. */
+    @Test
+    void runsTheJobsOfTheApplicationWhenItIsReady() throws Exception {
+        JobModule.ANSWERS.clear();
+        try (URLClassLoader loader = application(JobModule.class)) {
+            start(freePort(), Map.of(), Map.of(), loader, NORTHWIND, UnaryOperator.identity()).close();
+
+            final int port = freePort();
+            JobModule.request = () -> get(port, "/system/health").statusCode();
+            try (StandaloneApplication application = start(port, Map.of(), Map.of("job", Map.of("scheduler.expression", "* * * * * ?")), loader, NORTHWIND, UnaryOperator.identity())) {
+                final Integer first = JobModule.ANSWERS.poll(10, TimeUnit.SECONDS);
+                assertNotNull(first, "the job did not run");
+                assertTrue(first > 0, "the first run was without the web server or the database");
+                // the web server stops before the running jobs end, the database after them
+                JobModule.request = () -> 1;
+            }
+            assertTrue(JobModule.ANSWERS.stream().allMatch(answer -> answer > 0), "the job ran without the database");
+            JobModule.ANSWERS.clear();
+            assertNull(JobModule.ANSWERS.poll(1500, TimeUnit.MILLISECONDS), "the job ran after the stop");
+        }
+    }
+
+    /** A jar that contains only the name of a generated module. */
+    private URLClassLoader application(final Class<?> module) throws IOException {
+        final Path jar = directory.resolve("northwind-" + module.getSimpleName() + ".jar");
+        final Manifest manifest = new Manifest();
+        manifest.getMainAttributes().putValue("Manifest-Version", "1.0");
+        manifest.getMainAttributes().putValue("Judo-Guice-Modules", module.getName());
+        new JarOutputStream(Files.newOutputStream(jar), manifest).close();
+        return new URLClassLoader(new URL[]{jar.toUri().toURL()}, NorthwindTest.class.getClassLoader());
+    }
+
+    /** As in ParkHere: one component registers the messages, another one uses them for an email. */
+    @Test
+    void sendsEmailsWithTheMessagesOfTheApplication() throws Exception {
+        final GreenMail server = new GreenMail(new ServerSetup(0, "localhost", ServerSetup.PROTOCOL_SMTP));
+        server.start();
+        server.setUser("shop@test.hu", "shop", "secret");
+        final Map<String, String> environment = new HashMap<>(Map.of("JUDO_PLATFORM_MAIL_SMTP_HOST", "localhost", "JUDO_PLATFORM_MAIL_SMTP_PORT", "" + server.getSmtp().getPort(),
+                "JUDO_PLATFORM_MAIL_SMTP_USER", "shop", "JUDO_PLATFORM_MAIL_SMTP_PASSWORD", "secret", "JUDO_PLATFORM_MAIL_SMTP_AUTH", "true"));
+        try (URLClassLoader loader = application(EmailModule.class)) {
+            start(freePort(), environment, Map.of(), loader, NORTHWIND, UnaryOperator.identity()).close();
+            assertEquals(1, server.getReceivedMessages().length);
+            assertEquals("Megrendelés: US$100 köszönjük", server.getReceivedMessages()[0].getSubject());
+            assertEquals("Kedves Ödön!", server.getReceivedMessages()[0].getContent().toString().trim());
+
+            // the default of Karaf: to the log
+            start(freePort(), Map.of(), Map.of(), loader, NORTHWIND, UnaryOperator.identity()).close();
+            assertEquals(1, server.getReceivedMessages().length);
+
+            final IllegalStateException e = assertThrows(IllegalStateException.class,
+                    () -> start(freePort(), Map.of("JUDO_PLATFORM_LOG_SMTP_SERVER", "false"), Map.of(), loader, NORTHWIND, UnaryOperator.identity()));
+            assertEquals("Components with missing services: 1\n  mailer needs " + EmailService.class.getName(), e.getMessage());
+        } finally {
+            server.stop();
+        }
+    }
+
+    /** NorthwindTest$Messages_hu.properties */
+    public interface Messages {
+
+        String ordered(String price);
+    }
+
+    public static final class EmailModule extends ComponentModule {
+
+        @Override
+        protected List<ApplicationComponent<?>> components() {
+            return List.of(new ApplicationComponent<Runnable>("mailer") {
+                private EmailService email;
+                private Messages messages;
+
+                {
+                    uses(EmailService.class, null);
+                    uses(Messages.class, null);
+                }
+
+                @Override
+                protected void connect(final Runnable component, final Services services) {
+                    email = services.get(EmailService.class);
+                    messages = services.get(Messages.class);
+                }
+
+                @Override
+                protected Runnable create() {
+                    return () -> email.sendMessage(EmailService.EmailMessage.emailBuilder().from("shop@test.hu").to("a@test.hu")
+                            .subject(messages.ordered("US$100")).plaintTemplate("Kedves {{name}}!").model(Map.of("name", "Ödön")));
+                }
+
+                @Override
+                protected void activate(final Runnable component) {
+                    component.run();
+                }
+            }, new ApplicationComponent<Object>("messages") {
+                private I18nService i18n;
+
+                {
+                    registers(Messages.class);
+                    uses(I18nService.class, null);
+                }
+
+                @Override
+                protected Object create() {
+                    return new Object();
+                }
+
+                @Override
+                protected void connect(final Object component, final Services services) {
+                    i18n = services.get(I18nService.class);
+                }
+
+                @Override
+                protected void activate(final Object component) {
+                    i18n.register(Messages.class, () -> new Locale("hu"));
+                }
+
+                @Override
+                protected void deactivate(final Object component) {
+                    i18n.unregister(Messages.class);
+                }
+            });
+        }
+    }
+
+    /** The job calls the application and uses a service of the platform. */
+    public static final class JobModule extends ComponentModule {
+
+        static final BlockingQueue<Integer> ANSWERS = new LinkedBlockingQueue<>();
+        static volatile Callable<Integer> request;
+
+        @Override
+        protected List<ApplicationComponent<?>> components() {
+            return List.of(new ApplicationComponent<Runnable>("job") {
+                private DataSource database;
+
+                {
+                    configuration("job", true);
+                    provides(Runnable.class);
+                    uses(DataSource.class, null);
+                }
+
+                @Override
+                protected void connect(final Runnable component, final Services services) {
+                    database = services.get(DataSource.class);
+                }
+
+                @Override
+                protected Runnable create() {
+                    return () -> {
+                        try (Connection connection = database.getConnection()) {
+                            ANSWERS.add(connection.isValid(1) ? request.call() : -1);
+                        } catch (Exception e) {
+                            ANSWERS.add(-1);
+                        }
+                    };
+                }
+            });
+        }
+    }
+
     /** The web server closes its port first when it stops. */
     private static void waitUntilRefused(final int port) throws Exception {
         for (int i = 0; i < 200; i++) {
@@ -314,9 +490,14 @@ class NorthwindTest {
 
     private static StandaloneApplication start(final int port, final Map<String, String> environment, final Predicate<URL> manifests,
                                                final UnaryOperator<Module> adaptation) {
+        return start(port, environment, Map.of(), NorthwindTest.class.getClassLoader(), manifests, adaptation);
+    }
+
+    private static StandaloneApplication start(final int port, final Map<String, String> environment, final Map<String, Map<String, Object>> configurations,
+                                               final ClassLoader loader, final Predicate<URL> manifests, final UnaryOperator<Module> adaptation) {
         final Map<String, String> all = new HashMap<>(Map.of("JUDO_PLATFORM_HTTP_PORT", "" + port));
         all.putAll(environment);
-        return StandaloneApplication.start(PlatformSettingsTest.resolver(all), NorthwindTest.class.getClassLoader(), manifests,
+        return StandaloneApplication.start(PlatformSettingsTest.resolver(all), configurations, loader, manifests,
                 platform -> Modules.override(adaptation.apply(platform)).with(binder -> binder.bind(KeycloakRealmSynchronizer.class).toProvider(Providers.of(null))));
     }
 

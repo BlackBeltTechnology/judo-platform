@@ -97,6 +97,7 @@ public final class StandaloneApplication implements AutoCloseable {
     private static final TypeLiteral<Map<String, Optional<Function<Payload, Payload>>>> OPERATIONS = new TypeLiteral<>() { };
 
     private final PlatformSettings settings;
+    private final Map<String, Map<String, Object>> configurations;
     private final ClassLoader loader;
     private final Predicate<URL> applicationManifests;
     private final UnaryOperator<Module> adaptation;
@@ -106,9 +107,10 @@ public final class StandaloneApplication implements AutoCloseable {
     private record Step(String name, AutoCloseable close) {
     }
 
-    private StandaloneApplication(final PlatformSettings settings, final ClassLoader loader, final Predicate<URL> applicationManifests,
-                                  final UnaryOperator<Module> adaptation) {
+    private StandaloneApplication(final PlatformSettings settings, final Map<String, Map<String, Object>> configurations, final ClassLoader loader,
+                                  final Predicate<URL> applicationManifests, final UnaryOperator<Module> adaptation) {
         this.adaptation = adaptation;
+        this.configurations = configurations;
         this.settings = settings;
         this.loader = loader;
         this.applicationManifests = applicationManifests;
@@ -116,17 +118,19 @@ public final class StandaloneApplication implements AutoCloseable {
 
     /**
      * @param variables            the settings, by the names of the environment variables on Karaf
+     * @param configurations       the properties of the components, by the name of the configuration
      * @param loader               contains the platform and the jars of the application
      * @param applicationManifests selects the jars of the application by the URL of their manifest
      */
-    public static StandaloneApplication start(final RuntimeVariableResolver variables, final ClassLoader loader, final Predicate<URL> applicationManifests) {
-        return start(variables, loader, applicationManifests, UnaryOperator.identity());
+    public static StandaloneApplication start(final RuntimeVariableResolver variables, final Map<String, Map<String, Object>> configurations, final ClassLoader loader,
+                                              final Predicate<URL> applicationManifests) {
+        return start(variables, configurations, loader, applicationManifests, UnaryOperator.identity());
     }
 
     /** @param adaptation replaces parts of the platform in tests */
-    static StandaloneApplication start(final RuntimeVariableResolver variables, final ClassLoader loader, final Predicate<URL> applicationManifests,
-                                       final UnaryOperator<Module> adaptation) {
-        final StandaloneApplication application = new StandaloneApplication(new PlatformSettings(variables), loader, applicationManifests, adaptation);
+    static StandaloneApplication start(final RuntimeVariableResolver variables, final Map<String, Map<String, Object>> configurations, final ClassLoader loader,
+                                       final Predicate<URL> applicationManifests, final UnaryOperator<Module> adaptation) {
+        final StandaloneApplication application = new StandaloneApplication(new PlatformSettings(variables), configurations, loader, applicationManifests, adaptation);
         try {
             application.start();
         } catch (Exception | LinkageError e) {
@@ -147,12 +151,12 @@ public final class StandaloneApplication implements AutoCloseable {
         }
 
         final JudoModelLoader models = JudoModelLoader.loadFromClassloader(modelName, loader, dialect, false, true);
-        final ApplicationModule application = new ApplicationModule(modelName, Map.of()).scan(loader, applicationManifests);
+        final ApplicationModule application = new ApplicationModule(modelName, configurations).scan(loader, applicationManifests);
         final Frontends frontends = Frontends.scan(loader, applicationManifests);
         final ScriptOperations scripts = ScriptOperations.load(modelName, models.getAsmModel(), loader);
         onClose("script operations", scripts);
 
-        injector = Guice.createInjector(application, adaptation.apply(Modules.combine(modules(models, dialect))));
+        injector = Guice.createInjector(application, adaptation.apply(Modules.combine(modules(application, models, dialect))));
         onClose("database connections", () -> {
             if (injector.getInstance(DataSource.class) instanceof AutoCloseable pool) {
                 pool.close();
@@ -172,8 +176,12 @@ public final class StandaloneApplication implements AutoCloseable {
 
         final CxfJaxrsServerProvider.ServerHolder endpoints = injector.getInstance(CxfJaxrsServerProvider.ServerHolder.class);
         onClose("REST applications", () -> endpoints.getServers().values().forEach(Server::destroy));
+        final ScheduledJobs jobs = new ScheduledJobs(modelName, application.getAll(Runnable.class), settings.integer("httpStopTimeout"));
+        onClose("running jobs", jobs);
         onClose("web server", server::stop);
+        onClose("schedule of the jobs", jobs::pause);
         server.start();
+        jobs.start();
         log.info("{} is ready on port {} after {} ms", modelName, server.getPort(), (System.nanoTime() - begin) / 1_000_000);
     }
 
@@ -283,7 +291,7 @@ public final class StandaloneApplication implements AutoCloseable {
                 .build();
     }
 
-    private List<Module> modules(final JudoModelLoader models, final Dialect dialect) {
+    private List<Module> modules(final ApplicationModule application, final JudoModelLoader models, final Dialect dialect) {
         final List<Module> modules = new ArrayList<>();
         modules.add(JudoDefaultModule.builder()
                 .judoModelLoader(models)
@@ -322,6 +330,7 @@ public final class StandaloneApplication implements AutoCloseable {
         // the REST applications answer only after the components have started, so the server must not be created eagerly
         modules.add(Modules.override(cxf()).with((Binder binder) ->
                 binder.bind(CxfJaxrsServerProvider.ServerHolder.class).toProvider(CxfJaxrsServerProvider.class).in(Singleton.class)));
+        modules.add(new ApplicationServices(application, settings));
         modules.add(StandaloneApplication::generated);
         return modules;
     }
@@ -404,7 +413,7 @@ public final class StandaloneApplication implements AutoCloseable {
         started.push(new Step(name, close));
     }
 
-    /** Stops in reverse order: the web server first, which waits for the running requests, and the database connections last. */
+    /** Stops in reverse order: first no more jobs begin, then the web server and the jobs end what is running, and the database connections close last. */
     @Override
     public synchronized void close() {
         while (!started.isEmpty()) {
