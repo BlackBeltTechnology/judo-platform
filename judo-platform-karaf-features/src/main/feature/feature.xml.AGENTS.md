@@ -57,3 +57,7 @@ See change: rdbms-incremental-without-epsilon.
 - **JNG-6556** `judo-services-transaction-transx` and repository of Pax TransX removed: nobody used it. Karaf `enterprise` and `pax-jdbc` still refer to that repository; feature `transaction` of Karaf still brings `pax-transx-tm-api` and `-tm-geronimo` into distributions. Not ours, do not add repository again.
 - **JNG-6564** `judo-services-keycloak-adapter-core` removed with the Keycloak libraries; `judo-services-security-keycloak-cxf` bundles `jose4j` itself, `judo-platform-security-keycloak` no longer requires it.
 - **JNG-6524** `filestore-dependencies` uses feature `apache-commons-fileupload` instead of `commons-fileupload` 1.3.1 and `commons-io` 2.6 bundles.
+
+## Keycloak admin client
+
+- NEW `judo-platform-keycloak-admin`: bundle `judo-runtime-core-keycloak-admin` + `jackson-objectmapper`. Optional, no default feature refers to it. For applications that manage Keycloak themselves (RackInspect, ubives). See change: JNG-6582
