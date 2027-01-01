@@ -34,7 +34,10 @@ class_path=$(
     done
 )
 
+# Libraries of the application read classes of Java by reflection, for example Handlebars a List.of(). Karaf opens these packages too.
 # the later option wins: JAVA_OPTS and EXTRA_JAVA_OPTS can replace the defaults, for example with -Xmx
 # shellcheck disable=SC2086
 exec "$java" -XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError -Dlogback.configurationFile="$home/etc/logback.xml" \
+    --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED \
+    --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED \
     $JAVA_OPTS $EXTRA_JAVA_OPTS -cp "${class_path%:}" hu.blackbelt.judo.platform.standalone.Main "$home"

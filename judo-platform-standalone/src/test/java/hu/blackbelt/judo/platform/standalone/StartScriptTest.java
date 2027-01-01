@@ -76,6 +76,9 @@ class StartScriptTest {
     @Test
     void librariesOfThePlatformComeFirstInAFixedOrder() throws Exception {
         assertEquals(List.of("locale C.UTF-8", "-XX:MaxRAMPercentage=70", "-XX:+ExitOnOutOfMemoryError", "-Dlogback.configurationFile=" + home + "/etc/logback.xml",
+                // as on Karaf, for libraries that use reflection
+                "--add-opens=java.base/java.lang=ALL-UNNAMED", "--add-opens=java.base/java.net=ALL-UNNAMED",
+                "--add-opens=java.base/java.security=ALL-UNNAMED", "--add-opens=java.base/java.util=ALL-UNNAMED",
                 "-cp", home + "/lib/a-2.jar:" + home + "/lib/b.jar:" + home + "/app/a-1.jar:" + home + "/app/shop.jar",
                 "hu.blackbelt.judo.platform.standalone.Main", home.toString()), run(home.resolve("bin/judo"), 3, Map.of()));
     }
@@ -85,7 +88,7 @@ class StartScriptTest {
         final List<String> output = run(home.resolve("bin/judo"), 3, Map.of("LANG", "hu_HU.UTF-8", "JAVA_OPTS", "-Xmx1g -Da=b", "EXTRA_JAVA_OPTS", "-Dc=d"));
 
         assertEquals("locale ", output.get(0));
-        assertEquals(List.of("-Xmx1g", "-Da=b", "-Dc=d", "-cp"), output.subList(4, 8));
+        assertEquals(List.of("-Xmx1g", "-Da=b", "-Dc=d", "-cp"), output.subList(8, 12));
     }
 
     @Test
