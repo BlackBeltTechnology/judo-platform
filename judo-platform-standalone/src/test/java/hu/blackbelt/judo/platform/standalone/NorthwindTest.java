@@ -31,6 +31,8 @@ import hu.blackbelt.osgi.filestore.api.FileStoreService;
 import hu.blackbelt.judo.dao.api.Payload;
 import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
+import hu.blackbelt.judo.runtime.core.component.ApplicationComponent;
+import hu.blackbelt.judo.runtime.core.component.ComponentModule;
 import hu.blackbelt.judo.runtime.core.dispatcher.DispatcherFunctionProvider;
 import hu.blackbelt.judo.runtime.core.dispatcher.DispatcherFunctionRegistry;
 import hu.blackbelt.judo.runtime.core.dispatcher.Export;
@@ -49,6 +51,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -58,21 +61,29 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URI;
 import java.net.URL;
+import java.net.URLClassLoader;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.sql.Connection;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
+import java.util.jar.JarOutputStream;
+import java.util.jar.Manifest;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -81,6 +92,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -243,6 +255,67 @@ class NorthwindTest {
         }
     }
 
+    /** A component as the annotation processor generates it, from a jar of the application. */
+    @Test
+    void runsTheJobsOfTheApplicationWhenItIsReady() throws Exception {
+        final Path jar = directory.resolve("northwind-jobs.jar");
+        final Manifest manifest = new Manifest();
+        manifest.getMainAttributes().putValue("Manifest-Version", "1.0");
+        manifest.getMainAttributes().putValue("Judo-Guice-Modules", JobModule.class.getName());
+        new JarOutputStream(Files.newOutputStream(jar), manifest).close();
+        JobModule.ANSWERS.clear();
+        try (URLClassLoader loader = new URLClassLoader(new URL[]{jar.toUri().toURL()}, NorthwindTest.class.getClassLoader())) {
+            start(freePort(), Map.of(), Map.of(), loader, NORTHWIND, UnaryOperator.identity()).close();
+
+            final int port = freePort();
+            JobModule.request = () -> get(port, "/system/health").statusCode();
+            try (StandaloneApplication application = start(port, Map.of(), Map.of("job", Map.of("scheduler.expression", "* * * * * ?")), loader, NORTHWIND, UnaryOperator.identity())) {
+                final Integer first = JobModule.ANSWERS.poll(10, TimeUnit.SECONDS);
+                assertNotNull(first, "the job did not run");
+                assertTrue(first > 0, "the first run was without the web server or the database");
+            }
+            assertTrue(JobModule.ANSWERS.stream().allMatch(answer -> answer > 0), "the job ran without the web server");
+            JobModule.ANSWERS.clear();
+            assertNull(JobModule.ANSWERS.poll(1500, TimeUnit.MILLISECONDS), "the job ran after the stop");
+        }
+    }
+
+    /** The job calls the application and uses a service of the platform. */
+    public static final class JobModule extends ComponentModule {
+
+        static final BlockingQueue<Integer> ANSWERS = new LinkedBlockingQueue<>();
+        static volatile Callable<Integer> request;
+
+        @Override
+        protected List<ApplicationComponent<?>> components() {
+            return List.of(new ApplicationComponent<Runnable>("job") {
+                private DataSource database;
+
+                {
+                    configuration("job", true);
+                    provides(Runnable.class);
+                    uses(DataSource.class, null);
+                }
+
+                @Override
+                protected void connect(final Runnable component, final Services services) {
+                    database = services.get(DataSource.class);
+                }
+
+                @Override
+                protected Runnable create() {
+                    return () -> {
+                        try (Connection connection = database.getConnection()) {
+                            ANSWERS.add(connection.isValid(1) ? request.call() : -1);
+                        } catch (Exception e) {
+                            ANSWERS.add(-1);
+                        }
+                    };
+                }
+            });
+        }
+    }
+
     /** The web server closes its port first when it stops. */
     private static void waitUntilRefused(final int port) throws Exception {
         for (int i = 0; i < 200; i++) {
@@ -314,9 +387,14 @@ class NorthwindTest {
 
     private static StandaloneApplication start(final int port, final Map<String, String> environment, final Predicate<URL> manifests,
                                                final UnaryOperator<Module> adaptation) {
+        return start(port, environment, Map.of(), NorthwindTest.class.getClassLoader(), manifests, adaptation);
+    }
+
+    private static StandaloneApplication start(final int port, final Map<String, String> environment, final Map<String, Map<String, Object>> configurations,
+                                               final ClassLoader loader, final Predicate<URL> manifests, final UnaryOperator<Module> adaptation) {
         final Map<String, String> all = new HashMap<>(Map.of("JUDO_PLATFORM_HTTP_PORT", "" + port));
         all.putAll(environment);
-        return StandaloneApplication.start(PlatformSettingsTest.resolver(all), NorthwindTest.class.getClassLoader(), manifests,
+        return StandaloneApplication.start(PlatformSettingsTest.resolver(all), configurations, loader, manifests,
                 platform -> Modules.override(adaptation.apply(platform)).with(binder -> binder.bind(KeycloakRealmSynchronizer.class).toProvider(Providers.of(null))));
     }
 
