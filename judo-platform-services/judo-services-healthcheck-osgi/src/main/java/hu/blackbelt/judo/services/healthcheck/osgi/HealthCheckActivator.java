@@ -20,12 +20,11 @@ package hu.blackbelt.judo.services.healthcheck.osgi;
  * #L%
  */
 
-import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
 import hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentActivator;
 import hu.blackbelt.judo.services.healthcheck.jmx.StatusTracker;
 import lombok.extern.slf4j.Slf4j;
 import org.osgi.framework.BundleContext;
-import org.osgi.framework.Constants;
+import org.osgi.framework.FrameworkUtil;
 import org.osgi.framework.InvalidSyntaxException;
 import org.osgi.framework.ServiceReference;
 import org.osgi.service.cm.Configuration;
@@ -98,6 +97,9 @@ public class HealthCheckActivator implements EventHandler {
         DEPLOY, UNDEPLOY
     }
 
+    private static final String MODEL_FILTER = "(|(objectClass=hu.blackbelt.judo.meta.asm.runtime.AsmModel)" +
+            "(objectClass=hu.blackbelt.judo.meta.psm.runtime.PsmModel)(objectClass=hu.blackbelt.judo.meta.esm.runtime.EsmModel))";
+
     private static final Collection<Class> HEALTH_CHECK_PIDS = Arrays.asList(
             ModelsCheck.class,
             PlatformComponentsCheck.class,
@@ -120,7 +122,11 @@ public class HealthCheckActivator implements EventHandler {
 
     private Config config;
 
-    private ServiceTracker<AsmModel, String> modelTracker;
+    private ServiceTracker<Object, String> modelTracker;
+
+    private final Map<ServiceReference<?>, String> modelServices = new HashMap<>();
+
+    private boolean active;
 
     @Activate
     void start(final BundleContext context, final Config config) throws InvalidSyntaxException {
@@ -131,50 +137,58 @@ public class HealthCheckActivator implements EventHandler {
         skipMissingSdkOperationsCheck = config.skipMissingSdkOperationsCheck();
         this.config = config;
 
-        final Collection<String> found = ConcurrentHashMap.newKeySet();
-        final ServiceReference[] esmModelReferences = context.getServiceReferences("hu.blackbelt.judo.meta.esm.runtime.EsmModel", "(" + Constants.OBJECTCLASS + "=*)");
-        if (esmModelReferences != null) {
-            for (ServiceReference sr : esmModelReferences) {
-                final String modelName = (String) sr.getProperty("name");
-                if (modelName != null) {
-                    found.add(modelName);
-                }
-            }
+        synchronized (this) {
+            active = true;
         }
-        final ServiceReference[] psmModelReferences = context.getServiceReferences("hu.blackbelt.judo.meta.psm.runtime.PsmModel", "(" + Constants.OBJECTCLASS + "=*)");
-        if (psmModelReferences != null) {
-            for (ServiceReference sr : psmModelReferences) {
-                final String modelName = (String) sr.getProperty("name");
-                if (modelName != null) {
-                    found.add(modelName);
-                }
-            }
-        }
-        log.info("Models already registered: {}", found);
-        found.forEach(modelName -> registerHealthCheck(modelName));
 
-        // The DEPLOY event of a model bundle is sent once, seconds before its models are there. When it came before this
-        // component, nothing else tells about the model, and the application would never be reported as healthy (JNG-6575).
-        modelTracker = new ServiceTracker<>(context, AsmModel.class, null) {
+        // The DEPLOY event is sent once, before the model services are there. When it came before this component, only the
+        // services tell about the model (JNG-6575).
+        modelTracker = new ServiceTracker<>(context, FrameworkUtil.createFilter(MODEL_FILTER), null) {
             @Override
-            public String addingService(final ServiceReference<AsmModel> reference) {
+            public String addingService(final ServiceReference<Object> reference) {
                 final String modelName = (String) reference.getProperty("name");
                 if (modelName != null) {
-                    registerHealthCheck(modelName);
+                    modelAdded(reference, modelName);
                 }
-                return null; // not tracked further: UNDEPLOY ends the health checks
+                return modelName;
+            }
+
+            @Override
+            public void removedService(final ServiceReference<Object> reference, final String modelName) {
+                modelRemoved(reference, modelName);
             }
         };
-        modelTracker.open();
+        modelTracker.open(true);
     }
 
     @Deactivate
     void stop() {
-        if (modelTracker != null) {
-            modelTracker.close();
-            modelTracker = null;
+        synchronized (this) {
+            active = false;
         }
-        registered.forEach(modelName -> unregisterHealthCheck(modelName));
+        modelTracker.close();
+        synchronized (this) {
+            registered.forEach(modelName -> unregisterHealthCheck(modelName));
+        }
+    }
+
+    private synchronized void modelAdded(final ServiceReference<?> reference, final String modelName) {
+        modelServices.put(reference, modelName);
+        registerHealthCheck(modelName);
+    }
+
+    private synchronized void modelRemoved(final ServiceReference<?> reference, final String modelName) {
+        modelServices.remove(reference);
+        if (!modelServices.containsValue(modelName)) {
+            unregisterHealthCheck(modelName);
+        }
+    }
+
+    /** Events of different threads have no order: while a model service is there, its removal ends the checks, not the event. */
+    private synchronized void modelUndeployed(final String modelName) {
+        if (!modelServices.containsValue(modelName)) {
+            unregisterHealthCheck(modelName);
+        }
     }
 
     @Override
@@ -189,7 +203,7 @@ public class HealthCheckActivator implements EventHandler {
                 break;
             case UNDEPLOY:
                 log.info("Undeployed model: {}", modelName);
-                unregisterHealthCheck(modelName);
+                modelUndeployed(modelName);
                 break;
         }
     }
@@ -206,7 +220,7 @@ public class HealthCheckActivator implements EventHandler {
 
     /** An event, the start of this component and the model service can all ask for the same model. */
     private synchronized void registerHealthCheck(final String modelName) {
-        if (!registered.add(modelName)) {
+        if (!active || !registered.add(modelName)) {
             return;
         }
 

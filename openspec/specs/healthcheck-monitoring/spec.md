@@ -30,8 +30,13 @@ HealthCheckActivator SHALL register health checks when models are deployed and u
 
 #### Scenario: Activator starts after the event
 - **GIVEN** the deployment event of a model was sent before HealthCheckActivator listened
-- **WHEN** the `AsmModel` service of the model is there, or appears later
+- **WHEN** an `AsmModel`, `PsmModel` or `EsmModel` service of the model is there, or appears later
 - **THEN** the same health check configurations SHALL be created, once
+
+#### Scenario: Undeployment event arrives late
+- **GIVEN** a model was deployed again and its model service is there
+- **WHEN** the UNDEPLOY event of the earlier deployment arrives
+- **THEN** the health check configurations SHALL stay until the last model service of that name is gone
 
 #### Scenario: Model undeployed
 - **GIVEN** health checks are registered for a model

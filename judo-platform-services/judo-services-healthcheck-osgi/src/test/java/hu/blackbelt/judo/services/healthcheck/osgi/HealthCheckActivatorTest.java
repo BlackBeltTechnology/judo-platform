@@ -20,7 +20,6 @@ package hu.blackbelt.judo.services.healthcheck.osgi;
  * #L%
  */
 
-import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.osgi.framework.BundleContext;
@@ -36,7 +35,6 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 /** The health checks of a model are created once, whatever comes first: the event, the model or the activator. */
@@ -79,8 +77,14 @@ class HealthCheckActivatorTest {
         activator.handleEvent(new Event(HealthCheckActivator.MODEL_CHANGED_EVENT, Map.of("modelName", "northwind", "eventType", type)));
     }
 
-    private void modelAppears() {
-        listeners.forEach(l -> l.serviceChanged(new ServiceEvent(ServiceEvent.REGISTERED, model())));
+    private ServiceReference<?> modelAppears() {
+        final ServiceReference<?> reference = model();
+        listeners.forEach(l -> l.serviceChanged(new ServiceEvent(ServiceEvent.REGISTERED, reference)));
+        return reference;
+    }
+
+    private void modelDisappears(final ServiceReference<?> reference) {
+        listeners.forEach(l -> l.serviceChanged(new ServiceEvent(ServiceEvent.UNREGISTERING, reference)));
     }
 
     @Test
@@ -95,7 +99,7 @@ class HealthCheckActivatorTest {
     @Test
     void activatorStartsAfterTheEventAndTheModel() throws Exception {
         final ServiceReference<?>[] references = {model()};
-        doReturn(references).when(context).getServiceReferences(eq(AsmModel.class.getName()), any());
+        doReturn(references).when(context).getAllServiceReferences(any(), anyString());
         activator.start(context, config);
         assertEquals(CHECKS_OF_A_MODEL, configurations.size());
     }
@@ -123,6 +127,45 @@ class HealthCheckActivatorTest {
         activator.start(context, config);
         event("DEPLOY");
         activator.stop();
+        assertEquals(0, configurations.size());
+    }
+
+    @Test
+    void undeployEventBeforeTheModelIsGone() throws Exception {
+        activator.start(context, config);
+        final ServiceReference<?> model = modelAppears();
+        event("UNDEPLOY");
+        modelDisappears(model);
+        assertEquals(0, configurations.size());
+    }
+
+    @Test
+    void lateUndeployEventKeepsTheChecksOfTheNewModel() throws Exception {
+        activator.start(context, config);
+        final ServiceReference<?> old = modelAppears();
+        modelDisappears(old);
+        event("DEPLOY");
+        modelAppears();
+        event("UNDEPLOY");
+        assertEquals(CHECKS_OF_A_MODEL, configurations.size());
+    }
+
+    @Test
+    void checksStayUntilTheLastServiceOfTheModelIsGone() throws Exception {
+        activator.start(context, config);
+        final ServiceReference<?> first = modelAppears();
+        final ServiceReference<?> second = modelAppears();
+        modelDisappears(first);
+        assertEquals(CHECKS_OF_A_MODEL, configurations.size());
+        modelDisappears(second);
+        assertEquals(0, configurations.size());
+    }
+
+    @Test
+    void eventAfterStopCreatesNothing() throws Exception {
+        activator.start(context, config);
+        activator.stop();
+        event("DEPLOY");
         assertEquals(0, configurations.size());
     }
 }
