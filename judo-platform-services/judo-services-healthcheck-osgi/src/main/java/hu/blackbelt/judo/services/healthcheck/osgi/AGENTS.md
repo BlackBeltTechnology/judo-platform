@@ -1,0 +1,14 @@
+# AGENTS.md — `judo-platform-services/judo-services-healthcheck-osgi/src/main/java/hu/blackbelt/judo/services/healthcheck/osgi`
+
+OSGi healthcheck module. It creates per-model health-check configurations, implements the health checks (run by the Felix HC framework), and prints the startup banner.
+
+| File | Purpose |
+| --- | --- |
+| `AnsiColor.java` | Static helpers wrapping text in ANSI SGR escapes: `yellow`, `green`, `greenBold`, `brightBlueBold`, `red`, `off`. `colorize` returns plain text when system property `disableJudoAnsiColors` is set. |
+| `ApplicationListener.java` | Banner printer and `JudoApplicationReady` registrar. Registers `JudoApplicationReady` once every `classesToMonitor` service is added. Unknown `bannerFonts` are dropped silently; with none left, `printBanner` calls `random.nextInt(-1)`, which throws. `parseHsl` swallows bad input and returns null. |
+| `HealthCheckActivator.java` | Creates and deletes per-model factory configurations through `ConfigurationAdmin` for `ModelsCheck`, `PlatformComponentsCheck`, `OperationsCheck`, `JaxRsApplicationListener`, `ApplicationListener` and `StatusTracker`. Driven by `MODEL_CHANGED_EVENT` and model service tracking. `handleEvent` calls `EventType.valueOf` on the `eventType` property with no null check. |
+| `JaxRsApplicationListener.java` | Tracks `jakarta.ws.rs.core.Application` services of one model. Registers `JaxRsApplicationsReady` when all actor types are active. `addingService` registers again on every add once complete, without checking the existing registration, so earlier registrations leak. |
+| `JaxRsApplicationsReady.java` | Empty marker interface `JaxRsApplicationsReady`. `JaxRsApplicationListener` registers it; `ApplicationListener` and `PlatformComponentsCheck` wait for it by class name. |
+| `ModelsCheck.java` | Health check verifying the `AsmModel` and `RdbmsModel` services, the optional models, and the `asm2rdbms` trace. The measure models are checked under `if (expressionEnabled)`; `measureEnabled` is never read. Optional models are added with `addAll(checkModels(...))`, which adds only the missing ones. |
+| `OperationsCheck.java` | Health check returning OK, WARN, TEMPORARILY_UNAVAILABLE or HEALTH_CHECK_ERROR from missing scripts and missing SDK operations of `DispatcherFunctionProvider`. `skipMissingSdkOperationsCheck` turns missing SDK operations into WARN. Annotated `@Designate(ocd = PlatformComponentsCheck.Config.class)`, so its own `Config` is not the designated type. |
+| `PlatformComponentsCheck.java` | Health check verifying that the per-model platform services (`Dispatcher`, the `*Ready` markers, `InitScriptsCompleted`) are registered and pinging the optional `OpenIdConfigurationProvider`. `persistenceOnly` limits the checked set to `PersistenceReady`. A failed ping adds `IdentityManager` to the missing components. |

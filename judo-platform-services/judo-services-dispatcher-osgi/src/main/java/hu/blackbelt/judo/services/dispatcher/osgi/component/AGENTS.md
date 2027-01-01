@@ -1,0 +1,24 @@
+# AGENTS.md — `judo-platform-services/judo-services-dispatcher-osgi/src/main/java/hu/blackbelt/judo/services/dispatcher/osgi/component`
+
+OSGi declarative services that build dispatcher collaborators (context, actor resolver, variable providers, validators, sequences, dispatcher) and register them as OSGi services.
+
+| File | Purpose |
+| --- | --- |
+| `DefaultAccessTokenVariableResolverComponent.java` | DS component registering `AccessTokenVariableProvider` as function in `CATEGORY` `USER` on `VariableResolverManager`. `deactivate` unregisters only when both fields are set. |
+| `DefaultActorResolverComponent.java` | DS component building `DefaultActorResolver` with `checkMappedActors` from `Config` (default `true`), registered as `ActorResolver`. `deactivate` swallows every exception from `unregister()` with an empty catch. |
+| `DefaultActorVariableResolverComponent.java` | DS component registering `ActorVariableProvider` as function in `CATEGORY` `ACTOR`. `deactivate` unregisters only when both fields are set. |
+| `DefaultContextComponent.java` | DS component registering `ThreadContext` as `Context`. `Config` `inheritableContext` defaults to `true`, `debugThreadFork` to `false`. `deactivate` swallows `unregister()` exceptions with an empty catch. |
+| `DefaultCurrentDateVariableResolverComponent.java` | DS component registering `CurrentDateProvider` as supplier `SYSTEM`/`current_date`. `zoneId` goes through `PlatformTimeZone.resolve`. `deactivate` unregisters the supplier. |
+| `DefaultCurrentTimeVariableResolverComponent.java` | DS component registering `CurrentTimeProvider` as supplier `SYSTEM`/`current_time`. `zoneId` goes through `PlatformTimeZone.resolve`. `deactivate` unregisters the supplier. |
+| `DefaultCurrentTimestampVariableResolverComponent.java` | DS component registering `CurrentTimestampProvider` as supplier `SYSTEM`/`current_timestamp`. `zoneId` goes through `PlatformTimeZone.resolve`. `deactivate` unregisters the supplier. |
+| `DefaultDispatcherComponent.java` | DS component building `DefaultDispatcher` and registering it as `Dispatcher`. `setExport` restarts the component through `deactivate` and `activate` once config is set. `deactivate` does not null `defaultDispatcher`. Unused import `Exp`. |
+| `DefaultEnvironmentVariableVariableResolverComponent.java` | DS component registering `EnvironmentVariableProvider` as function in `CATEGORY` `ENVIRONMENT`. Has no `Config`. `deactivate` unregisters only when both fields are set. |
+| `DefaultIdentifierSignerComponent.java` | DS component building `DefaultIdentifierSigner` from `algorithm` (default `AlgorithmIdentifiers.HMAC_SHA512`), `secret` and `keys`. `secret` and `keys` have no default. Registered as `IdentifierSigner`. `deactivate` swallows `unregister()` exceptions. |
+| `DefaultMetricsCollectorComponent.java` | DS component building `DefaultMetricsCollector`. `enabled` and `verbose` default to `false`; `judo_model_name` is required. Posts `decanter/collect/judo` events; keys starting `_` are skipped unless verbose. The `catch` around `data.put` is empty. |
+| `DefaultPayloadValidatorComponent.java` | DS component building `DefaultPayloadValidator` and registering it as `PayloadValidator`. `requiredStringValidatorOption` (default `ACCEPT_NON_EMPTY`) goes through `RequiredStringValidatorOption.valueOf`, so an invalid value fails `activate`. |
+| `DefaultPrincipalVariableResolverComponent.java` | DS component registering `PrincipalVariableProvider` as function in `CATEGORY` `PRINCIPAL`. Field `asmModel` has a plain `@Reference` without GREEDY, unlike its siblings. |
+| `DefaultRequestParameterVariableVariableResolverComponent.java` | DS component registering `RequestParametersVariableProvider` as function in `CATEGORY` `REQUEST`. `deactivate` unregisters only when both fields are set. |
+| `DefaultSequeceVariableResolverComponent.java` | DS component registering `SequenceProvider` as function in `CATEGORY` `SEQUENCE`, wrapping the `Sequence` reference. Raw `SequenceProvider` type. Class name misspells "Sequence" as in the file. |
+| `DefaultValidatorRegistrationComponent.java` | DS component registering `MinLengthValidator`, `MaxLengthValidator`, `PatternValidator`, `PrecisionValidator`, `RangeValidator` and `UniqueAttributeValidator` as `Validator`, each behind a `Config` flag. `serviceRegistrations` is never cleared, so reactivation keeps stale entries. Raw `CopyOnWriteArraySet`. |
+| `DefaultVariableResolverComponent.java` | DS component creating one `DefaultVariableResolver` and registering it twice: as `VariableResolver` and as `VariableResolverManager`. `deactivate` unregisters both and swallows exceptions. |
+| `InMemorySequenceComponent.java` | DS component registering `InMemorySequence` as `Sequence` with `start` and `increment` (both default `1L`). `TYPE` is `transient`, set as `Sequence.TYPE_KEY`. Uses `@AllArgsConstructor` over the single `serviceRegistration` field. |
