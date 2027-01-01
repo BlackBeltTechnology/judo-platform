@@ -72,6 +72,7 @@ final class PlatformSettings {
             Map.entry("daoMaximumRecursionCount", "3"),
             Map.entry("queryModelMode", "auto"),
             Map.entry("defaultZoneId", ""),
+            Map.entry("defaultExporter", "jxls"),
             Map.entry("targetDatasourceModelName", ""),
             Map.entry("identifierSignerSecret", ""),
             Map.entry("filestore", ""),
@@ -98,6 +99,8 @@ final class PlatformSettings {
             Map.entry("threadContextDebugThreadFork", "false"),
             Map.entry("threadInheritableContext", "true"),
             Map.entry("restApiRoot", "/api"),
+            Map.entry("webApplicationIndex", "true"),
+            Map.entry("webApplicationIndexRoot", "/apps"),
             Map.entry("cxfLoggingEnabled", "false"),
             Map.entry("cxfMetricsEnabled", "false"),
             Map.entry("cxfSkipDefaultJsonProviderRegistration", "true"),
@@ -168,10 +171,7 @@ final class PlatformSettings {
     static final List<String> REJECTED = List.of("schemaRetryMaxAttempts", "schemaRetryExponentialBackoff", "schemaRetryWaitDuration");
 
     /** Name patterns by service. An application that needs the service does not start: the start names the missing service. */
-    static final Map<String, String> NOT_AVAILABLE = Map.of(
-            "email service", "mail.*|logSmtpServer.*",
-            "export service", "defaultExporter",
-            "index page of the frontends", "webApplicationIndex.*");
+    static final Map<String, String> NOT_AVAILABLE = Map.of("email service", "mail.*|logSmtpServer.*");
 
     /** Settings that show that the application is meant to use the service. */
     private static final Map<String, String> SERVICE_IN_USE = Map.of("mailSmtpHost", "email service", "logSmtpServer", "email service");

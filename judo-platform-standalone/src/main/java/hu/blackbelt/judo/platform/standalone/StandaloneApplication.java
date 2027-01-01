@@ -33,9 +33,11 @@ import com.google.inject.util.Modules;
 import hu.blackbelt.jaxrs.CxfContext;
 import hu.blackbelt.judo.dao.api.Payload;
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
+import hu.blackbelt.judo.runtime.core.security.OpenIdConfigurationProvider;
 import hu.blackbelt.judo.runtime.core.filestore.guice.FileStoreType;
 import hu.blackbelt.judo.runtime.core.filestore.guice.JudoFileStoreModule;
 import hu.blackbelt.judo.runtime.core.filestore.guice.JudoFileStoreModule.JudoFileStoreModuleConfiguration;
+import hu.blackbelt.judo.runtime.core.PlatformTimeZone;
 import hu.blackbelt.judo.runtime.core.accessmanager.api.AuthenticationInterceptor;
 import hu.blackbelt.judo.runtime.core.accessmanager.api.AuthenticationInterceptorProvider;
 import hu.blackbelt.judo.runtime.core.component.ApplicationModule;
@@ -46,6 +48,7 @@ import hu.blackbelt.judo.runtime.core.dispatcher.DispatcherFunctionProvider;
 import hu.blackbelt.judo.runtime.core.dispatcher.DispatcherFunctionRegistry;
 import hu.blackbelt.judo.runtime.core.dispatcher.OperationCallInterceptor;
 import hu.blackbelt.judo.runtime.core.dispatcher.OperationCallInterceptorProvider;
+import hu.blackbelt.judo.runtime.core.export.JxlsExport;
 import hu.blackbelt.judo.runtime.core.guice.JudoDefaultModule;
 import hu.blackbelt.judo.runtime.core.guice.JudoModelLoader;
 import hu.blackbelt.judo.runtime.core.guice.dao.rdbms.hsqldb.JudoHsqldbModule;
@@ -62,7 +65,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import javax.sql.DataSource;
-import javax.ws.rs.core.Application;
+import jakarta.ws.rs.core.Application;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayDeque;
@@ -145,6 +148,7 @@ public final class StandaloneApplication implements AutoCloseable {
 
         final JudoModelLoader models = JudoModelLoader.loadFromClassloader(modelName, loader, dialect, false, true);
         final ApplicationModule application = new ApplicationModule(modelName, Map.of()).scan(loader, applicationManifests);
+        final Frontends frontends = Frontends.scan(loader, applicationManifests);
         final ScriptOperations scripts = ScriptOperations.load(modelName, models.getAsmModel(), loader);
         onClose("script operations", scripts);
 
@@ -163,11 +167,27 @@ public final class StandaloneApplication implements AutoCloseable {
         injector.getInstance(InitializerScriptExecutor.class).execute();
 
         final JettyContainer server = injector.getInstance(JettyContainer.class);
+        new HealthServlet(health(), modelName).mount(server.getServletContextHandler());
+        frontends.mount(server.getServletContextHandler(), settings.flag("webApplicationIndex") ? path("webApplicationIndexRoot") : null);
+
         final CxfJaxrsServerProvider.ServerHolder endpoints = injector.getInstance(CxfJaxrsServerProvider.ServerHolder.class);
         onClose("REST applications", () -> endpoints.getServers().values().forEach(Server::destroy));
         onClose("web server", server::stop);
         server.start();
         log.info("{} is ready on port {} after {} ms", modelName, server.getPort(), (System.nanoTime() - begin) / 1_000_000);
+    }
+
+    private HealthCheck health() {
+        final HealthCheck health = new HealthCheck(injector.getInstance(DispatcherFunctionProvider.class), settings.flag("skipMissingSdkOperationsCheck"),
+                injector.getInstance(OpenIdConfigurationProvider.class));
+        onClose("health check", health);
+        return health;
+    }
+
+    /** Without the slash at the end, empty for the root. */
+    private String path(final String setting) {
+        final String path = settings.text(setting).replaceAll("^/+|/+$", "");
+        return path.isEmpty() ? "" : "/" + path;
     }
 
     private void registerOperations(final ScriptOperations scripts) {
@@ -269,6 +289,8 @@ public final class StandaloneApplication implements AutoCloseable {
                 .judoModelLoader(models)
                 .queryModelMode(settings.text("queryModelMode"))
                 .platformZoneId(settings.optionalText("defaultZoneId"))
+                // another name turns the export off, as on Karaf
+                .export(settings.text("defaultExporter").equals("jxls") ? new JxlsExport(PlatformTimeZone.resolve(settings.text("defaultZoneId"))) : null)
                 .rdbmsDaoOptimisticLockEnabled(settings.flag("optimisticLockEnabled"))
                 .rdbmsDaoChunkSize(settings.integer("daoChunkSize"))
                 .rdbmsDaoMaximumRecursionCount(settings.integer("daoMaximumRecursionCount"))

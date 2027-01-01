@@ -54,9 +54,68 @@ The file store SHALL work with the settings of Karaf: `JUDO_PLATFORM_FILESTORE` 
 - **WHEN** a client gets an upload token from the application and posts a file to `/<model>/upload`
 - **THEN** the token in the answer SHALL open the file at `/<model>/download`
 
+### Requirement: Frontends
+Jars of the application with the header `Web-ContextPath` SHALL be served on that path as on Karaf. Files that describe the jar (`META-INF`, `WEB-INF`) SHALL NOT be served. With `JUDO_PLATFORM_WEB_APPLICATION_INDEX`, which is on by default, `JUDO_PLATFORM_WEB_APPLICATION_INDEX_ROOT` (`/apps`) SHALL list the frontends.
+
+#### Scenario: Frontend on the root path
+- **WHEN** a jar of the application has `Web-ContextPath: /`
+- **THEN** `/` SHALL answer with its `index.html`, and `/api` SHALL still be the REST API
+
+#### Scenario: Same path twice
+- **WHEN** two frontends have the same path
+- **THEN** the start SHALL fail and name both
+
+### Requirement: Health
+`/system/health` SHALL answer with the checks, status codes and JSON of Karaf, in the formats `html`, `json` and `txt`. It SHALL NOT contain stack traces. Many requests SHALL NOT cause many requests to Keycloak.
+
+#### Scenario: Keycloak is not available
+- **WHEN** the application runs and Keycloak refuses connections
+- **THEN** the status SHALL be 503 with `TEMPORARILY_UNAVAILABLE`
+
+#### Scenario: Keycloak does not answer
+- **WHEN** Keycloak does not answer within two seconds
+- **THEN** the result SHALL be `WARN` with status 200, and `CRITICAL` with status 503 after five minutes
+
+### Requirement: Excel export
+Lists SHALL be exported to Excel with the same content as on Karaf. Timestamps SHALL be in the time zone of `JUDO_PLATFORM_DEFAULT_ZONE_ID`, or in the zone of the JVM without this setting. A value of `JUDO_PLATFORM_DEFAULT_EXPORTER` other than `jxls` SHALL turn the export off, as on Karaf.
+
+#### Scenario: Time zone
+- **WHEN** an order of 22:30 UTC is exported with the time zone `Asia/Tokyo`
+- **THEN** the cell SHALL contain 07:30 of the next day
+
 ### Requirement: Stop
 On SIGTERM the application SHALL accept no more requests, wait up to `httpStopTimeout` seconds for the running ones, then stop the components and close the database connections.
 
 #### Scenario: Request is running
 - **WHEN** the stop begins while a request is running
 - **THEN** the request SHALL get its answer
+
+### Requirement: Distribution
+The build SHALL produce an archive with the libraries of the platform, a start script, settings of the log and a Dockerfile. An application SHALL need only its own jars and the libraries that are not in the archive.
+
+#### Scenario: Library in both directories
+- **WHEN** the application brings another copy of a library of the platform
+- **THEN** the classes of the platform library SHALL be used, on every machine
+
+#### Scenario: Conflict of libraries
+- **WHEN** jars of the application are put into the archive, and two jars contain different classes with the same name
+- **THEN** the build SHALL stop and name the jars, unless the conflict was accepted
+
+#### Scenario: Container with limited rights
+- **WHEN** the image runs as another user than root, with a read-only file system and a writable `/tmp`
+- **THEN** the application SHALL work, including reports
+
+#### Scenario: Stop of the container
+- **WHEN** the container gets SIGTERM
+- **THEN** the application SHALL finish the running requests and stop
+
+### Requirement: Jakarta applications
+The application SHALL run jars that use `jakarta.ws.rs` and `jakarta.servlet`, the same ones that run on Karaf 4.5. The archive SHALL contain CXF 4 and Jetty 12.
+
+#### Scenario: Northwind
+- **WHEN** the jars of Northwind that are built for Karaf 4.5 are started
+- **THEN** the REST API SHALL answer
+
+#### Scenario: Redirect to a frontend
+- **WHEN** a frontend is requested without the slash at the end
+- **THEN** the answer SHALL be a redirect with the full address of the server

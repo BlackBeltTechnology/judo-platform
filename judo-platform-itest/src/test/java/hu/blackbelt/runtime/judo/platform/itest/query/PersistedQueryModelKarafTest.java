@@ -112,10 +112,10 @@ public class PersistedQueryModelKarafTest {
         final String featuresVersion = System.getProperty("karafFeaturesVersion");
         final String platformVersion = System.getProperty("platformVersion");
         final String[] repositories = new String[]{
-                "mvn:org.apache.karaf.features/spring-legacy/" + karafVersion + "/xml/features",
+                "mvn:hu.blackbelt.judo.platform/judo-platform-karaf-features/" + platformVersion + "/xml/features-spring-legacy",
                 "mvn:org.apache.karaf.features/enterprise/" + karafVersion + "/xml/features",
                 "mvn:org.apache.karaf.features/specs/" + karafVersion + "/xml/features",
-                "mvn:org.apache.cxf.karaf/apache-cxf/" + System.getProperty("cxfVersion", "3.6.8") + "/xml/features",
+                "mvn:hu.blackbelt.karaf.features/apache-cxf-features/" + featuresVersion + "/xml/features",
                 "mvn:org.ops4j.pax.transx/pax-transx-features/" + System.getProperty("transxVersion") + "/xml/features",
                 "mvn:org.apache.karaf.decanter/apache-karaf-decanter/" + System.getProperty("decanterVersion") + "/xml/features",
                 "mvn:hu.blackbelt.osgi.utils/features/" + System.getProperty("osgiUtilsVersion") + "/xml/features",
@@ -149,12 +149,6 @@ public class PersistedQueryModelKarafTest {
                 configureConsole().ignoreLocalConsole(),
                 systemProperty("itestWorkDir").value(workDir.getPath()),
                 systemProperty("pax.exam.osgi.unresolved.fail").value("true"),
-                vmOption("--add-reads=java.xml=java.logging"),
-                vmOption("--add-exports=java.base/org.apache.karaf.specs.locator=java.xml,ALL-UNNAMED"),
-                vmOption("--patch-module"),
-                vmOption("java.base=lib/endorsed/org.apache.karaf.specs.locator-" + karafVersion + ".jar"),
-                vmOption("--patch-module"),
-                vmOption("java.xml=lib/endorsed/org.apache.karaf.specs.java.xml-" + karafVersion + ".jar"),
                 vmOption("--add-opens"), vmOption("java.base/java.security=ALL-UNNAMED"),
                 vmOption("--add-opens"), vmOption("java.base/java.net=ALL-UNNAMED"),
                 vmOption("--add-opens"), vmOption("java.base/java.lang=ALL-UNNAMED"),
@@ -167,7 +161,7 @@ public class PersistedQueryModelKarafTest {
                 vmOption("--add-exports=java.base/sun.net.www.protocol.jar=ALL-UNNAMED"),
                 vmOption("--add-exports=jdk.naming.rmi/com.sun.jndi.url.rmi=ALL-UNNAMED"),
                 vmOption("-classpath"),
-                vmOption("lib/jdk9plus/*" + File.pathSeparator + "lib/boot/*" + File.pathSeparator + "lib/endorsed/*"),
+                vmOption("lib/jdk9plus/*" + File.pathSeparator + "lib/boot/*"),
                 vmOption("-Xmx2048M"),
                 vmOption("-Djava.awt.headless=true"),
                 vmOption("-Dfile.encoding=UTF8")));

@@ -21,7 +21,7 @@
 # RDBMS XA supported  - true, false)
 # export JUDO_PLATFORM_RDBMS_DB_XA=false
 
-# RDBMS Connection pooler - hikari, dbcp2, transx
+# RDBMS Connection pooler - hikari, none
 # export JUDO_PLATFORM_RDBMS_DB_POOL=hikari
 
 

@@ -28,7 +28,7 @@ import org.osgi.framework.*;
 import org.osgi.service.component.annotations.*;
 import org.osgi.util.tracker.ServiceTracker;
 
-import javax.ws.rs.core.Application;
+import jakarta.ws.rs.core.Application;
 import java.util.Collection;
 import java.util.Dictionary;
 import java.util.Hashtable;

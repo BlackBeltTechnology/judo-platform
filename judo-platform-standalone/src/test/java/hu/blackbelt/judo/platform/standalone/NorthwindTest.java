@@ -20,6 +20,7 @@ package hu.blackbelt.judo.platform.standalone;
  * #L%
  */
 
+import com.sun.net.httpserver.HttpServer;
 import com.google.inject.AbstractModule;
 import com.google.inject.Module;
 import com.google.inject.Provides;
@@ -32,18 +33,27 @@ import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
 import hu.blackbelt.judo.meta.asm.runtime.AsmUtils;
 import hu.blackbelt.judo.runtime.core.dispatcher.DispatcherFunctionProvider;
 import hu.blackbelt.judo.runtime.core.dispatcher.DispatcherFunctionRegistry;
+import hu.blackbelt.judo.runtime.core.dispatcher.Export;
 import hu.blackbelt.judo.runtime.core.dispatcher.OperationCallInterceptor;
 import hu.blackbelt.judo.runtime.core.dispatcher.OperationCallInterceptorProvider;
+import hu.blackbelt.judo.runtime.core.dispatcher.UnsupportedExportImpl;
+import hu.blackbelt.judo.runtime.core.guice.JudoModelLoader;
 import hu.blackbelt.judo.runtime.core.security.keycloak.KeycloakRealmSynchronizer;
 import org.eclipse.emf.ecore.EOperation;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.junit.jupiter.api.Test;
+import java.time.LocalDateTime;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.net.ConnectException;
+import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URI;
@@ -54,6 +64,8 @@ import java.net.http.HttpResponse;
 import java.nio.file.Path;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
@@ -67,6 +79,7 @@ import java.util.regex.Pattern;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -89,6 +102,33 @@ class NorthwindTest {
             assertEquals(200, response.statusCode(), response.body());
         }
         assertThrows(UncheckedIOException.class, () -> post(port, "/", "{}"));
+    }
+
+    @Test
+    void healthDependsOnKeycloakAndTheIndexPageIsThere() throws Exception {
+        final int port = freePort();
+        final HttpServer keycloak = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
+        keycloak.createContext("/", exchange -> {
+            exchange.sendResponseHeaders(200, -1);
+            exchange.close();
+        });
+        keycloak.start();
+        try (StandaloneApplication application = start(port, Map.of("JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL", "http://localhost:" + keycloak.getAddress().getPort() + "/auth"))) {
+            assertEquals(200, get(port, "/system/health?tags=northwind").statusCode());
+            assertEquals("[]", get(port, "/apps/application_list.json").body());
+            keycloak.stop(0);
+            Thread.sleep(2100);
+            assertEquals(503, get(port, "/system/health?tags=northwind").statusCode());
+        } finally {
+            keycloak.stop(0);
+        }
+        try (StandaloneApplication application = start(port, Map.of("JUDO_PLATFORM_WEB_APPLICATION_INDEX", "false"))) {
+            assertEquals(404, get(port, "/apps/index.html").statusCode());
+        }
+    }
+
+    private HttpResponse<String> get(final int port, final String path) throws Exception {
+        return client.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + path)).build(), HttpResponse.BodyHandlers.ofString());
     }
 
     /** The token of an attribute, upload, download with the token of the answer. */
@@ -122,6 +162,27 @@ class NorthwindTest {
         final Matcher token = Pattern.compile("\"token\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
         assertTrue(token.find(), json);
         return token.group(1);
+    }
+
+    /** The only exported list of Northwind needs a login, so this does not use the REST API. */
+    @Test
+    void exportsToExcelInTheTimeZoneOfThePlatform() throws Exception {
+        final String type = "northwind.services.InternationalOrderInfo";
+        final List<Payload> orders = List.of(Payload.map("orderDate", LocalDateTime.of(2026, 7, 1, 22, 30), "exciseTax", 12.5, "shipperName", "Ödön Őri"));
+        final List<String> attributes = List.of("orderDate", "exciseTax", "shipperName");
+        try (StandaloneApplication application = start(freePort(), Map.of("JUDO_PLATFORM_DEFAULT_ZONE_ID", "Asia/Tokyo"));
+             InputStream excel = application.getInstance(Export.class).exportToInputStream(null, orders, attributes, null, application.getInstance(JudoModelLoader.class).getAsmModel(), type, Locale.ROOT);
+             Workbook workbook = WorkbookFactory.create(excel)) {
+            final Map<String, Cell> row = new HashMap<>();
+            workbook.getSheetAt(0).getRow(0).forEach(title -> row.put(title.getStringCellValue(), workbook.getSheetAt(0).getRow(1).getCell(title.getColumnIndex())));
+            assertEquals("InternationalOrderInfo", workbook.getSheetName(0));
+            assertEquals(LocalDateTime.of(2026, 7, 2, 7, 30), row.get("orderDate").getLocalDateTimeCellValue());
+            assertEquals(12.5, row.get("exciseTax").getNumericCellValue());
+            assertEquals("Ödön Őri", row.get("shipperName").getStringCellValue());
+        }
+        try (StandaloneApplication application = start(freePort(), Map.of("JUDO_PLATFORM_DEFAULT_EXPORTER", "none"))) {
+            assertInstanceOf(UnsupportedExportImpl.class, application.getInstance(Export.class));
+        }
     }
 
     @Test

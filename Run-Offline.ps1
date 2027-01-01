@@ -10,7 +10,7 @@
 # RDBMS XA supported  - true, false)
 # $env:JUDO_PLATFORM_RDBMS_DB_XA=false
 
-# RDBMS Connection pooler - hikari, dbcp2, transx
+# RDBMS Connection pooler - hikari, none
 # $env:JUDO_PLATFORM_RDBMS_DB_POOL=hikari
 
 

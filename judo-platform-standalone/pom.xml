@@ -18,22 +18,73 @@
         <standalone-spring-version>6.2.7</standalone-spring-version>
         <standalone-hikari-version>4.0.3</standalone-hikari-version>
         <standalone-postgresql-version>42.7.6</standalone-postgresql-version>
+        <!-- jxls and judo-runtime-core bring older ones, which do not work together: these are the versions of the Karaf features -->
+        <standalone-poi-version>5.4.1</standalone-poi-version>
+        <standalone-commons-jexl3-version>3.5.0</standalone-commons-jexl3-version>
+        <standalone-commons-beanutils-version>1.11.0</standalone-commons-beanutils-version>
+        <standalone-commons-codec-version>1.18.0</standalone-commons-codec-version>
+        <standalone-commons-collections4-version>4.5.0</standalone-commons-collections4-version>
+        <standalone-commons-compress-version>1.27.1</standalone-commons-compress-version>
+        <standalone-commons-io-version>2.19.0</standalone-commons-io-version>
+        <standalone-commons-lang3-version>3.17.0</standalone-commons-lang3-version>
+        <standalone-snakeyaml-version>2.2</standalone-snakeyaml-version>
     </properties>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!-- the page that lists the frontends. Its jar has old versions of libraries inside, so only the files are used -->
+            <resource>
+                <directory>../judo-platform-services/judo-services-application-index/src/main/resources</directory>
+                <targetPath>frontend-index</targetPath>
+                <excludes>
+                    <exclude>application_list.json</exclude>
+                </excludes>
+            </resource>
+        </resources>
+        <plugins>
+            <!-- The archive for running applications. Built here and not in a module of its own: another module would get
+                 other versions of the libraries, because dependencyManagement works only in this one. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.7.1</version>
+                <executions>
+                    <execution>
+                        <id>distribution</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                        <configuration>
+                            <descriptors>
+                                <descriptor>src/main/assembly/distribution.xml</descriptor>
+                            </descriptors>
+                            <tarLongFileMode>posix</tarLongFileMode>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 
     <!-- one class path has one version of a library, so the versions of the platform win over those of the application -->
     <dependencyManagement>
         <dependencies>
-            <dependency>
-                <groupId>hu.blackbelt.judo.runtime</groupId>
-                <artifactId>judo-runtime-core-dependencies</artifactId>
-                <version>${judo-runtime-core-version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
+            <!-- first, because judo-runtime-core-dependencies has older versions of some of its modules -->
             <dependency>
                 <groupId>com.fasterxml.jackson</groupId>
                 <artifactId>jackson-bom</artifactId>
                 <version>${jackson-version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>hu.blackbelt.judo.runtime</groupId>
+                <artifactId>judo-runtime-core-dependencies</artifactId>
+                <version>${judo-runtime-core-version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -48,6 +99,61 @@
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-api</artifactId>
                 <version>${slf4j-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi</artifactId>
+                <version>${standalone-poi-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${standalone-poi-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-jexl3</artifactId>
+                <version>${standalone-commons-jexl3-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-beanutils</groupId>
+                <artifactId>commons-beanutils</artifactId>
+                <version>${standalone-commons-beanutils-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml-full</artifactId>
+                <version>${standalone-poi-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-codec</groupId>
+                <artifactId>commons-codec</artifactId>
+                <version>${standalone-commons-codec-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>${standalone-commons-io-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-collections4</artifactId>
+                <version>${standalone-commons-collections4-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-compress</artifactId>
+                <version>${standalone-commons-compress-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>${standalone-commons-lang3-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.yaml</groupId>
+                <artifactId>snakeyaml</artifactId>
+                <version>${standalone-snakeyaml-version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -105,6 +211,11 @@
         </dependency>
         <dependency>
             <groupId>hu.blackbelt.judo.runtime</groupId>
+            <artifactId>judo-runtime-core-export-jxls</artifactId>
+            <version>${judo-runtime-core-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.runtime</groupId>
             <artifactId>judo-runtime-core-guice-cxf</artifactId>
             <version>${judo-runtime-core-version}</version>
         </dependency>
@@ -130,43 +241,13 @@
         <dependency>
             <groupId>jakarta.ws.rs</groupId>
             <artifactId>jakarta.ws.rs-api</artifactId>
-            <version>2.1.6</version>
+            <version>4.0.0</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>javax.transaction</groupId>
             <artifactId>javax.transaction-api</artifactId>
             <version>1.2</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.keycloak</groupId>
-            <artifactId>keycloak-adapter-core</artifactId>
-            <version>17.0.1</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.keycloak</groupId>
-            <artifactId>keycloak-common</artifactId>
-            <version>17.0.1</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.keycloak</groupId>
-            <artifactId>keycloak-core</artifactId>
-            <version>17.0.1</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.httpcomponents</groupId>
-            <artifactId>httpclient</artifactId>
-            <version>4.5.13</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.jboss.logging</groupId>
-            <artifactId>jboss-logging</artifactId>
-            <version>3.4.3.Final</version>
             <scope>compile</scope>
         </dependency>
         <!-- generated REST applications need its CxfContext -->
