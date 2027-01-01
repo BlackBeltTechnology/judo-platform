@@ -24,6 +24,7 @@ import hu.blackbelt.judo.services.healthcheck.JudoApplicationReady;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.osgi.framework.Constants;
+import org.osgi.framework.ServiceReference;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.ConfigurationPolicy;
@@ -94,9 +95,14 @@ public class StatusTracker implements EventHandler {
 
         if ((registered || unregistered) && event.getProperty("service." + Constants.OBJECTCLASS) != null) {
             final Collection<String> objectClasses = Arrays.asList((String[]) event.getProperty("service." + Constants.OBJECTCLASS));
-            if (objectClasses.contains(JudoApplicationReady.class.getName())) {
+            if (objectClasses.contains(JudoApplicationReady.class.getName()) && isOfThisModel(event)) {
                 applicationInfo.setStarted(registered);
             }
         }
+    }
+
+    private boolean isOfThisModel(final Event event) {
+        final ServiceReference<?> reference = (ServiceReference<?>) event.getProperty(EventConstants.SERVICE);
+        return reference != null && modelName.equals(reference.getProperty("modelName"));
     }
 }

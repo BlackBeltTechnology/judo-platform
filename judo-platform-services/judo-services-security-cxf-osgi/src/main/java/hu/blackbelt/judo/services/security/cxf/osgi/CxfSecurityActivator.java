@@ -94,7 +94,7 @@ public class CxfSecurityActivator implements TrackerBasedComponentConfigurator<A
     private BundleContext context;
 
     public static final String CREATED_BY = ".__createdBy";
-    private ServiceRegistration<CrossOriginResourceSharingFilter> crossOriginResourceSharingFilterServiceRegistration;
+    private final Map<String, ServiceRegistration<CrossOriginResourceSharingFilter>> corsFilters = new ConcurrentHashMap<>();
 
     private Config config;
 
@@ -107,16 +107,7 @@ public class CxfSecurityActivator implements TrackerBasedComponentConfigurator<A
 
     @Deactivate
     void stop() {
-        if (crossOriginResourceSharingFilterServiceRegistration != null) {
-            try {
-                crossOriginResourceSharingFilterServiceRegistration.unregister();
-            } catch (IllegalStateException e) {
-                if (!e.getMessage().startsWith("Service already unregistered")) {
-                    throw e;
-                }
-            }
-            crossOriginResourceSharingFilterServiceRegistration = null;
-        }
+        corsFilters.keySet().forEach(this::unregisterCorsFilter);
         context = null;
     }
 
@@ -160,15 +151,21 @@ public class CxfSecurityActivator implements TrackerBasedComponentConfigurator<A
             filter.setDefaultOptionsMethodsHandlePreflight(config.cors_defaultOptionsMethodsHandlePreflight());
             filter.setBlockCorsIfUnauthorized(config.cors_blockIfUnauthorized());
         }
-        crossOriginResourceSharingFilterServiceRegistration = context.registerService(CrossOriginResourceSharingFilter.class, filter, props);
+        unregisterCorsFilter(name);
+        corsFilters.put(name, context.registerService(CrossOriginResourceSharingFilter.class, filter, props));
     }
 
     @Override
     public void unregisterCustomServices(final String name) {
         log.info("Unregister CORS Provider");
-        if (crossOriginResourceSharingFilterServiceRegistration != null) {
+        unregisterCorsFilter(name);
+    }
+
+    private void unregisterCorsFilter(final String name) {
+        final ServiceRegistration<CrossOriginResourceSharingFilter> registration = corsFilters.remove(name);
+        if (registration != null) {
             try {
-                crossOriginResourceSharingFilterServiceRegistration.unregister();
+                registration.unregister();
             } catch (IllegalStateException e) {
                 if (!e.getMessage().startsWith("Service already unregistered")) {
                     throw e;

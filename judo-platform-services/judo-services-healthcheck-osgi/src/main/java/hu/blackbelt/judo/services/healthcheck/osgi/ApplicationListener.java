@@ -34,7 +34,6 @@ import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 import org.osgi.util.tracker.ServiceTracker;
 
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 import static hu.blackbelt.bannersnatch.figlet.FigFontResources.*;
@@ -66,7 +65,7 @@ public class ApplicationListener {
 
     }
 
-    private String modelName;
+    String modelName;
 
     private Hsl hslStart;
     private Hsl hslEnd;
@@ -129,10 +128,7 @@ public class ApplicationListener {
             ).build();
 
 
-    ServiceTracker serviceTracker;
-    Set<String> startedServices = ConcurrentHashMap.newKeySet();
-
-    volatile ServiceRegistration applicationReady;
+    ApplicationServiceTracker serviceTracker;
 
     @Activate
     void start(ComponentContext componentContext, final Config config) throws InvalidSyntaxException {
@@ -159,7 +155,6 @@ public class ApplicationListener {
         this.bannerEnabled = config.bannerEnabled();
 
         serviceTracker = new ApplicationServiceTracker(componentContext.getBundleContext(), osgiFilter);
-        startedServices.clear(); // before open, which adds the services that are there already
         serviceTracker.open(true);
     }
 
@@ -179,16 +174,9 @@ public class ApplicationListener {
     @Deactivate
     void stop() {
         log.info(String.format("\033[31;1mTerminating application '%s'...\033[0m", modelName));
-        startedServices.clear();
-        if (applicationReady != null) {
-            try {
-                applicationReady.unregister();
-            } catch (Exception e) {
-            }
-        }
         try {
             if (serviceTracker != null) {
-                serviceTracker.close();
+                serviceTracker.shutDown();
             }
         } catch (Throwable t) {
             log.error("Could not close tracker", t);
@@ -230,7 +218,11 @@ public class ApplicationListener {
 
     public class ApplicationServiceTracker extends ServiceTracker {
 
-        private BundleContext bundleContext;
+        // Not the monitor of ServiceTracker, which open and close use themselves
+        private final Object lock = new Object();
+        private final Set<String> startedServices = new HashSet<>();
+        private ServiceRegistration<?> applicationReady;
+        private boolean stopped;
 
         private String getClassName(ServiceReference reference) {
             for (final String key : reference.getPropertyKeys()) {
@@ -253,24 +245,9 @@ public class ApplicationListener {
         @Override
         public Object addingService(ServiceReference reference) {
             try {
-                String className = getClassName(reference);
-                if (className != null && !startedServices.contains(className)) {
-                    startedServices.add(className);
-                    if (startedServices.containsAll(classesToMonitor)) {
-                        if (bannerEnabled) {
-                            printBanner();
-                        } else {
-                            log.info(String.format("'{}' application started successfully.", modelName));
-                        }
-                        Dictionary props = new Hashtable();
-                        props.put("modelName", modelName);
-                        applicationReady = bundleContext.registerService(
-                                JudoApplicationReady.class,
-                                new JudoApplicationReady() {},
-                                props);
-                    }
-                }
-            } catch (Throwable e) {
+                added(getClassName(reference));
+            } catch (RuntimeException e) {
+                log.error("Could not report application '{}' as ready", modelName, e);
             }
             return super.addingService(reference);
         }
@@ -278,18 +255,58 @@ public class ApplicationListener {
         @Override
         public void removedService(ServiceReference reference, Object service) {
             try {
-                String className = getClassName(reference);
+                removed(getClassName(reference));
+            } catch (RuntimeException e) {
+                log.error("Could not withdraw the ready state of application '{}'", modelName, e);
+            }
+            super.removedService(reference, service);
+        }
+
+        /** Withdraws the ready state for good: a service that is just being added cannot report it any more. */
+        void shutDown() {
+            synchronized (lock) {
+                stopped = true;
+                withdraw();
+            }
+            close();
+        }
+
+        // Services come and go on several threads, the application is reported as ready only once
+        private void added(final String className) {
+            synchronized (lock) {
+                if (className == null || stopped) {
+                    return;
+                }
+                startedServices.add(className);
+                if (applicationReady != null || !startedServices.containsAll(classesToMonitor)) {
+                    return;
+                }
+                final Dictionary<String, Object> props = new Hashtable<>();
+                props.put("modelName", modelName);
+                applicationReady = context.registerService(JudoApplicationReady.class, new JudoApplicationReady() {}, props);
+            }
+            if (bannerEnabled) {
+                printBanner();
+            } else {
+                log.info("'{}' application started successfully.", modelName);
+            }
+        }
+
+        private void removed(final String className) {
+            synchronized (lock) {
                 if (className != null) {
                     startedServices.remove(className);
-                    if (applicationReady != null) {
-                        applicationReady.unregister();
-                        applicationReady = null;
-                    }
+                    withdraw();
                 }
-            } catch (Throwable e) {
             }
+        }
 
-            super.removedService(reference, service);
+        private void withdraw() {
+            if (applicationReady != null) {
+                final ServiceRegistration<?> ready = applicationReady;
+                applicationReady = null;
+                ready.unregister();
+            }
         }
     }
 
