@@ -20,6 +20,7 @@ package hu.blackbelt.judo.services.healthcheck.osgi;
  * #L%
  */
 
+import hu.blackbelt.judo.meta.asm.runtime.AsmModel;
 import hu.blackbelt.judo.services.core.osgi.TrackerBasedComponentActivator;
 import hu.blackbelt.judo.services.healthcheck.jmx.StatusTracker;
 import lombok.extern.slf4j.Slf4j;
@@ -37,6 +38,7 @@ import org.osgi.service.metatype.annotations.AttributeDefinition;
 import org.osgi.service.metatype.annotations.AttributeType;
 import org.osgi.service.metatype.annotations.Designate;
 import org.osgi.service.metatype.annotations.ObjectClassDefinition;
+import org.osgi.util.tracker.ServiceTracker;
 
 import java.io.IOException;
 import java.util.*;
@@ -118,6 +120,8 @@ public class HealthCheckActivator implements EventHandler {
 
     private Config config;
 
+    private ServiceTracker<AsmModel, String> modelTracker;
+
     @Activate
     void start(final BundleContext context, final Config config) throws InvalidSyntaxException {
         enableJXM = config.enableJMX();
@@ -148,10 +152,28 @@ public class HealthCheckActivator implements EventHandler {
         }
         log.info("Models already registered: {}", found);
         found.forEach(modelName -> registerHealthCheck(modelName));
+
+        // The DEPLOY event of a model bundle is sent once, seconds before its models are there. When it came before this
+        // component, nothing else tells about the model, and the application would never be reported as healthy (JNG-6575).
+        modelTracker = new ServiceTracker<>(context, AsmModel.class, null) {
+            @Override
+            public String addingService(final ServiceReference<AsmModel> reference) {
+                final String modelName = (String) reference.getProperty("name");
+                if (modelName != null) {
+                    registerHealthCheck(modelName);
+                }
+                return null; // not tracked further: UNDEPLOY ends the health checks
+            }
+        };
+        modelTracker.open();
     }
 
     @Deactivate
     void stop() {
+        if (modelTracker != null) {
+            modelTracker.close();
+            modelTracker = null;
+        }
         registered.forEach(modelName -> unregisterHealthCheck(modelName));
     }
 
@@ -181,7 +203,12 @@ public class HealthCheckActivator implements EventHandler {
 
         return pids;
     }
-    private void registerHealthCheck(final String modelName) {
+
+    /** An event, the start of this component and the model service can all ask for the same model. */
+    private synchronized void registerHealthCheck(final String modelName) {
+        if (!registered.add(modelName)) {
+            return;
+        }
 
         getPids(modelName).forEach(pid -> {
             final Configuration configuration;
@@ -231,15 +258,14 @@ public class HealthCheckActivator implements EventHandler {
                 }
                 configuration = configAdmin.createFactoryConfiguration(pid.getName(), "?");
                 configuration.update(props);
-
-                registered.add(modelName);
             } catch (IOException e) {
                 log.error("Failed to register health check service {}", pid.getName() + ":" + modelName, e);
             }
         });
     }
 
-    private void unregisterHealthCheck(final String modelName) {
+    private synchronized void unregisterHealthCheck(final String modelName) {
+        registered.remove(modelName);
         getPids(modelName).forEach(pid -> {
             try {
                 final Configuration[] cfgsToDelete = configAdmin.listConfigurations("(&(service.factoryPid=" + pid.getName() +

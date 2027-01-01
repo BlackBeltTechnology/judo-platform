@@ -28,6 +28,11 @@ HealthCheckActivator SHALL register health checks when models are deployed and u
 - **WHEN** HealthCheckActivator handles the event
 - **THEN** health check configurations SHALL be created for: ModelsCheck, PlatformComponentsCheck, OperationsCheck, JaxRsApplicationListener, ApplicationListener, StatusTracker
 
+#### Scenario: Activator starts after the event
+- **GIVEN** the deployment event of a model was sent before HealthCheckActivator listened
+- **WHEN** the `AsmModel` service of the model is there, or appears later
+- **THEN** the same health check configurations SHALL be created, once
+
 #### Scenario: Model undeployed
 - **GIVEN** health checks are registered for a model
 - **WHEN** the model is undeployed

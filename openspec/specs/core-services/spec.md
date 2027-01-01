@@ -26,6 +26,16 @@ The TrackerBasedComponentActivator SHALL manage the lifecycle of dependent OSGi 
 - **WHEN** the source service is unregistered from the OSGi registry
 - **THEN** the activator SHALL delete all associated ConfigurationAdmin configurations
 
+#### Scenario: Configurator appears after the source service
+- **GIVEN** a source service and the configurations of other configurators are present
+- **WHEN** another TrackerBasedComponentConfigurator is registered
+- **THEN** the activator SHALL create the configurations and custom services of the new configurator
+- **AND** it SHALL NOT delete or create again the configurations of the others
+
+#### Scenario: Source service and configurators appear at the same time
+- **WHEN** a source service and configurators are registered by different threads
+- **THEN** each pair of them SHALL be set up exactly once
+
 ### Requirement: UUID identifier generation
 The platform SHALL provide a UUID-based IdentifierProvider service for entity identification.
 
