@@ -176,7 +176,7 @@ final class PlatformSettings {
     /** Settings that show that the application is meant to use the service. */
     private static final Map<String, String> SERVICE_IN_USE = Map.of("mailSmtpHost", "email service", "logSmtpServer", "email service");
 
-    static final String WITHOUT_EFFECT = "applicationBanner.*|bundleWatcher|dbcp.*|influx.*|modelPipeline.*|narayana.*|transxPool.*";
+    static final String WITHOUT_EFFECT = "applicationBanner.*|bundleWatcher|influx.*|modelPipeline.*";
 
     private final RuntimeVariableResolver variables;
     private final Map<String, String> known = new HashMap<>(DEFAULTS);

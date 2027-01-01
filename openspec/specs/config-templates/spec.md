@@ -48,6 +48,14 @@ The variable `rdbmsDbPool` SHALL accept only `hikari` (default) and `none`, for 
 - **WHEN** the templates are processed
 - **THEN** the database SHALL NOT be configured, and an error in the log SHALL name the value and the allowed ones
 
+### Requirement: Datasource factory selection
+The variable `managedDatasourceFactory` SHALL accept only `none` (default).
+
+#### Scenario: Unknown datasource factory
+- **GIVEN** `managedDatasourceFactory` has any other value, for example `transx` of an older installation
+- **WHEN** the templates are processed
+- **THEN** the database SHALL NOT be configured, and an error in the log SHALL name the value and the allowed one
+
 ### Requirement: Configuration overridability
 Template-generated configurations SHALL be overridable by user-provided ConfigurationAdmin configurations.
 
