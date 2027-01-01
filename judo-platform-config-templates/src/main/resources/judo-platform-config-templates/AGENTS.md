@@ -1,6 +1,6 @@
 # AGENTS.md — `judo-platform-config-templates/.../judo-platform-config-templates`
 
-Only the files changed by persisted-query-model, JNG-6538, JNG-6539 and JNG-6540 are listed; the other `.template` / `.xml` pairs are described in the module README.
+Only the files changed by persisted-query-model, JNG-6538, JNG-6539, JNG-6540 and JNG-6556 are listed; the other `.template` / `.xml` pairs are described in the module README.
 
 | File | Purpose |
 |---|---|
@@ -9,5 +9,5 @@ Only the files changed by persisted-query-model, JNG-6538, JNG-6539 and JNG-6540
 | `hu.blackbelt.judo.services.dao.rdbms.osgi.RdbmsDaoActivator.xml` | Condition only (the mapper schema has no property element); comment documents `queryModelMode`. See change: persisted-query-model. |
 | `hu.blackbelt.judo.services.dao.rdbms.osgi.SingleDatasourceRdbmsDaoActivator.template` | Same `queryModelMode` entry. See change: persisted-query-model. |
 | `hu.blackbelt.judo.services.dao.rdbms.osgi.SingleDatasourceRdbmsDaoActivator.xml` | Condition only; comment documents `queryModelMode`. See change: persisted-query-model. |
-| `hu.blackbelt.judo.services.persistence.hsqldb.LiquibaseModelToEmbeddedHsqlDatabaseServiceTracker.template` | Database + pool settings. `rdbmsDbPool`: `hikari` (default) or `none`; other value → `#stop`, mapper logs error, no database config. See change: JNG-6538. `poolName` only when `hikariPoolName` is set, else HikariCP numbers the pools (JNG-6540). |
-| `hu.blackbelt.judo.services.persistence.postgresql.LiquibaseModelToPostgresqlDatabaseServiceTracker.template` | Database + pool settings. `rdbmsDbPool`: `hikari` (default) or `none`; other value → `#stop`, mapper logs error, no database config. See change: JNG-6538. `poolName` only when `hikariPoolName` is set, else HikariCP numbers the pools (JNG-6540). |
+| `hu.blackbelt.judo.services.persistence.hsqldb.LiquibaseModelToEmbeddedHsqlDatabaseServiceTracker.template` | Database + pool settings. `rdbmsDbPool`: `hikari` (default) or `none`; other value → `#stop`, mapper logs error, no database config. Same for `managedDatasourceFactory` other than `none` (JNG-6556). See change: JNG-6538. `poolName` only when `hikariPoolName` is set, else HikariCP numbers the pools (JNG-6540). |
+| `hu.blackbelt.judo.services.persistence.postgresql.LiquibaseModelToPostgresqlDatabaseServiceTracker.template` | Database + pool settings. `rdbmsDbPool`: `hikari` (default) or `none`; other value → `#stop`, mapper logs error, no database config. Same for `managedDatasourceFactory` other than `none` (JNG-6556). See change: JNG-6538. `poolName` only when `hikariPoolName` is set, else HikariCP numbers the pools (JNG-6540). |

@@ -35,7 +35,6 @@ graph TD
     subgraph "Transaction Management"
         TX_API[transaction-api]
         TX_SPRING[transaction-spring]
-        TX_TRANSX[transaction-transx]
     end
 
     subgraph "Security"
@@ -71,7 +70,6 @@ graph TD
     PERSIST --> PG
     PERSIST --> TX_API
     TX_API --> TX_SPRING
-    TX_API --> TX_TRANSX
     CORE --> SEC
     SEC --> SEC_CXF
     SEC --> KC
@@ -110,7 +108,6 @@ graph TD
 |--------|---------|
 | `judo-services-transaction-api` | Transaction abstraction interface |
 | `judo-services-transaction-spring` | Spring-based transaction implementation |
-| `judo-services-transaction-transx` | PAX TranX-based transaction implementation |
 
 ### Security
 

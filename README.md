@@ -133,7 +133,6 @@ graph LR
     subgraph "Transactions"
         TX_API[transaction-api]
         TX_SPRING[transaction-spring]
-        TX_TRANSX[transaction-transx]
     end
 
     subgraph "Runtime Core"
@@ -150,7 +149,6 @@ graph LR
     SEC --> KC
     KC --> KC_CXF
     TX_API --> TX_SPRING
-    TX_API --> TX_TRANSX
 ```
 
 ### Request Processing Flow
