@@ -39,6 +39,9 @@ import java.util.stream.Collectors;
 @Component(immediate = true, configurationPolicy = ConfigurationPolicy.REQUIRE, reference = {
         @Reference(name = "trackerBasedComponentConfigurators", service = TrackerBasedComponentConfigurator.class,
                 cardinality = ReferenceCardinality.AT_LEAST_ONE, policyOption = ReferencePolicyOption.GREEDY,
+                // Static would rebuild this component, and delete and create all its configurations, for every new
+                // configurator. When a model was there already, components got lost that way (JNG-6575).
+                policy = ReferencePolicy.DYNAMIC,
                 bind = "addTrackerBasedComponentConfigurator", unbind = "removeTrackerBasedComponentConfigurator"
         )
 })
@@ -106,56 +109,65 @@ public class TrackerBasedComponentActivator<T> {
         registeredComponents.clear();
     }
 
-    public void addTrackerBasedComponentConfigurator(final TrackerBasedComponentConfigurator<T> configurator) {
+    // Models and configurators arrive in any order and from several threads. The lock makes sure that each pair of them
+    // is set up once, and that a configurator is still usable while it is torn down.
+
+    public synchronized void addTrackerBasedComponentConfigurator(final TrackerBasedComponentConfigurator<T> configurator) {
         if (log.isTraceEnabled()) {
             log.trace("Adding component configurator: {}", configurator.getClass().getName());
         }
-        trackerBasedComponentConfigurators.add(configurator);
-        if (sourceType != null) {
-            installedInstances.forEach((name, instance) ->
-                    configurator.getPIDs(instance).forEach(pid ->
-                            registerManagedComponent(name, configurator.getTargetNamePropertyKey(pid), pid, configurator.getAdditionalProperties(pid, name, instance, installedProperties.get(name) ))));
+        if (trackerBasedComponentConfigurators.add(configurator)) {
+            installedInstances.forEach((name, instance) -> setUp(name, instance, configurator));
         }
     }
 
-    public void removeTrackerBasedComponentConfigurator(final TrackerBasedComponentConfigurator<T> configurator) {
+    public synchronized void removeTrackerBasedComponentConfigurator(final TrackerBasedComponentConfigurator<T> configurator) {
         if (log.isTraceEnabled()) {
             log.trace("Removing component configurator: {}", configurator.getClass().getName());
         }
-        if (sourceType != null) {
-            installedInstances.forEach((name, instance) ->
-                    configurator.getPIDs(instance).forEach(pid ->
-                            unregisterManagedComponent(name, configurator.getTargetNamePropertyKey(pid), pid)));
+        if (trackerBasedComponentConfigurators.remove(configurator)) {
+            installedInstances.forEach((name, instance) -> tearDown(name, instance, configurator));
         }
-        trackerBasedComponentConfigurators.remove(configurator);
     }
 
-    public void install(final String name, final T instance, Dictionary<String, Object> properties) {
+    public synchronized void install(final String name, final T instance, Dictionary<String, Object> properties) {
         if (log.isTraceEnabled()) {
             log.trace("Installing dependencies of {} [{}]", sourceType, name);
         }
-        trackerBasedComponentConfigurators.forEach(configurator -> {
-            configurator.registerCustomServices(name, instance);
-            configurator.getPIDs(instance).forEach(pid ->
-                    registerManagedComponent(name, configurator.getTargetNamePropertyKey(pid), pid, configurator.getAdditionalProperties(pid, name, instance, properties)));
-        });
+        uninstall(name); // a new model may be registered before the old one with the same name is gone
         installedInstances.put(name, instance);
         installedProperties.put(name, properties);
+        trackerBasedComponentConfigurators.forEach(configurator -> setUp(name, instance, configurator));
     }
 
-    public void uninstall(final String name) {
+    public synchronized void uninstall(final String name) {
         if (log.isTraceEnabled()) {
             log.trace("Uninstalling dependencies of {} [{}]", sourceType, name);
         }
-        final T instance = installedInstances.get(name);
-
-        installedInstances.remove(name);
+        final T instance = installedInstances.remove(name);
         installedProperties.remove(name);
-        trackerBasedComponentConfigurators.forEach(configurator -> {
-            configurator.getPIDs(instance).forEach(pid ->
-                    unregisterManagedComponent(name, configurator.getTargetNamePropertyKey(pid), pid));
-            configurator.unregisterCustomServices(name);
-        });
+        if (instance != null) {
+            trackerBasedComponentConfigurators.forEach(configurator -> tearDown(name, instance, configurator));
+        }
+    }
+
+    /** Uninstalls the instance, unless another one has taken over its name. */
+    synchronized void uninstall(final String name, final T instance) {
+        if (installedInstances.get(name) == instance) {
+            uninstall(name);
+        }
+    }
+
+    private void setUp(final String name, final T instance, final TrackerBasedComponentConfigurator<T> configurator) {
+        configurator.registerCustomServices(name, instance);
+        configurator.getPIDs(instance).forEach(pid ->
+                registerManagedComponent(name, configurator.getTargetNamePropertyKey(pid), pid, configurator.getAdditionalProperties(pid, name, instance, installedProperties.get(name))));
+    }
+
+    private void tearDown(final String name, final T instance, final TrackerBasedComponentConfigurator<T> configurator) {
+        configurator.getPIDs(instance).forEach(pid ->
+                unregisterManagedComponent(name, configurator.getTargetNamePropertyKey(pid), pid));
+        configurator.unregisterCustomServices(name);
     }
 
     public void registerManagedComponent(final String name, final String targetNamePropertyKey, final String pid, final Map<String, Object> extraProps) {
@@ -218,7 +230,7 @@ public class TrackerBasedComponentActivator<T> {
         public void removedService(final ServiceReference<T> serviceReference, final T service) {
             if (serviceReference.getProperty(sourceNamePropertyKey) != null) {
                 String modelName = serviceReference.getProperty(sourceNamePropertyKey).toString();
-                uninstall(modelName);
+                uninstall(modelName, service);
             }
             super.removedService(serviceReference, service);
         }
