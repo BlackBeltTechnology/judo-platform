@@ -1,5 +1,7 @@
 # AGENTS.md — `judo-platform-config-templates/.../judo-platform-config-templates`
 
+No template for `org.apache.felix.hc.core.impl.monitor.HealthCheckMonitor`: it waits for checks in `ForkJoinPool.commonPool`, JDK HTTP client needs same pool, all checks time out. See change: JNG-6570.
+
 Only the files changed by persisted-query-model, JNG-6538, JNG-6539 and JNG-6540 are listed; the other `.template` / `.xml` pairs are described in the module README.
 
 | File | Purpose |
