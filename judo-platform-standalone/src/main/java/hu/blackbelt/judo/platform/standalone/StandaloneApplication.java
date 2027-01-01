@@ -156,7 +156,7 @@ public final class StandaloneApplication implements AutoCloseable {
         final ScriptOperations scripts = ScriptOperations.load(modelName, models.getAsmModel(), loader);
         onClose("script operations", scripts);
 
-        injector = Guice.createInjector(application, adaptation.apply(Modules.combine(modules(models, dialect))));
+        injector = Guice.createInjector(application, adaptation.apply(Modules.combine(modules(application, models, dialect))));
         onClose("database connections", () -> {
             if (injector.getInstance(DataSource.class) instanceof AutoCloseable pool) {
                 pool.close();
@@ -291,7 +291,7 @@ public final class StandaloneApplication implements AutoCloseable {
                 .build();
     }
 
-    private List<Module> modules(final JudoModelLoader models, final Dialect dialect) {
+    private List<Module> modules(final ApplicationModule application, final JudoModelLoader models, final Dialect dialect) {
         final List<Module> modules = new ArrayList<>();
         modules.add(JudoDefaultModule.builder()
                 .judoModelLoader(models)
@@ -330,6 +330,7 @@ public final class StandaloneApplication implements AutoCloseable {
         // the REST applications answer only after the components have started, so the server must not be created eagerly
         modules.add(Modules.override(cxf()).with((Binder binder) ->
                 binder.bind(CxfJaxrsServerProvider.ServerHolder.class).toProvider(CxfJaxrsServerProvider.class).in(Singleton.class)));
+        modules.add(new ApplicationServices(application, settings));
         modules.add(StandaloneApplication::generated);
         return modules;
     }
