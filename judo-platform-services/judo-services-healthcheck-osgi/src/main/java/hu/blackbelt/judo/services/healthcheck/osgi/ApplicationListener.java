@@ -230,8 +230,6 @@ public class ApplicationListener {
 
     public class ApplicationServiceTracker extends ServiceTracker {
 
-        private BundleContext bundleContext;
-
         private String getClassName(ServiceReference reference) {
             for (final String key : reference.getPropertyKeys()) {
                 if (key.startsWith("objectClass")) {
@@ -264,13 +262,14 @@ public class ApplicationListener {
                         }
                         Dictionary props = new Hashtable();
                         props.put("modelName", modelName);
-                        applicationReady = bundleContext.registerService(
+                        applicationReady = context.registerService(
                                 JudoApplicationReady.class,
                                 new JudoApplicationReady() {},
                                 props);
                     }
                 }
-            } catch (Throwable e) {
+            } catch (RuntimeException e) {
+                log.error("Could not report application '{}' as ready", modelName, e);
             }
             return super.addingService(reference);
         }
