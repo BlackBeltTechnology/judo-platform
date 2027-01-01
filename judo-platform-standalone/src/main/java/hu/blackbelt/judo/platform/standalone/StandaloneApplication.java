@@ -60,6 +60,7 @@ import hu.blackbelt.judo.runtime.core.jetty.guice.JettyContainer;
 import hu.blackbelt.judo.runtime.core.jetty.guice.JudoJettyModule;
 import hu.blackbelt.judo.runtime.core.security.keycloak.guice.JudoKeycloakModule;
 import hu.blackbelt.judo.runtime.core.utils.RuntimeVariableResolver;
+import hu.blackbelt.osgi.filestore.filesystem.FileSystemFileStoreService;
 import org.apache.cxf.endpoint.Server;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -67,6 +68,8 @@ import org.slf4j.LoggerFactory;
 import javax.sql.DataSource;
 import jakarta.ws.rs.core.Application;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.net.URL;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -268,6 +271,9 @@ public final class StandaloneApplication implements AutoCloseable {
         if (!type.isEmpty() && !types.containsKey(type)) {
             throw new IllegalArgumentException(PlatformSettings.variable("filestore") + "=" + type + " (supported: filesystem, rdbms, s3)");
         }
+        if (type.equals("filesystem")) {
+            checkFileStoreDirectory(settings.text("filestoreDirectory"));
+        }
         return JudoFileStoreModuleConfiguration.builder()
                 .name(modelName)
                 .type(types.get(type))
@@ -289,6 +295,28 @@ public final class StandaloneApplication implements AutoCloseable {
                 .corsMaxAge(settings.integer("corsMaxAge"))
                 .corsPreflightErrorStatus(settings.integer("corsPrefligthErrorStatus"))
                 .build();
+    }
+
+    /**
+     * Otherwise the application starts, and only the uploads fail. It happens after a switch from Karaf: its container
+     * runs as root and owns the files.
+     */
+    static void checkFileStoreDirectory(final String configured) {
+        final Path root = Path.of(configured.isEmpty() ? FileSystemFileStoreService.DEFAULT_ROOT : configured);
+        final String message = PlatformSettings.variable("filestoreDirectory") + ": the user of this process cannot write the directory ";
+        final List<Path> directories = new ArrayList<>(List.of(root));
+        try {
+            Files.createDirectories(root);
+            // the files are in directories named by the first two characters of the id, at most 256: a chown without -R does not reach them
+            try (Stream<Path> children = Files.list(root)) {
+                children.filter(Files::isDirectory).sorted().forEach(directories::add);
+            }
+        } catch (IOException e) {
+            throw new IllegalArgumentException(message + root, e);
+        }
+        directories.stream().filter(directory -> !Files.isWritable(directory) || !Files.isExecutable(directory)).findFirst().ifPresent(directory -> {
+            throw new IllegalArgumentException(message + directory);
+        });
     }
 
     private List<Module> modules(final ApplicationModule application, final JudoModelLoader models, final Dialect dialect) {
