@@ -34,7 +34,8 @@ import java.util.function.Predicate;
 
 /**
  * Starts the application of a directory and runs until SIGTERM. The jars of the application are in {@code app}, the
- * libraries in {@code lib}; both have to be on the class path. {@code etc/judo.properties} is optional.
+ * libraries in {@code lib}; both have to be on the class path. {@code etc/judo.properties} and the
+ * configurations of the components, {@code etc/<name>.cfg}, are optional.
  * <p>
  * Exit code 1: the application did not start.
  */
@@ -51,7 +52,7 @@ public final class Main {
             final Path settings = home.resolve("etc/judo.properties");
             final StandaloneApplication application = StandaloneApplication.start(
                     RuntimeVariableResolver.builder().propertiesFile(Files.exists(settings) ? settings : null).build(),
-                    Main.class.getClassLoader(), jarsIn(home.resolve("app")));
+                    ComponentConfigurations.read(home.resolve("etc"), System::getenv), Main.class.getClassLoader(), jarsIn(home.resolve("app")));
             Runtime.getRuntime().addShutdownHook(new Thread(application::close, "stop"));
         } catch (Throwable e) {
             // also for errors: threads of libraries would keep a process without an application alive

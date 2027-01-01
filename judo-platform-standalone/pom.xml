@@ -27,6 +27,9 @@
         <standalone-commons-compress-version>1.27.1</standalone-commons-compress-version>
         <standalone-commons-io-version>2.19.0</standalone-commons-io-version>
         <standalone-commons-lang3-version>3.17.0</standalone-commons-lang3-version>
+        <!-- the versions in Karaf 4.5: its scheduler, and what reads its configuration files -->
+        <standalone-quartz-version>2.5.2</standalone-quartz-version>
+        <standalone-felix-utils-version>1.11.8</standalone-felix-utils-version>
         <standalone-snakeyaml-version>2.2</standalone-snakeyaml-version>
     </properties>
 
@@ -237,6 +240,35 @@
             <scope>compile</scope>
         </dependency>
 
+        <dependency>
+            <groupId>org.quartz-scheduler</groupId>
+            <artifactId>quartz</artifactId>
+            <version>${standalone-quartz-version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.felix</groupId>
+            <artifactId>org.apache.felix.utils</artifactId>
+            <version>${standalone-felix-utils-version}</version>
+        </dependency>
+
+        <!-- emails and messages of the application -->
+        <dependency>
+            <groupId>hu.blackbelt</groupId>
+            <artifactId>osgi-email-impl-jakarta</artifactId>
+            <version>${osgi-email-version}</version>
+        </dependency>
+        <!-- "provided" in the dependencies of judo-runtime-core -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context-support</artifactId>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.osgi.i18n</groupId>
+            <artifactId>i18n-impl</artifactId>
+            <version>${osgi-i18n-version}</version>
+        </dependency>
+
         <!-- "provided" in judo-runtime-core, on Karaf they are features -->
         <dependency>
             <groupId>jakarta.ws.rs</groupId>
@@ -300,6 +332,12 @@
                     <artifactId>itext</artifactId>
                 </exclusion>
             </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>com.icegreen</groupId>
+            <artifactId>greenmail</artifactId>
+            <version>2.1.3</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
