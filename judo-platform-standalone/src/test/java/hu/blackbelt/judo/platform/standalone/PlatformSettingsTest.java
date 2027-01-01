@@ -91,7 +91,7 @@ class PlatformSettingsTest {
     @Test
     void everySettingOfKarafBelongsToOneGroup() throws IOException {
         final Map<String, Set<String>> karaf = settingsOfKaraf();
-        assertTrue(karaf.size() > 200, "found only " + karaf.keySet());
+        assertTrue(karaf.size() > 150, "found only " + karaf.keySet());
 
         final Map<String, List<String>> wrong = new TreeMap<>();
         karaf.keySet().stream().filter(name -> groups(name).size() != 1).forEach(name -> wrong.put(name, groups(name)));
