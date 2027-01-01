@@ -96,4 +96,21 @@ class ApplicationListenerTest {
         }
         assertEquals(1, ready.size());
     }
+
+    @Test
+    void stopWithdrawsTheReadyState() {
+        listener.serviceTracker = tracker;
+        services.forEach(tracker::addingService);
+        listener.stop();
+        assertEquals(0, ready.size());
+    }
+
+    @Test
+    void serviceThatArrivesWhileStoppingReportsNothing() {
+        listener.serviceTracker = tracker;
+        services.subList(1, services.size()).forEach(tracker::addingService);
+        listener.stop();
+        tracker.addingService(services.get(0));
+        assertEquals(0, ready.size());
+    }
 }
