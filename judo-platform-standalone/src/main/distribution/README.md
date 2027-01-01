@@ -52,6 +52,10 @@ Emails: without `JUDO_PLATFORM_MAIL_SMTP_HOST` they are written to the log, as o
 
 `docker build -t my-application .` in this directory.
 
-- The process runs as user 1000 and writes only to `/tmp`. With `JUDO_PLATFORM_FILESTORE=filesystem` mount a volume that this user can write, and set `JUDO_PLATFORM_FILESTORE_DIRECTORY` to it.
+- The process runs as user 1000 and writes only to `/tmp`. With `JUDO_PLATFORM_FILESTORE=filesystem` mount a volume that this user can write, and set `JUDO_PLATFORM_FILESTORE_DIRECTORY` to it. Without write access the start fails. Files of a Karaf container belong to root: change their owner once with `chown -R 1000:1000 <directory>`. Karaf can still use them.
 - The embedded database is lost with the container. Use `JUDO_PLATFORM_RDBMS_DIALECT=postgresql`.
 - `docker stop` kills the process after 10 seconds. Give it more time than `JUDO_PLATFORM_HTTP_STOP_TIMEOUT`, for example `docker stop -t 20`.
+
+## Switch from Karaf
+
+The database, the files and Keycloak stay as they are, and the application can go back to Karaf. The steps are in the administrator guide of JUDO, page "Standalone application".

@@ -5,6 +5,7 @@
 | `ApplicationAssemblyTest.java` | Selection of jars, conflicts, accepted conflicts, second build. See change: standalone-guice-runtime. |
 | `ComponentConfigurationsTest.java` | Blocks of RackInspect and ParkHere `feature.xml`, missing directory, loop names file. See change: JNG-6573. |
 | `DatabaseConnectionTest.java` | Server that answers the encryption question of the PostgreSQL driver, then nothing: start fails after the attempts. See change: standalone-guice-runtime. |
+| `FileStoreDirectoryTest.java` | Missing directory is created; read-only directory, or a file with its name, stops the start. See JNG-6587. |
 | `FrontendsTest.java` | Built jars on a real Jetty: paths, redirect, cache, hidden files, index page. Expected answers recorded on Karaf. See JNG-6053. |
 | `HealthServletTest.java` | Formats, tags, Keycloak missing or hanging. Expected JSON recorded on Karaf. See JNG-6063. |
 | `MainTest.java` | Selection of the application jars, also through symbolic link. See change: standalone-guice-runtime. |
