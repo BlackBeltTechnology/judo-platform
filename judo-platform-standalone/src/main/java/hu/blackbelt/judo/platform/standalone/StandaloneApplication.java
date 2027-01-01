@@ -302,16 +302,21 @@ public final class StandaloneApplication implements AutoCloseable {
      * runs as root and owns the files.
      */
     static void checkFileStoreDirectory(final String configured) {
-        final Path directory = Path.of(configured.isEmpty() ? FileSystemFileStoreService.DEFAULT_ROOT : configured);
-        final String message = PlatformSettings.variable("filestoreDirectory") + ": the user of this process cannot write the directory " + directory;
+        final Path root = Path.of(configured.isEmpty() ? FileSystemFileStoreService.DEFAULT_ROOT : configured);
+        final String message = PlatformSettings.variable("filestoreDirectory") + ": the user of this process cannot write the directory ";
+        final List<Path> directories = new ArrayList<>(List.of(root));
         try {
-            Files.createDirectories(directory);
+            Files.createDirectories(root);
+            // the files are in directories named by the first two characters of the id, at most 256: a chown without -R does not reach them
+            try (Stream<Path> children = Files.list(root)) {
+                children.filter(Files::isDirectory).sorted().forEach(directories::add);
+            }
         } catch (IOException e) {
-            throw new IllegalArgumentException(message, e);
+            throw new IllegalArgumentException(message + root, e);
         }
-        if (!Files.isWritable(directory)) {
-            throw new IllegalArgumentException(message);
-        }
+        directories.stream().filter(directory -> !Files.isWritable(directory) || !Files.isExecutable(directory)).findFirst().ifPresent(directory -> {
+            throw new IllegalArgumentException(message + directory);
+        });
     }
 
     private List<Module> modules(final ApplicationModule application, final JudoModelLoader models, final Dialect dialect) {

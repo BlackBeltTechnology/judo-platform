@@ -53,12 +53,25 @@ class FileStoreDirectoryTest {
     }
 
     @Test
+    void oneDirectoryOfAnotherUserInsideStopsTheStart() throws Exception {
+        final Path files = Files.createDirectories(directory.resolve("ab/cd")).getParent();
+        StandaloneApplication.checkFileStoreDirectory(directory.toString());
+        Files.setPosixFilePermissions(files, PosixFilePermissions.fromString("r-xr-xr-x"));
+        assumeFalse(Files.isWritable(files), "root can write everything");
+        assertStops(directory, files);
+    }
+
+    @Test
     void aFileWithThisNameStopsTheStart() throws Exception {
         assertStops(Files.createFile(directory.resolve("files")));
     }
 
     private static void assertStops(final Path files) {
+        assertStops(files, files);
+    }
+
+    private static void assertStops(final Path files, final Path reported) {
         final IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> StandaloneApplication.checkFileStoreDirectory(files.toString()));
-        assertEquals("JUDO_PLATFORM_FILESTORE_DIRECTORY: the user of this process cannot write the directory " + files, e.getMessage());
+        assertEquals("JUDO_PLATFORM_FILESTORE_DIRECTORY: the user of this process cannot write the directory " + reported, e.getMessage());
     }
 }
