@@ -50,6 +50,11 @@ The file store SHALL work with the settings of Karaf: `JUDO_PLATFORM_FILESTORE` 
 - **WHEN** a client gets an upload token from the application and posts a file to `/<model>/upload`
 - **THEN** the token in the answer SHALL open the file at `/<model>/download`
 
+#### Scenario: Directory that cannot be written
+- **GIVEN** `JUDO_PLATFORM_FILESTORE=filesystem`, and a directory that the user of the process cannot write, for example because the container of Karaf created it as root
+- **WHEN** the application starts
+- **THEN** the start SHALL fail with a message that names the setting and the directory
+
 ### Requirement: Frontends
 Jars of the application with the header `Web-ContextPath` SHALL be served on that path as on Karaf. Files that describe the jar (`META-INF`, `WEB-INF`) SHALL NOT be served. With `JUDO_PLATFORM_WEB_APPLICATION_INDEX`, which is on by default, `JUDO_PLATFORM_WEB_APPLICATION_INDEX_ROOT` (`/apps`) SHALL list the frontends.
 
