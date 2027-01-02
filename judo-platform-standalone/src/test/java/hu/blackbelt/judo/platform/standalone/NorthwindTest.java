@@ -45,6 +45,10 @@ import hu.blackbelt.judo.runtime.core.dispatcher.OperationCallInterceptorProvide
 import hu.blackbelt.judo.runtime.core.dispatcher.UnsupportedExportImpl;
 import hu.blackbelt.judo.runtime.core.guice.JudoModelLoader;
 import hu.blackbelt.judo.runtime.core.security.keycloak.KeycloakRealmSynchronizer;
+import hu.blackbelt.judo.services.security.osgi.IdentityManagerReady;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.eclipse.emf.ecore.EOperation;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -54,8 +58,16 @@ import java.time.LocalDateTime;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.ops4j.pax.web.service.http.HttpService;
+import org.ops4j.pax.web.service.http.NamespaceException;
+import org.osgi.service.cm.ConfigurationAdmin;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import javax.sql.DataSource;
+import javax.transaction.NotSupportedException;
+import javax.transaction.RollbackException;
+import javax.transaction.Status;
+import javax.transaction.UserTransaction;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -73,7 +85,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
 import java.util.Collection;
+import java.util.Dictionary;
 import java.util.HashMap;
+import java.util.Hashtable;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -378,6 +392,101 @@ class NorthwindTest {
                 @Override
                 protected void deactivate(final Object component) {
                     i18n.unregister(Messages.class);
+                }
+            });
+        }
+    }
+
+    /** As in RackInspect: a servlet of its own, a configuration that is read by its name, transactions in a job. */
+    @Test
+    void providesServicesOfKaraf() throws Exception {
+        final int port = freePort();
+        try (URLClassLoader loader = application(KarafModule.class);
+             StandaloneApplication application = start(port, Map.of(), Map.of("photos", Map.of("path", "/photos")), loader, NORTHWIND, UnaryOperator.identity())) {
+            assertEquals("photo-servlet /1/2", get(port, "/photos/1/2").body());
+            assertEquals(404, get(port, "/photo").statusCode());
+            assertEquals(200, post(port, "/api/northwind/ExternalUser/ExternalUser/allCategories/~list", "{}").statusCode());
+
+            final DataSource database = application.getInstance(DataSource.class);
+            final JdbcTemplate sql = new JdbcTemplate(database);
+            sql.execute("CREATE TABLE T_SHOT (ID INTEGER)");
+            final UserTransaction transaction = application.getInstance(UserTransaction.class);
+            assertEquals(Status.STATUS_NO_TRANSACTION, transaction.getStatus());
+            assertThrows(IllegalStateException.class, transaction::commit);
+
+            transaction.begin();
+            assertEquals(Status.STATUS_ACTIVE, transaction.getStatus());
+            assertThrows(NotSupportedException.class, transaction::begin);
+            sql.update("INSERT INTO T_SHOT VALUES (1)");
+            transaction.rollback();
+            assertEquals(0, sql.queryForObject("SELECT COUNT(*) FROM T_SHOT", Integer.class));
+
+            transaction.begin();
+            sql.update("INSERT INTO T_SHOT VALUES (2)");
+            transaction.commit();
+            assertEquals(1, sql.queryForObject("SELECT COUNT(*) FROM T_SHOT", Integer.class));
+
+            transaction.begin();
+            sql.update("INSERT INTO T_SHOT VALUES (3)");
+            transaction.setRollbackOnly();
+            assertEquals(Status.STATUS_MARKED_ROLLBACK, transaction.getStatus());
+            assertThrows(RollbackException.class, transaction::commit);
+            assertEquals(Status.STATUS_NO_TRANSACTION, transaction.getStatus());
+
+            // a job that ends with an Error
+            transaction.begin();
+            sql.update("INSERT INTO T_SHOT VALUES (4)");
+            application.getInstance(SpringUserTransaction.class).rollbackAfter("photos");
+            assertEquals(Status.STATUS_NO_TRANSACTION, transaction.getStatus());
+            assertEquals(1, sql.queryForObject("SELECT COUNT(*) FROM T_SHOT", Integer.class));
+        }
+    }
+
+    public static final class KarafModule extends ComponentModule {
+
+        @Override
+        protected List<ApplicationComponent<?>> components() {
+            return List.of(new ApplicationComponent<HttpServlet>("photos") {
+                private HttpService http;
+                private ConfigurationAdmin configurations;
+
+                {
+                    uses(HttpService.class, null);
+                    uses(ConfigurationAdmin.class, null);
+                    uses(IdentityManagerReady.class, null);
+                }
+
+                @Override
+                protected HttpServlet create() {
+                    return new HttpServlet() {
+                        @Override
+                        protected void doGet(final HttpServletRequest request, final HttpServletResponse response) throws IOException {
+                            response.getWriter().print(getInitParameter("servlet-name") + " " + request.getPathInfo());
+                        }
+                    };
+                }
+
+                @Override
+                protected void connect(final HttpServlet component, final Services services) {
+                    http = services.get(HttpService.class);
+                    configurations = services.get(ConfigurationAdmin.class);
+                }
+
+                @Override
+                protected void activate(final HttpServlet component) throws Exception {
+                    assertNull(configurations.getConfiguration("unknown", null).getProperties());
+                    final Dictionary<String, Object> photos = configurations.getConfiguration("photos").getProperties();
+                    assertEquals("photos", photos.get("service.pid"));
+                    assertThrows(UnsupportedOperationException.class, () -> configurations.getConfiguration("photos").update());
+                    assertThrows(UnsupportedOperationException.class, () -> http.registerResources("/files", "/", null));
+                    final String path = (String) photos.get("path");
+                    http.registerServlet(path, component, new Hashtable<>(Map.of("servlet-name", "photo-servlet")), null);
+                    assertThrows(NamespaceException.class, () -> http.registerServlet(path, component, null, null));
+                }
+
+                @Override
+                protected void deactivate(final HttpServlet component) {
+                    http.unregister("/photos");
                 }
             });
         }

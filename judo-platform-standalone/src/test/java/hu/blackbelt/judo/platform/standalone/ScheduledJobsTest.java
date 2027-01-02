@@ -189,7 +189,7 @@ class ScheduledJobsTest {
             definition.properties().put("component.name", "job" + components.size());
             components.add(new Provided<>(definition.job(), definition.properties()));
         }
-        return new ScheduledJobs("test", components, stopTimeout);
+        return new ScheduledJobs("test", components, stopTimeout, name -> { });
     }
 
     private static void await(final CountDownLatch latch) {

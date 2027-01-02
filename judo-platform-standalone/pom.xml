@@ -269,6 +269,30 @@
             <version>${osgi-i18n-version}</version>
         </dependency>
 
+        <!-- services of Karaf that components of the application may use, only their interfaces -->
+        <dependency>
+            <groupId>org.ops4j.pax.web</groupId>
+            <artifactId>pax-web-api</artifactId>
+            <version>${pax-web-version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>judo-services-security-osgi</artifactId>
+            <version>${project.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
         <!-- "provided" in judo-runtime-core, on Karaf they are features -->
         <dependency>
             <groupId>jakarta.ws.rs</groupId>
