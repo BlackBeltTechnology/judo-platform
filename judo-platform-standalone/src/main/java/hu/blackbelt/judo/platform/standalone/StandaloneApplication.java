@@ -175,11 +175,13 @@ public final class StandaloneApplication implements AutoCloseable {
 
         final JettyContainer server = injector.getInstance(JettyContainer.class);
         new HealthServlet(health(), modelName).mount(server.getServletContextHandler());
+        injector.getInstance(ApplicationServlets.class).mount(server.getServletContextHandler());
         frontends.mount(server.getServletContextHandler(), settings.flag("webApplicationIndex") ? path("webApplicationIndexRoot") : null);
 
         final CxfJaxrsServerProvider.ServerHolder endpoints = injector.getInstance(CxfJaxrsServerProvider.ServerHolder.class);
         onClose("REST applications", () -> endpoints.getServers().values().forEach(Server::destroy));
-        final ScheduledJobs jobs = new ScheduledJobs(modelName, application.getAll(Runnable.class), settings.integer("httpStopTimeout"));
+        final ScheduledJobs jobs = new ScheduledJobs(modelName, application.getAll(Runnable.class), settings.integer("httpStopTimeout"),
+                injector.getInstance(SpringUserTransaction.class)::rollbackAfter);
         onClose("running jobs", jobs);
         onClose("web server", server::stop);
         onClose("schedule of the jobs", jobs::pause);
@@ -358,7 +360,7 @@ public final class StandaloneApplication implements AutoCloseable {
         // the REST applications answer only after the components have started, so the server must not be created eagerly
         modules.add(Modules.override(cxf()).with((Binder binder) ->
                 binder.bind(CxfJaxrsServerProvider.ServerHolder.class).toProvider(CxfJaxrsServerProvider.class).in(Singleton.class)));
-        modules.add(new ApplicationServices(application, settings));
+        modules.add(new ApplicationServices(application, settings, configurations));
         modules.add(StandaloneApplication::generated);
         return modules;
     }

@@ -48,6 +48,12 @@ scheduler.concurrent=false
 
 Emails: without `JUDO_PLATFORM_MAIL_SMTP_HOST` they are written to the log, as on Karaf. The settings `JUDO_PLATFORM_MAIL_SMTP_...` are those of Karaf.
 
+Other services of Karaf that components can use with `@Reference`:
+
+- `org.ops4j.pax.web.service.http.HttpService`: `registerServlet` and `unregister`, for servlets of the application.
+- `org.osgi.service.cm.ConfigurationAdmin`: `getConfiguration(name)` reads `etc/<name>.cfg`. Nothing can be changed.
+- `javax.transaction.UserTransaction`: for components that begin transactions themselves, for example jobs. The calls of the DAOs belong to the transaction. On Karaf they do not, there a rollback undoes nothing.
+
 ## Docker
 
 `docker build -t my-application .` in this directory.

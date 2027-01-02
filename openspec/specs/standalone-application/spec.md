@@ -121,6 +121,21 @@ The application SHALL provide `EmailService`, `I18nService` and `EnumI18nService
 - **WHEN** a component registers a message interface with `I18nService` and declares it with `@Capability`
 - **THEN** the other components get it by `@Reference`
 
+### Requirement: Other services of Karaf
+The application SHALL provide `HttpService` of Pax Web, `ConfigurationAdmin`, `UserTransaction` and `IdentityManagerReady` to its components, as far as they make sense without OSGi. A method that is not available SHALL throw an `UnsupportedOperationException` that names it.
+
+#### Scenario: Servlet of the application
+- **WHEN** a component registers a servlet on `/photos` with `HttpService` at its activation
+- **THEN** the servlet SHALL answer on `/photos/...` as soon as the port is open
+
+#### Scenario: Configuration read by its name
+- **WHEN** a component calls `getConfiguration("photos")` of `ConfigurationAdmin`
+- **THEN** it gets the properties of `etc/photos.cfg`, or none if the file does not exist
+
+#### Scenario: Transaction of a job
+- **WHEN** a job writes with DAOs between `begin` and `rollback` of `UserTransaction`
+- **THEN** nothing SHALL be stored
+
 ### Requirement: Stop
 On SIGTERM the application SHALL accept no more requests, wait up to `httpStopTimeout` seconds for the running ones, then stop the components and close the database connections.
 
