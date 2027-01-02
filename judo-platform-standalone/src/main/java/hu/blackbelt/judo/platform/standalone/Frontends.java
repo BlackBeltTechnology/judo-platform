@@ -35,6 +35,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URI;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -113,12 +114,13 @@ final class Frontends {
             if (frontend.path().equals(indexRoot)) {
                 throw new IllegalStateException("The frontend " + frontend.bundleSymbolicName() + " has the path of the index page: " + frontend.url());
             }
-            mount(server, new Files(frontend.path()), frontend.path(), frontend.files());
+            mount(server, new Files(frontend.path(), frontend.files()), frontend.path(), frontend.files());
             log.info("Frontend {} on {}", frontend.bundleSymbolicName(), frontend.url());
         }
         if (indexRoot != null) {
             final String page = Frontends.class.getClassLoader().getResource(INDEX_PAGE).toString();
-            mount(server, new Index(indexRoot, all), indexRoot, page.substring(0, page.lastIndexOf('/') + 1));
+            final String files = page.substring(0, page.lastIndexOf('/') + 1);
+            mount(server, new Index(indexRoot, files, all), indexRoot, files);
         }
     }
 
@@ -140,9 +142,11 @@ final class Frontends {
     private static class Files extends ResourceServlet {
 
         private final String path;
+        private final String files;
 
-        Files(final String path) {
+        Files(final String path, final String files) {
             this.path = path;
+            this.files = files;
         }
 
         @Override
@@ -153,11 +157,20 @@ final class Frontends {
                 return;
             }
             final String file = URIUtil.canonicalPath(URIUtil.decodePath(getEncodedPathInContext(request, false)));
-            if (file == null || INTERNAL.matcher(file.toLowerCase(Locale.ROOT)).matches()) {
+            if (file == null || INTERNAL.matcher(file.toLowerCase(Locale.ROOT)).matches() || file.endsWith("/") && !hasPage(file)) {
                 response.sendError(HttpServletResponse.SC_NOT_FOUND);
                 return;
             }
             super.doGet(request, response);
+        }
+
+        /** Jetty answers 403 for a directory without a page, Karaf 404. */
+        private boolean hasPage(final String directory) {
+            try (InputStream page = URI.create(files + URIUtil.encodePath(directory.substring(1)) + "index.html").toURL().openStream()) {
+                return true;
+            } catch (IOException e) {
+                return false;
+            }
         }
 
         /** With the address of the server: Jetty 12 would send only the path. */
@@ -172,8 +185,8 @@ final class Frontends {
         private final String path;
         private final byte[] list;
 
-        Index(final String path, final List<Frontend> frontends) {
-            super(path);
+        Index(final String path, final String files, final List<Frontend> frontends) {
+            super(path, files);
             this.path = path;
             try {
                 list = new ObjectMapper().writeValueAsBytes(frontends);
