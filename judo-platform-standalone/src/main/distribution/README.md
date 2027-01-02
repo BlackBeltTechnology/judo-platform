@@ -50,7 +50,7 @@ Emails: without `JUDO_PLATFORM_MAIL_SMTP_HOST` they are written to the log, as o
 
 Other services of Karaf that components can use with `@Reference`:
 
-- `org.ops4j.pax.web.service.http.HttpService`: `registerServlet` and `unregister`, for servlets of the application.
+- `org.ops4j.pax.web.service.http.HttpService`: `registerServlet` at the activation, `unregister` at the deactivation, for servlets of the application. A servlet cannot be removed while the application runs.
 - `org.osgi.service.cm.ConfigurationAdmin`: `getConfiguration(name)` reads `etc/<name>.cfg`. Nothing can be changed.
 - `javax.transaction.UserTransaction`: for components that begin transactions themselves, for example jobs. The calls of the DAOs belong to the transaction. On Karaf they do not, there a rollback undoes nothing.
 
