@@ -46,6 +46,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 
 /**
  * Runs the components of the application that are a {@link Runnable} with a schedule in their properties. The properties
@@ -67,6 +68,7 @@ final class ScheduledJobs implements AutoCloseable {
 
     private final Map<String, Runnable> jobs = new HashMap<>();
     private final long stopTimeout;
+    private final Consumer<String> afterRun;
     /** Null if there are no jobs. */
     private final Scheduler scheduler;
     /** Names, one for each run. This and the following are guarded by the monitor of this object. */
@@ -79,8 +81,10 @@ final class ScheduledJobs implements AutoCloseable {
      *
      * @param components  those without a schedule are left out
      * @param stopTimeout seconds
+     * @param afterRun    gets the name of the job, in its thread, also if the job failed
      */
-    ScheduledJobs(final String modelName, final List<Provided<Runnable>> components, final int stopTimeout) throws SchedulerException {
+    ScheduledJobs(final String modelName, final List<Provided<Runnable>> components, final int stopTimeout, final Consumer<String> afterRun) throws SchedulerException {
+        this.afterRun = afterRun;
         this.stopTimeout = TimeUnit.SECONDS.toNanos(stopTimeout);
         // all schedules are checked before Quartz creates its threads
         final Map<JobDetail, Trigger> triggers = new LinkedHashMap<>();
@@ -229,7 +233,11 @@ final class ScheduledJobs implements AutoCloseable {
                     // as on Karaf: the next run is not affected
                     log.error("The job {} failed", name, e);
                 } finally {
-                    end(name);
+                    try {
+                        afterRun.accept(name);
+                    } finally {
+                        end(name);
+                    }
                 }
             }
         }

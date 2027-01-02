@@ -21,10 +21,13 @@ package hu.blackbelt.judo.platform.standalone;
  */
 
 import com.google.inject.AbstractModule;
+import com.google.inject.Provides;
+import com.google.inject.Singleton;
 import hu.blackbelt.email.api.EmailService;
 import hu.blackbelt.email.impl.EmailServiceImpl;
 import hu.blackbelt.email.impl.JavaMailSenderActivator;
 import hu.blackbelt.judo.runtime.core.component.ApplicationModule;
+import hu.blackbelt.judo.services.security.osgi.IdentityManagerReady;
 import hu.blackbelt.osgi.i18n.api.EnumI18nService;
 import hu.blackbelt.osgi.i18n.api.I18nService;
 import hu.blackbelt.osgi.i18n.api.LocaleProvider;
@@ -32,11 +35,15 @@ import hu.blackbelt.osgi.i18n.resourcebundle.EnumI18nServiceImpl;
 import hu.blackbelt.osgi.i18n.resourcebundle.I18nServiceImpl;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
+import org.ops4j.pax.web.service.http.HttpService;
+import org.osgi.service.cm.ConfigurationAdmin;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.mail.MailPreparationException;
 import org.springframework.mail.javamail.JavaMailSenderImpl;
+import org.springframework.transaction.PlatformTransactionManager;
 
+import javax.transaction.UserTransaction;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -44,21 +51,29 @@ import java.util.Arrays;
 import java.util.Hashtable;
 import java.util.Map;
 
-/** Services that only the components of the application use: emails and messages in several languages. */
+/** Services that only the components of the application use: emails, messages in several languages, and some that Karaf has. */
 final class ApplicationServices extends AbstractModule {
 
     private static final Logger log = LoggerFactory.getLogger(ApplicationServices.class);
 
     private final ApplicationModule application;
     private final PlatformSettings settings;
+    private final Map<String, Map<String, Object>> configurations;
 
-    ApplicationServices(final ApplicationModule application, final PlatformSettings settings) {
+    ApplicationServices(final ApplicationModule application, final PlatformSettings settings, final Map<String, Map<String, Object>> configurations) {
         this.application = application;
         this.settings = settings;
+        this.configurations = configurations;
     }
 
     @Override
     protected void configure() {
+        bind(ApplicationServlets.class).in(Singleton.class);
+        bind(HttpService.class).to(ApplicationServlets.class);
+        bind(UserTransaction.class).to(SpringUserTransaction.class);
+        bind(ConfigurationAdmin.class).toInstance(ReadOnlyConfigurationAdmin.of(configurations));
+        // the realm is written to Keycloak before the components start
+        bind(IdentityManagerReady.class).toInstance(new IdentityManagerReady());
         bind(I18nService.class).toInstance(new I18nServiceImpl() {
             @Override
             protected <T> Runnable publish(final Class<T> type, final T messages) {
@@ -77,6 +92,12 @@ final class ApplicationServices extends AbstractModule {
         } else {
             bind(EmailService.class).toInstance(new EmailServiceImpl(isLogServer(mail) ? new LogSender() : new JavaMailSenderActivator().getJavaMailSender(new Hashtable<>(mail))));
         }
+    }
+
+    @Provides
+    @Singleton
+    SpringUserTransaction userTransaction(final PlatformTransactionManager manager) {
+        return new SpringUserTransaction(manager);
     }
 
     /** Karaf starts an SMTP server that writes the emails to the log. Here they go there directly. */

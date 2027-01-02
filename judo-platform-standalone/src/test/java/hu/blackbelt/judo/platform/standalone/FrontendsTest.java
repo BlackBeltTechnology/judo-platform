@@ -123,6 +123,8 @@ class FrontendsTest {
         assertEquals(302, withoutSlash.statusCode());
         assertTrue(withoutSlash.headers().firstValue("Location").orElseThrow().endsWith("/shop_react/admin/?a=b"), withoutSlash.headers().toString());
         assertEquals(404, get("/shop_react/other").statusCode());
+        // a directory without a page
+        assertEquals(404, get("/assets/").statusCode());
     }
 
     @Test
